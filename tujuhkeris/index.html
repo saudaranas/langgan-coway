@@ -121,12 +121,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <button class="spot" style="left:80%;top:42%" data-t="jala" aria-label="Jala"></button></div>
 <div class="dlg" id="pd" style="display:none"><span class="who">Tok Malik</span><p id="pl"></p><div class="opts"><button class="pri" id="pnext" style="display:none" data-go="6">Buka Kitab Tok Malik</button></div></div></section>
 
-<section class="scr" id="s6"><div class="lesson"><div class="funnel">
-<div style="width:100%;background:#2f6db0">TOFU · Kenal<small>Sejuk · ramai orang</small></div>
-<div style="width:78%;background:#b37a18">MOFU · Suka<small>Suam · dapat tips</small></div>
-<div style="width:56%;background:#a8322d">BOFU · Percaya<small>Panas · sedia dicadang</small></div>
-<div style="width:40%;background:#333;border:1px solid var(--gold)">Link chatbot</div></div>
-<div><h3>Kitab Mukadimah: Corong & suhu</h3><p>"Ikan tak pernah kejar mata kail. Ia kejar umpan."</p><p><b>Pancing</b> (kawan yang dah kenal, suka, percaya) masuk terus ke bawah. <b>Jala</b> (orang ramai) masuk dari atas, perlu dipanaskan dengan tips dan group.</p><p style="color:var(--dim);font-size:14px">Di game sebenar: video Tok Malik 60–90 s.</p><button class="pri" data-go="7">Uji kefahaman</button></div></div></section>
+<section class="scr" id="s6"><video id="kvid" src="a/kitab0.mp4" poster="a/kitab0.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="7">Uji kefahaman ›</button></section>
 
 <section class="scr" id="s7"><div class="quiz"><div style="color:var(--gold);font:600 15px Cinzel">Kuiz <span id="qn">1</span>/3</div><div class="q" id="qt"></div><div class="opts" id="qo" style="justify-content:center"></div><div class="fb" id="fb"></div></div></section>
 
@@ -147,7 +142,7 @@ $("#slots2").innerHTML=slotHTML(1);
 function go(i){
   $$(".scr").forEach((s,k)=>s.classList.toggle("on",k==i));
   $$("#steps button").forEach((b,k)=>b.classList.toggle("on",k==i));
-  const v=$("#vid");if(i==2){v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=st.g=="l"?"a/thumb_l.jpg":"a/thumb_w.jpg"}else v.pause();
+  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=st.g=="l"?"a/thumb_l.jpg":"a/thumb_w.jpg"}else v.pause();
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
   if(i==8)$("#endName").textContent=(st.nama||"Perantau")+" kini bergelar Perantau. Keris tanpa nama mendapat ukiran pertama.";
 }
