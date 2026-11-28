@@ -121,7 +121,11 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .bar2 i{display:block;width:110px;height:10px;border-radius:9px;background:#244;overflow:hidden}.bar2 b{display:block;height:100%;width:45%;background:#5fc36d;transition:width 1s}
 .toast2{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);background:#0b1416ee;border:1px solid var(--gold);border-radius:10px;padding:10px 16px;max-width:86%;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast2.on{opacity:1}
-.mute{position:absolute;z-index:9;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:50%}
+.mute{position:absolute;z-index:9;left:8px;bottom:8px;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;font-size:14px;opacity:.55;background:#000a}
+.splash{position:absolute;inset:0;z-index:30;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,#12363bf5,#050b0c);color:#f6dc95;cursor:pointer}
+.splash .kr{font:800 clamp(30px,6vw,60px)/1 Cinzel,serif;letter-spacing:.06em}
+.splash span:last-child{font:600 18px "Alegreya Sans";color:#fff;animation:kilau 1.6s ease-in-out infinite}
+.splash[hidden]{display:none}
 
 .spr{position:absolute;transform:translate(-50%,-94%);pointer-events:none;filter:drop-shadow(0 5px 4px #0008)}
 .spr.hot{pointer-events:auto;cursor:pointer;animation:sinar 1.8s ease-in-out infinite}
@@ -143,7 +147,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .note{color:var(--dim);font-size:14px;margin-top:8px}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
-<div class="game" id="game"><button class="mute" id="mute" aria-label="Muzik">♪</button>
+<div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
 
 <section class="scr on" id="s0"><img class="bg blur" src="a/poster.jpg" alt=""><img class="bg poster" src="a/poster.jpg" alt="Poster: dua pendekar membelakangi, tujuh keris bercahaya di langit Melaka">
 <div class="veil"></div><form class="login" id="login" hidden><b>Log masuk affiliate</b><span style="font-size:14px;color:var(--dim)">Sambung permainan anda dari mana-mana telefon.</span><input id="lWa" inputmode="tel" placeholder="No. WhatsApp" aria-label="No. WhatsApp" autocomplete="tel"><input id="lPin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="pri" type="submit" id="lGo">Masuk</button><span id="lErr" class="err"></span><a href="/affiliate/#daftar">Belum jadi affiliate? Daftar di sini</a><button type="button" id="lBatal">Batal</button></form><div class="title"><b>TUJUH KERIS</b><i>LOST IN MALACCA</i></div>
@@ -207,7 +211,7 @@ function go(i){if(i>=2)LS.set("tk_step",i==8||i==9?3:i);
   const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?2`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
   const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?2`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
   if(i==10)roomStart();if(i==4)JETI.mula();
-  lagu(i==0||i==1?"tema":i==10?"bilik":null);
+  lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
   if(i==8)$("#endName").textContent=(st.nama||"Perantau")+" kini bergelar Perantau. Keris tanpa nama mendapat ukiran pertama.";
 }
@@ -296,11 +300,12 @@ const SFX={pilih:"a/sfx_pilih.mp3",klik:"a/sfx_klik.mp3",interaksi:"a/sfx_intera
 function bunyi(n){if(senyap)return;try{const a=new Audio(SFX[n]);a.volume=n=="klik"?.6:.9;a.play().catch(()=>{})}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("card"))bunyi("klik")},true);
 // muzik
-const M={tema:new Audio("a/tema.mp3?2"),bilik:new Audio("a/bilik.mp3")};Object.values(M).forEach(a=>{a.loop=true;a.volume=.45});
+const M={};["tema","bilik","jeti","dialog","pondok","kuiz","tamat"].forEach(k=>{const a=new Audio(k=="tema"?"a/tema.mp3?2":k=="bilik"?"a/bilik.mp3":`a/m_${k}.mp3`);a.loop=k!="tamat";a.volume=k=="dialog"||k=="pondok"?.35:.45;a.preload="auto";M[k]=a});
 let senyap=LS.get("tk_mute")=="1",kini=null;
-function lagu(n){kini=n;Object.entries(M).forEach(([k,a])=>{if(k===n&&!senyap)a.play().catch(()=>{});else a.pause()});$("#mute").style.opacity=senyap?.5:1}
+function lagu(n){const baru=n!==kini;kini=n;Object.entries(M).forEach(([k,a])=>{if(k===n&&!senyap){if(baru&&k=="tamat")a.currentTime=0;a.play().catch(()=>{})}else a.pause()});$("#mute").style.opacity=senyap?.5:1}
 $("#mute").onclick=e=>{e.stopPropagation();senyap=!senyap;LS.set("tk_mute",senyap?"1":"0");lagu(kini)};
-document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini].paused)M[kini].play().catch(()=>{})},{once:true});
+$("#splash").onclick=()=>{$("#splash").hidden=true;bunyi("pilih");Object.values(M).forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false})});setTimeout(()=>lagu(kini),120)};
+document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini]&&M[kini].paused)M[kini].play().catch(()=>{})},{once:true});
 // enjin babak: gerak lancar (kekunci, seret jari, klik), kawasan berjalan sahaja
 const kekunci={};
 const SPR={l:{f:"a/walk_l.png",ar:110/240,arah:1},w:{f:"a/walk_w.png",ar:107/240,arah:-1},npc1:{f:"a/walk_npc1.png",ar:128/240,arah:1},npc2:{f:"a/walk_npc2.png",ar:123/240,arah:-1}};
