@@ -101,18 +101,32 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .end{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 40%,#3a2a0e,#080d0e);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5%;gap:10px}
 .end h2{font:800 clamp(24px,4vw,44px)/1.1 Cinzel,serif;color:#f6dc95;margin:0}
 .end ul{text-align:left;margin:0;padding-left:1.2em;max-width:34em}
+.tag{max-width:30em;margin:0 0 4px;font-size:clamp(15px,1.8vw,19px);line-height:1.45;color:#fff;text-shadow:0 2px 10px #000}
+.room{position:absolute;top:0;left:0;height:100%;aspect-ratio:16/9;cursor:pointer;transition:transform .6s ease}
+.room .bg{object-fit:fill}
+#s10 .quest{top:64px}
+.me2{position:absolute;width:auto;height:30%;transform:translate(-50%,-92%);transition:left linear,top linear;pointer-events:none;filter:drop-shadow(0 8px 6px #0009)}
+.me2.walk{animation:bob .4s infinite}
+@keyframes bob{50%{margin-top:-6px}}
+.me2.kiri{transform:translate(-50%,-92%) scaleX(-1)}
+.bar2{position:absolute;top:3%;left:3%;display:flex;gap:8px;align-items:center;background:#000a;border-radius:999px;padding:6px 12px;font-size:14px}
+.bar2 i{display:block;width:110px;height:10px;border-radius:9px;background:#244;overflow:hidden}.bar2 b{display:block;height:100%;width:45%;background:#5fc36d;transition:width 1s}
+.toast2{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);background:#0b1416ee;border:1px solid var(--gold);border-radius:10px;padding:10px 16px;max-width:86%;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast2.on{opacity:1}
+.mute{position:absolute;z-index:9;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:50%}
+
 /* langkah */
 .steps[hidden]{display:none}.steps{display:flex;gap:6px;overflow-x:auto;margin:14px 0 6px;padding-bottom:4px;scroll-snap-type:x mandatory}
 .steps button{flex:none;font-size:14px;padding:6px 14px;min-height:40px;scroll-snap-align:start}
 .steps button.on{background:var(--gold);color:#2a1a08}
 .note{color:var(--dim);font-size:14px;margin-top:8px}
 </style></head><body><div class="wrap">
-<div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Belajar marketing affiliate sambil mengembara di Melaka lama</small></div>
-<div class="game" id="game">
+<div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Diri yang baru.</small></div>
+<div class="game" id="game"><button class="mute" id="mute" aria-label="Muzik">♪</button>
 
 <section class="scr on" id="s0"><img class="bg blur" src="a/poster.jpg" alt=""><img class="bg poster" src="a/poster.jpg" alt="Poster: dua pendekar membelakangi, tujuh keris bercahaya di langit Melaka">
 <div class="veil"></div><form class="login" id="login" hidden><b>Log masuk affiliate</b><span style="font-size:14px;color:var(--dim)">Sambung permainan anda dari mana-mana telefon.</span><input id="lWa" inputmode="tel" placeholder="No. WhatsApp" aria-label="No. WhatsApp" autocomplete="tel"><input id="lPin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="pri" type="submit" id="lGo">Masuk</button><span id="lErr" class="err"></span><a href="/affiliate/#daftar">Belum jadi affiliate? Daftar di sini</a><button type="button" id="lBatal">Batal</button></form><div class="title"><b>TUJUH KERIS</b><i>LOST IN MALACCA</i></div>
-<div class="menu" style="flex-direction:column;align-items:center"><span style="font:600 14px Cinzel;color:#f6dc95;text-shadow:0 2px 8px #000">Mukadimah · Keris Tanpa Nama</span><div id="menuIn" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"></div></div></section>
+<div class="menu" style="flex-direction:column;align-items:center"><p class="tag">Setiap pendekar pernah bermula dari malam yang berat. Tujuh guru menanti untuk mengubah cara kamu mencari rezeki.</p><span style="font:600 14px Cinzel;color:#f6dc95;text-shadow:0 2px 8px #000">Mukadimah · Keris Tanpa Nama</span><div id="menuIn" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"></div></div></section>
 
 <section class="scr" id="s1"><div class="hint" id="pickHint">Pilih perantau anda</div>
 <div class="pick"><button class="card" data-g="l" aria-label="Watak lelaki"><img src="a/m_normal.jpg" alt=""><span class="tag">Perantau lelaki</span></button>
@@ -139,6 +153,13 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 
 <section class="scr" id="s8"><div class="end"><div class="slots" style="position:static;transform:none" id="slots2"></div><div style="color:var(--gold);font:600 15px Cinzel">Mukadimah selesai</div><h2>Keris Tanpa Nama</h2>
 <p id="endName"></p><ul><li>Peta perjalanan dibuka</li><li><b>Hikayat Pertama: Kolam Tok Malik</b> dan <b>Hikayat Kedua: Pemanah di Rimba</b> dibuka serentak</li><li>Misi dunia sebenar: salin link borang Checklist dan set link WhatsApp group di dashboard affiliate</li></ul><button data-go="0">Kembali ke menu</button></div></section>
+<section class="scr" id="s9"><video id="tvid" playsinline preload="none"></video><button class="skip pri" id="tSkip">Langkau ›</button></section>
+<section class="scr" id="s10"><div class="room" id="room"><img class="bg" src="a/room.jpg" alt="Bilik rumah sewa pada waktu malam">
+<button class="spot" style="left:22%;top:40%" data-h="bil" aria-label="Meja dengan bil"></button>
+<button class="spot" style="left:59%;top:19%" data-h="air" aria-label="Penapis air"></button>
+<button class="spot" style="left:63%;top:66%" data-h="katil" aria-label="Katil"></button>
+<img id="me2" class="me2" src="a/spr_l.png" alt="Watak anda"></div>
+<div class="hud"><div class="bar2"><span>Semangat</span><i><b id="sem"></b></i></div><div class="quest"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
 </div>
 <div class="steps" id="steps" hidden></div>
 
@@ -146,7 +167,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat"];
+const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat","Trailer","Bilik"];
 const st={g:"l",nama:""};
 const API="https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
 const call=(fn,...args)=>fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,args})}).then(r=>r.json(),()=>{throw"Tiada sambungan internet."}).then(r=>{if(!r.ok)throw r.error||"Ralat pelayan.";return r.data});
@@ -156,10 +177,13 @@ let PEMAIN=null;if(new URLSearchParams(location.search).has("dev"))$("#steps").h
 $("#steps").innerHTML=names.map((n,i)=>`<button data-go="${i}">${i}. ${n}</button>`).join("");
 const slotHTML=lit=>Array.from({length:7},(_,i)=>`<span class="${i<lit?"lit":""}">🗡</span>`).join("");
 $("#slots2").innerHTML=slotHTML(1);
-function go(i){if(i>=2)LS.set("tk_step",i==8?3:i);
+function go(i){if(i>=2)LS.set("tk_step",i==8||i==9?3:i);
   $$(".scr").forEach((s,k)=>s.classList.toggle("on",k==i));
   $$("#steps button").forEach((b,k)=>b.classList.toggle("on",k==i));
-  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=st.g=="l"?"a/thumb_l.jpg":"a/thumb_w.jpg"}else v.pause();
+  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=st.g=="l"?"a/thumb_l.jpg":"a/thumb_w.jpg";v.play().catch(()=>{})}else v.pause();
+  const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
+  if(i==10)roomStart();
+  lagu(i==0||i==1?"tema":i==10?"bilik":null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
   if(i==8)$("#endName").textContent=(st.nama||"Perantau")+" kini bergelar Perantau. Keris tanpa nama mendapat ukiran pertama.";
 }
@@ -176,7 +200,7 @@ $("#nama").addEventListener("input",()=>$("#err").textContent="");
 $("#nameForm").addEventListener("submit",e=>{e.preventDefault();
   if(!$(".card.sel")){$("#err").textContent="Pilih watak dulu.";return}
   const n=$("#nama").value.trim();if(n.length<2){$("#err").textContent="Masukkan nama (sekurang-kurangnya 2 huruf).";return}
-  st.nama=n;LS.set("tk_nama",n);LS.set("tk_g",st.g);if(TOKEN)call("gameAct",TOKEN,"kisah",{watak:st.g=="w"?"P":"L",nama:n,s:{}}).catch(()=>{});go(2)});
+  st.nama=n;LS.set("tk_nama",n);LS.set("tk_g",st.g);if(TOKEN)call("gameAct",TOKEN,"kisah",{watak:st.g=="w"?"P":"L",nama:n,s:{}}).catch(()=>{});go(9)});
 // dialog
 const D=()=>[
  ["Tok Malik","Sang Kancil jarang tunjuk diri pada orang. Kalau ia bawa kamu ke sini, tentu ada sebabnya."],
@@ -241,6 +265,28 @@ async function muat(){PEMAIN=await call("gameState",TOKEN);
   if(PEMAIN.g&&PEMAIN.g.namaWatak&&!LS.get("tk_nama")&&!/^(Hafiz|Aisyah)$/.test(PEMAIN.g.namaWatak)){LS.set("tk_nama",PEMAIN.g.namaWatak);LS.set("tk_g",PEMAIN.g.watak=="P"?"w":"l")}
   menu()}
 menu();if(TOKEN)muat().catch(()=>{LS.del("tk_t");TOKEN="";menu()});
+$("#tvid").addEventListener("ended",()=>go(10));$("#tSkip").onclick=()=>go(10);
+$("#vid").addEventListener("ended",()=>go(3));
+// muzik
+const M={tema:new Audio("a/tema.mp3"),bilik:new Audio("a/bilik.mp3")};Object.values(M).forEach(a=>{a.loop=true;a.volume=.45});
+let senyap=LS.get("tk_mute")=="1",kini=null;
+function lagu(n){kini=n;Object.entries(M).forEach(([k,a])=>{if(k===n&&!senyap)a.play().catch(()=>{});else a.pause()});$("#mute").style.opacity=senyap?.5:1}
+$("#mute").onclick=e=>{e.stopPropagation();senyap=!senyap;LS.set("tk_mute",senyap?"1":"0");lagu(kini)};
+document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini].paused)M[kini].play().catch(()=>{})},{once:true});
+// bilik
+const me2=$("#me2");let pos={x:45,y:72},berjalan=false,minum=false;
+function roomStart(){me2.src=`a/spr_${st.g}.png`;me2.style.transitionDuration="0s";me2.style.left=pos.x+"%";me2.style.top=pos.y+"%";$("#sem").style.width=minum?"100%":"45%";requestAnimationFrame(()=>kamera(0));toast("Sentuh lantai untuk berjalan. Pergi ke meja dan periksa bil.")}
+function toast(m){const t=$("#t2");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3200)}
+function kamera(ms){const r=$("#room"),f=$("#game");const W=r.offsetWidth,F=f.offsetWidth;if(W<=F+2){r.style.transform="";return}let off=W*pos.x/100-F/2;off=Math.max(0,Math.min(W-F,off));r.style.transitionDuration=(ms||0)+"ms";r.style.transform=`translateX(${-off}px)`}
+function jalan(x,y,then){const r=$("#room").getBoundingClientRect();const d=Math.hypot((x-pos.x)*r.width/100,(y-pos.y)*r.height/100);const ms=Math.max(250,d*4.2);
+  me2.classList.toggle("kiri",x<pos.x);me2.classList.add("walk");me2.style.transitionDuration=ms+"ms";me2.style.left=x+"%";me2.style.top=y+"%";pos={x,y};berjalan=true;kamera(ms);
+  clearTimeout(jalan._h);jalan._h=setTimeout(()=>{me2.classList.remove("walk");berjalan=false;then&&then()},ms)}
+const H={bil:[28,53,()=>{toast("Bil elektrik... bil air... sewa rumah...");setTimeout(()=>go(2),1400)}],
+ air:[60,40,()=>{minum=true;$("#sem").style.width="100%";toast("Segelas air sejuk dari penapis. Semangat penuh semula.")}],
+ katil:[58,72,()=>toast("Belum boleh tidur. Fikiran masih pada bil di atas meja.")]};
+$$("#room [data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const h=H[b.dataset.h];jalan(h[0],h[1],h[2])}));
+$("#room").addEventListener("click",e=>{const r=e.currentTarget.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+  x=Math.min(80,Math.max(18,x));y=Math.min(92,Math.max(38,y));jalan(x,y)});
 go(0);
 }
 </script></body></html>
