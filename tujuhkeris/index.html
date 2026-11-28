@@ -114,6 +114,10 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .me2{position:absolute;width:auto;height:30%;transform:translate(-50%,-94%);pointer-events:none;filter:drop-shadow(0 6px 4px #000a)}
 .me2.walk{animation:bob .4s infinite}
 @keyframes bob{50%{margin-top:-6px}}
+.pv{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}.pv::-webkit-scrollbar{display:none}
+.pin{position:relative;height:100%;aspect-ratio:1376/768;min-width:100%}
+.pgeser{position:absolute;top:46%;z-index:6;display:none;padding:8px 12px;border-radius:99px;font-size:14px;background:#000a;color:#f6dc95;border:1px solid #d8b25a88}.pgeser.kiri{left:8px}.pgeser.kanan{right:8px}
+@media(max-width:640px){.pgeser{display:block}}
 .glow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .glow polygon{fill:#f6dc9500;stroke:#ffe9a8;stroke-width:.45;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-width:3px;filter:drop-shadow(0 0 4px #ffd36b) drop-shadow(0 0 10px #ffb92e);cursor:pointer;animation:kilau 1.8s ease-in-out infinite;pointer-events:all}
 .glow polygon:hover{fill:#f6dc9522}
@@ -174,9 +178,9 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <div id="me3" class="me2 anim" role="img" aria-label="Watak anda"></div><div class="burung"><i></i><i></i><i></i></div></div>
 <div class="hud"><div class="quest" style="top:14px;right:64px"><b>Tugas</b><br>Ikut Sang Kancil ke pondok Tok Malik</div><button class="act pri" id="act4" hidden>Bercakap</button><div class="toast2" id="t4"></div></div></section>
 
-<section class="scr" id="s5"><img class="bg" src="a/pondok.jpg" alt="Pondok Tok Malik, pancing dan jala">
-<div class="hud"><div class="quest" id="pq"><b>Tugas</b><br>Sentuh pancing dan jala</div>
-</div><svg class="glow" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice"><polygon data-t="pancing" points="0,690 272,48 298,62 30,730" aria-label="Pancing"/><polygon data-t="jala" points="955,175 1255,100 1318,380 1292,745 1060,745 958,560" aria-label="Jala"/></svg>
+<section class="scr" id="s5"><div class="pv" id="pv"><div class="pin"><img class="bg" src="a/pondok.jpg" alt="Pondok Tok Malik, pancing dan jala"><svg class="glow" viewBox="0 0 1376 768" preserveAspectRatio="none"><polygon data-t="pancing" points="0,690 272,48 298,62 30,730" aria-label="Pancing"/><polygon data-t="jala" points="955,175 1255,100 1318,380 1292,745 1060,745 958,560" aria-label="Jala"/></svg></div></div>
+<div class="hud"><div class="quest" id="pq"><b>Tugas</b><br>Sentuh pancing dan jala</div></div>
+<button class="pgeser kiri" data-ke="0" aria-label="Lihat pancing">‹ Pancing</button><button class="pgeser kanan" data-ke="1" aria-label="Lihat jala">Jala ›</button>
 <div class="dlg" id="pd" style="display:none"><span class="who">Tok Malik</span><p id="pl"></p><div class="opts"><button class="pri" id="pnext" style="display:none" data-go="6">Buka Kitab Tok Malik</button></div></div></section>
 
 <section class="scr" id="s6"><video id="kvid" src="a/kitab0.mp4" poster="a/kitab0.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="7">Uji kefahaman ›</button></section>
@@ -225,7 +229,7 @@ function go(i){if(i>=2)LS.set("tk_step",i==9?3:i);
   if(i==10)roomStart();if(i==4)JETI.mula();
   lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
-  if(i==8)tamat();
+  if(i==8)tamat();if(i==5)requestAnimationFrame(pondokMasuk);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go)});
 // pilih watak
@@ -260,14 +264,18 @@ function dlgShow(){const d=D()[di];if(!d){go(4);return}
 }
 // zoom jeti
 
-// pondok
-const seen=new Set();
+// pondok: di skrin potret gambar lebih lebar dari skrin, jadi boleh diseret ke kiri/kanan
+const seen=new Set(),pv=$("#pv");
+function geser(f,laju){const m=pv.scrollWidth-pv.clientWidth;if(m>2)pv.scrollTo({left:m*f,behavior:laju?"auto":"smooth"})}
+$$(".pgeser").forEach(b=>b.addEventListener("click",()=>{bunyi("klik");geser(+b.dataset.ke)}));
+pv.addEventListener("scroll",()=>{const m=pv.scrollWidth-pv.clientWidth,f=m?pv.scrollLeft/m:.5;$(".pgeser.kiri").style.opacity=f<.08?0:1;$(".pgeser.kanan").style.opacity=f>.92?0:1});
+function pondokMasuk(){geser(.5,true);if(pv.scrollWidth-pv.clientWidth<3)return;setTimeout(()=>{if($("#s5").classList.contains("on")&&!seen.size)geser(0)},900)}
 $$("#s5 [data-t]").forEach(b=>b.addEventListener("click",()=>{seen.add(b.dataset.t);bunyi("interaksi");
   $("#pd").style.display="block";
   $("#pl").textContent=b.dataset.t=="pancing"
    ?"Pancing: seekor demi seekor. Ikan di kolam belakang dah kenal aku. Itu macam kawan-kawan kau sendiri."
    :"Jala: ditebar ke laut lepas, tangkap ramai sekaligus. Tapi ikan laut belum kenal kau. Ia perlu dipanaskan dulu.";
-  b.style.animation="none";b.style.strokeOpacity=.35;
+  b.style.animation="none";b.style.strokeOpacity=.35;if(!seen.has(b.dataset.t=="pancing"?"jala":"pancing"))setTimeout(()=>geser(b.dataset.t=="pancing"?1:0),1400);
   if(seen.size==2)$("#pnext").style.display="inline-flex";
 }));
 // kuiz
