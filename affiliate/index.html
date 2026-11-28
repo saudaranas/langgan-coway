@@ -102,6 +102,17 @@
   .ikrar[hidden]{display:none}
   .ikrar{background:radial-gradient(120% 90% at 50% 40%,#f6ead0,#e3c992);border-color:#b58e52}
   .ikrar #ikTxt{font-style:italic;font-size:16.5px;line-height:1.55;margin:4px 0 0;color:#3b2612}
+
+  .bk-prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:10px}.bk-prog i{flex:1;height:8px;background:var(--panel);border-radius:9px;overflow:hidden}.bk-prog b{display:block;height:100%;width:0;background:#1fa855;transition:width .4s}
+  .bk-add{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bk-add input,.bk-add select{border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:15px;background:#fff;min-width:0}.bk-add input{grid-column:1/-1}.bk-add .btn{grid-column:1/-1;margin-top:0}
+  .bk-leg{margin:12px 0;font-size:14px;background:var(--panel);border-radius:8px;padding:8px 12px}.bk-leg summary{cursor:pointer;font-weight:600}.bk-leg ol{margin:8px 0 6px 18px;padding:0}.bk-leg li{margin:3px 0}.bk-leg p{margin:0;color:var(--muted)}
+  .kw{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}.kw>summary{list-style:none;cursor:pointer;padding:11px 12px;display:flex;gap:8px;align-items:center}.kw>summary::-webkit-details-marker{display:none}
+  .kw .kn{font-weight:700;flex:1;min-width:0}.kw .kn small{display:block;font-weight:400;color:var(--muted);font-size:13px}.kw .kk{font-size:12.5px;background:#e8f6ee;color:#13723a;border-radius:99px;padding:2px 8px;white-space:nowrap}.kw .kk.no{background:var(--panel);color:var(--muted)}
+  .kw .kb{padding:4px 12px 12px;border-top:1px solid var(--line)}
+  .kp{padding:10px 0;border-bottom:1px dashed var(--line)}.kp:last-of-type{border-bottom:0}.kp h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.kp h4 button{border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer}
+  .lv{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.lv button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 2px;font:600 12px inherit;cursor:pointer;color:var(--muted);line-height:1.2}.lv button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .ks{margin-top:8px;font-size:14px;background:var(--panel);border-radius:8px;padding:8px 10px}.ks p{margin:0 0 6px}.ks q{display:block;font-style:italic;margin:0 0 8px;quotes:none}.ks .btn{width:auto;margin:0;padding:8px 12px;font-size:14px}
+  .kw-alat{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.kw-alat select{border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:14px;flex:1}.kw-alat .btn{width:auto;margin:0;padding:8px 12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -197,6 +208,21 @@
         <a class="btn wa" id="shareWa" href="#" target="_blank" rel="noopener">Kongsi di WhatsApp</a>
       </div>
       <p class="hint" style="margin-top:8px">Beri link ini bila prospek sendiri tanya harga atau nak ambil produk. Ia terus buka chat dengan consultant Coway, dan lead dikira untuk anda selama 30 hari.</p>
+    </div>
+    <div class="box" id="bkBox">
+      <h2>3. Buku 20 Kawan (hot market)</h2>
+      <p class="hint" style="margin:-4px 0 10px">Senaraikan kawan dan keluarga yang dah kenal, suka dan percaya pada anda. Mereka tak perlu dipujuk, cuma belum tentu sedar masalah sendiri. Untuk setiap produk, tandakan tahap kesedaran dia. Dashboard akan cadangkan langkah seterusnya.</p>
+      <div class="bk-prog"><span id="bkN">0 / 20 kawan</span><i><b id="bkBar"></b></i></div>
+      <form class="bk-add" id="bkAdd">
+        <input id="bkNama" maxlength="40" placeholder="Nama kawan" required>
+        <select id="bkHub"><option>Kawan rapat</option><option>Keluarga</option><option>Rakan sekerja</option><option>Jiran</option><option>Kawan sekolah</option><option>Lain-lain</option></select>
+        <select id="bkPer"><option>Baru berkahwin</option><option>Bakal berkahwin</option><option>Pindah rumah baru</option><option>Baru dapat anak</option><option>Mak ayah tinggal sekali</option><option>Lain-lain</option></select>
+        <button class="btn" id="bkGo" type="submit">Tambah</button>
+      </form>
+      <details class="bk-leg"><summary>Apa maksud 5 tahap kesedaran?</summary>
+        <ol><li><b>Tak sedar:</b> tiada keluhan. Tanya tentang hidup dia, jangan sebut produk.</li><li><b>Sedar masalah:</b> dia mengadu. Beri artikel masalah.</li><li><b>Cari solusi:</b> dia nak cari jalan. Beri artikel solusi dan perbandingan.</li><li><b>Kenal produk:</b> dia tanya pasal Coway. Beri link pakej dan promo.</li><li><b>Sedia ambil:</b> dia tanya cara ambil. Beri link chatbot.</li></ol>
+        <p>Jangan lompat tahap. Link promo kepada kawan yang belum sedar masalah akan buat dia rasa dijual.</p></details>
+      <div id="bkList"><p class="empty">Memuatkan…</p></div>
     </div>
     <a class="box" href="/tujuhkeris/" style="display:flex;gap:14px;align-items:center;text-decoration:none;background:#0f2f33;color:#f5ead3">
       <span style="font-size:34px" aria-hidden="true">🗡️</span>
@@ -322,7 +348,8 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
       <tbody>${d.leads.map(l => `<tr><td>${esc(l.tarikh)}</td><td>${esc(l.nama)}${l.lengkap ? " ✅" : ""}</td><td>${esc(l.produk)}</td><td><span class="pill ${esc(l.status.split(" ")[0])}">${esc(l.status)}${l.bil > 1 ? " · " + l.bil + " produk" : ""}</span></td></tr>`).join("")}</tbody>
     </table>` : `<p class="empty">Belum ada lead. Kongsi link anda untuk mula 💪</p>`;
     show("vDash");
-    top10();
+    PROF = p; top10(); kawanMuat();
+    if(!localStorage.getItem("tk_why")) call("gameState", TOKEN).then(g => { const ik = g && g.g && g.g.data && g.g.data.ikrar; if(ik && ik.siapa){ try{ localStorage.setItem("tk_why", JSON.stringify(ik)); }catch(x){} $("ikTxt").textContent = `Aku berjuang untuk ${ik.siapa}. Dalam 12 bulan, aku mahu ${ik.ubah}. Kerana kalau tiada apa yang berubah, ${ik.jika}.`; $("ikBox").hidden = false; } }).catch(() => {});
   }
   async function top10(){
     const el = $("top10");
@@ -336,6 +363,82 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
       el.innerHTML = (ada.length ? "" : `<p class="empty" style="margin-bottom:8px">Belum ada jualan bulan ini. Jadilah yang pertama naik papan! 💪</p>`) + `<ul class="t10">${h}</ul>`;
     }catch(e){ el.innerHTML = `<p class="empty">Tak dapat memuatkan senarai. Cuba muat semula.</p>`; }
   }
+
+  /* Buku 20 Kawan */
+  const PRD = {air:"Penapis air minum",outdoor:"Penapis air seluruh rumah",udara:"Penapis udara",tilam:"Tilam",aircond:"Aircond",basuh:"Mesin basuh",peti:"Peti ais",urut:"Kerusi urut",bidet:"Bidet"};
+  const LV = ["Tak sedar","Sedar masalah","Cari solusi","Kenal produk","Sedia ambil"];
+  const ART = {
+    air:[["air-paip-keruh-selepas-gangguan","kos-air-botol-sebulan","tak-sempat-jerang-air","tangki-air-rumah"],["solusi-air-minum-rumah"]],
+    outdoor:[["baju-putih-jadi-kuning","kesan-perang-tandas-sinki","tangki-air-rumah"],["solusi-air-seluruh-rumah"]],
+    udara:[["habuk-dalam-rumah","anak-bersin-setiap-pagi","bau-asap-masakan-dalam-rumah"],["solusi-udara-rumah"]],
+    tilam:[["bila-perlu-tukar-tilam","bangun-pagi-masih-penat","tidur-terganggu-pasangan-bergerak"],["solusi-tidur-lena"]],
+    aircond:[["bil-elektrik-naik-aircond-lama","bilik-tak-sejuk-walaupun-18","aircond-bising-menitis"],["solusi-aircond-rumah"]],
+    basuh:[["baju-berbau-lepas-basuh","hujan-baju-tak-kering","hujung-minggu-habis-membasuh"],["solusi-baju-wangi"]],
+    peti:[["makanan-cepat-rosak-peti-ais","peti-ais-berbau","peti-ais-tak-muat"],["solusi-makanan-tahan-lama"]],
+    urut:[["lenguh-badan-tiada-masa-urut","ibu-bapa-selalu-sengal","kos-urut-luar-sebulan"],["solusi-badan-lenguh"]],
+    bidet:[["lantai-tandas-basah","tandas-licin-warga-emas","kos-tisu-tandas-sebulan"],["solusi-tandas-kering"]]};
+  const SOAL = {
+    air:"Rumah baru ok? Korang minum air apa sekarang, masak sendiri ke beli botol?",
+    outdoor:"Air paip kat kawasan rumah kau ok tak? Ada keruh bila lepas gangguan bekalan?",
+    udara:"Anak-anak sihat? Rumah kau dekat jalan besar ke, banyak habuk tak?",
+    tilam:"Tidur lena ke sekarang? Aku perasan makin berumur ni bangun pagi rasa lenguh.",
+    aircond:"Rumah kau panas tak waktu malam? Bil elektrik bulan ni ok?",
+    basuh:"Musim hujan ni baju sempat kering tak? Aku penat nak sidai berulang kali.",
+    peti:"Hujung minggu masak banyak tak? Peti ais muat ke simpan barang seminggu?",
+    urut:"Mak ayah sihat? Ada mengadu sengal badan tak?",
+    bidet:"Mak ayah tinggal dengan kau ke? Tandas rumah licin tak?"};
+  const AWAL = {"Baru berkahwin":["air","tilam","aircond"],"Bakal berkahwin":["air","tilam","peti"],"Pindah rumah baru":["air","aircond","peti"],"Baru dapat anak":["udara","air"],"Mak ayah tinggal sekali":["urut","bidet"],"Lain-lain":["air"]};
+  let KW = [], PROF = null;
+  const artLink = (slug, k) => location.origin + "/artikel/" + slug + ".html?ref=" + encodeURIComponent(PROF.id) + "&k=" + k.id;
+  function cadang(k, p){
+    const lv = Number(k.level[p]) || 0, H = k.hantar || [], [M, S] = ART[p];
+    if(lv === 0) return { tx: "Tanya tentang hidup dia dulu. Jangan hantar link atau sebut produk. Contoh soalan:", msg: SOAL[p], slug: "q:" + p, btn: "Salin soalan" };
+    if(lv === 1){ const a = M.find(x => !H.includes(x)) || M[0];
+      return { tx: "Dia dah sedar masalah. Hantar artikel masalah ini, sertakan cerita anda sendiri.", msg: "Aku baru baca ni, teringat kau cerita hari tu:\n" + artLink(a, k), slug: a, btn: "Salin mesej + link" }; }
+    if(lv === 2){ const a = [S[0], "tunai-atau-bulanan"].find(x => !H.includes(x)) || S[0];
+      return { tx: "Dia sedang cari jalan. Hantar artikel solusi atau perbandingan.", msg: "Ni ada perbandingan pilihan yang aku jumpa, boleh tengok dulu:\n" + artLink(a, k), slug: a, btn: "Salin mesej + link" }; }
+    if(lv === 3) return { tx: "Dia dah tanya pasal Coway. Hantar link pakej dan jawab soalan dia.", msg: "Ni pakej dan harga terkini, ada promo bulanan:\n" + location.origin + "/?cat=" + p + "&ref=" + encodeURIComponent(PROF.id), slug: "prod:" + p, btn: "Salin mesej + link" };
+    return { tx: "Dia dah sedia. Beri link chatbot supaya consultant bantu uruskan.", msg: "Boleh isi sini, consultant akan bantu uruskan:\n" + PROF.link, slug: "chat:" + p, btn: "Salin mesej + link" };
+  }
+  function kwRender(){
+    $("bkN").textContent = KW.length + " / 20 kawan";
+    $("bkBar").style.width = Math.min(100, KW.length * 5) + "%";
+    if(!KW.length){ $("bkList").innerHTML = `<p class="empty">Belum ada nama. Mula dengan 3 orang paling rapat dengan anda.</p>`; return; }
+    const buka = new Set([...document.querySelectorAll(".kw[open]")].map(d => d.dataset.id));
+    $("bkList").innerHTML = KW.map(k => {
+      const prods = Object.keys(k.level || {}).filter(p => PRD[p]);
+      const bawah = Object.keys(PRD).filter(p => !prods.includes(p));
+      return `<details class="kw" data-id="${esc(k.id)}" ${buka.has(k.id) ? "open" : ""}><summary><span class="kn">${esc(k.nama)}<small>${esc(k.hubungan)} · ${esc(k.peristiwa)}</small></span><span class="kk ${k.klik ? "" : "no"}">${k.klik} klik</span></summary><div class="kb">
+        ${prods.map(p => { const c = cadang(k, p), lv = Number(k.level[p]) || 0;
+          return `<div class="kp"><h4>${PRD[p]}<button type="button" data-rm="${p}">Buang</button></h4>
+          <div class="lv">${LV.map((n, i) => `<button type="button" data-p="${p}" data-l="${i}" class="${i === lv ? "on" : ""}">${n}</button>`).join("")}</div>
+          <div class="ks"><p>${c.tx}</p><q>${esc(c.msg)}</q><button class="btn ghost" type="button" data-cp="${p}">${c.btn}</button>${(k.hantar || []).includes(c.slug) ? ` <small style="color:var(--muted)">✓ dah dihantar</small>` : ""}</div></div>`; }).join("")}
+        <div class="kw-alat">${bawah.length ? `<select data-add><option value="">+ Tambah produk</option>${bawah.map(p => `<option value="${p}">${PRD[p]}</option>`).join("")}</select>` : ""}<button class="btn ghost" type="button" data-del>Buang kawan</button></div>
+        ${k.klik ? `<p class="hint">Klik terakhir: ${new Date(k.klikAkhir).toLocaleDateString("ms-MY")} · ${esc(k.artAkhir)}</p>` : ""}
+      </div></details>`; }).join("");
+  }
+  async function kwSimpan(k){ try{ KW = await call("kawanSimpan", TOKEN, k); kwRender(); }catch(e){ toast(e); } }
+  async function kawanMuat(){ try{ KW = await call("kawanSenarai", TOKEN); kwRender(); }catch(e){ $("bkList").innerHTML = `<p class="empty">Tak dapat memuatkan senarai. Cuba muat semula.</p>`; } }
+  $("bkAdd").onsubmit = async e => {
+    e.preventDefault(); const b = $("bkGo"); b.disabled = true;
+    const lv = {}; (AWAL[$("bkPer").value] || ["air"]).forEach(p => lv[p] = 0);
+    await kwSimpan({ nama: $("bkNama").value, hubungan: $("bkHub").value, peristiwa: $("bkPer").value, level: lv });
+    $("bkNama").value = ""; b.disabled = false; toast("Kawan ditambah.");
+  };
+  $("bkList").addEventListener("click", async e => {
+    const d = e.target.closest(".kw"); if(!d) return; const k = KW.find(x => x.id === d.dataset.id); if(!k) return;
+    const t = e.target;
+    if(t.dataset.l !== undefined){ k.level = Object.assign({}, k.level, { [t.dataset.p]: +t.dataset.l }); kwRender(); kwSimpan(k); }
+    else if(t.dataset.rm){ const l = Object.assign({}, k.level); delete l[t.dataset.rm]; k.level = l; kwRender(); kwSimpan(k); }
+    else if(t.dataset.cp){ const c = cadang(k, t.dataset.cp); cp(c.msg, "Disalin. Tampal dalam WhatsApp " + k.nama + ".");
+      if(!(k.hantar || []).includes(c.slug)) call("kawanHantar", TOKEN, k.id, c.slug).then(x => { Object.assign(k, x); kwRender(); }).catch(() => {}); }
+    else if(t.dataset.del !== undefined){ if(confirm("Buang " + k.nama + " dari senarai?")){ try{ KW = await call("kawanBuang", TOKEN, k.id); kwRender(); }catch(er){ toast(er); } } }
+  });
+  $("bkList").addEventListener("change", e => {
+    if(e.target.dataset.add === undefined || !e.target.value) return;
+    const k = KW.find(x => x.id === e.target.closest(".kw").dataset.id);
+    k.level = Object.assign({}, k.level, { [e.target.value]: 0 }); kwRender(); kwSimpan(k);
+  });
   function cp(t, m){
     if(navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(m), () => prompt("Salin:", t));
     else prompt("Salin:", t);

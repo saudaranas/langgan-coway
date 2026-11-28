@@ -350,6 +350,7 @@ $("#login").addEventListener("submit",async e=>{e.preventDefault();$("#lErr").te
   try{const d=await call("affLogin",$("#lWa").value,$("#lPin").value);TOKEN=d.token;LS.set("tk_t",TOKEN);await muat();$("#login").hidden=true}
   catch(err){$("#lErr").textContent=String(err)}b.disabled=false;b.textContent="Masuk"});
 async function muat(){PEMAIN=await call("gameState",TOKEN);
+  try{const ik=PEMAIN.g&&PEMAIN.g.data&&PEMAIN.g.data.ikrar;if(ik&&ik.siapa&&!LS.get("tk_why"))LS.set("tk_why",JSON.stringify(Object.assign({nama:PEMAIN.g.namaWatak},ik)))}catch(e){}
   if(PEMAIN.g&&PEMAIN.g.namaWatak&&!LS.get("tk_nama")&&!/^(Hafiz|Aisyah)$/.test(PEMAIN.g.namaWatak)){LS.set("tk_nama",PEMAIN.g.namaWatak);LS.set("tk_g",PEMAIN.g.watak=="P"?"w":"l")}
   menu()}
 menu();if(TOKEN)muat().catch(()=>{LS.del("tk_t");TOKEN="";menu()});
@@ -403,7 +404,7 @@ $("#whyGo").onclick=()=>{const a=whyNilai();if(!a.length)return;bunyi("klik");WA
 async function ikrar(){$("#why").hidden=true;$("#ikrar").hidden=false;$("#ikGo").hidden=true;
   const o={siapa:gabung(WA.siapa),ubah:gabung(WA.ubah),jika:gabung(WA.jika),nama:st.nama||"Perantau",t:Date.now()};
   $("#ikT").textContent="Ikrar "+o.nama;await taip($("#ikP"),ikrarTeks(o),26);
-  LS.set("tk_why",JSON.stringify(o));vo("w4");await tunggu(900);$("#ikGo").hidden=false}
+  LS.set("tk_why",JSON.stringify(o));if(TOKEN)call("gameAct",TOKEN,"ikrar",{watak:st.g=="w"?"P":"L",siapa:o.siapa,ubah:o.ubah,jika:o.jika}).catch(()=>{});vo("w4");await tunggu(900);$("#ikGo").hidden=false}
 function ikrarTeks(o){return `Aku berjuang untuk ${o.siapa}. Dalam 12 bulan, aku mahu ${o.ubah}. Kerana kalau tiada apa yang berubah, ${o.jika}.`}
 function ikrarAmbil(){try{return JSON.parse(LS.get("tk_why")||"null")}catch(e){return null}}
 $("#ikGo").onclick=()=>{bunyi("ganjaran");go(4)};

@@ -326,7 +326,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 
   /* statistik artikel */
   function tr(k) {
-    try { fetch(GAS_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ev: "art", a: SLUG, k: k, uid: UID || (REF ? "af-" + REF : "utama") }) }).catch(() => {}); } catch (e) {}
+    try { fetch(GAS_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ev: "art", a: SLUG, k: k, uid: UID || (REF ? "af-" + REF : "utama"), kw: (new URLSearchParams(location.search).get("k") || "").replace(/[^a-z0-9]/gi, "").slice(0, 12) }) }).catch(() => {}); } catch (e) {}
   }
   tr("view");
   try { const key = "r_" + SLUG + "_" + new Date().toISOString().slice(0, 10); if (!localStorage.getItem(key)) { localStorage.setItem(key, "1"); tr("reader"); } } catch (e) {}
