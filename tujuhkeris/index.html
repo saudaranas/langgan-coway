@@ -134,6 +134,8 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .burung i:nth-child(1){left:0;top:20%}.burung i:nth-child(2){left:30px;top:0;animation-delay:.2s}.burung i:nth-child(3){left:55px;top:35%;animation-delay:.1s}
 @keyframes terbang{to{transform:translateX(120%)}}@keyframes kepak{to{transform:scaleY(.3)}}
 @media(prefers-reduced-motion:reduce){.ombak,.burung,.spr.hot{animation:none}}
+.anim{background-repeat:no-repeat;background-size:1200% 100%;width:auto}
+.anim.walk{animation:none}
 /* langkah */
 .steps[hidden]{display:none}.steps{display:flex;gap:6px;overflow-x:auto;margin:14px 0 6px;padding-bottom:4px;scroll-snap-type:x mandatory}
 .steps button{flex:none;font-size:14px;padding:6px 14px;min-height:40px;scroll-snap-align:start}
@@ -157,15 +159,14 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <section class="scr" id="s3"><img class="bg" src="a/jeti.jpg" alt="" style="width:100%;filter:blur(10px) brightness(.8)"><img class="bg" src="a/tok.jpg" alt="Tok Malik di jeti"><img id="me" class="me" src="a/m_bust.jpg" alt="Watak anda"><div class="dlg"><span class="who" id="who">Tok Malik</span><p id="line"></p><div class="opts" id="opts"></div></div></section>
 
 <section class="scr" id="s4"><div class="room" id="jroom"><img class="bg" src="a/jeti_bg.jpg" alt="Jeti Melaka lama"><div class="ombak"></div>
-<img class="spr" id="n1" src="a/j_npc1.png" alt=""><img class="spr" id="n2" src="a/j_npc2.png" alt="">
+<div class="spr anim" id="n1"></div><div class="spr anim" id="n2"></div>
 <img class="spr hot" id="jt" src="a/j_tok.png" alt="Tok Malik" data-h="tok"><img class="spr hot" id="jk" src="a/j_kancil.png" alt="Sang Kancil" data-h="kancil">
-<img id="me3" class="me2" src="a/spr_l.png" alt="Watak anda"><div class="burung"><i></i><i></i><i></i></div></div>
+<div id="me3" class="me2 anim" role="img" aria-label="Watak anda"></div><div class="burung"><i></i><i></i><i></i></div></div>
 <div class="hud"><div class="quest" style="top:14px;right:64px"><b>Tugas</b><br>Ikut Sang Kancil ke pondok Tok Malik</div><button class="act pri" id="act4" hidden>Bercakap</button><div class="toast2" id="t4"></div></div></section>
 
 <section class="scr" id="s5"><img class="bg" src="a/pondok.jpg" alt="Pondok Tok Malik, pancing dan jala">
 <div class="hud"><div class="quest" id="pq"><b>Tugas</b><br>Sentuh pancing dan jala</div>
-<button class="spot" style="left:10%;top:40%" data-t="pancing" aria-label="Pancing"></button>
-<button class="spot" style="left:80%;top:42%" data-t="jala" aria-label="Jala"></button></div>
+</div><svg class="glow" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice"><polygon data-t="pancing" points="0,690 272,48 298,62 30,730" aria-label="Pancing"/><polygon data-t="jala" points="955,175 1255,100 1318,380 1292,745 1060,745 958,560" aria-label="Jala"/></svg>
 <div class="dlg" id="pd" style="display:none"><span class="who">Tok Malik</span><p id="pl"></p><div class="opts"><button class="pri" id="pnext" style="display:none" data-go="6">Buka Kitab Tok Malik</button></div></div></section>
 
 <section class="scr" id="s6"><video id="kvid" src="a/kitab0.mp4" poster="a/kitab0.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="7">Uji kefahaman ›</button></section>
@@ -181,7 +182,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <polygon data-h="air" points="60,15 66.5,15 67,35 66.5,46 60,46 59.3,35" aria-label="Penapis air"/>
 <polygon data-h="katil" points="55.5,65 57.5,62 86,61 92,88 90,93 56,93" aria-label="Katil"/>
 </svg>
-<img id="me2" class="me2" src="a/spr_l.png" alt="Watak anda"></div>
+<div id="me2" class="me2 anim" role="img" aria-label="Watak anda"></div></div>
 <div class="hud"><button class="act pri" id="act" hidden>Periksa</button><div class="bar2"><span>Tenaga</span><i><b id="sem"></b></i></div><div class="quest"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
 </div>
 <div class="steps" id="steps" hidden></div>
@@ -245,12 +246,12 @@ function dlgShow(){const d=D()[di];if(!d){go(4);return}
 
 // pondok
 const seen=new Set();
-$$("#s5 .spot").forEach(b=>b.addEventListener("click",()=>{seen.add(b.dataset.t);
+$$("#s5 [data-t]").forEach(b=>b.addEventListener("click",()=>{seen.add(b.dataset.t);bunyi("interaksi");
   $("#pd").style.display="block";
   $("#pl").textContent=b.dataset.t=="pancing"
    ?"Pancing: seekor demi seekor. Ikan di kolam belakang dah kenal aku. Itu macam kawan-kawan kau sendiri."
    :"Jala: ditebar ke laut lepas, tangkap ramai sekaligus. Tapi ikan laut belum kenal kau. Ia perlu dipanaskan dulu.";
-  b.style.animation="none";b.style.opacity=.5;
+  b.style.animation="none";b.style.strokeOpacity=.35;
   if(seen.size==2)$("#pnext").style.display="inline-flex";
 }));
 // kuiz
@@ -302,13 +303,17 @@ $("#mute").onclick=e=>{e.stopPropagation();senyap=!senyap;LS.set("tk_mute",senya
 document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini].paused)M[kini].play().catch(()=>{})},{once:true});
 // enjin babak: gerak lancar (kekunci, seret jari, klik), kawasan berjalan sahaja
 const kekunci={};
+const SPR={l:{f:"a/walk_l.png",ar:110/240,arah:1},w:{f:"a/walk_w.png",ar:107/240,arah:-1},npc1:{f:"a/walk_npc1.png",ar:128/240,arah:1},npc2:{f:"a/walk_npc2.png",ar:123/240,arah:-1}};
+function pakai(el,k){const m=SPR[k];el.style.backgroundImage=`url(${m.f})`;el.style.aspectRatio=m.ar;el._m=m;el._fr=0;el._t=0}
 function dalamP(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=$(c.toast);
   const S={pos:{...c.awal},tuju:null,aksi:null,muka:1,loop:false,last:0,seret:null};
   const dalam=(x,y)=>dalamP(c.poly,x,y);
   function toast(m){tst.textContent=m;tst.classList.add("on");clearTimeout(tst._h);tst._h=setTimeout(()=>tst.classList.remove("on"),3400)}
-  function letak(el,x,y,h,muka,gerak){el.style.left=x+"%";el.style.top=y+"%";el.style.height=h+"%";el.style.transform=`translate(-50%,-94%) scaleX(${muka})`;el.style.zIndex=Math.round(y*10);el.classList.toggle("walk",!!gerak)}
-  function lukis(g){letak(me,S.pos.x,S.pos.y,c.saiz(S.pos.y),S.muka,g)}
+  function letak(el,x,y,h,muka,gerak,dt){el.style.left=x+"%";el.style.top=y+"%";el.style.height=h+"%";const m=el._m;
+    el.style.transform=`translate(-50%,-94%) scaleX(${m?muka*m.arah:muka})`;el.style.zIndex=Math.round(y*10);
+    if(m){if(gerak){el._t=(el._t||0)+(dt||16);el._fr=Math.floor(el._t/115)%12}else{el._t=0;el._fr=0}el.style.backgroundPosition=`${el._fr*100/11}% 0`}else el.classList.toggle("walk",!!gerak)}
+  function lukis(g,dt){letak(me,S.pos.x,S.pos.y,c.saiz(S.pos.y),S.muka,g,dt)}
   function kamera(){const W=room.offsetWidth,F=$("#game").offsetWidth;if(W<=F+2){room.style.transform="";return}let off=W*S.pos.x/100-F/2;off=Math.max(0,Math.min(W-F,off));room.style.transform=`translateX(${-off}px)`}
   function langkah(dx,dy){let nx=S.pos.x+dx,ny=S.pos.y+dy;
     if(dalam(nx,ny)){S.pos.x=nx;S.pos.y=ny}else if(dalam(nx,S.pos.y))S.pos.x=nx;else if(dalam(S.pos.x,ny))S.pos.y=ny;else return false;
@@ -316,12 +321,12 @@ function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=
   function dekat(){let best=null;for(const k in c.hot){const h=c.hot[k],hx=typeof h.x=="function"?h.x():h.x,hy=typeof h.y=="function"?h.y():h.y,d=Math.hypot(hx-S.pos.x,(hy-S.pos.y)*0.6);if(d<(h.r||6)&&(!best||d<best.d))best={k,d}}return best&&best.k}
   function buat(k){const h=c.hot[k];if(h.m)S.muka=h.m;lukis(false);bunyi("interaksi");h.f(toast)}
   function tick(t){if(!sec.classList.contains("on")){S.loop=false;return}
-    const dt=Math.min(50,t-(S.last||t));S.last=t;const sp=(c.laju||0.028)*dt;let dx=0,dy=0,g=false;
+    const dt=Math.min(50,t-(S.last||t));S.last=t;const sp=(c.laju||0.014)*dt;let dx=0,dy=0,g=false;
     if(kekunci.ArrowLeft||kekunci.a)dx--;if(kekunci.ArrowRight||kekunci.d)dx++;if(kekunci.ArrowUp||kekunci.w)dy--;if(kekunci.ArrowDown||kekunci.s)dy++;
     if(dx||dy){S.tuju=null;S.aksi=null;const n=Math.hypot(dx,dy);g=langkah(dx/n*sp,dy/n*sp*1.25)}
     else if(S.tuju){const ex=S.tuju.x-S.pos.x,ey=S.tuju.y-S.pos.y,d=Math.hypot(ex,ey);
       if(d<0.6){S.tuju=null;if(S.aksi){const k=S.aksi;S.aksi=null;buat(k)}}else{g=langkah(ex/d*Math.min(sp,d),ey/d*Math.min(sp,d));if(!g)S.tuju=null}}
-    lukis(g);kamera();c.tick&&c.tick(dt,S,letak);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
+    lukis(g,dt);kamera();c.tick&&c.tick(dt,S,letak);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
     requestAnimationFrame(tick)}
   function titik(e){const r=room.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
     if(!dalam(x,y)){let best=null;for(let yy=0;yy<=100;yy+=1)for(let xx=0;xx<=100;xx+=1)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}return{x,y}}
@@ -331,7 +336,7 @@ function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=
   room.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const k=b.dataset.h,h=c.hot[k];
     S.tuju={x:typeof h.sx=="function"?h.sx():h.sx,y:typeof h.sy=="function"?h.sy():h.sy};S.aksi=k}));
   act.onclick=e=>{e.stopPropagation();if(act.dataset.k)buat(act.dataset.k)};
-  return{S,toast,mula(){me.src=`a/spr_${st.g}.png`;lukis(false);requestAnimationFrame(kamera);c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
+  return{S,toast,mula(){pakai(me,st.g);lukis(false);requestAnimationFrame(kamera);c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
 document.addEventListener("keydown",e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"].includes(k)&&$(".scr.on .room")){kekunci[k]=true;e.preventDefault()}
   if((k=="e"||k=="Enter")){const a=$(".scr.on .act:not([hidden])");if(a){e.preventDefault();a.click()}}});
@@ -349,8 +354,9 @@ const BILIK=babak({sec:"#s10",room:"#room",me:"#me2",act:"#act",toast:"#t2",awal
 function roomStart(){BILIK.mula()}
 // jeti
 const KJ=[[18,80],[31,69],[45,60],[57,51],[67,44],[76,41.5]];let ki=0;
-const NPC=[{el:"#n1",a:[22,73],b:[50,57],t:0,v:.00006},{el:"#n2",a:[62,48],b:[38,64],t:.5,v:.00005}];
-const JETI=babak({sec:"#s4",room:"#jroom",me:"#me3",act:"#act4",toast:"#t4",awal:{x:10,y:88},laju:.024,
+pakai($("#n1"),"npc1");pakai($("#n2"),"npc2");
+const NPC=[{el:"#n1",a:[22,73],b:[50,57],t:0,v:.00018},{el:"#n2",a:[62,48],b:[38,64],t:.5,v:.0002}];
+const JETI=babak({sec:"#s4",room:"#jroom",me:"#me3",act:"#act4",toast:"#t4",awal:{x:10,y:88},laju:.011,
   poly:[[2,80],[30,63.5],[48,55.5],[60,46.5],[70,40.5],[88,40.5],[88,45.5],[72,46],[64,52],[52,60.5],[36,70],[9,96],[0,96],[0,84]],saiz:y=>7+(y-38)*0.3,
   hot:{kancil:{x:()=>KJ[ki][0],y:()=>KJ[ki][1],sx:()=>KJ[ki][0]-3,sy:()=>KJ[ki][1]+1,r:7,label:"Ikut",f:t=>{
       if(ki<KJ.length-1){ki++;t(["Sang Kancil melompat ke depan...","Ia menoleh, menunggu kamu.","Hampir sampai ke pondok.","Kancil berhenti di pintu pondok."][Math.min(ki-1,3)])}
@@ -358,7 +364,7 @@ const JETI=babak({sec:"#s4",room:"#jroom",me:"#me3",act:"#act4",toast:"#t4",awal
    tok:{x:84,y:43.5,sx:80,sy:43,r:7,m:1,label:"Bercakap",f:t=>t("Tok Malik: “Ikut kancil itu. Pondok aku di hujung jeti ini.”")}},
   mula:(t,S)=>{ki=0;S.pos={x:10,y:88};t(sentuh?"Seret jari di atas jeti untuk berjalan. Ikut Sang Kancil.":"Klik atau seret di atas jeti, atau guna kekunci anak panah. Ikut Sang Kancil.")},
   tick:(dt,S,letak)=>{const sz=y=>7+(y-38)*0.3;
-    NPC.forEach(n=>{n.t=(n.t+dt*n.v)%2;const p=n.t<1?n.t:2-n.t,x=n.a[0]+(n.b[0]-n.a[0])*p,y=n.a[1]+(n.b[1]-n.a[1])*p,dir=(n.t<1?1:-1)*Math.sign(n.b[0]-n.a[0]);letak($(n.el),x,y,sz(y),dir,true)});
+    NPC.forEach(n=>{n.t=(n.t+dt*n.v)%2;const p=n.t<1?n.t:2-n.t,x=n.a[0]+(n.b[0]-n.a[0])*p,y=n.a[1]+(n.b[1]-n.a[1])*p,dir=(n.t<1?1:-1)*Math.sign(n.b[0]-n.a[0]);letak($(n.el),x,y,sz(y),dir,true,dt)});
     const k=$("#jk");const kx=parseFloat(k.style.left)||KJ[0][0],ky=parseFloat(k.style.top)||KJ[0][1],[tx,ty]=KJ[ki],d=Math.hypot(tx-kx,ty-ky),st2=Math.min(d,.05*dt);
     const nx=d>0.2?kx+(tx-kx)/d*st2:tx,ny=d>0.2?ky+(ty-ky)/d*st2:ty;letak(k,nx,ny,sz(ny)*0.42,tx<kx-0.1?-1:1,d>0.2);
     letak($("#jt"),84,43.5,sz(43.5)*0.85,-1,false)}});
