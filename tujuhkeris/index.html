@@ -101,7 +101,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <div class="game" id="game">
 
 <section class="scr on" id="s0"><img class="bg" src="a/poster.jpg" alt="Poster: dua pendekar membelakangi, tujuh keris bercahaya di langit Melaka">
-<div class="veil"></div><form class="login" id="login" hidden><b>Log masuk affiliate</b><input id="lWa" inputmode="tel" placeholder="No. WhatsApp" aria-label="No. WhatsApp" autocomplete="tel"><input id="lPin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="pri" type="submit" id="lGo">Masuk</button><span id="lErr" class="err"></span><a href="/affiliate/#daftar">Belum jadi affiliate? Daftar di sini</a><button type="button" id="lBatal">Batal</button></form><div class="title"><b>TUJUH KERIS</b><i>LOST IN MALACCA</i></div>
+<div class="veil"></div><form class="login" id="login" hidden><b>Log masuk affiliate</b><span style="font-size:14px;color:var(--dim)">Sambung permainan anda dari mana-mana telefon.</span><input id="lWa" inputmode="tel" placeholder="No. WhatsApp" aria-label="No. WhatsApp" autocomplete="tel"><input id="lPin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="pri" type="submit" id="lGo">Masuk</button><span id="lErr" class="err"></span><a href="/affiliate/#daftar">Belum jadi affiliate? Daftar di sini</a><button type="button" id="lBatal">Batal</button></form><div class="title"><b>TUJUH KERIS</b><i>LOST IN MALACCA</i></div>
 <div class="menu" style="flex-direction:column;align-items:center"><span style="font:600 14px Cinzel;color:#f6dc95;text-shadow:0 2px 8px #000">Mukadimah · Keris Tanpa Nama</span><div id="menuIn" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"></div></div></section>
 
 <section class="scr" id="s1"><div class="hint" id="pickHint">Pilih perantau anda</div>
@@ -153,7 +153,7 @@ function go(i){if(i>=2)LS.set("tk_step",i==8?3:i);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
   if(i==8)$("#endName").textContent=(st.nama||"Perantau")+" kini bergelar Perantau. Keris tanpa nama mendapat ukiran pertama.";
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;if(!PEMAIN&&+b.dataset.go>0&&!$("#steps").hidden===false){go(0);$("#login").hidden=false;return}go(+b.dataset.go)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go)});
 // pilih watak
 $$(".card").forEach(c=>c.addEventListener("click",()=>{
   st.g=c.dataset.g;
@@ -216,7 +216,10 @@ function menu(){
     $("#bSam").onclick=()=>{if(ada){st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)}else go(1)};
     $("#bOut").onclick=()=>{["tk_t","tk_nama","tk_g","tk_step"].forEach(LS.del);try{sessionStorage.removeItem("aft")}catch(e){}TOKEN="";PEMAIN=null;menu()};
   }else{
-    m.innerHTML=`<button class="pri" id="bIn">Log masuk untuk bermain</button>`;
+    const ada=!!LS.get("tk_nama");
+    m.innerHTML=(ada?`<button class="pri" id="bSam">Sambung</button><button id="bBaru">Mula baru</button>`:`<button class="pri" id="bBaru">Mula hikayat</button>`)+`<button id="bIn">Affiliate? Log masuk</button>`;
+    $("#bBaru").onclick=()=>{["tk_nama","tk_g","tk_step"].forEach(LS.del);go(1)};
+    if(ada)$("#bSam").onclick=()=>{st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)};
     $("#bIn").onclick=()=>{$("#login").hidden=false;$("#lWa").focus()};
   }
 }
