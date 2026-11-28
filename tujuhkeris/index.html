@@ -159,7 +159,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <button class="spot" style="left:59%;top:19%" data-h="air" aria-label="Penapis air"></button>
 <button class="spot" style="left:63%;top:66%" data-h="katil" aria-label="Katil"></button>
 <img id="me2" class="me2" src="a/spr_l.png" alt="Watak anda"></div>
-<div class="hud"><div class="bar2"><span>Semangat</span><i><b id="sem"></b></i></div><div class="quest"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
+<div class="hud"><div class="bar2"><span>Tenaga</span><i><b id="sem"></b></i></div><div class="quest"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
 </div>
 <div class="steps" id="steps" hidden></div>
 
@@ -239,7 +239,7 @@ function qStart(){qi=0;qShow()}
 function qShow(){const q=Q[qi];$("#qn").textContent=qi+1;$("#qt").textContent=q[0];$("#fb").textContent="";
   $("#qo").innerHTML=q[1].map((t,k)=>`<button data-k="${k}">${t}</button>`).join("");
   $$("#qo button").forEach(b=>b.addEventListener("click",()=>{
-    if(+b.dataset.k==q[2]){$("#fb").textContent="Betul. Semangat +10";setTimeout(()=>{qi++;qi<Q.length?qShow():go(8)},900)}
+    if(+b.dataset.k==q[2]){$("#fb").textContent="Betul. Tenaga +10";setTimeout(()=>{qi++;qi<Q.length?qShow():go(8)},900)}
     else $("#fb").textContent="Ikan lari... cuba lagi.";}));
 }
 function menu(){
@@ -282,7 +282,7 @@ function jalan(x,y,then){const r=$("#room").getBoundingClientRect();const d=Math
   me2.classList.toggle("kiri",x<pos.x);me2.classList.add("walk");me2.style.transitionDuration=ms+"ms";me2.style.left=x+"%";me2.style.top=y+"%";pos={x,y};berjalan=true;kamera(ms);
   clearTimeout(jalan._h);jalan._h=setTimeout(()=>{me2.classList.remove("walk");berjalan=false;then&&then()},ms)}
 const H={bil:[28,53,()=>{toast("Bil elektrik... bil air... sewa rumah...");setTimeout(()=>go(2),1400)}],
- air:[60,40,()=>{minum=true;$("#sem").style.width="100%";toast("Segelas air sejuk dari penapis. Semangat penuh semula.")}],
+ air:[60,40,()=>{minum=true;$("#sem").style.width="100%";toast("Segelas air sejuk dari penapis. Tenaga penuh semula.")}],
  katil:[58,72,()=>toast("Belum boleh tidur. Fikiran masih pada bil di atas meja.")]};
 $$("#room [data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const h=H[b.dataset.h];jalan(h[0],h[1],h[2])}));
 $("#room").addEventListener("click",e=>{const r=e.currentTarget.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
