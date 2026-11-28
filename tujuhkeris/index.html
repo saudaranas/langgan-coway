@@ -123,6 +123,17 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .toast2.on{opacity:1}
 .mute{position:absolute;z-index:9;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:50%}
 
+.spr{position:absolute;transform:translate(-50%,-94%);pointer-events:none;filter:drop-shadow(0 5px 4px #0008)}
+.spr.hot{pointer-events:auto;cursor:pointer;animation:sinar 1.8s ease-in-out infinite}
+@keyframes sinar{0%,100%{filter:drop-shadow(0 0 2px #fff6cf) drop-shadow(0 0 6px #ffcf5a) drop-shadow(0 5px 4px #0008)}50%{filter:drop-shadow(0 0 1px #fff6cf) drop-shadow(0 0 2px #ffcf5a) drop-shadow(0 5px 4px #0008)}}
+.spr.walk,.me2.walk{animation:bob .4s infinite}
+.ombak{position:absolute;inset:30% 0 0 0;background:repeating-linear-gradient(170deg,#fff0 0 22px,#ffffff12 24px,#fff0 27px);background-size:200% 200%;animation:alun 9s linear infinite;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(#0000,#000 20%)}
+@keyframes alun{to{background-position:300px 120px}}
+.burung{position:absolute;top:6%;left:-10%;width:100%;height:20%;pointer-events:none;animation:terbang 26s linear infinite}
+.burung i{position:absolute;width:18px;height:6px;border-top:2px solid #2a2a2a;border-radius:50% 50% 0 0;animation:kepak .5s ease-in-out infinite alternate}
+.burung i:nth-child(1){left:0;top:20%}.burung i:nth-child(2){left:30px;top:0;animation-delay:.2s}.burung i:nth-child(3){left:55px;top:35%;animation-delay:.1s}
+@keyframes terbang{to{transform:translateX(120%)}}@keyframes kepak{to{transform:scaleY(.3)}}
+@media(prefers-reduced-motion:reduce){.ombak,.burung,.spr.hot{animation:none}}
 /* langkah */
 .steps[hidden]{display:none}.steps{display:flex;gap:6px;overflow-x:auto;margin:14px 0 6px;padding-bottom:4px;scroll-snap-type:x mandatory}
 .steps button{flex:none;font-size:14px;padding:6px 14px;min-height:40px;scroll-snap-align:start}
@@ -141,13 +152,15 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <button class="card" data-g="w" aria-label="Watak wanita"><img src="a/w_normal.jpg" alt=""><span class="tag">Perantau wanita</span></button></div>
 <form class="namebar" id="nameForm"><input id="nama" maxlength="16" placeholder="Nama anda" aria-label="Nama anda" autocomplete="off"><button class="pri" type="submit">Mulakan</button><span id="err" style="width:100%;text-align:center;color:#ffb4a8;font-size:14px"></span></form></section>
 
-<section class="scr" id="s2"><video id="vid" playsinline controls preload="none"></video><button class="skip pri" data-go="3">Langkau ›</button></section>
+<section class="scr" id="s2"><video id="vid" playsinline preload="auto"></video><button class="skip pri" data-go="3">Langkau ›</button></section>
 
 <section class="scr" id="s3"><img class="bg" src="a/jeti.jpg" alt="" style="width:100%;filter:blur(10px) brightness(.8)"><img class="bg" src="a/tok.jpg" alt="Tok Malik di jeti"><img id="me" class="me" src="a/m_bust.jpg" alt="Watak anda"><div class="dlg"><span class="who" id="who">Tok Malik</span><p id="line"></p><div class="opts" id="opts"></div></div></section>
 
-<section class="scr" id="s4"><img class="bg" id="jbg" src="a/jeti.jpg" alt="Jeti Melaka, pandangan atas">
-<div class="hud"><div class="quest" style="top:14%"><b>Tugas</b><br>Sentuh Sang Kancil dan ikut ke pondok Tok Malik</div>
-<button class="spot" style="left:17%;top:78%" data-go="5" aria-label="Ikut kancil"></button></div></section>
+<section class="scr" id="s4"><div class="room" id="jroom"><img class="bg" src="a/jeti_bg.jpg" alt="Jeti Melaka lama"><div class="ombak"></div>
+<img class="spr" id="n1" src="a/j_npc1.png" alt=""><img class="spr" id="n2" src="a/j_npc2.png" alt="">
+<img class="spr hot" id="jt" src="a/j_tok.png" alt="Tok Malik" data-h="tok"><img class="spr hot" id="jk" src="a/j_kancil.png" alt="Sang Kancil" data-h="kancil">
+<img id="me3" class="me2" src="a/spr_l.png" alt="Watak anda"><div class="burung"><i></i><i></i><i></i></div></div>
+<div class="hud"><div class="quest" style="top:14px;right:64px"><b>Tugas</b><br>Ikut Sang Kancil ke pondok Tok Malik</div><button class="act pri" id="act4" hidden>Bercakap</button><div class="toast2" id="t4"></div></div></section>
 
 <section class="scr" id="s5"><img class="bg" src="a/pondok.jpg" alt="Pondok Tok Malik, pancing dan jala">
 <div class="hud"><div class="quest" id="pq"><b>Tugas</b><br>Sentuh pancing dan jala</div>
@@ -190,9 +203,9 @@ $("#slots2").innerHTML=slotHTML(1);
 function go(i){if(i>=2)LS.set("tk_step",i==8||i==9?3:i);
   $$(".scr").forEach((s,k)=>s.classList.toggle("on",k==i));
   $$("#steps button").forEach((b,k)=>b.classList.toggle("on",k==i));
-  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=st.g=="l"?"a/thumb_l.jpg":"a/thumb_w.jpg";v.play().catch(()=>{})}else v.pause();
+  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?2`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
   const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?2`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
-  if(i==10)roomStart();
+  if(i==10)roomStart();if(i==4)JETI.mula();
   lagu(i==0||i==1?"tema":i==10?"bilik":null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
   if(i==8)$("#endName").textContent=(st.nama||"Perantau")+" kini bergelar Perantau. Keris tanpa nama mendapat ukiran pertama.";
@@ -287,48 +300,68 @@ let senyap=LS.get("tk_mute")=="1",kini=null;
 function lagu(n){kini=n;Object.entries(M).forEach(([k,a])=>{if(k===n&&!senyap)a.play().catch(()=>{});else a.pause()});$("#mute").style.opacity=senyap?.5:1}
 $("#mute").onclick=e=>{e.stopPropagation();senyap=!senyap;LS.set("tk_mute",senyap?"1":"0");lagu(kini)};
 document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini].paused)M[kini].play().catch(()=>{})},{once:true});
-// bilik: gerak lancar (kekunci, joystick, sentuh), lantai sahaja
-const me2=$("#me2"),room=$("#room");
-const LANTAI=[[38,46],[59,46],[60,49],[83,48],[84,60],[55,62],[54,95],[22,95],[22,70],[32,63],[37,58]];
-const dalam=(x,y)=>{let c=false;for(let i=0,j=LANTAI.length-1;i<LANTAI.length;j=i++){const[xi,yi]=LANTAI[i],[xj,yj]=LANTAI[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
-let pos={x:45,y:75},tuju=null,kekunci={},aksi=null,minum=false,loopOn=false,last=0,muka=1;
-const H={bil:{x:38,y:56,m:-1,f:()=>{toast("Bil elektrik... bil air... sewa rumah...");setTimeout(()=>go(2),1400)}},
- air:{x:63,y:50,m:1,f:()=>{minum=true;$("#sem").style.width="100%";toast("Segelas air sejuk dari penapis. Tenaga penuh semula.")}},
- katil:{x:52,y:76,m:1,f:()=>toast("Belum boleh tidur. Fikiran masih pada bil di atas meja.")}};
-function lukis(gerak){const sc=22+(pos.y-40)*0.16;me2.style.left=pos.x+"%";me2.style.top=pos.y+"%";me2.style.height=sc+"%";
-  me2.style.transform=`translate(-50%,-94%) scaleX(${muka})`;me2.classList.toggle("walk",!!gerak);me2.style.zIndex=Math.round(pos.y)}
-function kamera(){const W=room.offsetWidth,F=$("#game").offsetWidth;if(W<=F+2){room.style.transform="";return}let off=W*pos.x/100-F/2;off=Math.max(0,Math.min(W-F,off));room.style.transform=`translateX(${-off}px)`}
-function langkah(dx,dy){let nx=pos.x+dx,ny=pos.y+dy;
-  if(dalam(nx,ny)){pos.x=nx;pos.y=ny}else if(dalam(nx,pos.y))pos.x=nx;else if(dalam(pos.x,ny))pos.y=ny;else return false;
-  if(Math.abs(dx)>0.01)muka=dx<0?-1:1;return true}
-function dekat(){let best=null;for(const k in H){const h=H[k],d=Math.hypot(h.x-pos.x,(h.y-pos.y)*0.6);if(d<6&&(!best||d<best.d))best={k,d}}return best&&best.k}
-function tick(t){if(!$("#s10").classList.contains("on")){loopOn=false;return}
-  const dt=Math.min(50,t-(last||t));last=t;const sp=0.028*dt;let dx=0,dy=0;
-  if(kekunci.ArrowLeft||kekunci.a)dx--;if(kekunci.ArrowRight||kekunci.d)dx++;if(kekunci.ArrowUp||kekunci.w)dy--;if(kekunci.ArrowDown||kekunci.s)dy++;
-  let gerak=false;
-  if(dx||dy){tuju=null;aksi=null;const n=Math.hypot(dx,dy)||1;gerak=langkah(dx/n*sp*Math.min(1,n),dy/n*sp*1.25*Math.min(1,n))}
-  else if(tuju){const ex=tuju.x-pos.x,ey=tuju.y-pos.y,d=Math.hypot(ex,ey);
-    if(d<0.6){tuju=null;if(aksi){const h=H[aksi];muka=h.m;aksi=null;lukis(false);h.f()}}
-    else{gerak=langkah(ex/d*Math.min(sp,d),ey/d*Math.min(sp,d));if(!gerak)tuju=null}}
-  lukis(gerak);kamera();const k=dekat();$("#act").hidden=!k;if(k)$("#act").dataset.k=k;
-  requestAnimationFrame(tick)}
-function roomStart(){me2.src=`a/spr_${st.g}.png`;$("#sem").style.width=minum?"100%":"45%";lukis(false);requestAnimationFrame(kamera);
-  toast(matchMedia("(pointer:coarse)").matches?"Sentuh dan seret jari di lantai untuk berjalan. Pergi ke meja dan periksa bil.":"Klik atau seret di lantai, atau guna kekunci anak panah. Pergi ke meja dan periksa bil.");
-  if(!loopOn){loopOn=true;last=0;requestAnimationFrame(tick)}}
-function toast(m){const t=$("#t2");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3200)}
-document.addEventListener("keydown",e=>{if(!$("#s10").classList.contains("on"))return;const k=e.key.length==1?e.key.toLowerCase():e.key;
-  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"].includes(k)){kekunci[k]=true;e.preventDefault()}
-  if((k=="e"||k=="Enter"||k==" ")&&!$("#act").hidden){e.preventDefault();$("#act").click()}});
+// enjin babak: gerak lancar (kekunci, seret jari, klik), kawasan berjalan sahaja
+const kekunci={};
+function dalamP(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=$(c.toast);
+  const S={pos:{...c.awal},tuju:null,aksi:null,muka:1,loop:false,last:0,seret:null};
+  const dalam=(x,y)=>dalamP(c.poly,x,y);
+  function toast(m){tst.textContent=m;tst.classList.add("on");clearTimeout(tst._h);tst._h=setTimeout(()=>tst.classList.remove("on"),3400)}
+  function letak(el,x,y,h,muka,gerak){el.style.left=x+"%";el.style.top=y+"%";el.style.height=h+"%";el.style.transform=`translate(-50%,-94%) scaleX(${muka})`;el.style.zIndex=Math.round(y*10);el.classList.toggle("walk",!!gerak)}
+  function lukis(g){letak(me,S.pos.x,S.pos.y,c.saiz(S.pos.y),S.muka,g)}
+  function kamera(){const W=room.offsetWidth,F=$("#game").offsetWidth;if(W<=F+2){room.style.transform="";return}let off=W*S.pos.x/100-F/2;off=Math.max(0,Math.min(W-F,off));room.style.transform=`translateX(${-off}px)`}
+  function langkah(dx,dy){let nx=S.pos.x+dx,ny=S.pos.y+dy;
+    if(dalam(nx,ny)){S.pos.x=nx;S.pos.y=ny}else if(dalam(nx,S.pos.y))S.pos.x=nx;else if(dalam(S.pos.x,ny))S.pos.y=ny;else return false;
+    if(Math.abs(dx)>0.01)S.muka=dx<0?-1:1;return true}
+  function dekat(){let best=null;for(const k in c.hot){const h=c.hot[k],hx=typeof h.x=="function"?h.x():h.x,hy=typeof h.y=="function"?h.y():h.y,d=Math.hypot(hx-S.pos.x,(hy-S.pos.y)*0.6);if(d<(h.r||6)&&(!best||d<best.d))best={k,d}}return best&&best.k}
+  function buat(k){const h=c.hot[k];if(h.m)S.muka=h.m;lukis(false);bunyi("interaksi");h.f(toast)}
+  function tick(t){if(!sec.classList.contains("on")){S.loop=false;return}
+    const dt=Math.min(50,t-(S.last||t));S.last=t;const sp=(c.laju||0.028)*dt;let dx=0,dy=0,g=false;
+    if(kekunci.ArrowLeft||kekunci.a)dx--;if(kekunci.ArrowRight||kekunci.d)dx++;if(kekunci.ArrowUp||kekunci.w)dy--;if(kekunci.ArrowDown||kekunci.s)dy++;
+    if(dx||dy){S.tuju=null;S.aksi=null;const n=Math.hypot(dx,dy);g=langkah(dx/n*sp,dy/n*sp*1.25)}
+    else if(S.tuju){const ex=S.tuju.x-S.pos.x,ey=S.tuju.y-S.pos.y,d=Math.hypot(ex,ey);
+      if(d<0.6){S.tuju=null;if(S.aksi){const k=S.aksi;S.aksi=null;buat(k)}}else{g=langkah(ex/d*Math.min(sp,d),ey/d*Math.min(sp,d));if(!g)S.tuju=null}}
+    lukis(g);kamera();c.tick&&c.tick(dt,S,letak);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
+    requestAnimationFrame(tick)}
+  function titik(e){const r=room.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+    if(!dalam(x,y)){let best=null;for(let yy=0;yy<=100;yy+=1)for(let xx=0;xx<=100;xx+=1)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}return{x,y}}
+  room.addEventListener("pointerdown",e=>{if(e.target.closest("[data-h]"))return;S.seret=e.pointerId;room.setPointerCapture(S.seret);S.tuju=titik(e);S.aksi=null});
+  room.addEventListener("pointermove",e=>{if(e.pointerId===S.seret){S.tuju=titik(e);S.aksi=null}});
+  ["pointerup","pointercancel"].forEach(t=>room.addEventListener(t,e=>{if(e.pointerId===S.seret)S.seret=null}));
+  room.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const k=b.dataset.h,h=c.hot[k];
+    S.tuju={x:typeof h.sx=="function"?h.sx():h.sx,y:typeof h.sy=="function"?h.sy():h.sy};S.aksi=k}));
+  act.onclick=e=>{e.stopPropagation();if(act.dataset.k)buat(act.dataset.k)};
+  return{S,toast,mula(){me.src=`a/spr_${st.g}.png`;lukis(false);requestAnimationFrame(kamera);c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
+document.addEventListener("keydown",e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"].includes(k)&&$(".scr.on .room")){kekunci[k]=true;e.preventDefault()}
+  if((k=="e"||k=="Enter")){const a=$(".scr.on .act:not([hidden])");if(a){e.preventDefault();a.click()}}});
 document.addEventListener("keyup",e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;kekunci[k]=false});
-$$("#room [data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();bunyi("interaksi");const h=H[b.dataset.h];tuju={x:h.x,y:h.y};aksi=b.dataset.h}));
-function titik(e){const r=room.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
-  if(!dalam(x,y)){let best=null;for(let yy=46;yy<=95;yy+=1)for(let xx=22;xx<=84;xx+=1)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}return{x,y}}
-let seret=null;
-room.addEventListener("pointerdown",e=>{if(e.target.closest("[data-h]"))return;seret=e.pointerId;room.setPointerCapture(seret);tuju=titik(e);aksi=null});
-room.addEventListener("pointermove",e=>{if(e.pointerId===seret){tuju=titik(e);aksi=null}});
-["pointerup","pointercancel"].forEach(t=>room.addEventListener(t,e=>{if(e.pointerId===seret)seret=null}));
-$("#act").onclick=e=>{e.stopPropagation();const k=$("#act").dataset.k;if(k){const h=H[k];muka=h.m;lukis(false);h.f()}};
-
+const sentuh=matchMedia("(pointer:coarse)").matches;
+// bilik
+let minum=false;
+const BILIK=babak({sec:"#s10",room:"#room",me:"#me2",act:"#act",toast:"#t2",awal:{x:45,y:75},
+  poly:[[38,46],[59,46],[60,49],[83,48],[84,60],[55,62],[54,95],[22,95],[22,70],[32,63],[37,58]],saiz:y=>22+(y-40)*0.16,
+  hot:{bil:{x:38,y:56,sx:38,sy:56,m:-1,f:t=>{t("Bil elektrik... bil air... sewa rumah...");setTimeout(()=>go(2),900)}},
+   air:{x:63,y:50,sx:63,sy:50,m:1,f:t=>{minum=true;$("#sem").style.width="100%";t("Segelas air sejuk dari penapis. Tenaga penuh semula.")}},
+   katil:{x:52,y:76,sx:52,sy:76,m:1,f:t=>t("Belum boleh tidur. Fikiran masih pada bil di atas meja.")}},
+  mula:t=>{$("#sem").style.width=minum?"100%":"45%";const v=$("#vid");v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=`a/thumb_${st.g}.jpg?2`;v.preload="auto";v.load();
+    t(sentuh?"Sentuh dan seret jari di lantai untuk berjalan. Pergi ke meja dan periksa bil.":"Klik atau seret di lantai, atau guna kekunci anak panah. Pergi ke meja dan periksa bil.")}});
+function roomStart(){BILIK.mula()}
+// jeti
+const KJ=[[18,80],[31,69],[45,60],[57,51],[67,44],[76,41.5]];let ki=0;
+const NPC=[{el:"#n1",a:[22,73],b:[50,57],t:0,v:.00006},{el:"#n2",a:[62,48],b:[38,64],t:.5,v:.00005}];
+const JETI=babak({sec:"#s4",room:"#jroom",me:"#me3",act:"#act4",toast:"#t4",awal:{x:10,y:88},laju:.024,
+  poly:[[2,80],[30,63.5],[48,55.5],[60,46.5],[70,40.5],[88,40.5],[88,45.5],[72,46],[64,52],[52,60.5],[36,70],[9,96],[0,96],[0,84]],saiz:y=>7+(y-38)*0.3,
+  hot:{kancil:{x:()=>KJ[ki][0],y:()=>KJ[ki][1],sx:()=>KJ[ki][0]-3,sy:()=>KJ[ki][1]+1,r:7,label:"Ikut",f:t=>{
+      if(ki<KJ.length-1){ki++;t(["Sang Kancil melompat ke depan...","Ia menoleh, menunggu kamu.","Hampir sampai ke pondok.","Kancil berhenti di pintu pondok."][Math.min(ki-1,3)])}
+      else{t("Sang Kancil masuk ke pondok Tok Malik.");setTimeout(()=>go(5),1100)}}},
+   tok:{x:84,y:43.5,sx:80,sy:43,r:7,m:1,label:"Bercakap",f:t=>t("Tok Malik: “Ikut kancil itu. Pondok aku di hujung jeti ini.”")}},
+  mula:(t,S)=>{ki=0;S.pos={x:10,y:88};t(sentuh?"Seret jari di atas jeti untuk berjalan. Ikut Sang Kancil.":"Klik atau seret di atas jeti, atau guna kekunci anak panah. Ikut Sang Kancil.")},
+  tick:(dt,S,letak)=>{const sz=y=>7+(y-38)*0.3;
+    NPC.forEach(n=>{n.t=(n.t+dt*n.v)%2;const p=n.t<1?n.t:2-n.t,x=n.a[0]+(n.b[0]-n.a[0])*p,y=n.a[1]+(n.b[1]-n.a[1])*p,dir=(n.t<1?1:-1)*Math.sign(n.b[0]-n.a[0]);letak($(n.el),x,y,sz(y),dir,true)});
+    const k=$("#jk");const kx=parseFloat(k.style.left)||KJ[0][0],ky=parseFloat(k.style.top)||KJ[0][1],[tx,ty]=KJ[ki],d=Math.hypot(tx-kx,ty-ky),st2=Math.min(d,.05*dt);
+    const nx=d>0.2?kx+(tx-kx)/d*st2:tx,ny=d>0.2?ky+(ty-ky)/d*st2:ty;letak(k,nx,ny,sz(ny)*0.42,tx<kx-0.1?-1:1,d>0.2);
+    letak($("#jt"),84,43.5,sz(43.5)*0.85,-1,false)}});
 go(0);
 }
 </script></body></html>
