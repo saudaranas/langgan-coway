@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tujuh Keris: Lost in Malacca</title>
+<meta name="description" content="Game pembelajaran affiliate: Tujuh Keris, Lost in Malacca.">
+<meta property="og:title" content="Tujuh Keris: Lost in Malacca">
+<meta property="og:image" content="https://langgancoway.store/tujuhkeris/a/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: wayang sinema — gelap, emas, tenang, seperti filem epik Melaka
+   IDEA: prototaip game yang boleh ditekan dari skrin tajuk hingga tamat Bab 0
+   PICTURE: bingkai game penuh lukisan realistik, UI berbingkai emas
+   COLOUR+TYPE: malam teal #0c1f22, emas #d8b25a, marun #7a1f2b; Cinzel untuk tajuk, Alegreya Sans untuk dialog
+   LAYOUT: bingkai game 16:9 di tengah (3:4 di telefon), langkah di bawah */
+:root{color-scheme:dark;--bg:#081517;--ink:#f3ead6;--gold:#d8b25a;--mar:#7a1f2b;--teal:#0f2f33;--dim:#b9ab8f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0,#12343a,var(--bg));color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(3vw,10px) 40px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.top h1{font:800 clamp(20px,3vw,28px)/1.1 Cinzel,serif;margin:0;color:var(--gold)}
+.top small{color:var(--dim)}
+.game{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 20px 60px #0008,0 0 0 1px #d8b25a55}
+@media(max-width:640px){.game{aspect-ratio:3/4}}
+.scr{position:absolute;inset:0;display:none;animation:in .5s ease}
+.scr.on{display:block}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.scr{animation:none}}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;background:linear-gradient(#0000 40%,#000c)}
+button{font:600 16px "Alegreya Sans",sans-serif;cursor:pointer;min-height:44px;border-radius:999px;padding:10px 22px;border:1px solid var(--gold);background:#0d1d1fcc;color:var(--ink)}
+button.pri{background:linear-gradient(#e2c06c,#b88f37);color:#2a1a08;border-color:#f3d891}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* tajuk */
+#s0 .bg{object-position:50% 30%}
+.title{position:absolute;left:0;right:0;top:8%;text-align:center;text-shadow:0 4px 24px #000}
+.title b{display:block;font:800 clamp(34px,7vw,78px)/1 Cinzel,serif;letter-spacing:.04em;color:#f6dc95}
+.title i{font:600 clamp(14px,2.2vw,22px) Cinzel,serif;font-style:normal;letter-spacing:.3em;color:#fff}
+.menu{position:absolute;bottom:7%;left:0;right:0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* pilih watak */
+#s1{background:radial-gradient(90% 90% at 50% 40%,#17454b,#071214)}
+.pick{position:absolute;inset:0 0 70px;display:grid;grid-template-columns:1fr 1fr;gap:2%;padding:2% 6% 0}
+.card{position:relative;border:0;padding:0;border-radius:14px;background:none;overflow:hidden;min-height:0}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:filter .4s,transform .4s}
+.card .tag{position:absolute;left:0;right:0;bottom:0;padding:8px;background:linear-gradient(#0000,#000c);font:600 15px "Alegreya Sans";color:#fff}
+.card.dim img{filter:grayscale(.7) brightness(.5)}
+.card.sel{box-shadow:0 0 0 3px var(--gold),0 0 40px #d8b25a88}
+.card.sel img{transform:scale(1.03)}
+.namebar{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:0 10px}
+.namebar input{font:16px "Alegreya Sans";min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--gold);background:#000a;color:#fff;width:min(260px,60vw)}
+.hint{position:absolute;top:10px;left:0;right:0;text-align:center;font:600 clamp(15px,2vw,20px) Cinzel,serif;color:var(--gold);z-index:2;text-shadow:0 2px 8px #000}
+/* video */
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.skip{position:absolute;right:12px;bottom:12px}
+/* dialog */
+.dlg{position:absolute;left:3%;right:3%;bottom:4%;background:#0b1416e6;border:1px solid #d8b25a99;border-radius:12px;padding:12px 16px 14px}
+.dlg .who{position:absolute;top:-14px;left:16px;background:var(--mar);color:#f6dc95;font:600 14px Cinzel,serif;padding:3px 12px;border-radius:6px;border:1px solid #d8b25a99}
+.dlg p{margin:6px 0 10px;font-size:clamp(16px,2vw,19px)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#s3 .bg{object-position:0 20%;width:62%;right:auto}#s3 .bg+.bg{-webkit-mask-image:linear-gradient(90deg,#000 75%,#0000);mask-image:linear-gradient(90deg,#000 75%,#0000)}
+.me{position:absolute;right:0;bottom:0;height:88%;width:38%;object-fit:cover;object-position:50% 10%;-webkit-mask-image:radial-gradient(70% 75% at 55% 45%,#000 55%,#0000 80%);mask-image:radial-gradient(70% 75% at 55% 45%,#000 55%,#0000 80%)}
+@media(max-width:640px){#s3 .bg{width:100%;height:62%}.me{height:45%;width:45%;top:22%;bottom:auto}.pick{inset:30px 0 120px}}
+/* HUD */
+.hud{position:absolute;inset:0;pointer-events:none}
+.hud>*{pointer-events:auto}
+.bar{position:absolute;top:3%;left:3%;display:flex;gap:8px;align-items:center;background:#000a;border-radius:999px;padding:6px 12px 6px 8px;font-size:14px}
+.bar i{display:block;width:120px;height:10px;border-radius:9px;background:#244;overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:80%;background:#5fc36d}
+.quest{position:absolute;top:3%;right:3%;max-width:42%;background:#000b;border-left:3px solid var(--gold);padding:8px 12px;font-size:14px}
+.slots{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.slots span{width:34px;height:34px;border-radius:8px;border:1px solid #d8b25a77;background:#000a;display:grid;place-items:center;font-size:18px;color:#d8b25a66}
+.slots span.lit{color:#f6dc95;border-color:var(--gold);box-shadow:0 0 12px #d8b25a}
+.zoom{position:absolute;right:3%;bottom:3%;display:flex;flex-direction:column;gap:6px}
+.zoom button{padding:0;width:44px;font-size:22px}
+.spot{position:absolute;width:56px;height:56px;border-radius:50%;border:2px solid #f6dc95;background:#d8b25a33;animation:pulse 1.6s infinite;padding:0}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #d8b25a00,0 0 0 0 #d8b25a88}}
+@media(prefers-reduced-motion:reduce){.spot{animation:none}}
+#jbg{transition:transform .5s}
+/* corong */
+.lesson{position:absolute;inset:0;background:#0b1a1c;display:grid;grid-template-columns:1fr 1.1fr;gap:4%;padding:4% 5%;align-items:center}
+@media(max-width:640px){.lesson{grid-template-columns:1fr;padding:12px 14px;gap:6px;align-content:start}}
+.funnel{display:grid;gap:6px;justify-items:center}
+.funnel div{border-radius:8px;padding:8px;text-align:center;font-weight:700;color:#fff}
+.funnel small{display:block;font-weight:400;opacity:.9}
+.lesson h3{font:600 clamp(18px,2.4vw,26px)/1.2 Cinzel,serif;color:var(--gold);margin:0 0 6px}
+.lesson p{margin:0 0 8px;font-size:clamp(14px,1.7vw,17px)}
+/* kuiz */
+.quiz{position:absolute;inset:0;background:linear-gradient(#0b1a1ce6,#0b1a1cf2),url(a/jeti.jpg) center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5%;gap:12px}
+.quiz .q{font-size:clamp(17px,2.3vw,22px);max-width:36em}
+.quiz .fb{min-height:1.5em;color:var(--gold)}
+.end{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 40%,#3a2a0e,#080d0e);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5%;gap:10px}
+.end h2{font:800 clamp(24px,4vw,44px)/1.1 Cinzel,serif;color:#f6dc95;margin:0}
+.end ul{text-align:left;margin:0;padding-left:1.2em;max-width:34em}
+/* langkah */
+.steps{display:flex;gap:6px;overflow-x:auto;margin:14px 0 6px;padding-bottom:4px;scroll-snap-type:x mandatory}
+.steps button{flex:none;font-size:14px;padding:6px 14px;min-height:40px;scroll-snap-align:start}
+.steps button.on{background:var(--gold);color:#2a1a08}
+.note{color:var(--dim);font-size:14px;margin-top:8px}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Versi awal · Mukadimah: Keris Tanpa Nama</small></div>
+<div class="game" id="game">
+
+<section class="scr on" id="s0"><img class="bg" src="a/poster.jpg" alt="Poster: dua pendekar membelakangi, tujuh keris bercahaya di langit Melaka">
+<div class="veil"></div><div class="title"><b>TUJUH KERIS</b><i>LOST IN MALACCA</i></div>
+<div class="menu" style="flex-direction:column;align-items:center"><span style="font:600 14px Cinzel;color:#f6dc95;text-shadow:0 2px 8px #000">Mukadimah · Keris Tanpa Nama</span><div style="display:flex;gap:12px"><button class="pri" data-go="1">Mula hikayat</button><button data-go="1">Sambung</button></div></div></section>
+
+<section class="scr" id="s1"><div class="hint" id="pickHint">Pilih perantau anda</div>
+<div class="pick"><button class="card" data-g="l" aria-label="Watak lelaki"><img src="a/m_normal.jpg" alt=""><span class="tag">Perantau lelaki</span></button>
+<button class="card" data-g="w" aria-label="Watak wanita"><img src="a/w_normal.jpg" alt=""><span class="tag">Perantau wanita</span></button></div>
+<form class="namebar" id="nameForm"><input id="nama" maxlength="16" placeholder="Nama anda" aria-label="Nama anda" autocomplete="off"><button class="pri" type="submit">Mulakan</button><span id="err" style="width:100%;text-align:center;color:#ffb4a8;font-size:14px"></span></form></section>
+
+<section class="scr" id="s2"><video id="vid" playsinline controls preload="none"></video><button class="skip pri" data-go="3">Langkau ›</button></section>
+
+<section class="scr" id="s3"><img class="bg" src="a/jeti.jpg" alt="" style="width:100%;filter:blur(10px) brightness(.8)"><img class="bg" src="a/tok.jpg" alt="Tok Malik di jeti"><img id="me" class="me" src="a/m_bust.jpg" alt="Watak anda"><div class="dlg"><span class="who" id="who">Tok Malik</span><p id="line"></p><div class="opts" id="opts"></div></div></section>
+
+<section class="scr" id="s4"><img class="bg" id="jbg" src="a/jeti.jpg" alt="Jeti Melaka, pandangan atas">
+<div class="hud"><div class="quest" style="top:14%"><b>Tugas</b><br>Sentuh Sang Kancil dan ikut ke pondok Tok Malik</div>
+<button class="spot" style="left:17%;top:78%" data-go="5" aria-label="Ikut kancil"></button></div></section>
+
+<section class="scr" id="s5"><img class="bg" src="a/pondok.jpg" alt="Pondok Tok Malik, pancing dan jala">
+<div class="hud"><div class="quest" id="pq"><b>Tugas</b><br>Sentuh pancing dan jala</div>
+<button class="spot" style="left:10%;top:40%" data-t="pancing" aria-label="Pancing"></button>
+<button class="spot" style="left:80%;top:42%" data-t="jala" aria-label="Jala"></button></div>
+<div class="dlg" id="pd" style="display:none"><span class="who">Tok Malik</span><p id="pl"></p><div class="opts"><button class="pri" id="pnext" style="display:none" data-go="6">Buka Kitab Tok Malik</button></div></div></section>
+
+<section class="scr" id="s6"><div class="lesson"><div class="funnel">
+<div style="width:100%;background:#2f6db0">TOFU · Kenal<small>Sejuk · ramai orang</small></div>
+<div style="width:78%;background:#b37a18">MOFU · Suka<small>Suam · dapat tips</small></div>
+<div style="width:56%;background:#a8322d">BOFU · Percaya<small>Panas · sedia dicadang</small></div>
+<div style="width:40%;background:#333;border:1px solid var(--gold)">Link chatbot</div></div>
+<div><h3>Kitab Mukadimah: Corong & suhu</h3><p>"Ikan tak pernah kejar mata kail. Ia kejar umpan."</p><p><b>Pancing</b> (kawan yang dah kenal, suka, percaya) masuk terus ke bawah. <b>Jala</b> (orang ramai) masuk dari atas, perlu dipanaskan dengan tips dan group.</p><p style="color:var(--dim);font-size:14px">Di game sebenar: video Tok Malik 60–90 s.</p><button class="pri" data-go="7">Uji kefahaman</button></div></div></section>
+
+<section class="scr" id="s7"><div class="quiz"><div style="color:var(--gold);font:600 15px Cinzel">Kuiz <span id="qn">1</span>/3</div><div class="q" id="qt"></div><div class="opts" id="qo" style="justify-content:center"></div><div class="fb" id="fb"></div></div></section>
+
+<section class="scr" id="s8"><div class="end"><div class="slots" style="position:static;transform:none" id="slots2"></div><div style="color:var(--gold);font:600 15px Cinzel">Mukadimah selesai</div><h2>Keris Tanpa Nama</h2>
+<p id="endName"></p><ul><li>Peta perjalanan dibuka</li><li><b>Hikayat Pertama: Kolam Tok Malik</b> dan <b>Hikayat Kedua: Pemanah di Rimba</b> dibuka serentak</li><li>Misi dunia sebenar: daftar affiliate & dapatkan link optin</li></ul><button data-go="0">Main semula</button></div></section>
+</div>
+<div class="steps" id="steps" hidden></div>
+<p class="note">Versi awal. Hikayat Pertama dan seterusnya sedang dibina.</p>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat"];
+const st={g:"l",nama:""};if(new URLSearchParams(location.search).has("dev"))$("#steps").hidden=false;
+$("#steps").innerHTML=names.map((n,i)=>`<button data-go="${i}">${i}. ${n}</button>`).join("");
+const slotHTML=lit=>Array.from({length:7},(_,i)=>`<span class="${i<lit?"lit":""}">🗡</span>`).join("");
+$("#slots2").innerHTML=slotHTML(1);
+function go(i){
+  $$(".scr").forEach((s,k)=>s.classList.toggle("on",k==i));
+  $$("#steps button").forEach((b,k)=>b.classList.toggle("on",k==i));
+  const v=$("#vid");if(i==2){v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=st.g=="l"?"a/thumb_l.jpg":"a/thumb_w.jpg"}else v.pause();
+  if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
+  if(i==8)$("#endName").textContent=(st.nama||"Perantau")+" kini bergelar Perantau. Keris tanpa nama mendapat ukiran pertama.";
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
+// pilih watak
+$$(".card").forEach(c=>c.addEventListener("click",()=>{
+  st.g=c.dataset.g;
+  $$(".card").forEach(o=>{const me=o==c;o.classList.toggle("sel",me);o.classList.toggle("dim",!me);
+    o.querySelector("img").src=`a/${o.dataset.g=="l"?"m":"w"}_${me?"silat":"normal"}.jpg`;
+    o.querySelector(".tag").textContent=me?"Pakaian pendekar Melaka":(o.dataset.g=="l"?"Perantau lelaki":"Perantau wanita")});
+  $("#pickHint").textContent="Siapa nama anda, pendekar?";$("#nama").focus();
+}));
+$("#nama").addEventListener("input",()=>$("#err").textContent="");
+$("#nameForm").addEventListener("submit",e=>{e.preventDefault();
+  if(!$(".card.sel")){$("#err").textContent="Pilih watak dulu.";return}
+  const n=$("#nama").value.trim();if(n.length<2){$("#err").textContent="Masukkan nama (sekurang-kurangnya 2 huruf).";return}
+  st.nama=n;go(2)});
+// dialog
+const D=()=>[
+ ["Tok Malik","Sang Kancil jarang tunjuk diri pada orang. Kalau ia bawa kamu ke sini, tentu ada sebabnya."],
+ ["Tok Malik","Siapa nama kamu?",[["“"+(st.nama||"…")+".”",1]]],
+ ["Tok Malik",(st.nama||"Kamu")+"... Nama yang baik. Ini Melaka. Pelabuhan yang tak pernah tidur."],
+ ["Tok Malik","Keris itu belum bernama. Tuannya pun belum kenal siapa dirinya.",[["Apa maksud pak cik?",1],["Saya cuma nak balik.",1]]],
+ ["Tok Malik","Semua orang yang sesat di sini mahu balik. Jalan balik itu ada... tapi kamu kena jumpa tujuh guru dahulu."],
+ ["Tok Malik","Malam ini tidur di pondok aku. Tapi di jeti ini, siapa makan, dia bekerja. Ikut kancil itu."],
+];
+let di=0;
+function dlgStart(){di=0;dlgShow()}
+function dlgShow(){const d=D()[di];if(!d){go(4);return}
+  $("#who").textContent=d[0];$("#line").textContent=d[1];
+  const o=d[2]||[["Teruskan ›",1]];
+  $("#opts").innerHTML=o.map(x=>`<button class="pri">${x[0].replace(/[<>&]/g,"")}</button>`).join("");
+  $$("#opts button").forEach(b=>b.addEventListener("click",()=>{di++;dlgShow()}));
+}
+// zoom jeti
+
+// pondok
+const seen=new Set();
+$$("#s5 .spot").forEach(b=>b.addEventListener("click",()=>{seen.add(b.dataset.t);
+  $("#pd").style.display="block";
+  $("#pl").textContent=b.dataset.t=="pancing"
+   ?"Pancing: seekor demi seekor. Ikan di kolam belakang dah kenal aku. Itu macam kawan-kawan kau sendiri."
+   :"Jala: ditebar ke laut lepas, tangkap ramai sekaligus. Tapi ikan laut belum kenal kau. Ia perlu dipanaskan dulu.";
+  b.style.animation="none";b.style.opacity=.5;
+  if(seen.size==2)$("#pnext").style.display="inline-flex";
+}));
+// kuiz
+const Q=[["Kawan sekolah kau selalu beli air botol. Dia percaya cakap kau. Ini kolam atau laut?",["Kolam (pancing)","Laut (jala)"],0],
+["Orang baru follow akaun kau semalam. Suhu dia?",["Sejuk · TOFU","Panas · BOFU"],0],
+["Ahli group bertanya sendiri, “Air rumah kau pakai apa?” Bila boleh beri link chatbot?",["Sekarang, dia dah panas","Belum, tunggu sebulan lagi"],0]];
+let qi=0;
+function qStart(){qi=0;qShow()}
+function qShow(){const q=Q[qi];$("#qn").textContent=qi+1;$("#qt").textContent=q[0];$("#fb").textContent="";
+  $("#qo").innerHTML=q[1].map((t,k)=>`<button data-k="${k}">${t}</button>`).join("");
+  $$("#qo button").forEach(b=>b.addEventListener("click",()=>{
+    if(+b.dataset.k==q[2]){$("#fb").textContent="Betul. Semangat +10";setTimeout(()=>{qi++;qi<Q.length?qShow():go(8)},900)}
+    else $("#fb").textContent="Ikan lari... cuba lagi.";}));
+}
+go(0);
+}
+</script></body></html>
