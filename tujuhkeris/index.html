@@ -341,30 +341,37 @@ $("#splash").onclick=()=>{$("#splash").hidden=true;if(new URLSearchParams(locati
 document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini]&&M[kini].paused)M[kini].play().catch(()=>{})},{once:true});
 // enjin babak: gerak lancar (kekunci, seret jari, klik), kawasan berjalan sahaja
 const kekunci={};
-const SPR={l:{f:"a/walk_l.png",ar:110/240,arah:1},w:{f:"a/walk_w.png",ar:107/240,arah:-1},npc1:{f:"a/walk_npc1.png",ar:128/240,arah:1},npc2:{f:"a/walk_npc2.png",ar:123/240,arah:-1}};
-function pakai(el,k){const m=SPR[k];el.style.backgroundImage=`url(${m.f})`;el.style.aspectRatio=m.ar;el._m=m;el._fr=0;el._t=0}
+const SPR={l:{f:"a/walk_l.png",ar:110/240,arah:1,amb:.45,F:{f:"a/walkF_l.png",ar:91/240},B:{f:"a/walkB_l.png",ar:91/240}},
+ w:{f:"a/walk_w.png",ar:107/240,arah:-1,amb:.45,F:{f:"a/walkF_w.png",ar:92/240},B:{f:"a/walkB_w.png",ar:98/240}},
+ npc1:{f:"a/walk_npc1.png",ar:128/240,arah:-1,amb:.12,F:{f:"a/walkF_npc1.png",ar:131/240},B:{f:"a/walkB_npc1.png",ar:131/240}},
+ npc2:{f:"a/walk_npc2.png",ar:123/240,arah:1,amb:.12,F:{f:"a/walkF_npc2.png",ar:123/240},B:{f:"a/walkB_npc2.png",ar:124/240}}};
+// pilih pandangan ikut arah gerak di skrin: B membelakang (menjauh), F pandang kamera (mendekat), S sisi
+function pandang(m,dx,dy,R){if(!m||!m.F)return"S";const ax=Math.abs(dx*R);if(Math.hypot(dx*R,dy)<1e-6)return null;if(-dy>m.amb*ax)return"B";if(dy>m.amb*ax)return"F";return"S"}
+function pratonton(){Object.values(SPR).forEach(m=>[m.f,m.F&&m.F.f,m.B&&m.B.f].forEach(f=>{if(f){const i=new Image();i.src=f}}))}
+function pakai(el,k){const m=SPR[k];el.style.backgroundImage=`url(${m.f})`;el.style.aspectRatio=m.ar;el._m=m;el._fr=0;el._t=0;el._v="S"}
 function dalamP(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=$(c.toast);
   const S={pos:{...c.awal},tuju:null,aksi:null,muka:1,loop:false,last:0,seret:null};
   const dalam=(x,y)=>dalamP(c.poly,x,y);
   function toast(m){tst.textContent=m;tst.classList.add("on");clearTimeout(tst._h);tst._h=setTimeout(()=>tst.classList.remove("on"),3400)}
-  function letak(el,x,y,h,muka,gerak,dt){el.style.left=x+"%";el.style.top=y+"%";el.style.height=h+"%";const m=el._m;
-    el.style.transform=`translate(-50%,-94%) scaleX(${m?muka*m.arah:muka})`;el.style.zIndex=Math.round(y*10);
-    if(m){if(gerak){el._t=(el._t||0)+(dt||16);el._fr=Math.floor(el._t/115)%12}else{el._t=0;el._fr=0}el.style.backgroundPosition=`${el._fr*100/11}% 0`}else el.classList.toggle("walk",!!gerak)}
-  function lukis(g,dt){letak(me,S.pos.x,S.pos.y,c.saiz(S.pos.y),S.muka,g,dt)}
+  function letak(el,x,y,h,muka,gerak,dt,v,tempo){el.style.left=x+"%";el.style.top=y+"%";el.style.height=h+"%";const m=el._m;let sx=m?muka*m.arah:muka;
+    if(m&&m.F){v=v||el._v||"S";if(el._v!==v){el._v=v;const q=v=="S"?m:m[v];el.style.backgroundImage=`url(${q.f})`;el.style.aspectRatio=q.ar}if(v!="S")sx=1}
+    el.style.transform=`translate(-50%,-94%) scaleX(${sx})`;el.style.zIndex=Math.round(y*10);
+    if(m){if(gerak){el._t=(el._t||0)+(dt||16);el._fr=Math.floor(el._t/(tempo||115))%12}else{el._t=0;el._fr=0}el.style.backgroundPosition=`${el._fr*100/11}% 0`}else el.classList.toggle("walk",!!gerak)}
+  function lukis(g,dt){letak(me,S.pos.x,S.pos.y,c.saiz(S.pos.y),S.muka,g,dt,S.v)}
   function kamera(){const W=room.offsetWidth,F=$("#game").offsetWidth;if(W<=F+2){room.style.transform="";return}let off=W*S.pos.x/100-F/2;off=Math.max(0,Math.min(W-F,off));room.style.transform=`translateX(${-off}px)`}
   function langkah(dx,dy){let nx=S.pos.x+dx,ny=S.pos.y+dy;
     if(dalam(nx,ny)){S.pos.x=nx;S.pos.y=ny}else if(dalam(nx,S.pos.y))S.pos.x=nx;else if(dalam(S.pos.x,ny))S.pos.y=ny;else return false;
-    if(Math.abs(dx)>0.01)S.muka=dx<0?-1:1;return true}
+    if(Math.abs(dx)>0.01)S.muka=dx<0?-1:1;const R=room.offsetWidth/Math.max(1,room.offsetHeight),v=pandang(me._m,dx,dy,R);if(v)S.v=v;return true}
   function dekat(){let best=null;for(const k in c.hot){const h=c.hot[k],hx=typeof h.x=="function"?h.x():h.x,hy=typeof h.y=="function"?h.y():h.y,d=Math.hypot(hx-S.pos.x,(hy-S.pos.y)*0.6);if(d<(h.r||6)&&(!best||d<best.d))best={k,d}}return best&&best.k}
-  function buat(k){const h=c.hot[k];if(h.m)S.muka=h.m;lukis(false);bunyi("interaksi");h.f(toast)}
+  function buat(k){const h=c.hot[k];if(h.m){S.muka=h.m;S.v="S"}lukis(false);bunyi("interaksi");h.f(toast)}
   function tick(t){if(!sec.classList.contains("on")){S.loop=false;return}
     const dt=Math.min(50,t-(S.last||t));S.last=t;const sp=(c.laju||0.014)*dt;let dx=0,dy=0,g=false;
     if(kekunci.ArrowLeft||kekunci.a)dx--;if(kekunci.ArrowRight||kekunci.d)dx++;if(kekunci.ArrowUp||kekunci.w)dy--;if(kekunci.ArrowDown||kekunci.s)dy++;
     if(dx||dy){S.tuju=null;S.aksi=null;const n=Math.hypot(dx,dy);g=langkah(dx/n*sp,dy/n*sp*1.25)}
     else if(S.tuju){const ex=S.tuju.x-S.pos.x,ey=S.tuju.y-S.pos.y,d=Math.hypot(ex,ey);
       if(d<0.6){S.tuju=null;if(S.aksi){const k=S.aksi;S.aksi=null;buat(k)}}else{g=langkah(ex/d*Math.min(sp,d),ey/d*Math.min(sp,d));if(!g)S.tuju=null}}
-    lukis(g,dt);kamera();c.tick&&c.tick(dt,S,letak);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
+    lukis(g,dt);kamera();c.tick&&c.tick(dt,S,letak,room);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
     requestAnimationFrame(tick)}
   function titik(e){const r=room.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
     if(!dalam(x,y)){let best=null;for(let yy=0;yy<=100;yy+=1)for(let xx=0;xx<=100;xx+=1)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}return{x,y}}
@@ -374,7 +381,7 @@ function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=
   room.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const k=b.dataset.h,h=c.hot[k];
     S.tuju={x:typeof h.sx=="function"?h.sx():h.sx,y:typeof h.sy=="function"?h.sy():h.sy};S.aksi=k}));
   act.onclick=e=>{e.stopPropagation();if(act.dataset.k)buat(act.dataset.k)};
-  return{S,toast,mula(){pakai(me,st.g);lukis(false);requestAnimationFrame(kamera);c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
+  return{S,toast,mula(){pakai(me,st.g);S.v="S";pratonton();lukis(false);requestAnimationFrame(kamera);c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
 document.addEventListener("keydown",e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"].includes(k)&&$(".scr.on .room")){kekunci[k]=true;e.preventDefault()}
   if((k=="e"||k=="Enter")){const a=$(".scr.on .act:not([hidden])");if(a){e.preventDefault();a.click()}}});
@@ -393,7 +400,14 @@ function roomStart(){BILIK.mula()}
 // jeti
 const KJ=[[18,80],[31,69],[45,60],[57,51],[67,44],[76,41.5]];let ki=0;
 pakai($("#n1"),"npc1");pakai($("#n2"),"npc2");
-const NPC=[{el:"#n1",a:[22,73],b:[50,57],t:0,v:.00018},{el:"#n2",a:[62,48],b:[38,64],t:.5,v:.0002}];
+// laluan NPC: x di sepanjang jeti + f (0 = tepi atas, 1 = tepi bawah). Jalan santai sehala hingga hujung, berhenti, patah balik ikut lorong lain.
+const TEPI_A=[[2,80],[30,63.5],[48,55.5],[60,46.5],[70,40.5],[88,40.5]],TEPI_B=[[0,96],[9,96],[36,70],[52,60.5],[64,52],[72,46],[88,45.5]];
+function yPada(L,x){for(let i=0;i<L.length-1;i++){const[a,b]=[L[i],L[i+1]];if(x>=a[0]&&x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return x<L[0][0]?L[0][1]:L[L.length-1][1]}
+const lorong=(x,f)=>({x,y:yPada(TEPI_A,x)+(yPada(TEPI_B,x)-yPada(TEPI_A,x))*f});
+const NPC=[
+ {el:"#n1",jalan:[[12,.55,2200],[40,.3,0],[66,.28,1800],[46,.72,0],[24,.7,0],[12,.55,2600]],laju:.52},
+ {el:"#n2",jalan:[[68,.62,1500],[50,.65,0],[30,.5,1200],[45,.25,0],[62,.3,0],[68,.62,2400]],laju:.47}];
+NPC.forEach((n,i)=>{n.i=1;const[x,f]=n.jalan[0];Object.assign(n,lorong(x,f));n.rehat=i?1800:600;n.muka=1;n.v="S"});
 const JETI=babak({sec:"#s4",room:"#jroom",me:"#me3",act:"#act4",toast:"#t4",awal:{x:10,y:88},laju:.011,
   poly:[[2,80],[30,63.5],[48,55.5],[60,46.5],[70,40.5],[88,40.5],[88,45.5],[72,46],[64,52],[52,60.5],[36,70],[9,96],[0,96],[0,84]],saiz:y=>7+(y-38)*0.3,
   hot:{kancil:{x:()=>KJ[ki][0],y:()=>KJ[ki][1],sx:()=>KJ[ki][0]-3,sy:()=>KJ[ki][1]+1,r:7,label:"Ikut",f:t=>{
@@ -401,8 +415,13 @@ const JETI=babak({sec:"#s4",room:"#jroom",me:"#me3",act:"#act4",toast:"#t4",awal
       else{t("Sang Kancil masuk ke pondok Tok Malik.");setTimeout(()=>go(5),1100)}}},
    tok:{x:84,y:43.5,sx:80,sy:43,r:7,m:1,label:"Bercakap",f:t=>t("Tok Malik: “Ikut kancil itu. Pondok aku di hujung jeti ini.”")}},
   mula:(t,S)=>{ki=0;S.pos={x:10,y:88};t(sentuh?"Seret jari di atas jeti untuk berjalan. Ikut Sang Kancil.":"Klik atau seret di atas jeti, atau guna kekunci anak panah. Ikut Sang Kancil.")},
-  tick:(dt,S,letak)=>{const sz=y=>7+(y-38)*0.3;
-    NPC.forEach(n=>{n.t=(n.t+dt*n.v)%2;const p=n.t<1?n.t:2-n.t,x=n.a[0]+(n.b[0]-n.a[0])*p,y=n.a[1]+(n.b[1]-n.a[1])*p,dir=(n.t<1?1:-1)*Math.sign(n.b[0]-n.a[0]);letak($(n.el),x,y,sz(y),dir,true,dt)});
+  tick:(dt,S,letak,room)=>{const sz=y=>7+(y-38)*0.3;
+    const W=room.offsetWidth,H=room.offsetHeight;
+    NPC.forEach(n=>{const el=$(n.el);if(n.rehat>0){n.rehat-=dt;letak(el,n.x,n.y,sz(n.y),n.muka,false,dt,n.v);return}
+      const[tx0,f0,p0]=n.jalan[n.i],T=lorong(tx0,f0),ex=(T.x-n.x)*W/100,ey=(T.y-n.y)*H/100,d=Math.hypot(ex,ey),hp=sz(n.y)/100*H,lj=hp*n.laju/1000*dt;
+      if(d<=lj){n.x=T.x;n.y=T.y;n.rehat=p0;n.i=(n.i+1)%n.jalan.length;if(n.i==0)n.i=1}
+      else{n.x+=ex/d*lj*100/W;n.y+=ey/d*lj*100/H;if(Math.abs(ex)>0.5)n.muka=ex<0?-1:1;n.v=pandang(el._m,ex/W,ey/H,W/H)||n.v}
+      letak(el,n.x,n.y,sz(n.y),n.muka,n.rehat<=0,dt,n.v,125)});
     const k=$("#jk");const kx=parseFloat(k.style.left)||KJ[0][0],ky=parseFloat(k.style.top)||KJ[0][1],[tx,ty]=KJ[ki],d=Math.hypot(tx-kx,ty-ky),st2=Math.min(d,.05*dt);
     const nx=d>0.2?kx+(tx-kx)/d*st2:tx,ny=d>0.2?ky+(ty-ky)/d*st2:ty;letak(k,nx,ny,sz(ny)*0.42,tx<kx-0.1?-1:1,d>0.2);
     letak($("#jt"),84,43.5,sz(43.5)*0.85,-1,false)}});
