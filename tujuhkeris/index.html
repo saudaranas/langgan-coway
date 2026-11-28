@@ -100,7 +100,13 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .quiz .fb{min-height:1.5em;color:var(--gold)}
 .end{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 40%,#3a2a0e,#080d0e);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5%;gap:10px}
 .end h2{font:800 clamp(24px,4vw,44px)/1.1 Cinzel,serif;color:#f6dc95;margin:0}
-.end ul{text-align:left;margin:0;padding-left:1.2em;max-width:34em}
+.end{overflow-y:auto;justify-content:flex-start!important;padding-top:4%!important}
+.e-sub{color:var(--gold);font:600 15px Cinzel,serif;min-height:1.2em}.e-txt{min-height:1.5em;max-width:34em}
+.e-box{text-align:left;max-width:36em;width:100%;background:#0006;border:1px solid #d8b25a66;border-radius:12px;padding:12px 16px;animation:in .6s ease}
+.e-box>b{font:600 16px Cinzel,serif;color:var(--gold)}.e-box ul,.e-box ol{margin:6px 0 0;padding-left:1.2em}.e-kec{margin:2px 0 4px;font-size:14px;color:var(--dim)}
+#tugas li{margin:6px 0}#tugas label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}#tugas input{width:20px;height:20px;margin-top:2px;accent-color:#d8b25a}
+#tugas .bt{display:inline-block;margin:6px 0 0 28px;font-size:14px;padding:7px 16px;border:1px solid var(--gold);border-radius:99px;color:var(--ink);text-decoration:none}
+.lencana{display:inline-block;margin-top:8px;font-size:13px;padding:2px 10px;border-radius:99px;background:#7a1f2b;color:#f6dc95}
 .tag{max-width:30em;margin:0 0 4px;font-size:clamp(15px,1.8vw,19px);line-height:1.45;color:#fff;text-shadow:0 2px 10px #000}
 .room{position:absolute;top:0;left:0;height:100%;aspect-ratio:16/9;cursor:pointer;transition:transform .6s ease}
 .room .bg{object-fit:fill}
@@ -177,8 +183,14 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 
 <section class="scr" id="s7"><div class="quiz"><div style="color:var(--gold);font:600 15px Cinzel">Kuiz <span id="qn">1</span>/3</div><div class="q" id="qt"></div><div class="opts" id="qo" style="justify-content:center"></div><div class="fb" id="fb"></div></div></section>
 
-<section class="scr" id="s8"><div class="end"><div class="slots" style="position:static;transform:none" id="slots2"></div><div style="color:var(--gold);font:600 15px Cinzel">Mukadimah selesai</div><h2>Keris Tanpa Nama</h2>
-<p id="endName"></p><ul><li>Peta perjalanan dibuka</li><li><b>Hikayat Pertama: Kolam Tok Malik</b> dan <b>Hikayat Kedua: Pemanah di Rimba</b> dibuka serentak</li><li>Misi dunia sebenar: salin link borang Checklist dan set link WhatsApp group di dashboard affiliate</li></ul><button data-go="0">Kembali ke menu</button></div></section>
+<section class="scr" id="s8"><div class="end" id="end">
+<div class="slots" style="position:static;transform:none" id="slots2"></div>
+<div class="e-sub" id="eSub"></div><h2 id="eTit"></h2><p class="e-txt" id="eTxt"></p>
+<div class="e-box" id="eGan" hidden><b>Ganjaran</b><ul><li>Gelaran <b>Perantau</b></li><li>Keris tanpa nama mendapat ukiran pertama</li></ul></div>
+<div class="e-box" id="eTug" hidden><b>Tugasan dunia sebenar</b><p class="e-kec">Buat satu demi satu. Tandakan bila siap.</p><ol id="tugas"></ol></div>
+<div class="e-box" id="eSet" hidden><b>Apa seterusnya?</b><p class="e-kec">Dua hikayat ini akan dibuka serentak dan boleh dimainkan selari.</p>
+<ul><li><b>Hikayat Pertama: Kolam Tok Malik.</b> Belajar berbual dengan kawan rapat yang dah kenal, suka dan percaya pada kamu.</li><li><b>Hikayat Kedua: Pemanah di Rimba.</b> Bina akaun media sosial peribadi dan pilih satu niche.</li></ul><span class="lencana">Sedang disiapkan</span></div>
+<button data-go="0" id="eBal" hidden>Kembali ke menu</button></div></section>
 <section class="scr" id="s9"><video id="tvid" playsinline preload="none"></video><button class="skip pri" id="tSkip">Langkau ›</button></section>
 <section class="scr" id="s10"><div class="room" id="room"><img class="bg" src="a/room.jpg" alt="Bilik rumah sewa pada waktu malam">
 <svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="false">
@@ -213,7 +225,7 @@ function go(i){if(i>=2)LS.set("tk_step",i==8||i==9?3:i);
   if(i==10)roomStart();if(i==4)JETI.mula();
   lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
-  if(i==8)$("#endName").textContent=(st.nama||"Perantau")+" kini bergelar Perantau. Keris tanpa nama mendapat ukiran pertama.";
+  if(i==8)tamat();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go)});
 // pilih watak
@@ -296,11 +308,32 @@ menu();if(TOKEN)muat().catch(()=>{LS.del("tk_t");TOKEN="";menu()});
 $("#tvid").addEventListener("ended",()=>go(10));$("#tSkip").onclick=()=>go(10);
 $("#vid").addEventListener("ended",()=>go(3));
 // bunyi kesan
-const SFX={pilih:"a/sfx_pilih.mp3",klik:"a/sfx_klik.mp3",interaksi:"a/sfx_interaksi.mp3"};
-function bunyi(n){if(senyap)return;try{const a=new Audio(SFX[n]);a.volume=n=="klik"?.6:.9;a.play().catch(()=>{})}catch(e){}}
+const SFX={pilih:"a/sfx_pilih.mp3",klik:"a/sfx_klik.mp3",interaksi:"a/sfx_interaksi.mp3",taip:"a/sfx_taip.mp3",ganjaran:"a/sfx_ganjaran.mp3"};
+function bunyi(n){if(senyap)return;try{const a=new Audio(SFX[n]);a.volume=n=="klik"?.6:n=="taip"?.35:.9;a.play().catch(()=>{})}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("card"))bunyi("klik")},true);
+// tamat mukadimah: dedah satu demi satu
+function taip(el,txt,ms){return new Promise(r=>{el.textContent="";let i=0;const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i%3==1)bunyi("taip");if(i>=txt.length){clearInterval(t);r()}},ms||38)})}
+const tunggu=ms=>new Promise(r=>setTimeout(r,ms));
+let tamatId=0;
+async function tamat(){const id=++tamatId,ok=()=>id===tamatId&&$("#s8").classList.contains("on");
+  ["eGan","eTug","eSet","eBal"].forEach(k=>$("#"+k).hidden=true);$("#eSub").textContent="";$("#eTit").textContent="";$("#eTxt").textContent="";
+  $("#slots2").innerHTML=slotHTML(0);await tunggu(600);if(!ok())return;
+  $("#slots2").innerHTML=slotHTML(1);bunyi("pilih");await tunggu(700);if(!ok())return;
+  await taip($("#eSub"),"Mukadimah selesai",45);if(!ok())return;await taip($("#eTit"),"Keris Tanpa Nama",70);if(!ok())return;
+  await taip($("#eTxt"),(st.nama||"Perantau")+", perjalanan kamu baru bermula. Tok Malik menunggu di jeti.",32);if(!ok())return;
+  await tunggu(400);$("#eGan").hidden=false;bunyi("ganjaran");await tunggu(1200);if(!ok())return;
+  tugasan();$("#eTug").hidden=false;bunyi("interaksi");await tunggu(1200);if(!ok())return;
+  $("#eSet").hidden=false;bunyi("interaksi");await tunggu(500);$("#eBal").hidden=false}
+function tugasan(){const T=[
+  {k:"daftar",t:"Daftar sebagai affiliate",d:"Isi borang pendaftaran. Admin akan semak dan luluskan akaun kamu.",b:["Buka borang daftar","/affiliate/#daftar"],auto:!!PEMAIN},
+  {k:"masuk",t:"Log masuk dashboard affiliate",d:"Guna No. WhatsApp dan PIN yang kamu daftar.",b:["Buka dashboard","/affiliate/"],auto:!!PEMAIN},
+  {k:"group",t:"Buat satu WhatsApp group untuk lead kamu",d:"Contoh nama: Tips Rumah Tangga Bahagia. Salin link jemputan group itu."},
+  {k:"tampal",t:"Tampal link group di dashboard",d:"Di kotak “Kumpul lead” dalam dashboard affiliate."},
+  {k:"salin",t:"Salin link borang Checklist kamu",d:"Link ini yang kamu kongsi nanti. Sesiapa yang isi borang akan masuk ke group kamu."}];
+  $("#tugas").innerHTML=T.map(x=>{const c=x.auto||LS.get("tg_"+x.k)=="1";return`<li><label><input type="checkbox" data-k="${x.k}" ${c?"checked":""}><span><b>${x.t}</b><br><small>${x.d}</small></span></label>${x.b&&!x.auto?`<a class="bt" href="${x.b[1]}" target="_blank" rel="noopener">${x.b[0]}</a>`:""}</li>`}).join("");
+  $$("#tugas input").forEach(c=>c.addEventListener("change",()=>{LS.set("tg_"+c.dataset.k,c.checked?"1":"0");bunyi(c.checked?"interaksi":"klik")}))}
 // muzik
-const M={};["tema","bilik","jeti","dialog","pondok","kuiz","tamat"].forEach(k=>{const a=new Audio(k=="tema"?"a/tema.mp3?2":k=="bilik"?"a/bilik.mp3":`a/m_${k}.mp3`);a.loop=k!="tamat";a.volume=k=="dialog"||k=="pondok"?.35:.45;a.preload="auto";M[k]=a});
+const M={};["tema","bilik","jeti","dialog","pondok","kuiz","tamat"].forEach(k=>{const a=new Audio(k=="tema"?"a/tema.mp3?2":k=="bilik"?"a/bilik.mp3":`a/m_${k}.mp3`);a.loop=k!="tamat";a.volume=k=="dialog"||k=="pondok"?.35:.45;a.preload=k=="tema"?"auto":"none";M[k]=a});
 let senyap=LS.get("tk_mute")=="1",kini=null;
 function lagu(n){const baru=n!==kini;kini=n;Object.entries(M).forEach(([k,a])=>{if(k===n&&!senyap){if(baru&&k=="tamat")a.currentTime=0;a.play().catch(()=>{})}else a.pause()});$("#mute").style.opacity=senyap?.5:1}
 $("#mute").onclick=e=>{e.stopPropagation();senyap=!senyap;LS.set("tk_mute",senyap?"1":"0");lagu(kini)};
