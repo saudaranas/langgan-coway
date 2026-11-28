@@ -108,9 +108,13 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .me2{position:absolute;width:auto;height:30%;transform:translate(-50%,-94%);pointer-events:none;filter:drop-shadow(0 6px 4px #000a)}
 .me2.walk{animation:bob .4s infinite}
 @keyframes bob{50%{margin-top:-6px}}
-.joy{position:absolute;left:4%;bottom:6%;width:120px;height:120px;border-radius:50%;background:#0006;border:2px solid #d8b25a88;touch-action:none;z-index:6}
-.joy span{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(#f6dc95,#b88f37);box-shadow:0 2px 10px #000a}
-@media(pointer:fine){.joy{display:none}}
+.glow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.glow polygon{fill:#f6dc9500;stroke:#ffe9a8;stroke-width:.45;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-width:3px;filter:drop-shadow(0 0 4px #ffd36b) drop-shadow(0 0 10px #ffb92e);cursor:pointer;animation:kilau 1.8s ease-in-out infinite;pointer-events:all}
+.glow polygon:hover{fill:#f6dc9522}
+@keyframes kilau{50%{stroke-opacity:.35}}
+@media(prefers-reduced-motion:reduce){.glow polygon{animation:none}}
+.room{touch-action:none}
+.game{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.game img{-webkit-user-drag:none}
 @media(pointer:coarse){#s10 .toast2{bottom:auto;top:30%}}
 .act{position:absolute;right:4%;bottom:7%;z-index:6;font-size:18px;padding:12px 26px}
 .bar2{position:absolute;top:3%;left:3%;display:flex;gap:8px;align-items:center;background:#000a;border-radius:999px;padding:6px 12px;font-size:14px}
@@ -159,11 +163,13 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <p id="endName"></p><ul><li>Peta perjalanan dibuka</li><li><b>Hikayat Pertama: Kolam Tok Malik</b> dan <b>Hikayat Kedua: Pemanah di Rimba</b> dibuka serentak</li><li>Misi dunia sebenar: salin link borang Checklist dan set link WhatsApp group di dashboard affiliate</li></ul><button data-go="0">Kembali ke menu</button></div></section>
 <section class="scr" id="s9"><video id="tvid" playsinline preload="none"></video><button class="skip pri" id="tSkip">Langkau ›</button></section>
 <section class="scr" id="s10"><div class="room" id="room"><img class="bg" src="a/room.jpg" alt="Bilik rumah sewa pada waktu malam">
-<button class="spot" style="left:24%;top:40%" data-h="bil" aria-label="Meja dengan bil"></button>
-<button class="spot" style="left:60%;top:20%" data-h="air" aria-label="Penapis air"></button>
-<button class="spot" style="left:63%;top:66%" data-h="katil" aria-label="Katil"></button>
+<svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="false">
+<polygon data-h="bil" points="24,31 34.5,31 33.5,52 31.5,56.5 21,56.5 21,51" aria-label="Meja dengan bil"/>
+<polygon data-h="air" points="60,15 66.5,15 67,35 66.5,46 60,46 59.3,35" aria-label="Penapis air"/>
+<polygon data-h="katil" points="55.5,65 57.5,62 86,61 92,88 90,93 56,93" aria-label="Katil"/>
+</svg>
 <img id="me2" class="me2" src="a/spr_l.png" alt="Watak anda"></div>
-<div class="hud"><div class="joy" id="joy"><span id="joyk"></span></div><button class="act pri" id="act" hidden>Periksa</button><div class="bar2"><span>Tenaga</span><i><b id="sem"></b></i></div><div class="quest"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
+<div class="hud"><button class="act pri" id="act" hidden>Periksa</button><div class="bar2"><span>Tenaga</span><i><b id="sem"></b></i></div><div class="quest"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
 </div>
 <div class="steps" id="steps" hidden></div>
 
@@ -193,7 +199,7 @@ function go(i){if(i>=2)LS.set("tk_step",i==8||i==9?3:i);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go)});
 // pilih watak
-$$(".card").forEach(c=>c.addEventListener("click",()=>{
+$$(".card").forEach(c=>c.addEventListener("click",()=>{bunyi("pilih");
   st.g=c.dataset.g;
   $$(".card").forEach(o=>{const me=o==c;o.classList.toggle("sel",me);o.classList.toggle("dim",!me);
     o.querySelector("img").src=`a/${o.dataset.g=="l"?"m":"w"}_${me?"silat":"normal"}.jpg`;
@@ -271,6 +277,10 @@ async function muat(){PEMAIN=await call("gameState",TOKEN);
 menu();if(TOKEN)muat().catch(()=>{LS.del("tk_t");TOKEN="";menu()});
 $("#tvid").addEventListener("ended",()=>go(10));$("#tSkip").onclick=()=>go(10);
 $("#vid").addEventListener("ended",()=>go(3));
+// bunyi kesan
+const SFX={pilih:"a/sfx_pilih.mp3",klik:"a/sfx_klik.mp3",interaksi:"a/sfx_interaksi.mp3"};
+function bunyi(n){if(senyap)return;try{const a=new Audio(SFX[n]);a.volume=n=="klik"?.6:.9;a.play().catch(()=>{})}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("card"))bunyi("klik")},true);
 // muzik
 const M={tema:new Audio("a/tema.mp3?2"),bilik:new Audio("a/bilik.mp3")};Object.values(M).forEach(a=>{a.loop=true;a.volume=.45});
 let senyap=LS.get("tk_mute")=="1",kini=null;
@@ -281,7 +291,7 @@ document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini].paused)M[
 const me2=$("#me2"),room=$("#room");
 const LANTAI=[[38,46],[59,46],[60,49],[83,48],[84,60],[55,62],[54,95],[22,95],[22,70],[32,63],[37,58]];
 const dalam=(x,y)=>{let c=false;for(let i=0,j=LANTAI.length-1;i<LANTAI.length;j=i++){const[xi,yi]=LANTAI[i],[xj,yj]=LANTAI[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
-let pos={x:45,y:75},tuju=null,kekunci={},joy={x:0,y:0},aksi=null,minum=false,loopOn=false,last=0,muka=1;
+let pos={x:45,y:75},tuju=null,kekunci={},aksi=null,minum=false,loopOn=false,last=0,muka=1;
 const H={bil:{x:38,y:56,m:-1,f:()=>{toast("Bil elektrik... bil air... sewa rumah...");setTimeout(()=>go(2),1400)}},
  air:{x:63,y:50,m:1,f:()=>{minum=true;$("#sem").style.width="100%";toast("Segelas air sejuk dari penapis. Tenaga penuh semula.")}},
  katil:{x:52,y:76,m:1,f:()=>toast("Belum boleh tidur. Fikiran masih pada bil di atas meja.")}};
@@ -295,7 +305,7 @@ function dekat(){let best=null;for(const k in H){const h=H[k],d=Math.hypot(h.x-p
 function tick(t){if(!$("#s10").classList.contains("on")){loopOn=false;return}
   const dt=Math.min(50,t-(last||t));last=t;const sp=0.028*dt;let dx=0,dy=0;
   if(kekunci.ArrowLeft||kekunci.a)dx--;if(kekunci.ArrowRight||kekunci.d)dx++;if(kekunci.ArrowUp||kekunci.w)dy--;if(kekunci.ArrowDown||kekunci.s)dy++;
-  dx+=joy.x;dy+=joy.y;let gerak=false;
+  let gerak=false;
   if(dx||dy){tuju=null;aksi=null;const n=Math.hypot(dx,dy)||1;gerak=langkah(dx/n*sp*Math.min(1,n),dy/n*sp*1.25*Math.min(1,n))}
   else if(tuju){const ex=tuju.x-pos.x,ey=tuju.y-pos.y,d=Math.hypot(ex,ey);
     if(d<0.6){tuju=null;if(aksi){const h=H[aksi];muka=h.m;aksi=null;lukis(false);h.f()}}
@@ -303,26 +313,22 @@ function tick(t){if(!$("#s10").classList.contains("on")){loopOn=false;return}
   lukis(gerak);kamera();const k=dekat();$("#act").hidden=!k;if(k)$("#act").dataset.k=k;
   requestAnimationFrame(tick)}
 function roomStart(){me2.src=`a/spr_${st.g}.png`;$("#sem").style.width=minum?"100%":"45%";lukis(false);requestAnimationFrame(kamera);
-  toast(matchMedia("(pointer:coarse)").matches?"Guna joystick atau sentuh lantai untuk berjalan. Pergi ke meja dan periksa bil.":"Guna kekunci anak panah atau klik lantai untuk berjalan. Pergi ke meja dan periksa bil.");
+  toast(matchMedia("(pointer:coarse)").matches?"Sentuh dan seret jari di lantai untuk berjalan. Pergi ke meja dan periksa bil.":"Klik atau seret di lantai, atau guna kekunci anak panah. Pergi ke meja dan periksa bil.");
   if(!loopOn){loopOn=true;last=0;requestAnimationFrame(tick)}}
 function toast(m){const t=$("#t2");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3200)}
 document.addEventListener("keydown",e=>{if(!$("#s10").classList.contains("on"))return;const k=e.key.length==1?e.key.toLowerCase():e.key;
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"].includes(k)){kekunci[k]=true;e.preventDefault()}
   if((k=="e"||k=="Enter"||k==" ")&&!$("#act").hidden){e.preventDefault();$("#act").click()}});
 document.addEventListener("keyup",e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;kekunci[k]=false});
-$$("#room [data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const h=H[b.dataset.h];tuju={x:h.x,y:h.y};aksi=b.dataset.h}));
-room.addEventListener("click",e=>{const r=room.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
-  if(!dalam(x,y)){let best=null;for(let yy=46;yy<=95;yy+=1)for(let xx=22;xx<=84;xx+=1)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}
-  tuju={x,y};aksi=null});
+$$("#room [data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();bunyi("interaksi");const h=H[b.dataset.h];tuju={x:h.x,y:h.y};aksi=b.dataset.h}));
+function titik(e){const r=room.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+  if(!dalam(x,y)){let best=null;for(let yy=46;yy<=95;yy+=1)for(let xx=22;xx<=84;xx+=1)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}return{x,y}}
+let seret=null;
+room.addEventListener("pointerdown",e=>{if(e.target.closest("[data-h]"))return;seret=e.pointerId;room.setPointerCapture(seret);tuju=titik(e);aksi=null});
+room.addEventListener("pointermove",e=>{if(e.pointerId===seret){tuju=titik(e);aksi=null}});
+["pointerup","pointercancel"].forEach(t=>room.addEventListener(t,e=>{if(e.pointerId===seret)seret=null}));
 $("#act").onclick=e=>{e.stopPropagation();const k=$("#act").dataset.k;if(k){const h=H[k];muka=h.m;lukis(false);h.f()}};
-// joystick
-const jb=$("#joy"),jk=$("#joyk");let jid=null;
-function joyGerak(e){const r=jb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const R=r.width/2,d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d}
-  jk.style.transform=`translate(${dx}px,${dy}px)`;joy={x:dx/R,y:dy/R}}
-jb.addEventListener("pointerdown",e=>{e.stopPropagation();jid=e.pointerId;jb.setPointerCapture(jid);joyGerak(e)});
-jb.addEventListener("pointermove",e=>{if(e.pointerId===jid)joyGerak(e)});
-["pointerup","pointercancel"].forEach(t=>jb.addEventListener(t,e=>{jid=null;joy={x:0,y:0};jk.style.transform=""}));
-jb.addEventListener("click",e=>e.stopPropagation());
+
 go(0);
 }
 </script></body></html>
