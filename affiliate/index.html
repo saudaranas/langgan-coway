@@ -86,6 +86,10 @@
   .ay{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px;background:var(--panel)}
   .ay h3{font-size:15px;margin-bottom:6px}
   .ay pre{white-space:pre-wrap;font-family:inherit;font-size:14.5px;margin:0 0 10px;color:var(--ink)}
+  .ayt{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;line-height:1.5;padding:10px;border:1px solid var(--line);border-radius:8px;margin:0 0 10px;resize:vertical;background:#fff;color:var(--ink)}
+  .kg{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d2b22;color:#f6dc95;padding:10px 14px;border-radius:10px;margin:12px auto;max-width:728px;font-size:14.5px}
+  .kg a{color:#1b1206;background:#e7c46a;padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:700;white-space:nowrap}
+  .kg[hidden]{display:none}
   .ay .row{display:flex;gap:8px;flex-wrap:wrap}
   .ay .btn{width:auto;margin-top:0;padding:9px 14px;font-size:14.5px}
   .tips{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
@@ -98,6 +102,7 @@
 </style>
 </head>
 <body>
+<div class="kg" id="kGame" hidden><span>Tujuh Keris: siapkan tugasan di sini, kemudian sambung hikayat.</span><a href="/tujuhkeris/?ke=tamat">Kembali ke Tujuh Keris</a></div>
 
 <!-- log masuk -->
 <div class="card" id="vLogin">
@@ -165,8 +170,8 @@
   </div></div>
   <div class="dash">
     <div class="box">
-      <h2>1. Kumpul lead: borang Checklist Rumah Pengantin</h2>
-      <p class="hint" style="margin:-4px 0 10px">Kongsi link ini di bio, status dan group. Prospek isi borang, kemudian masuk <b>group WhatsApp anda</b> untuk dapatkan web app percuma.</p>
+      <h2>1. Kumpul lead: web app Sweet &amp; Sour Rumah Tangga</h2>
+      <p class="hint" style="margin:-4px 0 10px">Kongsi link borang ini di bio, status dan group. Prospek isi borang, kemudian masuk <b>group WhatsApp anda</b> untuk dapatkan web app percuma.</p>
       <div class="linkrow">
         <code id="optLink"></code>
         <button class="btn ghost" type="button" id="copyOpt">Salin</button>
@@ -207,7 +212,7 @@
     </div>
     <div class="box">
       <h2>Ayat siap untuk kongsi</h2>
-      <p class="hint" style="margin:-4px 0 10px">Link anda dah dimasukkan dalam setiap ayat. Tekan Salin, atau terus kongsi di WhatsApp.</p>
+      <p class="hint" style="margin:-4px 0 10px"><b>Ini contoh sahaja.</b> Ubah ayat dalam kotak ikut gaya bahasa anda sendiri, supaya bunyi macam anda yang bercakap. Link anda dah dimasukkan. Tekan Salin atau Kongsi selepas siap ubah.</p>
       <div id="ayat"></div>
     </div>
     <div class="box">
@@ -225,6 +230,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
+try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage.setItem("dariGame","1"); if(sessionStorage.getItem("dariGame")) document.getElementById("kGame").hidden=false; }catch(e){}
+
   const $ = id => document.getElementById(id);
   const API = "https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
   const KOMISEN = 100;   // RM setiap produk
@@ -279,7 +286,7 @@
     $("myLink").textContent = p.link;
     const optLink = p.linkOptin || (location.origin + "/checklist/?ref=" + p.id);
     $("optLink").textContent = optLink;
-    $("shareOpt").href = "https://wa.me/?text=" + encodeURIComponent(`Bakal atau baru berkahwin? 💍\n\nSaya kongsi web app PERCUMA: Checklist Rumah Pengantin Baru. Senarai barang rumah pertama ikut ruang, siap kira bajet.\n\nDaftar di sini 👇\n${optLink}`);
+    $("shareOpt").href = "https://wa.me/?text=" + encodeURIComponent(`Ada kawan yang nak kahwin atau baru pindah rumah?\n\nSaya jumpa web app percuma, Sweet & Sour Rumah Tangga. Boleh senaraikan barang rumah pertama ikut bilik dan kira bajet berdua. Ada tips rumah tangga sekali.\n\nBoleh daftar di sini:\n${optLink}`);
     $("grpIn").value = p.grup || "";
     $("grpHint").innerHTML = p.grup ? "✅ Prospek akan masuk group ini selepas isi borang." : "⚠️ Belum ada link group. Prospek akan dihantar ke group utama dahulu.<br>Dalam group WhatsApp: Tetapan group → Jemput melalui link → Salin link.";
     const O = d.optin || { jumlah: 0, produk: 0, senarai: [] };
@@ -287,8 +294,9 @@
       (O.senarai.length ? `<table style="margin-top:6px"><thead><tr><th>Tarikh</th><th>Nama</th></tr></thead><tbody>${O.senarai.slice(0, 15).map(o => `<tr><td>${esc(o.tarikh)}</td><td>${esc(o.nama)}${o.minat ? " 🏠" : ""}<br><small style="color:var(--muted)">${esc(o.peringkat)}</small></td></tr>`).join("")}</tbody></table><p class="hint" style="margin-top:6px">🏠 = mahu info peralatan rumah. Consultant akan follow-up dengan lembut.</p>` : "");
     const A = ayat(p.link);
     $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(A[0].t);
-    $("ayat").innerHTML = A.map((x, i) => `<div class="ay"><h3>${esc(x.h)}</h3><pre>${esc(x.t)}</pre><div class="row"><button class="btn ghost" type="button" data-cp="${i}">Salin</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(x.t)}" target="_blank" rel="noopener">Kongsi di WhatsApp</a></div></div>`).join("");
-    $("ayat").onclick = e => { const b = e.target.closest("[data-cp]"); if(b) cp(A[+b.dataset.cp].t, "Ayat disalin."); };
+    $("ayat").innerHTML = A.map((x, i) => `<div class="ay"><h3>${esc(x.h)}</h3><textarea class="ayt" id="ayt${i}" rows="7" aria-label="Ayat ${esc(x.h)}">${esc(x.t)}</textarea><div class="row"><button class="btn ghost" type="button" data-cp="${i}">Salin</button><a class="btn wa" data-wa="${i}" href="#" target="_blank" rel="noopener">Kongsi di WhatsApp</a></div></div>`).join("");
+    document.querySelectorAll("[data-wa]").forEach(a => a.onclick = () => { a.href = "https://wa.me/?text=" + encodeURIComponent($("ayt" + a.dataset.wa).value); });
+    $("ayat").onclick = e => { const b = e.target.closest("[data-cp]"); if(b) cp($("ayt" + b.dataset.cp).value, "Ayat disalin."); };
     $("stats").innerHTML = `
       <div class="stat"><span>Pelawat (30 hari)</span><b>${sum("visitor")}</b></div>
       <div class="stat"><span>Buka chat (30 hari)</span><b>${sum("chat")}</b></div>
@@ -340,29 +348,26 @@
   /* ayat promosi siap dengan link affiliate */
   function ayat(link){
     return [
-      { h: "WhatsApp Status / mesej pendek", t:
-`Tengah cari penapis air, penapis udara, tilam atau aircond? 🏠
+      { h: "Status WhatsApp", t:
+`Minggu ni saya tolong kawan semak pakej Coway. Rupanya sekarang ada promo bayar RM20 sebulan untuk bulan-bulan awal (sehingga 7 bulan, ikut produk), dan dapat 1 bulan percuma. Pasang dan hantar pun tak caj.
 
-🎁 Promo Coway sekarang: bayar *RM20 sebulan sahaja* untuk bulan-bulan pertama (sehingga 7 bulan, ikut produk) + 1 bulan PERCUMA
-✅ Pemasangan & penghantaran PERCUMA seluruh Malaysia
-
-Semak pakej dan harga dalam 2 minit 👇
+Kalau ada yang tengah fikir pasal penapis air, penapis udara atau tilam, boleh semak sini:
 ${link}` },
-      { h: "Facebook / cerita", t:
-`Ramai tanya saya, "penapis air Coway tu mahal tak?" 🤔
+      { h: "Post Facebook (cerita)", t:
+`Dulu saya ingat penapis air ni barang mahal, bukan untuk rumah kecil macam kami.
 
-Sebenarnya sekarang ada promo voucher RM20 sebulan. Maksudnya, bulan-bulan pertama anda bayar *RM20 sebulan sahaja* (sehingga 7 bulan, ikut produk dan kontrak), dan ada 1 bulan PERCUMA. Pemasangan dan penghantaran pun percuma.
+Bila saya semak sendiri, rupanya ada pilihan bayar bulanan. Promo sekarang RM20 sebulan untuk bulan-bulan awal (sehingga 7 bulan, ikut produk dan kontrak), tambah 1 bulan percuma. Pemasangan pun percuma.
 
-Bukan penapis air je. Penapis udara, tilam, aircond, kerusi urut, mesin basuh dan peti ais pun ada.
+Bukan penapis air saja. Ada penapis udara, tilam dan aircond juga.
 
-Nak tahu pakej mana sesuai dengan rumah anda? Tekan link ni, chat terus dengan consultant Coway 👇
+Kalau nak tahu pakej mana sesuai, link ni terus ke consultant Coway. Tanya dulu, tak wajib ambil:
 ${link}
 
-*Tertakluk kepada terma & syarat promosi Coway semasa.` },
+Tertakluk kepada terma dan syarat promosi Coway semasa.` },
       { h: "Balas kawan yang bertanya", t:
-`Ada, cuba tengok sini 😊 Sekarang Coway ada promo bayar RM20 sebulan sahaja untuk bulan-bulan pertama + 1 bulan percuma. Pasang & hantar pun free.
+`Ada. Sekarang Coway ada promo RM20 sebulan untuk bulan-bulan awal dan 1 bulan percuma. Pasang dan hantar pun free.
 
-Boleh semak pakej & harga terus, consultant akan bantu:
+Kau boleh semak pakej dan harga dekat sini, nanti consultant bantu terangkan:
 ${link}` }
     ];
   }

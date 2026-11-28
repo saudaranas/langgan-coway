@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Checklist Rumah Pengantin Baru</title>
+<title>Sweet &amp; Sour Rumah Tangga</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A1D3B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +87,9 @@
   .share small{display:block;text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
   .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
   .toast.on{opacity:1}
-  @media (min-width:640px){ body{max-width:560px;margin:0 auto} .share{max-width:560px;margin:0 auto} }
+  .c{max-width:560px;margin-left:auto;margin-right:auto}
+  header .c{position:relative}
+  @media (min-width:640px){ .stats{margin-left:auto;margin-right:auto;max-width:528px} .share{max-width:560px;margin:0 auto} }
   @media (prefers-reduced-motion:reduce){ .ring .fg{transition:none} }
 </style>
 </head>
@@ -95,12 +97,14 @@
 
 <header>
   <svg class="sprig" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#F3C9CD" stroke-width="2.5" stroke-linecap="round"><path d="M20 110 C50 80 70 50 100 10"/><path d="M45 78 C30 70 22 56 24 44 C38 48 46 62 45 78Z" fill="#F3C9CD" fill-opacity=".35"/><path d="M62 56 C76 50 86 38 86 26 C72 28 62 40 62 56Z" fill="#F3C9CD" fill-opacity=".35"/><path d="M78 34 C70 24 70 12 76 4 C84 12 84 24 78 34Z" fill="#F3C9CD" fill-opacity=".35"/><circle cx="100" cy="10" r="6" fill="#C79A3E" stroke="none"/></g></svg>
-  <p class="kicker">Checklist Rumah Pengantin Baru</p>
+  <div class="c">
+  <p class="kicker">Sweet &amp; Sour Rumah Tangga · Checklist rumah</p>
   <h1 id="judul">Rumah pertama kita</h1>
   <div class="names">
     <input id="n1" maxlength="14" placeholder="Nama anda" aria-label="Nama anda" autocomplete="off">
     <span aria-hidden="true">&amp;</span>
     <input id="n2" maxlength="14" placeholder="Pasangan" aria-label="Nama pasangan" autocomplete="off">
+  </div>
   </div>
 </header>
 
@@ -113,8 +117,8 @@
   </div>
 </section>
 
-<nav class="tabs" id="tabs" role="tablist" aria-label="Ruang rumah"></nav>
-<main id="list"></main>
+<nav class="tabs c" id="tabs" role="tablist" aria-label="Ruang rumah"></nav>
+<main id="list" class="c"></main>
 
 <div class="share">
   <button type="button" id="kongsi"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>Kongsi dengan kawan</button>
@@ -248,7 +252,7 @@
   const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); setTimeout(() => $("toast").classList.remove("on"), 2200); };
   $("kongsi").onclick = () => {
     const link = location.origin + "/checklist/" + (REF ? "?ref=" + REF : "");
-    const msg = "Aku tengah guna Checklist Rumah Pengantin Baru ni. Senang gila nak susun barang rumah pertama ikut bilik, siap kira bajet sekali 😍\n\nPercuma. Daftar sini untuk dapatkan:\n" + link;
+    const msg = "Aku tengah guna web app Sweet & Sour Rumah Tangga ni. Senang nak susun barang rumah pertama ikut bilik, siap kira bajet sekali.\n\nPercuma. Daftar sini kalau nak:\n" + link;
     tr("wa");
     if (navigator.share) navigator.share({ text: msg }).catch(() => {});
     else window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
