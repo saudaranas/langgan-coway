@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langgan Coway</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Langgan Coway">
+<meta property="og:description" content="Penapis air, penapis udara, tilam dan peralatan rumah. Promo bulanan.">
+<meta property="og:image" content="https://langgancoway.store/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px system-ui,sans-serif;color:#14212b;background:#f3f6f8}p{text-align:center;padding:24px}.s{width:28px;height:28px;border:3px solid #dbe2e7;border-top-color:#163a5c;border-radius:50%;margin:0 auto 12px;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}a{color:#0079c2}</style>
+</head>
+<body>
+<p><span class="s" aria-hidden="true"></span>Membuka halaman…<br><a href="/" id="alt">Tekan di sini jika tidak terbuka</a></p>
+<script>
+(function(){
+  // Link pendek: langgancoway.store/l/?KOD
+  var API = "https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
+  var kod = (location.search.slice(1).split("&")[0] || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+  var pergi = function(u){ location.replace(u || "/"); };
+  if (!kod) return pergi("/");
+  var tamat = setTimeout(function(){ pergi("/"); }, 8000);
+  fetch(API + "?action=go&k=" + encodeURIComponent(kod)).then(function(r){ return r.json(); }).then(function(d){
+    clearTimeout(tamat);
+    if (!d || !d.ok) return pergi("/");
+    // simpan rujukan affiliate 30 hari (dibaca oleh semua halaman), supaya alamat tujuan bersih tanpa ?ref=
+    if (d.ref) { try { localStorage.setItem("aff_ref", JSON.stringify({ r: d.ref, t: Date.now() })); } catch (e) {} }
+    var t = String(d.tujuan || "/");
+    if (!/^\/(?!\/)/.test(t)) t = "/";
+    // jika pelayar sekat storan, hantar ref melalui alamat sebagai sandaran
+    var ok = false; try { ok = !!localStorage.getItem("aff_ref"); } catch (e) {}
+    if (d.ref && !ok) t += (t.indexOf("?") === -1 ? "?" : "&") + "ref=" + encodeURIComponent(d.ref);
+    document.getElementById("alt").href = t;
+    pergi(t);
+  }).catch(function(){ clearTimeout(tamat); pergi("/"); });
+})();
+</script>
+</body>
+</html>
