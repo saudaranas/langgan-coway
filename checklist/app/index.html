@@ -214,10 +214,16 @@
   /* tarikh penting */
   .bTot{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.bTot b{font:400 30px var(--serif);color:var(--plum)}.bTot span{font-size:13px;color:var(--muted)}
   .bbar{display:flex;height:10px;background:var(--rose2);border-radius:9px;overflow:hidden;margin:12px 0 4px}.bbar i{display:block;height:100%;transition:width .4s}.bbar .k{background:var(--plum2)}.bbar .b{background:#D9822B}.bbar.over .b{background:#C8323C}
+  .bSum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bSum div{border-radius:12px;padding:9px 10px;background:#fff}.bSum small{display:block;font-size:12px;font-weight:700;color:var(--muted)}.bSum b{display:block;font:400 21px var(--serif);margin-top:2px;white-space:nowrap}
+  .neg{--c:#C8323C}.pos{--c:#1F8A4C}.bSum .neg{background:#fdeeee}.bSum .pos{background:#e9f6ee}.bSum .neg b{color:#C8323C}.bSum .pos b{color:#1F8A4C}
+  .bJen{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bJen button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink)}.bJen button.on{background:var(--c);border-color:var(--c);color:#fff}
+  .bRow{display:flex;gap:8px}.bRow input{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;min-width:0}#bTkh{flex:0 0 auto}#bNota{flex:1}
+  .bday{display:flex;align-items:baseline;gap:10px;padding:14px 4px 2px;list-style:none}.bday b{flex:1;font-size:14px}.bday span{font-size:13px;font-weight:700}.bday .neg{color:#C8323C}.bday .pos{color:#1F8A4C}
+  .be .rm.neg{color:#C8323C}.be .rm.pos{color:#1F8A4C}
   .bAdd{display:flex;flex-direction:column;gap:10px;margin-top:12px}
   .bRm{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:6px 14px;background:#fff}.bRm span{font-weight:700;color:var(--muted)}.bRm input{flex:1;min-width:0;border:0;font:400 28px var(--serif);padding:4px 0;background:none;outline:none}
   .bKat{display:flex;flex-wrap:wrap;gap:6px}.bKat button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 11px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink)}.bKat button.on{background:var(--plum);border-color:var(--plum);color:#fff}
-  #bNota{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+  
   .bSimpan{border:0;border-radius:14px;padding:13px;background:var(--plum);color:#fff;font:inherit;font-weight:700;font-size:15px}.bSimpan:disabled{opacity:.45}
   .bh{font-size:15px;margin:0 0 8px}.bKL{list-style:none;margin:0;padding:0;display:grid;gap:8px}.bKL li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:14px}.bKL li i{grid-column:1/-1;height:6px;border-radius:6px;background:var(--rose2);overflow:hidden}.bKL li i u{display:block;height:100%;background:#D9822B}
   .be{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}.be .ic{font-size:20px;flex:none}.be .nm{flex:1;min-width:0}.be .nm b{display:block;font-size:14.5px}.be .nm small{color:var(--muted);font-size:12.5px}.be .rm{font-weight:700;white-space:nowrap}.be .skip{border:0;background:none;font-size:20px;color:var(--muted);padding:0 4px}
@@ -275,7 +281,7 @@
 
 <!-- 3. Komitmen -->
 <section class="panel c" data-p="komitmen" hidden>
-  <div class="seg2" id="kSeg"><button type="button" data-k="bayar" class="on">Bil bulanan</button><button type="button" data-k="belanja">Belanja</button><button type="button" data-k="tarikh">Tarikh</button></div>
+  <div class="seg2" id="kSeg"><button type="button" data-k="bayar" class="on">Bil bulanan</button><button type="button" data-k="belanja">Harian</button><button type="button" data-k="tarikh">Tarikh</button></div>
   <div id="kBayar">
   <div class="kmh"><h2>Komitmen bulanan</h2><span id="kBulan"></span></div>
   <div class="card">
@@ -292,22 +298,23 @@
   <p class="note" style="margin:14px 18px">Tanda ✓ bila dah bayar. Tanda ini kosong semula setiap awal bulan. Semua disimpan dalam telefon anda sahaja.</p>
   </div>
   <div id="kBelanja" hidden>
-    <div class="kmh"><h2>Belanja bulan ini</h2><span id="bBulan"></span></div>
+    <div class="kmh"><h2>Rekod harian</h2><span id="bBulan"></span></div>
     <div class="card">
-      <div class="bTot"><b id="bJum">RM0</b><span id="bLalu"></span></div>
+      <div class="bSum"><div class="neg"><small>Keluar</small><b id="bJum">RM0</b></div><div class="pos"><small>Masuk</small><b id="bMasuk">RM0</b></div><div class="pos"><small>Simpan</small><b id="bSimpan">RM0</b></div></div>
       <div class="bbar"><i class="k" id="bBarK"></i><i class="b" id="bBarB"></i></div>
-      <p class="gres" id="bRes"></p>
+      <p class="gres" id="bRes"></p><p class="gres" id="bLalu" style="margin-top:4px"></p>
     </div>
     <div class="km" id="bLebih" hidden><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub"><b class="who">Kak Manis</b><span id="bLebihT"></span><div class="acts"><button type="button" data-tq="6">Bual dengan Kak Manis</button></div></div></div>
     <form class="card bAdd" id="bAdd">
-      <label class="bRm"><span>RM</span><input id="bRm" inputmode="decimal" maxlength="7" placeholder="0" aria-label="Jumlah belanja"></label>
+      <div class="bJen" id="bJen" role="radiogroup" aria-label="Jenis rekod"><button type="button" data-j="k" class="on neg">− Duit keluar</button><button type="button" data-j="m" class="pos">+ Duit masuk</button><button type="button" data-j="s" class="pos">+ Simpan</button></div>
+      <label class="bRm"><span id="bTanda">−RM</span><input id="bRm" inputmode="decimal" maxlength="7" placeholder="0" aria-label="Jumlah"></label>
       <div class="bKat" id="bKat"></div>
-      <input id="bNota" maxlength="40" placeholder="Nota (pilihan): ikan & sayur" aria-label="Nota belanja">
-      <button class="bSimpan">Simpan belanja</button>
+      <div class="bRow"><input type="date" id="bTkh" aria-label="Tarikh"><input id="bNota" maxlength="40" placeholder="Nota (pilihan): sarapan" aria-label="Nota"></div>
+      <button class="bSimpan" id="bGo">Simpan</button>
     </form>
-    <div class="card" id="bKatBox" hidden><h3 class="bh">Ikut kategori</h3><ul class="bKL" id="bKatList"></ul></div>
+    <div class="card" id="bKatBox" hidden><h3 class="bh">Duit keluar ikut kategori</h3><ul class="bKL" id="bKatList"></ul></div>
     <ul class="kom" id="bList"></ul>
-    <div class="km"><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub" id="bTip"><b class="who">Kak Manis</b>Catat setiap kali belanja, lima saat je. Lepas seminggu, korang akan nampak dari mana duit bocor. <button type="button" class="dgr" id="bDgr" aria-label="Dengar Kak Manis">🔈 Dengar</button></div></div>
+    <div class="km"><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub" id="bTip"><b class="who">Kak Manis</b>Catat setiap kali duit keluar atau masuk, lima saat je. Merah untuk keluar, hijau untuk masuk dan simpan. Lepas seminggu, korang akan nampak dari mana duit bocor. <button type="button" class="dgr" id="bDgr" aria-label="Dengar Kak Manis">🔈 Dengar</button></div></div>
     <p class="note" style="margin:14px 18px">Semua disimpan dalam telefon anda sahaja. Setiap bulan bermula dengan senarai baru.</p>
   </div>
   <div id="kTarikh" hidden>
@@ -618,39 +625,59 @@
 
   /* ---------- rekod belanja ---------- */
   const BK = [["makan","🍜","Makan & minum"],["dapur","🛒","Barang dapur"],["minyak","⛽","Minyak & tol"],["rumah","🏠","Rumah"],["diri","👕","Diri & pakaian"],["keluarga","🤲","Keluarga & sedekah"],["lain","🧾","Lain-lain"]];
-  let bKat = "makan";
+  const BM = [["gaji","💼","Gaji"],["sampingan","💡","Pendapatan sampingan"],["hadiah","🎁","Hadiah & duit raya"],["lain","🧾","Lain-lain"]];
+  const BS = [["harian","🐷","Simpanan harian"],["kecemasan","🛟","Dana kecemasan"],["tabung","🎯","Tabung matlamat"]];
+  const BJ = { k:BK, m:BM, s:BS }, BKAT = { k:"makan", m:"gaji", s:"harian" };
+  let bJ = "k", bKat = "makan";
   const blnLalu = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
   const RM2 = v => { const r = Math.round(v * 100) / 100; return "RM" + r.toLocaleString("en-MY", r % 1 ? { minimumFractionDigits:2, maximumFractionDigits:2 } : {}); };
+  const jen = x => x.j || "k", sumJ = (L, j) => L.filter(x => jen(x) === j).reduce((a, x) => a + (+x.rm || 0), 0);
+  const HARI = ["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"];
+  const tkhIni = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function bForm(){
+    $("bJen").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.j === bJ));
+    $("bTanda").textContent = bJ === "k" ? "−RM" : "+RM"; $("bTanda").style.color = bJ === "k" ? "#C8323C" : "#1F8A4C";
+    const g = $("bGo"); g.textContent = bJ === "k" ? "Simpan duit keluar" : bJ === "m" ? "Simpan duit masuk" : "Simpan simpanan"; g.style.background = bJ === "k" ? "#C8323C" : "#1F8A4C";
+    $("bKat").innerHTML = BJ[bJ].map(k => `<button type="button" data-k="${k[0]}" class="${k[0] === bKat ? "on" : ""}">${k[1]} ${k[2]}</button>`).join("");
+    if (!$("bTkh").value) $("bTkh").value = tkhIni(); $("bTkh").max = tkhIni();
+  }
   function belanja(){
     S.blj = S.blj || {}; const b = blnKini(), L = S.blj[b] = S.blj[b] || [];
     $("bBulan").textContent = BLN[new Date().getMonth()] + " " + new Date().getFullYear();
-    const jum = L.reduce((a, x) => a + (+x.rm || 0), 0), lalu = (S.blj[blnLalu()] || []).reduce((a, x) => a + (+x.rm || 0), 0);
-    $("bJum").textContent = RM2(jum); $("bLalu").textContent = lalu ? "Bulan lepas " + RM2(lalu) : "";
+    const jum = sumJ(L, "k"), masuk = sumJ(L, "m"), simpan = sumJ(L, "s"), lalu = sumJ(S.blj[blnLalu()] || [], "k");
+    $("bJum").textContent = RM2(jum); $("bMasuk").textContent = RM2(masuk); $("bSimpan").textContent = RM2(simpan);
+    $("bLalu").textContent = lalu ? "Duit keluar bulan lepas: " + RM2(lalu) : "";
     const g = +S.gaji || 0, kom = (S.kom || []).reduce((a, x) => a + (+x.rm || 0), 0), pct = g ? (kom + jum) / g * 100 : 0;
     $("bBarK").style.width = (g ? Math.min(kom / g * 100, 100) : 0) + "%"; $("bBarB").style.width = (g ? Math.min(jum / g * 100, Math.max(0, 100 - kom / g * 100)) : 0) + "%";
     $("bBarK").parentNode.classList.toggle("over", pct >= 80);
-    $("bRes").innerHTML = g ? `Bil <b>${RM(kom)}</b> + belanja <b>${RM2(jum)}</b> = <b>${Math.round(pct)}%</b> daripada pendapatan. Baki: <b>${RM2(g - kom - jum)}</b>.` : `Isi pendapatan berdua di tab <b>Bil bulanan</b> untuk nampak berapa peratus dah digunakan.`;
+    $("bRes").innerHTML = g ? `Bil <b>${RM(kom)}</b> + duit keluar <b>${RM2(jum)}</b> = <b>${Math.round(pct)}%</b> daripada pendapatan. Baki: <b>${RM2(g - kom - jum)}</b>.` : `Isi pendapatan berdua di tab <b>Bil bulanan</b> untuk nampak berapa peratus dah digunakan.`;
     const lebih = g && pct >= 80;
     if (lebih) $("bLebihT").textContent = `Bulan ni dah guna ${Math.round(pct)}% daripada pendapatan. Tak apa, ramai pasangan lalui fasa ni. Jom bual sekejap, Kak nak faham dulu.`;
     $("bLebih").hidden = !lebih;
-    $("bKat").innerHTML = BK.map(k => `<button type="button" data-k="${k[0]}" class="${k[0] === bKat ? "on" : ""}">${k[1]} ${k[2]}</button>`).join("");
-    const by = {}; L.forEach(x => by[x.k] = (by[x.k] || 0) + (+x.rm || 0)); const mx = Math.max(1, ...Object.values(by));
-    $("bKatBox").hidden = !L.length;
+    bForm();
+    const K = L.filter(x => jen(x) === "k"), by = {}; K.forEach(x => by[x.k] = (by[x.k] || 0) + (+x.rm || 0)); const mx = Math.max(1, ...Object.values(by));
+    $("bKatBox").hidden = !K.length;
     $("bKatList").innerHTML = BK.filter(k => by[k[0]]).sort((a, c) => by[c[0]] - by[a[0]]).map(k => `<li><span>${k[1]} ${k[2]}</span><b>${RM2(by[k[0]])}</b><i><u style="width:${by[k[0]] / mx * 100}%"></u></i></li>`).join("");
-    $("bList").innerHTML = L.slice().reverse().slice(0, 40).map(x => { const k = BK.find(y => y[0] === x.k) || BK[6], d = new Date(x.t);
-      return `<li class="be" data-id="${x.id}"><span class="ic" aria-hidden="true">${k[1]}</span><div class="nm"><b>${esc(x.n || k[2])}</b><small>${d.getDate()} ${BLS[d.getMonth()]} · ${k[2]}</small></div><span class="rm">${RM2(+x.rm)}</span><button type="button" class="skip" aria-label="Padam belanja">×</button></li>`; }).join("");
+    const hari = {}; L.slice().sort((a, c) => c.t - a.t).forEach(x => { const d = new Date(x.t), k = d.toDateString(); (hari[k] = hari[k] || { d, L:[] }).L.push(x); });
+    $("bList").innerHTML = Object.values(hari).slice(0, 31).map(h => { const kk = sumJ(h.L, "k"), mm = sumJ(h.L, "m") + sumJ(h.L, "s");
+      return `<li class="bday"><b>${HARI[h.d.getDay()]}, ${h.d.getDate()} ${BLS[h.d.getMonth()]}</b>${kk ? `<span class="neg">−${RM2(kk)}</span>` : ""}${mm ? `<span class="pos">+${RM2(mm)}</span>` : ""}</li>` +
+        h.L.map(x => { const j = jen(x), k = BJ[j].find(y => y[0] === x.k) || BJ[j][BJ[j].length - 1];
+          return `<li class="be" data-id="${x.id}"><span class="ic" aria-hidden="true">${k[1]}</span><div class="nm"><b>${esc(x.n || k[2])}</b><small>${k[2]}</small></div><span class="rm ${j === "k" ? "neg" : "pos"}">${j === "k" ? "−" : "+"}${RM2(+x.rm)}</span><button type="button" class="skip" aria-label="Padam rekod">×</button></li>`; }).join(""); }).join("");
     bCek();
   }
-  function bCek(){ $("bAdd").querySelector(".bSimpan").disabled = !(parseFloat($("bRm").value) > 0); }
+  function bCek(){ $("bGo").disabled = !(parseFloat($("bRm").value) > 0); }
   $("bRm").addEventListener("input", e => { let v = e.target.value.replace(/[^\d.]/g, ""); const p = v.split("."); if (p.length > 2) v = p[0] + "." + p.slice(1).join(""); if (p[1] && p[1].length > 2) v = p[0] + "." + p[1].slice(0, 2); e.target.value = v.slice(0, 7); bCek(); });
+  $("bJen").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; bJ = b.dataset.j; bKat = BKAT[bJ]; bunyi("pilih"); bForm(); });
   $("bKat").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; bKat = b.dataset.k; bunyi("pilih"); $("bKat").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
   $("bAdd").onsubmit = e => { e.preventDefault(); const rm = parseFloat($("bRm").value); if (!(rm > 0)) return;
-    const g = +S.gaji || 0, kom = (S.kom || []).reduce((a, x) => a + (+x.rm || 0), 0), L = S.blj[blnKini()], seb = L.reduce((a, x) => a + (+x.rm || 0), 0);
-    L.push({ id:"b" + Date.now(), rm:Math.round(rm * 100) / 100, k:bKat, n:$("bNota").value.trim().slice(0, 40), t:Date.now() });
+    const tv = $("bTkh").value || tkhIni(), [yy, mo, dd] = tv.split("-").map(Number), now = new Date();
+    const t = tv === tkhIni() ? Date.now() : new Date(yy, mo - 1, dd, 12, 0).getTime(), bk = yy + "-" + String(mo).padStart(2, "0");
+    const g = +S.gaji || 0, kom = (S.kom || []).reduce((a, x) => a + (+x.rm || 0), 0), seb = sumJ(S.blj[blnKini()] || [], "k");
+    (S.blj[bk] = S.blj[bk] || []).push({ id:"b" + Date.now(), j:bJ, rm:Math.round(rm * 100) / 100, k:bKat, n:$("bNota").value.trim().slice(0, 40), t });
     $("bRm").value = ""; $("bNota").value = ""; bunyi("ganjaran"); save(); belanja();
-    if (g && (kom + seb) / g < 0.8 && (kom + seb + rm) / g >= 0.8) { setTimeout(() => vo("b_lebih"), 300); $("bLebih").scrollIntoView({ behavior:"smooth", block:"center" }); } };
+    if (bJ === "k" && bk === blnKini() && g && (kom + seb) / g < 0.8 && (kom + seb + rm) / g >= 0.8) { setTimeout(() => vo("b_lebih"), 300); $("bLebih").scrollIntoView({ behavior:"smooth", block:"center" }); } };
   $("bList").addEventListener("click", e => { if (!e.target.closest(".skip")) return; const id = e.target.closest(".be").dataset.id;
-    if (!confirm("Padam rekod belanja ini?")) return; S.blj[blnKini()] = S.blj[blnKini()].filter(x => x.id !== id); save(); belanja(); });
+    if (!confirm("Padam rekod ini?")) return; Object.keys(S.blj).forEach(k => S.blj[k] = S.blj[k].filter(x => x.id !== id)); save(); belanja(); });
   $("bLebih").addEventListener("click", e => { const q = e.target.dataset.tq; if (q === undefined) return; bunyi("klik"); if (!$("chat").children.length) cMsg("Assalamualaikum! Kak Manis di sini."); menu("tanya"); tanya(+q); });
   $("bDgr").onclick = () => vo("b_tip");
 
@@ -763,7 +790,7 @@
   const ONB = [
     { p:"rumah", v:"o_1", t:"Assalamualaikum! Kak Manis di sini. Selamat datang ke <b>Sweet &amp; Sour Rumah Tangga</b>. Boleh Kak tahu nama korang berdua?", nama:1 },
     { p:"rumah", v:"o_2", t:"Ini menu <b>Rumah</b>. Sentuh barang yang bercahaya, Kak kongsi petua untuk setiap bilik." },
-    { p:"barang", v:"o_3", t:"Dalam menu <b>Barang</b>, senaraikan barang rumah pertama dan tulis anggaran harga. Bajet dikira sendiri." },
+    { p:"barang", v:"o_3", t:"Dalam menu <b>Barang</b>, senaraikan barang rumah pertama dan tulis anggaran harga. Bajet dikira automatik." },
     { p:"komitmen", v:"o_4", t:"Menu <b>Komitmen</b> untuk bil bulanan, rekod belanja dan tarikh penting. Tanda bila dah bayar, dan pasang peringatan di kalendar telefon." },
     { p:"tips", v:"o_5", t:"Tips rumah tangga setiap minggu ada dalam <b>group WhatsApp</b> korang." },
     { p:"tanya", v:"o_6", t:"Ada soalan? <b>Tanya</b> je Kak. Jom mula!" }];
