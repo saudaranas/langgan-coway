@@ -93,10 +93,12 @@
   @media (prefers-reduced-motion:reduce){ .ring .fg{transition:none} }
 
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  header{padding:18px 20px 22px}
+  header{padding:18px 20px 26px;background:linear-gradient(90deg,#3A1D3B 0%,#3A1D3B 34%,rgba(58,29,59,.72) 52%,rgba(58,29,59,.1) 78%),linear-gradient(0deg,rgba(58,29,59,.5),rgba(58,29,59,0) 40%),#3A1D3B url(a/km_rumah.jpg) right 22% center/cover no-repeat}
+  header .sprig{display:none}
+  .names input{background:rgba(58,29,59,.55)!important}
   header.tall{padding-bottom:74px}
   .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .bunyi{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:15px}
+  .bunyi{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(42,26,43,.7);color:#fff;font-size:15px}
   .panel[hidden]{display:none!important}
   /* menu bawah */
   .bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;box-shadow:0 -6px 20px rgba(58,29,59,.08)}
@@ -126,6 +128,7 @@
   .bub .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
   .bub .acts button{border:1.5px solid var(--green);background:var(--green2);color:var(--green);border-radius:99px;font-weight:700;font-size:13.5px;padding:5px 12px}
   .bub .acts button.ok{background:var(--green);color:#fff}
+  .dgr{border:0;background:var(--rose2);color:var(--plum);border-radius:99px;font-size:12.5px;font-weight:700;padding:3px 10px;margin-left:4px}
   .bub .acts a{font-size:13px;color:var(--muted);text-decoration:underline}
   @keyframes naik{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   /* tip kecil dalam senarai barang */
@@ -228,7 +231,7 @@
 
 <!-- 4. Tips -->
 <section class="panel c" data-p="tips" hidden>
-  <div class="grp"><h2>Tips rumah tangga setiap minggu</h2><p>Kewangan, pasangan dan urusan rumah. Ringkas, boleh terus buat. Kongsi dalam group WhatsApp.</p><a id="grpLink" href="/checklist/" target="_blank" rel="noopener">Join group WhatsApp</a></div>
+  <div class="grp"><h2>Tips rumah tangga setiap minggu</h2><p>Tips baru tentang kewangan, pasangan dan urusan rumah dikongsi dalam group WhatsApp anda. Ringkas, boleh terus buat.</p><a id="grpLink" href="/checklist/" target="_blank" rel="noopener">Buka group WhatsApp</a></div>
   <div id="tList"></div>
   <button type="button" class="kongsi2" id="kongsi">Kongsi app ini dengan kawan</button>
   <p class="note" style="margin:8px 18px">Ada kawan nak kahwin atau baru pindah? Mereka boleh dapat app ini percuma juga.</p>
@@ -236,7 +239,7 @@
 
 <!-- 5. Tanya Kak Manis -->
 <section class="panel c" data-p="tanya" hidden>
-  <div class="kmtop"><img src="a/kakmanis_besar.jpg" alt="Kak Manis"><div><b>Kak Manis</b><span>Dah 10 tahun berumah tangga. Tanya apa sahaja tentang rumah pertama.</span></div></div>
+  <div class="kmtop"><img src="a/kakmanis_besar.jpg" alt="Kak Manis"><div><b>Kak Manis</b><span>Kakak yang dah lama berumah tangga. Tanya apa sahaja tentang rumah pertama.</span></div></div>
   <div class="chat" id="chat"></div>
   <div class="chips" id="chips"></div>
 </section>
@@ -377,20 +380,22 @@
   /* ---------- bunyi ---------- */
   let senyap = false; try { senyap = localStorage.getItem("ss_senyap") === "1"; } catch (e) {}
   const SFX = { klik:"a/sfx_klik.mp3", pilih:"a/sfx_pilih.mp3", interaksi:"a/sfx_interaksi.mp3", ganjaran:"a/sfx_ganjaran.mp3" };
+  let voA = null;
+  function vo(k){ try { if (voA) { voA.pause(); voA = null; } if (!k || senyap) return; voA = new Audio("a/vo/" + k + ".mp3"); voA.play().catch(() => {}); } catch (e) {} }
   function bunyi(n){ if (senyap) return; try { const a = new Audio(SFX[n]); a.volume = n === "klik" ? .5 : .8; a.play().catch(() => {}); } catch (e) {} }
   const bunyiBtn = () => $("bunyi").textContent = senyap ? "🔇" : "🔊";
   bunyiBtn();
-  $("bunyi").onclick = () => { senyap = !senyap; try { localStorage.setItem("ss_senyap", senyap ? "1" : "0"); } catch (e) {} bunyiBtn(); bunyi("klik"); };
+  $("bunyi").onclick = () => { senyap = !senyap; if (senyap) vo(null); try { localStorage.setItem("ss_senyap", senyap ? "1" : "0"); } catch (e) {} bunyiBtn(); bunyi("klik"); };
 
   /* ---------- menu bawah ---------- */
   function menu(p){
     document.querySelectorAll(".panel").forEach(x => x.hidden = x.dataset.p !== p);
     document.querySelectorAll("#bnav button").forEach(b => b.classList.toggle("on", b.dataset.n === p));
     $("hdr").classList.toggle("tall", p === "barang");
-    S.menu = p; save(); window.scrollTo(0, 0);
+    S.menu = p; save(); window.scrollTo(0, 0); vo(null);
     if (p === "tanya" && !$("chat").children.length) chatMula();
   }
-  document.querySelectorAll("#bnav button").forEach(b => b.onclick = () => { bunyi("klik"); menu(b.dataset.n); });
+  document.querySelectorAll("#bnav button").forEach(b => b.onclick = () => { bunyi("klik"); menu(b.dataset.n); if (b.dataset.n === "komitmen") setTimeout(() => vo("k_" + (new Date().getDate() % 4)), 350); });
 
   /* ---------- rumah interaktif ---------- */
   const NAMA = () => S.n1.trim() || "awak";
@@ -417,6 +422,7 @@
   function bub(html){ const b = $("kmBub"); b.style.animation = "none"; b.offsetWidth; b.style.animation = ""; b.innerHTML = `<b class="who">Kak Manis</b>` + html; }
   function sambut(){
     const R = RUMAH[bilik];
+    vo("r_" + bilik);
     bub(`Ini ${R.t.toLowerCase()} ${S.n1.trim() && S.n2.trim() ? S.n1.trim() + " & " + S.n2.trim() : "korang"}. Sentuh barang yang bercahaya, Kak kongsi petua sikit-sikit.`);
   }
   function rumah(){
@@ -437,7 +443,7 @@
   $("sSvg").addEventListener("click", e => {
     const pg = e.target.closest("polygon"); if (!pg) return;
     const R = RUMAH[bilik], h = R.h[+pg.dataset.i]; aktif = +pg.dataset.i;
-    $("sHint").hidden = true; bunyi("interaksi");
+    $("sHint").hidden = true; bunyi("interaksi"); vo("h_" + bilik + "_" + aktif);
     const k = h.n ? key(R.b, h.n) : null, ada = k && S.ada[k];
     bub(`${h.n ? `<b>${esc(h.n)}.</b> ` : ""}${h.tip}<div class="acts">${h.n ? `<button type="button" id="bAda" class="${ada ? "ok" : ""}">${ada ? "✓ Dah ada" : "Tandakan dah ada"}</button>` : ""}${h.a ? `<a href="${art(h.a)}" target="_blank" rel="noopener" id="bBaca">Baca</a>` : ""}</div>`);
     if (h.n) $("bAda").onclick = () => { S.ada[k] = !S.ada[k]; if (!S.ada[k]) delete S.ada[k]; else bunyi("ganjaran"); save(); render(); const b = $("bAda"); b.classList.toggle("ok", !!S.ada[k]); b.textContent = S.ada[k] ? "✓ Dah ada" : "Tandakan dah ada"; };
@@ -477,7 +483,8 @@
         <label class="price"><span>RM</span><input inputmode="numeric" maxlength="6" value="${x.rm || ""}" placeholder="0" aria-label="Jumlah ${esc(x.n)}"></label>
         <button type="button" class="skip" aria-label="Buang ${esc(x.n)}">×</button></li>`;
     }).join("");
-    $("kTip").innerHTML = `<b class="who">Kak Manis</b>` + KTIP[new Date().getDate() % KTIP.length];
+    $("kTip").innerHTML = `<b class="who">Kak Manis</b>` + KTIP[new Date().getDate() % KTIP.length] + ` <button type="button" class="dgr" id="kDgr" aria-label="Dengar Kak Manis">🔈 Dengar</button>`;
+    $("kDgr").onclick = () => vo("k_" + (new Date().getDate() % KTIP.length));
   }
   $("kList").addEventListener("click", e => {
     const li = e.target.closest(".ki"); if (!li) return; const id = li.dataset.id, P = S.bayar[blnKini()];
@@ -505,7 +512,8 @@
   $("tList").innerHTML = TIPS.map(t => `<div class="tcard"><small>${t[0]}</small><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join("") + `<p class="note" style="margin:10px 18px 0">Tips baru dikongsi setiap minggu dalam group.</p>`;
   (function(){ let g = ""; try { g = localStorage.getItem("ss_grup") || ""; } catch (e) {}
     if (/^https:\/\/chat\.whatsapp\.com\//.test(g)) $("grpLink").href = g;
-    else { $("grpLink").href = "/checklist/" + (REF ? "?ref=" + REF : ""); $("grpLink").textContent = "Daftar untuk masuk group"; } })();
+    else { $("grpLink").href = "https://wa.me/"; $("grpLink").textContent = "Buka WhatsApp";
+      $("grpLink").insertAdjacentHTML("afterend", `<p style="margin:10px 0 0;font-size:13.5px">Cari group yang anda sertai semasa daftar. Belum masuk group? <a href="/checklist/${REF ? "?ref=" + REF : ""}" style="display:inline;background:none;color:#fff;padding:0;text-decoration:underline;font-weight:700">Daftar di sini</a></p>`); } })();
   $("grpLink").addEventListener("click", () => { bunyi("pilih"); tr("wa"); });
 
   /* ---------- Tanya Kak Manis ---------- */
@@ -517,10 +525,10 @@
     ["Kami selalu terlupa bayar bil", "Letak tarikh bayar untuk setiap bil dalam menu <b>Komitmen</b>. Bila tinggal 3 hari, app tunjuk tanda oren. Tanda ✓ bila dah bayar."],
     ["Nak tanya pasal penapis air, tilam atau aircond", "Boleh! Kak sambungkan dengan consultant, dia boleh terangkan pilihan dan harga. Tanya dulu, tak wajib ambil. <a href=\"/?mode=chat\" target=\"_blank\" rel=\"noopener\" id=\"kmChat\">Buka chat consultant</a>"]];
   function cMsg(html, me){ const d = document.createElement("div"); d.className = "msg" + (me ? " me" : ""); d.innerHTML = (me ? "" : `<img src="a/kakmanis.jpg" alt="">`) + `<div class="t">${html}</div>`; $("chat").appendChild(d); d.scrollIntoView({ behavior:"smooth", block:"end" }); return d; }
-  function cBalas(html){ const d = cMsg('<span class="dots"><span></span><span></span><span></span></span>'); setTimeout(() => { d.querySelector(".t").innerHTML = html; bunyi("interaksi"); const c = d.querySelector("#kmChat"); if (c) c.onclick = () => tr("wa"); chips(); }, 900); }
+  function cBalas(html, k){ const d = cMsg('<span class="dots"><span></span><span></span><span></span></span>'); setTimeout(() => { d.querySelector(".t").innerHTML = html; if (k) vo(k); else bunyi("interaksi"); const c = d.querySelector("#kmChat"); if (c) c.onclick = () => tr("wa"); chips(); }, 900); }
   function chips(){ $("chips").innerHTML = QA.map((q, i) => `<button type="button" data-q="${i}">${q[0]}</button>`).join(""); }
-  function chatMula(){ cBalas(`Assalamualaikum${S.n1.trim() ? " " + esc(S.n1.trim()) : ""}! Kak Manis di sini. Nak tanya apa tentang rumah pertama? Pilih soalan di bawah.`); }
-  $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const q = QA[+b.dataset.q]; bunyi("klik"); $("chips").innerHTML = ""; cMsg(esc(q[0]), true); cBalas(q[1]); });
+  function chatMula(){ cBalas(`Assalamualaikum${S.n1.trim() ? " " + esc(S.n1.trim()) : ""}! Kak Manis di sini. Nak tanya apa tentang rumah pertama? Pilih soalan di bawah.`, "c_hai"); }
+  $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const q = QA[+b.dataset.q]; bunyi("klik"); $("chips").innerHTML = ""; cMsg(esc(q[0]), true); cBalas(q[1], "c_" + b.dataset.q); });
 
   rumah(); sambut(); komitmen();
   menu(S.menu && document.querySelector(`.panel[data-p="${S.menu}"]`) ? S.menu : "rumah");
