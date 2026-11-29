@@ -228,6 +228,15 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .sasar i.kena{box-shadow:0 0 0 6px #ffe9a8,0 0 40px 14px #ffcf5a}
 @media(min-width:641px){#rkad{top:3%;bottom:auto;right:22%;max-height:58%;padding:10px 14px}#rkad .kad-o button{min-height:38px;padding:7px 12px}}
 .panah{position:absolute;z-index:7;left:8%;top:78%;font-size:34px;pointer-events:none;transition:left .55s cubic-bezier(.2,.7,.3,1),top .55s cubic-bezier(.2,.7,.3,1),opacity .3s;transform:rotate(-20deg)}
+/* RPG cari keris */
+#s26 video,#s27 video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.keris-hs{position:absolute;width:4.4%;height:17%;transform:translate(-50%,-90%) rotate(-28deg);padding:0;border:0;background:none;min-height:0;cursor:pointer;filter:drop-shadow(0 0 6px #ffe08a) drop-shadow(0 0 16px #ffb92e);animation:kerisK 1.6s ease-in-out infinite;z-index:900}
+.keris-hs[hidden]{display:none}.keris-hs svg{width:100%;height:100%}
+@keyframes kerisK{50%{filter:drop-shadow(0 0 12px #fff3c4) drop-shadow(0 0 28px #ffcf5a)}}
+.jumpa{position:absolute;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(circle,#2a1d08ee,#050807f5 70%);animation:in .5s ease}
+.jumpa[hidden]{display:none}.jumpa .jp-k{width:min(90px,16vw);height:min(280px,46vh);animation:jpk 1.2s cubic-bezier(.2,.8,.3,1.2)}.jumpa .jp-k svg{width:100%;height:100%;filter:drop-shadow(0 0 18px #ffcf5a)}
+.jumpa b{font:700 clamp(22px,3.4vw,34px) Cinzel,serif;color:#f6dc95}.jumpa p{max-width:520px;margin:0;font-size:clamp(15px,1.9vw,18px)}
+@keyframes jpk{from{transform:translateY(40px) scale(.6) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
@@ -317,6 +326,20 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <div class="e-box" id="iTug" hidden><b>Tugasan dunia sebenar</b><p class="e-kec">Akaun media sosial peribadi kau ialah busur kau: Facebook, Instagram, TikTok dan Threads. Buat satu demi satu.</p><ol id="tugas2" class="tugasL"></ol><a class="bt bt-dash" href="/affiliate/?dari=game&amp;tab=kongsi">Buka bahan Kongsi di dashboard</a></div>
 <div class="e-box" id="iSet" hidden><b>Apa seterusnya?</b><p class="e-kec">Hikayat ketiga hingga ketujuh sedang disiapkan. Semua ilmu kau tersimpan dalam <b>Kitab Ilmu</b> di menu utama.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button id="iKit" hidden>Buka Kitab Ilmu</button><button data-go="0" id="iBal" hidden>Kembali ke menu</button></div></div></section>
+<section class="scr" id="s24"><div class="room" id="troom"><img class="bg" src="a/tebing.jpg" alt="Belakang pondok Tok Malik, tepi kolam">
+<svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon data-h="bakul" points="14,49.5 19.5,48.5 20.5,57.5 14,58.5" aria-label="Bakul umpan"/><polygon data-h="joran" points="14.5,29 16,28 22.8,56 21,57" aria-label="Joran buluh"/><polygon data-h="pelantar" id="tPel" points="58,51 66,43.5 79,46.5 78.5,58 69,61" aria-label="Pelantar memancing"/></svg>
+<img class="spr hot" id="tTok" src="a/j_tok.png" alt="Tok Malik" data-h="tok"><button class="keris-hs" id="tKer" data-h="keris" hidden aria-label="Sesuatu berkilau"><svg viewBox="0 0 40 124" aria-hidden="true"><path d="M20 2C31 13 12 22 25 33C35 43 15 52 25 62C31 70 21 78 25.5 84H14.5C10 78 20 70 14 62C6 52 25 43 15 33C5 22 23 13 20 2Z" fill="#e3c06a" stroke="#6b4a14" stroke-width="1.2"/><path d="M9 84H31L28 90H12Z" fill="#7a1f2b" stroke="#3b0e14" stroke-width=".8"/><path d="M17 90H23C26 98 30 104 26 116C24 121 18 121 16 116C14 108 18 100 17 90Z" fill="#5a3d10" stroke="#2c1d08" stroke-width=".8"/></svg></button>
+<div id="me4" class="me2 anim" role="img" aria-label="Watak anda"></div></div>
+<div class="hud"><button class="act pri" id="act5" hidden>Ambil</button><div class="quest" id="tq"></div><div class="toast2" id="t5"></div></div>
+<div class="jumpa" id="jp1" hidden><div class="jp-k"><svg viewBox="0 0 40 124" aria-hidden="true"><path d="M20 2C31 13 12 22 25 33C35 43 15 52 25 62C31 70 21 78 25.5 84H14.5C10 78 20 70 14 62C6 52 25 43 15 33C5 22 23 13 20 2Z" fill="#e3c06a" stroke="#6b4a14" stroke-width="1.2"/><path d="M9 84H31L28 90H12Z" fill="#7a1f2b" stroke="#3b0e14" stroke-width=".8"/><path d="M17 90H23C26 98 30 104 26 116C24 121 18 121 16 116C14 108 18 100 17 90Z" fill="#5a3d10" stroke="#2c1d08" stroke-width=".8"/></svg></div><b>Keris Kolam ditemui!</b><p>Terselit di celah akar, di tebing kolam. Ilmu Kitab Kolam kini terbuka untuk kau.</p><button class="pri" data-go="26">Buka Kitab Kolam ›</button></div></section>
+<section class="scr" id="s25"><div class="room" id="groom"><img class="bg" src="a/gelanggang.jpg" alt="Gelanggang memanah di pinggir rimba">
+<svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon data-h="busur" points="12,47 26.5,43 27.5,67 14,68.5" aria-label="Rak busur"/><polygon data-h="panah" points="27,46.5 31.5,46 31.5,62.5 27.5,63" aria-label="Anak panah"/><polygon data-h="garisan" id="gGar" points="35,56.5 37,56.5 68.5,76 67,80 34.5,60" aria-label="Garisan memanah"/></svg>
+<button class="keris-hs" id="gKer" data-h="keris" hidden aria-label="Sesuatu berkilau"><svg viewBox="0 0 40 124" aria-hidden="true"><path d="M20 2C31 13 12 22 25 33C35 43 15 52 25 62C31 70 21 78 25.5 84H14.5C10 78 20 70 14 62C6 52 25 43 15 33C5 22 23 13 20 2Z" fill="#e3c06a" stroke="#6b4a14" stroke-width="1.2"/><path d="M9 84H31L28 90H12Z" fill="#7a1f2b" stroke="#3b0e14" stroke-width=".8"/><path d="M17 90H23C26 98 30 104 26 116C24 121 18 121 16 116C14 108 18 100 17 90Z" fill="#5a3d10" stroke="#2c1d08" stroke-width=".8"/></svg></button>
+<div id="me5" class="me2 anim" role="img" aria-label="Watak anda"></div></div>
+<div class="hud"><button class="act pri" id="act6" hidden>Ambil</button><div class="quest" id="gq"></div><div class="toast2" id="t6"></div></div>
+<div class="jumpa" id="jp2" hidden><div class="jp-k"><svg viewBox="0 0 40 124" aria-hidden="true"><path d="M20 2C31 13 12 22 25 33C35 43 15 52 25 62C31 70 21 78 25.5 84H14.5C10 78 20 70 14 62C6 52 25 43 15 33C5 22 23 13 20 2Z" fill="#e3c06a" stroke="#6b4a14" stroke-width="1.2"/><path d="M9 84H31L28 90H12Z" fill="#7a1f2b" stroke="#3b0e14" stroke-width=".8"/><path d="M17 90H23C26 98 30 104 26 116C24 121 18 121 16 116C14 108 18 100 17 90Z" fill="#5a3d10" stroke="#2c1d08" stroke-width=".8"/></svg></div><b>Keris Rimba ditemui!</b><p>Tertancap pada akar pokok tua, di hujung gelanggang. Ilmu Kitab Rimba kini terbuka untuk kau.</p><button class="pri" data-go="27">Buka Kitab Rimba ›</button></div></section>
+<section class="scr" id="s26"><video id="kvid1" src="a/kitab1.mp4" poster="a/kitab1.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="16">Uji kefahaman ›</button></section>
+<section class="scr" id="s27"><video id="kvid2" src="a/kitab2.mp4" poster="a/kitab2.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="22">Uji kefahaman ›</button></section>
 </div>
 <div class="steps" id="steps" hidden></div>
 
@@ -324,7 +347,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat","Trailer","Bilik","Ikrar","Peta SPIN","H1 Kolam: Tok","H1 Memancing","H1 Kitab","H1 Kuiz","H1 Tamat","Kitab Ilmu","H2 Andak","H2 Memanah","H2 Kitab","H2 Kuiz","H2 Tamat"];
+const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat","Trailer","Bilik","Ikrar","Peta SPIN","H1 Kolam: Tok","H1 Memancing","H1 Kitab","H1 Kuiz","H1 Tamat","Kitab Ilmu","H2 Andak","H2 Memanah","H2 Kitab","H2 Kuiz","H2 Tamat","H1 Tebing","H2 Gelanggang","H1 Video","H2 Video"];
 const st={g:"l",nama:""};
 const API="https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
 const call=(fn,...args)=>fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,args})}).then(r=>r.json(),()=>{throw"Tiada sambungan internet."}).then(r=>{if(!r.ok)throw r.error||"Ralat pelayan.";return r.data});
@@ -340,9 +363,9 @@ function go(i){if(i>=2&&i!=18)LS.set("tk_step",i==9?3:i);if(i!=18&&i!=0)kiDari=i
   const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?2`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
   const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?2`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
   if(i==10)roomStart();if(i==4)JETI.mula();
-  lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok",13:"dialog",14:"pondok",15:"pondok",16:"kuiz",17:"tamat",18:"pondok",19:"dialog",20:"jeti",21:"pondok",22:"kuiz",23:"tamat"}[i]||null);
+  lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok",13:"dialog",14:"pondok",15:"pondok",16:"kuiz",17:"tamat",18:"pondok",19:"dialog",20:"jeti",21:"pondok",22:"kuiz",23:"tamat",24:"pondok",25:"jeti"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
-  vo(null);if(i==8)tamat();if(i==11)whyMula();if(i==12)petaMula();if(i==5)requestAnimationFrame(pondokMasuk);if(i==13)h1Dlg();if(i==14)kolamMula();if(i==15)kitabKolam();if(i==16)q2Start();if(i==17)h1Tamat();if(i==18)kitabIlmu();if(i==19)h2Dlg();if(i==20)rimbaMula();if(i==21)kitabRimba();if(i==22)q3Start();if(i==23)h2Tamat();if(i!=18)$("#kiVid").pause();
+  vo(null);if(i==8)tamat();if(i==11)whyMula();if(i==12)petaMula();if(i==5)requestAnimationFrame(pondokMasuk);if(i==13)h1Dlg();if(i==14)kolamMula();if(i==15)kitabKolam();if(i==16)q2Start();if(i==17)h1Tamat();if(i==18)kitabIlmu();if(i==19)h2Dlg();if(i==20)rimbaMula();if(i==21)kitabRimba();if(i==22)q3Start();if(i==23)h2Tamat();if(i!=18)$("#kiVid").pause();if(i==24)TEBING.mula();if(i==25)GELANG.mula();if(i!=26)$("#kvid1").pause();if(i!=27)$("#kvid2").pause();if(i==26||i==27){const v=$(i==26?"#kvid1":"#kvid2");v.currentTime=0;v.play().catch(()=>{})}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go)});
 // pilih watak
@@ -502,8 +525,8 @@ $("#ptGo").onclick=()=>{bunyi("klik");if(pti<PT.length-1){pti++;petaShow()}else{
 // ===== Hikayat Pertama: Kolam Tok Malik =====
 function h1Buka(){const k=+(LS.get("tk_step")||0);return LS.get("tk_m0")=="1"||k==8||k>=13}
 function h1Btn(){const sn=()=>{st.nama=LS.get("tk_nama")||st.nama;st.g=LS.get("tk_g")||st.g};const k=+(LS.get("tk_step")||0);
-  const b=$("#bH1");if(b)b.onclick=()=>{sn();go(k>=13&&k<=17?k:13)};
-  const c=$("#bH2");if(c)c.onclick=()=>{sn();go(k>=19&&k<=23?k:19)};
+  const b=$("#bH1");if(b)b.onclick=()=>{sn();go([13,14,16,17,24,26].includes(k)?k:13)};
+  const c=$("#bH2");if(c)c.onclick=()=>{sn();go([19,20,22,23,25,27].includes(k)?k:19)};
   const d=$("#bKI");if(d)d.onclick=()=>{sn();kiDari=0;go(18)}}
 const HD=[["Kau dah ada kolam sendiri. Sekarang, aku nak ajar kau cara memancing di kolam.","k1"],
  ["Ikan di kolam ini dah kenal kau. Kawan, saudara, jiran. Mereka kenal, suka, dan percaya pada kau.","k2"],
@@ -511,7 +534,7 @@ const HD=[["Kau dah ada kolam sendiri. Sekarang, aku nak ajar kau cara memancing
  ["Pancing seekor demi seekor. Kenali dulu apa yang sedang berlaku dalam hidup dia. Pilih umpan yang kena, dan biar dia sendiri yang datang.","k4",[["Ajar saya, Tok ›"]]]];
 let hdi=0;
 function h1Dlg(){hdi=0;h1Show()}
-function h1Show(){const d=HD[hdi];if(!d){go(14);return}$("#h1line").textContent=d[0];vo(d[1]);
+function h1Show(){const d=HD[hdi];if(!d){LS.set("h1_fasa","0");go(24);return}$("#h1line").textContent=d[0];vo(d[1]);
   const o=d[2]||[["Teruskan ›"]];$("#h1opts").innerHTML=o.map(x=>`<button class="pri">${x[0]}</button>`).join("");
   $$("#h1opts button").forEach(b=>b.onclick=()=>{hdi++;h1Show()})}
 // ikan: [nama, peristiwa, suhu 0-2, [[umpan, betul?, maklum balas]...], x%, y%]
@@ -556,7 +579,7 @@ function kadBuka(i){kAktif=i;const f=IKAN[i];bunyi("interaksi");vo(null);
     else{b.classList.add("salah");b.disabled=true;$("#kFb").textContent="Plup! Ikan lari ke dasar. "+o[2];bunyi("klik")}});
   $("#kad").hidden=false}
 $("#kGo").onclick=()=>{$("#kad").hidden=true;if(kDah.size>=IKAN.length)h1Selesai();else kToast(`${kDah.size} ekor dapat. Cari riak air seterusnya.`)};
-function h1Selesai(){kToast("Lima ekor ikan dapat! Tok Malik nak tunjuk sesuatu.");setTimeout(()=>{if($("#s14").classList.contains("on"))go(15)},2200)}
+function h1Selesai(){kToast("Lima ekor ikan dapat! Ada sesuatu berkilau di tebing kolam...");LS.set("h1_fasa","2");setTimeout(()=>{if($("#s14").classList.contains("on"))go(24)},2200)}
 async function kitabKolam(){$$("#kbL li").forEach(l=>l.classList.remove("on"));$("#kbS").classList.remove("on");$("#kbGo").hidden=true;
   await tunggu(500);vo("k6");const L=$$("#kbL li"),T=[0,3200,8200];
   T.forEach((t,k)=>setTimeout(()=>{if($("#s15").classList.contains("on")){L[k].classList.add("on");bunyi("interaksi")}},t));
@@ -601,15 +624,15 @@ function kitabIlmu(){const ik=ikrarAmbil(),m0=h1Buka(),h1=LS.get("tk_h1")=="1",h
     <li><b>Umpan ikut peristiwa.</b> Hantar artikel tentang masalah dia, bukan risalah produk.</li>
     <li><b>Bila dia bertanya, beri link chatbot.</b> Ikan yang dah makan umpan, tarik perlahan-lahan.</li>
     <li><b>Jangan campak batu.</b> Jualan yang dipaksa buat semua ikan lari.</li>
-    <li><b>Ikut suhu:</b> Sejuk, tanya khabar dan jaga hubungan. Suam, artikel masalah. Panas, link chatbot.</li></ul>`:`<p>${m0?'Mainkan Hikayat Pertama untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="13">Mula Hikayat Pertama</button>':""}`}</div>`);
+    <li><b>Ikut suhu:</b> Sejuk, tanya khabar dan jaga hubungan. Suam, artikel masalah. Panas, link chatbot.</li></ul><button data-kv="kitab1">▶ Tonton Kitab Kolam</button>`:`<p>${m0?'Mainkan Hikayat Pertama untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="13">Mula Hikayat Pertama</button>':""}`}</div>`);
   C.push(`<div class="ki-c${h2?"":" kunci"}"><h3>Hikayat Kedua · Keris Rimba</h3>${h2?`<ul>
     <li><b>Laut perlukan perhatian ramai.</b> Niche umum: rumah tangga dan keluarga. Personal branding dulu, bukan produk.</li>
     <li><b>Busur yang lurus.</b> Empat akaun peribadi: Facebook, Instagram, TikTok dan Threads. Wajah sebenar, bio yang sama, dan Linktree di bio. Domain jualan tak kelihatan.<span class="bio">${BIO}</span></li>
     <li><b>3 tiang kandungan:</b> kewangan rumah tangga, petua rumah, pasangan dan keluarga. Sekali-sekala ajak ambil app percuma di Linktree.</li>
-    <li><b>Corong:</b> tarik perhatian → kenal → suka tips → ambil app & masuk group → percaya → chatbot.</li></ul><button data-bio="1">Salin contoh bio</button>`:`<p>${m0?'Mainkan Hikayat Kedua untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="19">Mula Hikayat Kedua</button>':""}`}</div>`);
+    <li><b>Corong:</b> tarik perhatian → kenal → suka tips → ambil app & masuk group → percaya → chatbot.</li></ul><button data-kv="kitab2">▶ Tonton Kitab Rimba</button> <button data-bio="1">Salin contoh bio</button>`:`<p>${m0?'Mainkan Hikayat Kedua untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="19">Mula Hikayat Kedua</button>':""}`}</div>`);
   C.push(`<div class="ki-c kunci"><h3>Hikayat Ketiga hingga Ketujuh</h3><p>Sedang disiapkan.</p></div>`);
   $("#kiL").innerHTML=C.join("");$("#kiV").hidden=true}
-$("#kiL").addEventListener("click",e=>{if(e.target.dataset.kv){const v=$("#kiVid");if(!v.src)v.src="a/kitab0.mp4?5";$("#kiV").hidden=false;v.play().catch(()=>{})}
+$("#kiL").addEventListener("click",e=>{if(e.target.dataset.kv){const v=$("#kiVid"),kv=e.target.dataset.kv,src=kv=="1"?"a/kitab0.mp4?5":`a/${kv}.mp4`;if(!v.src.endsWith(src)){v.src=src;v.poster=kv=="1"?"a/kitab0.jpg":`a/${kv}.jpg`}$("#kiV").hidden=false;v.play().catch(()=>{})}
   if(e.target.dataset.bio){try{navigator.clipboard.writeText(BIO)}catch(x){}e.target.textContent="Bio disalin ✓"}});
 $("#kiVx").onclick=()=>{$("#kiVid").pause();$("#kiV").hidden=true};
 $("#kiBal").onclick=()=>go(kiDari||0);
@@ -621,7 +644,7 @@ const AD=[["Kau tentu orang yang Tok Malik ceritakan. Aku Andak, pemanah rimba i
  ["Busur kau ialah profil kau. Anak panah kau ialah setiap posting. Mari, aku ajar kau memanah.","a4",[["Ajar saya memanah ›"]]]];
 let adi=0;
 function h2Dlg(){adi=0;h2Show()}
-function h2Show(){const d=AD[adi];if(!d){go(20);return}$("#h2line").textContent=d[0];vo(d[1]);
+function h2Show(){const d=AD[adi];if(!d){LS.set("h2_fasa","0");go(25);return}$("#h2line").textContent=d[0];vo(d[1]);
   const o=d[2]||[["Teruskan ›"]];$("#h2opts").innerHTML=o.map(x=>`<button class="pri">${x[0]}</button>`).join("");
   $$("#h2opts button").forEach(b=>b.onclick=()=>{adi++;h2Show()})}
 const UJ=[
@@ -649,7 +672,7 @@ function ujiShow(){const u=UJ[ui];$("#rn").textContent=ui+1;$("#rqt").textConten
 function panah(kena){const g=$("#s20"),a=document.createElement("span");a.className="panah";a.textContent="➶";g.appendChild(a);
   const T=$$("#sasar i")[ui]||$$("#sasar i")[1],hp=getComputedStyle($("#sasar")).display=="none";requestAnimationFrame(()=>requestAnimationFrame(()=>{if(kena){a.style.left=hp?"52%":getComputedStyle(T).left;a.style.top=hp?"30%":getComputedStyle(T).top}else{a.style.left="92%";a.style.top="12%"}}));
   setTimeout(()=>{if(kena)T.classList.add("kena");a.style.opacity=0},560);setTimeout(()=>a.remove(),1000)}
-$("#rGo").onclick=()=>{$("#rkad").hidden=true;ui++;if(ui<UJ.length){rToast(`Ujian ${ui} lulus. Seterusnya: ${UJ[ui][0].toLowerCase()}.`);setTimeout(()=>{if($("#s20").classList.contains("on"))ujiShow()},1200)}else{LS.set("h2_uji","0");rToast("Tiga ujian lulus! Pak Andak nak tunjuk sesuatu.");setTimeout(()=>{if($("#s20").classList.contains("on"))go(21)},2000)}};
+$("#rGo").onclick=()=>{$("#rkad").hidden=true;ui++;if(ui<UJ.length){rToast(`Ujian ${ui} lulus. Seterusnya: ${UJ[ui][0].toLowerCase()}.`);setTimeout(()=>{if($("#s20").classList.contains("on"))ujiShow()},1200)}else{LS.set("h2_uji","0");LS.set("h2_fasa","2");rToast("Tiga ujian lulus! Ada sesuatu berkilau di akar pokok tua...");setTimeout(()=>{if($("#s20").classList.contains("on"))go(25)},2000)}};
 async function kitabRimba(){$$("#kb2L li").forEach(l=>l.classList.remove("on"));$("#kb2Go").hidden=true;await tunggu(500);vo("a6");const L=$$("#kb2L li");
   [1800,13800,27400].forEach((t,k)=>setTimeout(()=>{if($("#s21").classList.contains("on")){L[k].classList.add("on");bunyi("interaksi")}},t));
   setTimeout(()=>{if($("#s21").classList.contains("on"))$("#kb2Go").hidden=false},31000)}
@@ -683,6 +706,39 @@ function tugasan2(){const T=[
   $$("#tugas2 [data-pf]").forEach(c=>c.addEventListener("change",()=>{LS.set("h2_pf_"+c.dataset.pf,c.checked?"1":"0");const all=PF.every(x=>LS.get("h2_pf_"+x)=="1"),m=$('#tugas2 [data-k="h2_4akaun"]');m.checked=all;LS.set("h2_4akaun",all?"1":"0");bunyi(c.checked?"interaksi":"klik")}));
   $$("#tugas2 input").forEach(c=>c.addEventListener("change",()=>{LS.set(c.dataset.k,c.checked?"1":"0");bunyi(c.checked?"interaksi":"klik")}));
   const bb=$("#tugas2 [data-bio2]");if(bb)bb.onclick=()=>{try{navigator.clipboard.writeText(BIO)}catch(x){}bb.textContent="Bio disalin ✓"}}
+
+// ===== RPG: tebing kolam (Hikayat Pertama) =====
+const TEBING=babak({sec:"#s24",room:"#troom",me:"#me4",act:"#act5",toast:"#t5",awal:{x:30,y:82},laju:.012,
+  poly:[[12,62],[20,56],[26,50],[34,45.5],[42,43.5],[50,42.5],[55,47],[58,51],[66,44],[79,47],[78.5,58],[69,61.5],[74,66],[80,72],[72,86],[60,98],[14,98],[9,86]],saiz:y=>12+(y-45)*0.45,
+  hot:{bakul:{x:18,y:59,sx:20,sy:62,r:7,m:-1,label:"Ambil",f:t=>{if(LS.get("h1_bakul")=="1"){t("Bakul umpan dah ada pada kau.");return}LS.set("h1_bakul","1");bunyi("ganjaran");t("Bakul umpan diambil. Dalamnya ada artikel, app percuma dan tanya khabar: umpan untuk setiap peristiwa.");tebQ()}},
+   joran:{x:21,y:55,sx:23,sy:58,r:7,m:-1,label:"Ambil",f:t=>{if(LS.get("h1_joran")=="1"){t("Joran dah ada pada kau.");return}LS.set("h1_joran","1");bunyi("ganjaran");t("Joran buluh diambil. Ingat, joran ialah link kau.");tebQ()}},
+   pelantar:{x:69,y:54,sx:69,sy:54,r:7,m:1,label:"Memancing",f:t=>{if(+LS.get("h1_fasa")>=2){t("Ikan dah dapat. Cari benda yang berkilau di tebing.");return}
+     if(LS.get("h1_bakul")!="1"||LS.get("h1_joran")!="1"){t("Tok Malik: “Mana boleh memancing tangan kosong. Ambil bakul umpan dan joran dulu.”");return}t("Kau duduk di hujung pelantar dan menghulur joran...");setTimeout(()=>go(14),900)}},
+   tok:{x:36,y:47,sx:38,sy:50,r:8,m:-1,label:"Bercakap",f:t=>{const f=+(LS.get("h1_fasa")||0);
+     t(f>=2?"Tok Malik: “Ikan kolam dah kenal kau. Itu tanda kau memancing dengan betul. Tengok di tebing, ada yang berkilau.”":
+       LS.get("h1_bakul")!="1"||LS.get("h1_joran")!="1"?"Tok Malik: “Ambil bakul umpan dan joran dekat tiang tu. Kemudian ke hujung pelantar.”":"Tok Malik: “Pergi ke hujung pelantar. Pancing seekor demi seekor.”")}},
+   keris:{x:()=>+LS.get("h1_fasa")>=2?62:-99,y:64,sx:60,sy:67,r:7,label:"Periksa",f:t=>{LS.set("h1_fasa","3");$("#tKer").hidden=true;bunyi("pilih");$("#jp1").hidden=false;tebQ()}}},
+  mula:t=>{$("#jp1").hidden=true;tebQ();const f=+(LS.get("h1_fasa")||0);
+    t(f>=2?"Ada sesuatu berkilau di tebing kolam. Pergi periksa.":sentuh?"Sentuh dan seret jari di tanah untuk berjalan. Ambil bakul umpan dan joran.":"Klik atau seret di tanah, atau guna kekunci anak panah. Ambil bakul umpan dan joran.")},
+  tick:()=>{TEBING&&0;const k=$("#tTok");k.style.left="36%";k.style.top="47%";k.style.height=(12+(47-45)*0.45)*0.95+"%";k.style.transform="translate(-50%,-94%) scaleX(1)";k.style.zIndex=470}});
+function tebQ(){const f=+(LS.get("h1_fasa")||0),b=LS.get("h1_bakul")=="1",j=LS.get("h1_joran")=="1";
+  $("#tKer").hidden=f!=2;$("#tKer").style.left="62%";$("#tKer").style.top="64%";
+  $("#tq").innerHTML="<b>Tugas</b><br>"+(f>=3?"Keris Kolam ditemui ✓":f==2?"Periksa kilauan di tebing kolam":`${b?"✓":"•"} Ambil bakul umpan<br>${j?"✓":"•"} Ambil joran<br>• Memancing di hujung pelantar`);
+  $("#tPel").style.display=f>=2?"none":""}
+// ===== RPG: gelanggang memanah (Hikayat Kedua) =====
+const GELANG=babak({sec:"#s25",room:"#groom",me:"#me5",act:"#act6",toast:"#t6",awal:{x:40,y:88},laju:.012,
+  poly:[[8,74],[30,69],[33,61],[45,55],[60,51.5],[70,53],[73,58],[74,66],[82,80],[80,90],[70,96],[20,96],[6,88]],saiz:y=>14+(y-55)*0.5,
+  hot:{busur:{x:22,y:70,sx:22,sy:73,r:8,m:-1,label:"Ambil",f:t=>{if(LS.get("h2_busur")=="1"){t("Busur dah ada pada kau.");return}LS.set("h2_busur","1");bunyi("ganjaran");t("Busur diambil. Pak Andak: “Busur ialah profil kau. Luruskan sebelum memanah.”");gelQ()}},
+   panah:{x:30,y:66,sx:31,sy:70,r:7,m:-1,label:"Ambil",f:t=>{if(LS.get("h2_panah")=="1"){t("Anak panah dah ada pada kau.");return}LS.set("h2_panah","1");bunyi("ganjaran");t("Anak panah diambil. Setiap anak panah ialah satu posting.");gelQ()}},
+   garisan:{x:50,y:71,sx:50,sy:73,r:8,m:1,label:"Memanah",f:t=>{if(+LS.get("h2_fasa")>=2){t("Ujian dah lulus. Cari kilauan di akar pokok tua.");return}
+     if(LS.get("h2_busur")!="1"||LS.get("h2_panah")!="1"){t("Pak Andak: “Pemanah tanpa busur dan anak panah? Ambil dulu di rak sebelah kiri.”");return}t("Kau berdiri di garisan dan menarik tali busur...");setTimeout(()=>go(20),900)}},
+   keris:{x:()=>+LS.get("h2_fasa")>=2?71:-99,y:53,sx:68,sy:57,r:7,label:"Periksa",f:t=>{LS.set("h2_fasa","3");$("#gKer").hidden=true;bunyi("pilih");$("#jp2").hidden=false;gelQ()}}},
+  mula:t=>{$("#jp2").hidden=true;gelQ();const f=+(LS.get("h2_fasa")||0);
+    t(f>=2?"Ada sesuatu berkilau di akar pokok tua. Pergi periksa.":sentuh?"Sentuh dan seret jari di tanah untuk berjalan. Ambil busur dan anak panah di rak.":"Klik atau seret di tanah, atau guna kekunci anak panah. Ambil busur dan anak panah di rak.")}});
+function gelQ(){const f=+(LS.get("h2_fasa")||0),b=LS.get("h2_busur")=="1",p=LS.get("h2_panah")=="1";
+  $("#gKer").hidden=f!=2;$("#gKer").style.left="71%";$("#gKer").style.top="53%";
+  $("#gq").innerHTML="<b>Tugas</b><br>"+(f>=3?"Keris Rimba ditemui ✓":f==2?"Periksa kilauan di akar pokok tua":`${b?"✓":"•"} Ambil busur<br>${p?"✓":"•"} Ambil anak panah<br>• Berdiri di garisan memanah`);
+  $("#gGar").style.display=f>=2?"none":""}
 // muzik
 const M={};["tema","bilik","jeti","dialog","pondok","kuiz","tamat"].forEach(k=>{const a=new Audio(k=="tema"?"a/tema.mp3?2":k=="bilik"?"a/bilik.mp3":`a/m_${k}.mp3`);a.loop=k!="tamat";a.volume=k=="dialog"||k=="pondok"?.35:.45;a.preload=k=="tema"?"auto":"none";M[k]=a});
 let senyap=LS.get("tk_mute")=="1",kini=null;
