@@ -163,6 +163,7 @@
   .lg .btn{flex:none;width:auto;margin-top:0;padding:7px 12px;font-size:13px}
   .tban{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff8e6;border:2px solid #e2b34a;border-radius:16px;padding:14px 16px;margin:0 0 16px}.tban[hidden]{display:none}
   .tban img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.tban div{flex:1 1 220px;min-width:0}.tban b{display:block;font-size:16px;color:var(--navy)}.tban span{display:block;font-size:14px;color:#5b4a2a;margin-top:2px}
+  .tban-v{flex:1 0 100%;border:0;background:none;color:var(--navy);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:0;text-align:right}
   .tban .btn{width:auto;margin-top:0;flex:0 0 auto;background:#e2b34a;color:#1d2a3a;border-color:#e2b34a;font-weight:800}
   #tutBtn.nyala{background:#e2b34a;color:#1d2a3a;border-color:#e2b34a;font-weight:800;animation:tdenyut 1.8s ease-in-out infinite}
   @keyframes tdenyut{50%{box-shadow:0 0 0 6px rgba(226,179,74,.35)}}
@@ -260,7 +261,7 @@
   </div></nav>
   <div class="dash">
   <section data-panel="utama">
-    <div class="tban" id="tutBan" hidden><img src="/affiliate/a/nasrol.jpg" alt="Nasrol"><div><b>Mula di sini: tonton tutorial dahulu</b><span>Sebelum kongsi apa-apa, biar saya tunjuk cara guna dashboard ni. 13 langkah, lebih kurang 2 minit, ada suara.</span></div><button type="button" class="btn" id="tutBanGo">▶ Mula tutorial</button></div>
+    <div class="tban" id="tutBan" hidden><img src="/affiliate/a/nasrol.jpg" alt="Nasrol"><div><b>Mula di sini: tonton tutorial dahulu</b><span>Sebelum kongsi apa-apa, biar saya tunjuk cara guna dashboard ni. 13 langkah, lebih kurang 2 minit, ada suara.</span></div><button type="button" class="btn" id="tutBanGo">▶ Mula tutorial</button><button type="button" class="tban-v" id="tutBanVid">atau tonton video (2 minit)</button></div>
     <div class="box" id="lgBox"><h2>Langkah anda</h2><p class="hint" style="margin:-4px 0 10px">Ikut dari atas ke bawah. Tanda hijau muncul sendiri bila siap.</p><div class="lg-pr"><i id="lgBar"></i></div><ol class="lg" id="lgList"></ol></div>
     <div class="stat hi kom" id="komisen"></div>
     <div class="box ikrar" id="ikBox" hidden><h2>Kenapa saya berjuang</h2><p id="ikTxt"></p><p class="hint" style="margin:6px 0 0">Ikrar ini kamu tulis dalam game Tujuh Keris. Baca semula bila rasa penat.</p></div>
@@ -393,6 +394,11 @@
   </section>
   <section data-panel="belajar" hidden>
     <div class="lhd"><b>Belajar</b><span>Ilmu affiliate sambil bermain.</span></div>
+    <div class="box" id="vidBox">
+      <h2>Video tutorial dashboard</h2>
+      <p class="hint" style="margin:-4px 0 10px">2 minit, langkah demi langkah: log masuk, sediakan group, kongsi umpan, follow up dan semak hasil.</p>
+      <video src="/affiliate/a/tutorial.mp4" poster="/affiliate/a/tutorial.jpg" controls playsinline preload="none" style="width:100%;border-radius:12px;background:#0e2740;aspect-ratio:16/9"></video>
+    </div>
     <a class="box" href="/tujuhkeris/" style="display:flex;gap:14px;align-items:center;text-decoration:none;background:#0f2f33;color:#f5ead3">
       <span style="font-size:34px" aria-hidden="true">🗡️</span>
       <span><b style="display:block;font-size:18px;color:#f1d27a">Tujuh Keris: Lost in Malacca</b><span style="font-size:14px">Belajar marketing affiliate sambil bermain. Mula dengan Mukadimah.</span></span>
@@ -829,6 +835,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
   function tutTamat(habis){ setTimeout(lgRender, 0); $("tut").hidden = true; try { tutAu.pause(); } catch (e) {} try { localStorage.setItem("afTut", "1"); if (habis === true) localStorage.setItem("afTutSiap", "1"); } catch (e) {} tutBan(); tab("utama"); window.scrollTo(0, 0); if (habis === true) toast("Tahniah! Sekarang mula dengan tab Link."); }
   $("tutNx").onclick = () => { if (++tutI >= TUT.length) tutTamat(true); else tutTunjuk(); };
   $("tutBanGo").onclick = tutMula; tutBan();
+  $("tutBanVid").onclick = () => { tab("belajar"); setTimeout(() => { $("vidBox").scrollIntoView({ behavior:"smooth", block:"start" }); const v = $("vidBox").querySelector("video"); try { v.play(); } catch (e) {} }, 250); };
   $("tutBk").onclick = () => { if (tutI > 0) { tutI--; tutTunjuk(); } };
   $("tutSk").onclick = () => tutTamat(false); $("tutBtn").onclick = tutMula;
   addEventListener("resize", () => { if (!$("tut").hidden) tutTunjuk(); });

@@ -173,6 +173,11 @@
   .ki.paid .nm input{color:var(--muted);text-decoration:line-through}
   .due{font-size:11px;font-weight:800;background:#FDE8D9;color:#9A4A12;border-radius:99px;padding:1px 7px;margin-left:4px}
   /* tips & group */
+  .vidC{background:#fff;border:1px solid var(--line,#EADDE3);border-radius:18px;padding:16px;margin:14px 16px 0}.vidC h3{margin:0;font-size:16px}.vidC p{margin:2px 0 10px;font-size:14px;color:#6b5a66}.vidC video{width:100%;border-radius:12px;background:#2A1230;aspect-ratio:16/9;display:block}
+  .talian{background:#F4F1FA;border:1px solid #DDD3EE;border-radius:18px;padding:16px;margin:14px 16px 0}.talian h3{margin:0 0 4px;font-size:16px;color:#3A1D3B}.talian>p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#4d4150}
+  .talian ul{list-style:none;margin:0;padding:0}.talian li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}.talian li b{display:block;font-size:15px;color:#3A1D3B}.talian li small{display:block;font-size:12.5px;line-height:1.4;color:#6b5a66}
+  .talian li span{display:flex;flex-direction:column;gap:6px;flex:none}.talian li a{display:block;text-align:center;font-size:13px;font-weight:700;text-decoration:none;background:#3A1D3B;color:#fff;border-radius:99px;padding:6px 12px}.talian li a.wa{background:#1F8A4C}
+  .talian .sm{margin:10px 0 0;font-size:13px;color:#6b5a66}.talian .sos{margin:6px 0 0;font-size:13.5px;font-weight:600;color:#C8323C}.talian .sos a{color:#C8323C}
   .grp{background:linear-gradient(135deg,#1fa855,#178a45);color:#fff;border-radius:18px;padding:18px;margin:14px 16px 0}
   .grp h2{font:400 22px/1.2 var(--serif);margin:0 0 6px}.grp p{margin:0 0 12px;font-size:14.5px;opacity:.95}
   .grp a{display:flex;justify-content:center;gap:8px;align-items:center;background:#fff;color:#14713a;border-radius:12px;padding:13px;font-weight:800;text-decoration:none}
@@ -340,7 +345,20 @@
 <!-- 4. Tips -->
 <section class="panel c" data-p="tips" hidden>
   <div class="grp"><h2>Tips rumah tangga setiap minggu</h2><p>Tips baru tentang kewangan, pasangan dan urusan rumah dikongsi dalam group WhatsApp anda. Ringkas, boleh terus buat.</p><a id="grpLink" href="/checklist/" target="_blank" rel="noopener">Buka group WhatsApp</a></div>
+  <div class="vidC" id="vidC"><h3>Video panduan aplikasi</h3><p>Kak Manis tunjuk semua menu dalam 2 minit.</p><video src="a/panduan.mp4" poster="a/panduan.jpg" controls playsinline preload="none"></video></div>
   <div id="tList"></div>
+  <div class="talian" id="talian">
+    <h3>Perlu berbual dengan seseorang?</h3>
+    <p>Rumah tangga ada pasang surutnya. Kalau rasa berat, bercakap dengan orang yang terlatih boleh membantu. Khidmat semua talian ini percuma.</p>
+    <ul>
+      <li><div><b>Talian Kasih 15999</b><small>KPWKM · 24 jam. Masalah keluarga, rumah tangga, keganasan atau penderaan.</small></div><span><a href="tel:15999">Hubungi</a><a class="wa" href="https://wa.me/60192615999" target="_blank" rel="noopener">WhatsApp</a></span></li>
+      <li><div><b>Talian HEAL 15555</b><small>KKM · 8 pagi hingga 12 malam. Stres, sedih, cemas atau rasa tertekan.</small></div><span><a href="tel:15555">Hubungi</a></span></li>
+      <li><div><b>Befrienders KL</b><small>03-7627 2929 · 24 jam. Rasa sunyi atau tak tahu nak cerita pada siapa.</small></div><span><a href="tel:+60376272929">Hubungi</a></span></li>
+      <li><div><b>AKPK 1800 88 2575</b><small>Kaunseling kewangan dan hutang, percuma (di bawah Bank Negara).</small></div><span><a href="tel:1800882575">Hubungi</a></span></li>
+    </ul>
+    <p class="sm">Kaunseling rumah tangga juga disediakan oleh pejabat agama Islam daerah atau negeri anda.</p>
+    <p class="sos">Kecemasan atau ada yang dalam bahaya? Hubungi <a href="tel:999">999</a>.</p>
+  </div>
   <p class="note" style="margin:14px 18px">Ada kawan nak kahwin atau baru pindah? Tekan ikon kongsi di atas, mereka boleh dapat app ini percuma juga.</p>
 </section>
 
