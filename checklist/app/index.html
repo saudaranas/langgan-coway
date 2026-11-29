@@ -6,6 +6,11 @@
 <title>Sweet &amp; Sour Rumah Tangga</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A1D3B">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="a/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sweet &amp; Sour">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -176,6 +181,35 @@
   .chips button{border:1.5px solid var(--plum2);background:#fff;color:var(--plum);border-radius:99px;padding:7px 12px;font-weight:700;font-size:13.5px;text-align:left}
   .kmtop{display:flex;gap:12px;align-items:center;margin:16px 16px 0}.kmtop img{width:64px;height:64px;border-radius:50%}.kmtop b{font:400 20px var(--serif);display:block}.kmtop span{font-size:13.5px;color:var(--muted)}
   @media (prefers-reduced-motion:reduce){.scene polygon{animation:none}.bub,.msg .t{animation:none}}
+
+  /* sambutan kali pertama */
+  .onb{position:fixed;inset:0;z-index:50;background:rgba(42,26,43,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+  .onb[hidden]{display:none}
+  .onb-c{width:100%;max-width:520px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:naik .35s ease}
+  .onb-h{display:flex;gap:12px;align-items:center;margin-bottom:8px}.onb-h img{width:56px;height:56px;border-radius:50%}.onb-h b{font:400 19px var(--serif)}
+  .onb p{margin:0 0 12px;font-size:15.5px;line-height:1.5}
+  .onb .nm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.onb .nm2 input{border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+  .onb .row2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .onb .row2 button{border:0;border-radius:12px;background:var(--plum);color:#fff;font-weight:800;padding:12px 18px}
+  .onb .row2 .lk{background:none;color:var(--muted);font-weight:600;padding:8px 4px;text-decoration:underline}
+  .onb .dots2{display:flex;gap:5px}.onb .dots2 i{width:7px;height:7px;border-radius:50%;background:var(--line)}.onb .dots2 i.on{background:var(--plum)}
+  .bnav button.sorot{background:var(--gold);color:#241505;box-shadow:0 0 0 4px rgba(199,154,62,.35);position:relative;z-index:60}
+  /* pasang app */
+  .pasang{display:flex;gap:12px;align-items:center;background:var(--rose2);border:1px solid #F0D3D7;border-radius:16px;padding:12px 14px;margin:12px 16px 0}
+  .pasang[hidden]{display:none}
+  .pasang img{width:44px;height:44px;border-radius:10px}.pasang div{flex:1;font-size:14px;line-height:1.4}.pasang b{display:block;font-size:15px}
+  .pasang button{border:0;border-radius:10px;background:var(--plum);color:#fff;font-weight:800;padding:9px 14px}
+  .pasang .x{background:none;color:var(--muted);padding:4px 6px;font-size:18px}
+  /* tarikh penting */
+  .seg2{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px;margin:12px 16px 0}
+  .seg2 button{flex:1;border:0;background:none;border-radius:99px;padding:8px;font-weight:700;font-size:14px;color:var(--muted)}.seg2 button.on{background:var(--plum);color:#fff}
+  .tp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center}
+  .tp .ic{flex:none;width:44px;text-align:center;line-height:1.1}.tp .ic b{display:block;font:400 22px var(--serif);color:var(--plum)}.tp .ic span{font-size:11px;color:var(--muted)}
+  .tp .nm{flex:1;min-width:0}.tp .nm input{width:100%;border:0;font-weight:700;padding:2px 0;background:transparent}
+  .tp .nm small{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+  .tp .nm small input[type=date]{border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12.5px;width:auto;font-weight:600;color:var(--ink)}
+  .tp .kal{flex:none;border:1.5px solid var(--plum2);background:#fff;color:var(--plum);border-radius:10px;font-weight:700;font-size:12.5px;padding:6px 8px;line-height:1.2}
+  .lagi{font-weight:800;color:#9A4A12}
 </style>
 </head>
 <body>
@@ -199,6 +233,7 @@
   <div class="scene" id="scene"><img id="sImg" alt=""><svg id="sSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><span class="hint" id="sHint">Sentuh barang yang bercahaya</span></div>
   <div class="rprog"><span id="rProg"></span><span>Hijau = dah ada</span></div>
   <div class="km"><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub" id="kmBub"></div></div>
+  <div class="pasang" id="pasang" hidden><img src="a/icon-192.png" alt=""><div><b>Pasang di skrin utama</b><span id="pasangTx">Buka terus macam app biasa, tanpa cari link.</span></div><button type="button" id="pasangGo">Pasang</button><button type="button" class="x" id="pasangX" aria-label="Tutup">×</button></div>
 </section>
 
 <!-- 2. Barang -->
@@ -217,6 +252,8 @@
 
 <!-- 3. Komitmen -->
 <section class="panel c" data-p="komitmen" hidden>
+  <div class="seg2" id="kSeg"><button type="button" data-k="bayar" class="on">Bayaran bulanan</button><button type="button" data-k="tarikh">Tarikh penting</button></div>
+  <div id="kBayar">
   <div class="kmh"><h2>Komitmen bulanan</h2><span id="kBulan"></span></div>
   <div class="card">
     <div class="ksum"><div><b id="kJum">RM0</b><span>Jumlah</span></div><div><b id="kDah">RM0</b><span>Dah bayar</span></div><div><b id="kBel">RM0</b><span>Belum bayar</span></div></div>
@@ -229,6 +266,13 @@
   <form class="add c" id="kAdd" style="padding:0 16px"><input id="kAddIn" maxlength="30" placeholder="Tambah bayaran lain…" aria-label="Tambah bayaran"><button>Tambah</button></form>
   <div class="km"><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub" id="kTip"></div></div>
   <p class="note" style="margin:14px 18px">Tanda ✓ bila dah bayar. Tanda ini kosong semula setiap awal bulan. Semua disimpan dalam telefon anda sahaja.</p>
+  </div>
+  <div id="kTarikh" hidden>
+    <div class="kmh"><h2>Tarikh penting</h2><span>Setiap tahun</span></div>
+    <ul class="kom" id="tpList"></ul>
+    <form class="add" id="tpAdd" style="padding:0 16px"><input id="tpAddIn" maxlength="30" placeholder="Tambah tarikh lain…" aria-label="Tambah tarikh"><button>Tambah</button></form>
+    <p class="note" style="margin:14px 18px">Tekan <b>+ Kalendar</b> untuk simpan ke kalendar telefon. Telefon akan ingatkan anda setiap tahun, sehari sebelum.</p>
+  </div>
 </section>
 
 <!-- 4. Tips -->
@@ -252,6 +296,7 @@
   <button type="button" data-n="tips"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Tips</button>
   <button type="button" data-n="tanya"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.3A8 8 0 1 1 21 12z"/></svg>Tanya</button>
 </nav>
+<div class="onb" id="onb" hidden><div class="onb-c" id="onbC"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -417,7 +462,9 @@
       { p:"67.5,53 73,53 73,61 67.5,61", n:"Lampu tidur", tip:"Lampu tidur warna kuning lembut buat bilik rasa tenang sebelum tidur." },
       { p:"87.5,51 97.5,51 97.5,84 87.5,84", n:"Kipas / aircond", tip:"Kipas berdiri bantu udara aircond sampai ke seluruh bilik. Boleh setkan aircond sedikit tinggi." }
     ]},
-    air: { t:"Bilik air", soon:1 }, tamu: { t:"Ruang tamu", soon:1 }, dobi: { t:"Dobi", soon:1 }
+    air: {"t": "Bilik air", "img": "a/air.jpg", "b": "air", "h": [{"p": "11.5,22.5 19.5,22.5 19.5,35.5 11.5,35.5", "n": "Pemanas air (water heater)", "tip": "Tutup suis pemanas air bila tak guna. Lebih selamat, bil pun lebih rendah."}, {"p": "38,58.5 43,58.5 43,79 38,79", "n": "Paip bilas / bidet", "tip": "Lantai tandas sentiasa basah dan licin? Ada cara supaya lebih kering.", "a": "lantai-tandas-basah"}, {"p": "43.5,58.5 55,58.5 55,87 43.5,87", "n": "Berus & pencuci tandas", "tip": "Cuci tandas seminggu sekali. Kesan perang yang degil selalunya datang dari air, bukan sebab tak cuci.", "a": "kesan-perang-tandas-sinki"}, {"p": "55.5,72.5 69,72.5 69,82 55.5,82", "n": "Baldi & gayung", "tip": "Sediakan baldi dan gayung walaupun ada paip. Sangat berguna masa air terputus."}, {"p": "63.5,26 79,26 79,69.5 63.5,69.5", "n": "Cermin bilik air", "tip": "Lap cermin selepas mandi pagi. Tak berkabus, tak berkesan air."}, {"p": "83.5,51.5 96,51.5 96,70 83.5,70", "n": "Tuala (sekurang-kurangnya 4)", "tip": "Empat tuala cukup untuk berdua: dua sedang guna, dua dalam basuhan."}, {"p": "34,89 63,89 63,98.5 34,98.5", "n": "Tikar kaki anti-gelincir", "tip": "Tikar anti-gelincir paling penting kalau mak ayah datang menginap.", "a": "tandas-licin-warga-emas"}]},
+    tamu: {"t": "Ruang tamu", "img": "a/tamu.jpg", "b": "tamu", "h": [{"p": "29,56 72,56 72,72 29,72", "n": "Sofa", "tip": "Sofa tiga tempat duduk dah cukup untuk mula. Pilih fabrik yang senang dicuci."}, {"p": "38,70.5 63,70.5 63,86 38,86", "n": "Meja kopi", "tip": "Meja kopi yang ada laci bantu simpan alat kawalan jauh dan barang kecil."}, {"p": "9,49 19.5,49 19.5,64 26,64 26,87 0,87 0,64 9,64", "n": "TV & rak TV", "tip": "Letak TV jauh dari tingkap supaya skrin tak silau waktu siang."}, {"p": "74.5,61 81,61 81,75 74.5,75", "n": "Penapis udara", "tip": "Habuk datang balik walaupun lap setiap hari? Ini sebabnya.", "a": "habuk-dalam-rumah"}, {"p": "33,5 65,5 65,20 33,20", "n": "Kipas siling", "tip": "Lap bilah kipas siling setiap dua bulan. Habuk di bilah kipas terbang ke seluruh ruang."}, {"p": "86.5,61 100,61 100,74 86.5,74", "n": "Sejadah & rak al-Quran", "tip": "Sediakan satu sudut untuk solat berjemaah berdua. Rumah terasa lebih tenang."}, {"p": "48,26 58,26 58,55 48,55", "n": "Langsir", "tip": "Langsir nipis untuk siang, tebal untuk malam. Rumah tak panas, privasi pun terjaga."}]},
+    dobi: {"t": "Dobi", "img": "a/dobi.jpg", "b": "dobi", "h": [{"p": "4,55 25,55 25,99 4,99", "n": "Mesin basuh", "tip": "Biarkan pintu mesin basuh terbuka sedikit selepas guna, supaya tak berbau.", "a": "baju-berbau-lepas-basuh"}, {"p": "35,39 63.5,39 63.5,88 35,88", "n": "Ampaian / penyidai", "tip": "Musim hujan, sidai baju dekat tingkap dan buka kipas. Lebih cepat kering.", "a": "hujan-baju-tak-kering"}, {"p": "26,70 44,70 44,94 26,94", "n": "Bakul baju kotor", "tip": "Asingkan dua bakul: baju putih dan baju berwarna. Senang masa nak basuh."}, {"p": "71,46 78,46 81,57 81,98 60,98 60,57 71,57", "n": "Seterika & papan seterika", "tip": "Seterika sekali seminggu untuk baju kerja seminggu. Jimat masa setiap pagi."}, {"p": "81,42 92,42 92,93 81,93", "n": "Penyapu, mop & penyedut habuk", "tip": "Sapu dulu, baru mop. Guna sabun sikit sahaja, lantai lebih cepat kering."}, {"p": "78,20.5 90.5,20.5 90.5,29.5 78,29.5", "n": "Peti pertolongan cemas", "tip": "Simpan plaster, ubat demam dan krim luka bakar. Semak tarikh luput setahun sekali."}]}
   };
   let bilik = S.bilik && RUMAH[S.bilik] && !RUMAH[S.bilik].soon ? S.bilik : "dapur", aktif = -1;
   function bub(html){ const b = $("kmBub"); b.style.animation = "none"; b.offsetWidth; b.style.animation = ""; b.innerHTML = `<b class="who">Kak Manis</b>` + html; }
@@ -544,6 +591,70 @@
 
   rumah(); sambut(); komitmen();
   menu(S.menu && document.querySelector(`.panel[data-p="${S.menu}"]`) ? S.menu : "rumah");
+
+  /* ---------- tarikh penting ---------- */
+  if (!S.tp) { S.tp = [["Ulang tahun nikah"],["Hari jadi " + (S.n1.trim() || "saya")],["Hari jadi " + (S.n2.trim() || "pasangan")],["Hari jadi mak"],["Hari jadi ayah"],["Cukai jalan & insurans kereta"]].map((x, i) => ({ id:"t" + i, n:x[0], d:"" })); save(); }
+  const BLS = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+  function lagiHari(d){ if (!d) return 9999; const t = new Date(); t.setHours(0,0,0,0); const [y, m, dd] = d.split("-").map(Number); let n = new Date(t.getFullYear(), m - 1, dd); if (n < t) n = new Date(t.getFullYear() + 1, m - 1, dd); return Math.round((n - t) / 864e5); }
+  function tarikh(){
+    $("tpList").innerHTML = S.tp.slice().sort((a, b) => lagiHari(a.d) - lagiHari(b.d)).map(x => { const L = lagiHari(x.d), p = x.d ? x.d.split("-") : null;
+      return `<li class="tp" data-id="${x.id}"><div class="ic">${p ? `<b>${+p[2]}</b><span>${BLS[+p[1] - 1]}</span>` : `<b>?</b><span>tarikh</span>`}</div>
+        <div class="nm"><input value="${esc(x.n)}" maxlength="30" aria-label="Nama tarikh"><small><input type="date" value="${x.d}" aria-label="Tarikh ${esc(x.n)}">${x.d ? (L === 0 ? `<span class="lagi">hari ini!</span>` : L <= 30 ? `<span class="lagi">lagi ${L} hari</span>` : `<span>lagi ${L} hari</span>`) : ""}</small></div>
+        ${x.d ? `<button type="button" class="kal">+ Kalendar</button>` : ""}<button type="button" class="skip" aria-label="Buang ${esc(x.n)}">×</button></li>`; }).join("");
+  }
+  function ics(x){
+    const d = x.d.replace(/-/g, ""), uid = x.id + "-" + Date.now() + "@langgancoway.store";
+    const nx = new Date(d.slice(0,4), +d.slice(4,6) - 1, +d.slice(6) + 1), d2 = nx.getFullYear() + String(nx.getMonth() + 1).padStart(2, "0") + String(nx.getDate()).padStart(2, "0");
+    const t = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sweet & Sour Rumah Tangga//MS","BEGIN:VEVENT","UID:" + uid,"DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      "DTSTART;VALUE=DATE:" + d,"DTEND;VALUE=DATE:" + d2,"RRULE:FREQ=YEARLY","SUMMARY:" + x.n.replace(/[,;]/g, " "),"DESCRIPTION:Dari app Sweet & Sour Rumah Tangga",
+      "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Esok: " + x.n.replace(/[,;]/g, " "),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type:"text/calendar" })); a.download = x.n.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".ics"; document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("tpList").addEventListener("click", e => { const li = e.target.closest(".tp"); if (!li) return; const x = S.tp.find(y => y.id === li.dataset.id);
+    if (e.target.closest(".kal")) { bunyi("pilih"); ics(x); }
+    if (e.target.closest(".skip") && confirm("Buang tarikh ini?")) { S.tp = S.tp.filter(y => y !== x); save(); tarikh(); } });
+  $("tpList").addEventListener("change", e => { const li = e.target.closest(".tp"); if (!li) return; const x = S.tp.find(y => y.id === li.dataset.id);
+    if (e.target.type === "date") { x.d = e.target.value; save(); bunyi("ganjaran"); tarikh(); } else { x.n = e.target.value.trim().slice(0, 30) || x.n; save(); } });
+  $("tpAdd").onsubmit = e => { e.preventDefault(); const v = $("tpAddIn").value.trim().slice(0, 30); if (!v) return; S.tp.push({ id:"t" + Date.now(), n:v, d:"" }); $("tpAddIn").value = ""; bunyi("pilih"); save(); tarikh(); };
+  document.querySelectorAll("#kSeg button").forEach(b => b.onclick = () => { bunyi("klik"); document.querySelectorAll("#kSeg button").forEach(x => x.classList.toggle("on", x === b)); $("kBayar").hidden = b.dataset.k !== "bayar"; $("kTarikh").hidden = b.dataset.k !== "tarikh"; vo(null); });
+  tarikh();
+
+  /* ---------- pasang di skrin utama (PWA) ---------- */
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let pasangEv = null;
+  const pasangTunjuk = () => { if (!standalone && !S.pasangX && (pasangEv || ios)) $("pasang").hidden = false; };
+  if (ios) $("pasangTx").textContent = "Tekan ikon Kongsi di Safari, kemudian Add to Home Screen.";
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pasangEv = e; pasangTunjuk(); });
+  $("pasangGo").onclick = async () => { bunyi("pilih"); if (pasangEv) { pasangEv.prompt(); const r = await pasangEv.userChoice.catch(() => ({})); if (r.outcome === "accepted") { $("pasang").hidden = true; tr("wa"); } pasangEv = null; } else toast("Tekan ikon Kongsi di bawah Safari, kemudian pilih Add to Home Screen."); };
+  $("pasangX").onclick = () => { S.pasangX = 1; save(); $("pasang").hidden = true; };
+  window.addEventListener("appinstalled", () => { $("pasang").hidden = true; });
+
+  /* ---------- sambutan kali pertama ---------- */
+  const ONB = [
+    { p:"rumah", v:"o_1", t:"Assalamualaikum! Kak Manis di sini. Selamat datang ke <b>Sweet &amp; Sour Rumah Tangga</b>. Boleh Kak tahu nama korang berdua?", nama:1 },
+    { p:"rumah", v:"o_2", t:"Ini menu <b>Rumah</b>. Sentuh barang yang bercahaya, Kak kongsi petua untuk setiap bilik." },
+    { p:"barang", v:"o_3", t:"Dalam menu <b>Barang</b>, senaraikan barang rumah pertama dan tulis anggaran harga. Bajet dikira sendiri." },
+    { p:"komitmen", v:"o_4", t:"Menu <b>Komitmen</b> untuk semua bayaran bulanan dan tarikh penting. Tanda bila dah bayar." },
+    { p:"tips", v:"o_5", t:"Tips rumah tangga setiap minggu ada dalam <b>group WhatsApp</b> korang." },
+    { p:"tanya", v:"o_6", t:"Ada soalan? <b>Tanya</b> je Kak. Jom mula!" }];
+  let oi = 0;
+  function onb(){
+    const o = ONB[oi]; if (o.p !== S.menu) menu(o.p);
+    document.querySelectorAll("#bnav button").forEach(b => b.classList.toggle("sorot", oi > 0 && b.dataset.n === o.p));
+    $("onbC").innerHTML = `<div class="onb-h"><img src="a/kakmanis.jpg" alt=""><b>Kak Manis</b></div><p>${o.t}</p>
+      ${o.nama ? `<div class="nm2"><input id="oN1" maxlength="14" placeholder="Nama anda" value="${esc(S.n1)}"><input id="oN2" maxlength="14" placeholder="Nama pasangan" value="${esc(S.n2)}"></div>` : ""}
+      <div class="row2"><span class="dots2">${ONB.map((_, i) => `<i class="${i === oi ? "on" : ""}"></i>`).join("")}</span><span>${oi ? "" : `<button type="button" class="lk" id="oSkip">Langkau</button>`}<button type="button" id="oGo">${oi < ONB.length - 1 ? "Seterusnya" : "Mula guna"}</button></span></div>`;
+    $("onb").hidden = false; vo(o.v);
+    $("oGo").onclick = () => { bunyi("klik");
+      if (o.nama) { S.n1 = $("oN1").value.trim(); S.n2 = $("oN2").value.trim(); $("n1").value = S.n1; $("n2").value = S.n2; judul();
+        S.tp.forEach(x => { if (x.id === "t1" && S.n1) x.n = "Hari jadi " + S.n1; if (x.id === "t2" && S.n2) x.n = "Hari jadi " + S.n2; }); save(); tarikh(); sambut(); }
+      if (++oi < ONB.length) onb(); else tamatOnb(); };
+    const sk = $("oSkip"); if (sk) sk.onclick = tamatOnb;
+  }
+  function tamatOnb(){ S.onb = 1; save(); $("onb").hidden = true; vo(null); document.querySelectorAll("#bnav button").forEach(b => b.classList.remove("sorot")); menu("rumah"); sambut(); pasangTunjuk(); }
+  if (!S.onb) setTimeout(onb, 400); else pasangTunjuk();
 
   /* Kongsi: hantar link BORANG (bukan link checklist), dengan ID affiliate yang sama */
   const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); setTimeout(() => $("toast").classList.remove("on"), 2200); };

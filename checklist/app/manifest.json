@@ -1,0 +1,15 @@
+{
+  "name": "Sweet & Sour Rumah Tangga",
+  "short_name": "Sweet & Sour",
+  "description": "App rumah tangga untuk pasangan: rumah pertama, barang, komitmen bulanan dan tips.",
+  "start_url": "/checklist/app/?src=pwa",
+  "scope": "/checklist/app/",
+  "display": "standalone",
+  "background_color": "#FFFBF8",
+  "theme_color": "#3A1D3B",
+  "lang": "ms",
+  "icons": [
+    { "src": "a/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "a/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
