@@ -264,13 +264,13 @@
   <section data-panel="link" hidden>
     <div class="box">
       <h2>Link artikel</h2>
-      <p class="hint" style="margin:-4px 0 10px">Setiap link di bawah sudah ada ID affiliate anda. <b>Masalah</b> = umpan, hantar dulu. <b>Solusi</b> = untuk yang dah sedar masalah. Tekan Pendekkan untuk jadikan link pendek.</p>
+      <p class="hint" style="margin:-4px 0 10px">Setiap link di bawah sudah ada ID affiliate anda. <b>Masalah</b> = umpan, hantar dulu. <b>Solusi</b> = untuk yang dah sedar masalah. Tekan <b>Cloak</b> untuk sembunyikan ID anda dalam link.</p>
       <div class="al-f" id="alF"></div>
       <div id="alList"></div>
     </div>
     <div class="box" id="ptBox">
-      <h2>Link pendek anda</h2>
-      <p class="hint" style="margin:-4px 0 10px">Link pendek nampak lebih kemas dan tidak menunjukkan ID affiliate anda. Klik setiap link dikira di sini. Pelanggan tetap dikira sebagai lead anda.</p>
+      <h2>Link cloaking anda</h2>
+      <p class="hint" style="margin:-4px 0 10px">Link cloaking nampak lebih kemas dan menyembunyikan ref ID anda (nama anda dalam link). Klik setiap link dikira di sini. Pelanggan tetap dikira sebagai lead anda.</p>
       <form class="pt-add" id="ptAdd">
         <div class="pt-kod"><span>langgancoway.store/l/?</span><input id="ptKod" maxlength="30" placeholder="airbersih" required autocomplete="off"></div>
         <select id="ptTuj"></select>
@@ -648,12 +648,12 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     $("ptList").innerHTML = L.length ? L.map(x => `<div class="pt"><div class="pt-t"><b>${esc(x.link.replace(/^https?:\/\//, ""))}</b><span>${x.klik} klik</span></div>
       <small>Ke: ${esc(namaTuj(x.tujuan))}${x.label ? " · " + esc(x.label) : ""}</small>
       <div class="row"><button class="btn ghost" type="button" data-ptc="${esc(x.link)}">Salin</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x.link)}">Kongsi</a><button class="btn ghost" type="button" data-ptd="${esc(x.kod)}">Buang</button></div></div>`).join("")
-      : `<p class="empty">Belum ada link pendek. Cipta satu untuk bio atau status anda.</p>`;
+      : `<p class="empty">Belum ada link cloaking. Cipta satu untuk bio atau status anda.</p>`;
   }
   $("ptKod").oninput = e => e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "");
   $("ptAdd").onsubmit = async e => {
     e.preventDefault(); $("ptErr").textContent = ""; const b = $("ptGo"); b.disabled = true;
-    try{ ptRender(await call("pautanSimpan", TOKEN, { kod: $("ptKod").value, tujuan: $("ptTuj").value, label: $("ptLbl").value })); $("ptKod").value = ""; $("ptLbl").value = ""; toast("Link pendek dicipta."); }
+    try{ ptRender(await call("pautanSimpan", TOKEN, { kod: $("ptKod").value, tujuan: $("ptTuj").value, label: $("ptLbl").value })); $("ptKod").value = ""; $("ptLbl").value = ""; toast("Link cloaking dicipta."); }
     catch(er){ $("ptErr").textContent = er; }
     b.disabled = false;
   };
@@ -671,7 +671,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
       `<button type="button" data-c="umum" class="${alCat === "umum" ? "on" : ""}">Umum</button>`;
     const L = alCat === "umum" ? [["tunai-atau-bulanan", 0]] : [...ART[alCat][0].map(a => [a, 0]), ...ART[alCat][1].map(a => [a, 1])];
     $("alList").innerHTML = L.map(([a, sol]) => `<div class="al"><div class="al-t"><em class="${sol ? "s" : ""}">${sol ? "Solusi" : "Masalah"}</em>${esc(TTL[a] || cantik(a))}</div>
-      <div class="row"><button class="btn ghost" type="button" data-alc="${a}">Salin</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(alUrl(a))}">Kongsi</a><a class="btn ghost" target="_blank" rel="noopener" href="${alUrl(a)}">Buka</a><button class="btn ghost" type="button" data-alp="${a}">Pendekkan</button></div></div>`).join("");
+      <div class="row"><button class="btn ghost" type="button" data-alc="${a}">Salin</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(alUrl(a))}">Kongsi</a><a class="btn ghost" target="_blank" rel="noopener" href="${alUrl(a)}">Buka</a><button class="btn ghost" type="button" data-alp="${a}">Cloak</button></div></div>`).join("");
   }
   $("alF").onclick = e => { const c = e.target.dataset.c; if(c){ alCat = c; alRender(); } };
   $("alList").onclick = e => {
@@ -723,7 +723,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     ["utama", "#ramal", "Ramalan ikut nombor magik 100:10:1. Lebih kurang 100 pelawat jadi 10 lead, dan 10 lead jadi 1 jualan. Ini anggaran untuk bantu awak rancang, bukan janji."],
     ["utama", "#komisen", "Komisen bulan ini, dan berapa produk lagi untuk capai kadar yang lebih tinggi. Kiraan bermula semula setiap bulan."],
     ["link", "#alList", "Tab Link. Semua artikel di sini dah ada kod affiliate awak. Hantar artikel Masalah dulu sebagai umpan. Artikel Solusi untuk yang dah sedar masalahnya."],
-    ["link", "#ptBox", "Nak link pendek yang kemas? Buat di sini. Awak boleh nampak berapa kali setiap link diklik."],
+    ["link", "#ptBox", "Nak link awak lebih kemas? Buat di sini. Link cloaking akan sembunyikan ref ID awak, iaitu nama awak dalam link. Awak juga boleh nampak berapa kali setiap link diklik."],
     ["link", "#grpIn", "Yang ini paling penting. Isi link group WhatsApp awak. Orang yang isi borang untuk dapatkan app Sweet and Sour Rumah Tangga melalui link awak akan masuk group awak, bukan group lain."],
     ["link", "#vkCap", "Video Kak Manis untuk status dan TikTok. Muat turun, post, kemudian tampal kapsyen. Link awak dah ada dalam kapsyen tu."],
     ["kawan", "#bkBox", "Buku 20 Kawan. Senaraikan orang yang dah kenal awak. Setiap kawan ada tahap kesedaran sendiri, dan dashboard cadangkan artikel yang sesuai untuk dia."],
@@ -737,7 +737,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     const [t, sel, txt] = TUT[tutI]; tab(t); const el = tutBox(sel), sp = $("tutSpot");
     $("tutN").textContent = (tutI + 1) + " / " + TUT.length; $("tutP").textContent = txt;
     $("tutBk").hidden = tutI === 0; $("tutNx").textContent = tutI === TUT.length - 1 ? "Mula sekarang" : "Seterusnya";
-    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + (tutI + 1) + ".mp3?5"; tutAu.play().catch(() => {}); } catch (e) {}
+    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + (tutI + 1) + ".mp3?6"; tutAu.play().catch(() => {}); } catch (e) {}
     if (!el) { sp.classList.add("none"); window.scrollTo(0, 0); return; }
     sp.classList.remove("none");
     const r0 = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r0.top - 70);
