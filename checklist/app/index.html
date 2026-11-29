@@ -789,7 +789,7 @@
   const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); setTimeout(() => $("toast").classList.remove("on"), 2200); };
   $("kongsi").onclick = () => {
     const link = location.origin + "/checklist/" + (REF ? "?ref=" + REF : "");
-    const msg = "Aku tengah guna web app Sweet & Sour Rumah Tangga ni. Senang nak susun barang rumah pertama ikut bilik, siap kira bajet sekali.\n\nPercuma. Daftar sini kalau nak:\n" + link;
+    const msg = "Aku tengah guna aplikasi Sweet & Sour Rumah Tangga ni. Senang nak susun barang rumah pertama ikut bilik, siap kira bajet sekali.\n\nPercuma. Daftar sini kalau nak:\n" + link;
     tr("wa");
     if (navigator.share) navigator.share({ text: msg }).catch(() => {});
     else window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");

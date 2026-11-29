@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sweet &amp; Sour Rumah Tangga: web app percuma untuk pasangan</title>
-<meta name="description" content="Web app percuma untuk bakal dan baru berkahwin: checklist rumah pertama, kira bajet, dan tips rumah tangga mingguan.">
+<title>Sweet &amp; Sour Rumah Tangga: aplikasi percuma untuk pasangan</title>
+<meta name="description" content="Aplikasi percuma untuk bakal dan baru berkahwin: checklist rumah pertama, kira bajet, dan tips rumah tangga mingguan.">
 <meta property="og:title" content="Sweet &amp; Sour Rumah Tangga (percuma)">
 <meta property="og:description" content="Senarai barang rumah pertama ikut ruang, siap kira bajet. Percuma untuk bakal dan baru berkahwin.">
 <meta property="og:image" content="https://langgancoway.store/img/og-sweetsour.jpg">
@@ -95,8 +95,8 @@
   <div class="hin">
   <p class="kicker">PERCUMA · untuk bakal &amp; baru berkahwin</p>
   <h1>Sweet &amp; Sour Rumah Tangga</h1>
-  <p class="lede">Rumah tangga ada manisnya, ada masamnya. Web app ini bantu anda berdua rancang rumah pertama dengan lebih tenang.</p>
-  <img class="hero-img" src="hero.jpg" width="1000" height="560" alt="Pasangan merancang rumah pertama dengan web app Sweet &amp; Sour Rumah Tangga di telefon">
+  <p class="lede">Aplikasi percuma yang bantu anda berdua rancang rumah pertama: barang, bajet, bil dan tarikh penting dalam satu tempat.</p>
+  <img class="hero-img" src="hero.jpg" width="1000" height="560" alt="Pasangan merancang rumah pertama dengan aplikasi Sweet &amp; Sour Rumah Tangga di telefon">
   </div>
 </header>
 
@@ -131,23 +131,23 @@
       <fieldset>
         <legend>Apa yang anda mahu?</legend>
         <div class="opts">
-          <label><input type="radio" name="niat" value="app" checked><div><b>Web app sahaja</b><span>Saya nak rancang barang dan bajet rumah.</span></div></label>
-          <label><input type="radio" name="niat" value="produk"><div><b>Web app + tips rumah sihat &amp; jimat</b><span>Saya juga nak tips air minum, udara bersih dan tidur lena untuk rumah pertama kami.</span></div></label>
+          <label><input type="radio" name="niat" value="app" checked><div><b>Aplikasi sahaja</b><span>Saya nak rancang barang dan bajet rumah.</span></div></label>
+          <label><input type="radio" name="niat" value="produk"><div><b>Aplikasi + Tips Rumah Tangga Bahagia</b><span>Saya juga nak tips mingguan untuk rumah tangga yang sihat, jimat dan bahagia.</span></div></label>
         </div>
       </fieldset>
 
-      <button class="btn" type="submit" id="go">Dapatkan web app percuma</button>
+      <button class="btn" type="submit" id="go">Dapatkan aplikasi percuma</button>
       <p class="err" id="err" role="alert"></p>
-      <p class="small">Web app dikongsi dalam group WhatsApp, bersama tips rumah tangga. Kami tak minta maklumat bank atau IC, dan anda boleh keluar group bila-bila masa.</p>
+      <p class="small">Link aplikasi dikongsi dalam group WhatsApp, bersama tips rumah tangga. Kami tak minta maklumat bank atau IC, dan anda boleh keluar group bila-bila masa.</p>
     </form>
   </section>
 
   <section class="card done" id="vDone" hidden>
     <div class="step"><span>Langkah 2 daripada 3</span><i></i></div>
     <h2 id="dTitle">Terima kasih!</h2>
-    <p id="dText">Satu langkah lagi. Masuk group WhatsApp untuk dapatkan link web app.</p>
+    <p id="dText">Satu langkah lagi. Masuk group WhatsApp untuk dapatkan link aplikasi.</p>
     <a class="btn wa" id="grp" href="#" target="_blank" rel="noopener">💬 Masuk group WhatsApp</a>
-    <div class="why" id="why">Dalam group nanti: link web app Sweet &amp; Sour Rumah Tangga, tips rumah tangga mingguan, dan jawapan kepada soalan anda.</div>
+    <div class="why" id="why">Dalam group nanti: link aplikasi Sweet &amp; Sour Rumah Tangga, tips rumah tangga mingguan, dan jawapan kepada soalan anda.</div>
   </section>
 </main>
 <footer>Sweet &amp; Sour Rumah Tangga · dikongsi oleh komuniti langgancoway.store</footer>
@@ -191,7 +191,7 @@
       selesai(nama.split(" ")[0], r.data);
     } catch (x) {
       err.textContent = typeof x === "string" ? x : "Ralat. Cuba lagi.";
-      b.disabled = false; b.textContent = "Dapatkan web app percuma";
+      b.disabled = false; b.textContent = "Dapatkan aplikasi percuma";
     }
   };
 
@@ -200,12 +200,12 @@
     $("dTitle").textContent = "Terima kasih, " + nama + "!";
     if (d.grup) {
       try { localStorage.setItem("ss_grup", d.grup); } catch (e) {}
-      $("dText").textContent = "Satu langkah lagi. Masuk group WhatsApp" + (d.af ? " yang diurus oleh " + d.af : "") + " untuk dapatkan link web app.";
+      $("dText").textContent = "Satu langkah lagi. Masuk group WhatsApp" + (d.af ? " yang diurus oleh " + d.af : "") + " untuk dapatkan link aplikasi.";
       $("grp").href = d.grup;
       $("grp").onclick = () => tr("wa");
     } else {
       $("grp").hidden = true;
-      $("dText").textContent = "Pendaftaran anda diterima. Kami akan hantar link web app ke WhatsApp anda tidak lama lagi.";
+      $("dText").textContent = "Pendaftaran anda diterima. Kami akan hantar link aplikasi ke WhatsApp anda tidak lama lagi.";
       $("why").hidden = true;
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
