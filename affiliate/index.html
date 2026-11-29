@@ -737,7 +737,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     const [t, sel, txt] = TUT[tutI]; tab(t); const el = tutBox(sel), sp = $("tutSpot");
     $("tutN").textContent = (tutI + 1) + " / " + TUT.length; $("tutP").textContent = txt;
     $("tutBk").hidden = tutI === 0; $("tutNx").textContent = tutI === TUT.length - 1 ? "Mula sekarang" : "Seterusnya";
-    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + (tutI + 1) + ".mp3"; tutAu.play().catch(() => {}); } catch (e) {}
+    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + (tutI + 1) + ".mp3?2"; tutAu.play().catch(() => {}); } catch (e) {}
     if (!el) { sp.classList.add("none"); window.scrollTo(0, 0); return; }
     sp.classList.remove("none");
     const r0 = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r0.top - 70);
