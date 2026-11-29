@@ -150,6 +150,12 @@
   .kw2 pre{white-space:pre-wrap;font:inherit;font-size:14.5px;line-height:1.55;background:#f2f7f4;border-radius:12px;padding:12px 14px;margin:0;max-height:340px;overflow:auto}
   .kw2 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.kw2 .row .btn{flex:1 1 120px;width:auto;margin-top:0}
   .dh-r{display:flex;gap:8px;flex:none}
+  .tban{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff8e6;border:2px solid #e2b34a;border-radius:16px;padding:14px 16px;margin:0 0 16px}.tban[hidden]{display:none}
+  .tban img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.tban div{flex:1 1 220px;min-width:0}.tban b{display:block;font-size:16px;color:var(--navy)}.tban span{display:block;font-size:14px;color:#5b4a2a;margin-top:2px}
+  .tban .btn{width:auto;margin-top:0;flex:0 0 auto;background:#e2b34a;color:#1d2a3a;border-color:#e2b34a;font-weight:800}
+  #tutBtn.nyala{background:#e2b34a;color:#1d2a3a;border-color:#e2b34a;font-weight:800;animation:tdenyut 1.8s ease-in-out infinite}
+  @keyframes tdenyut{50%{box-shadow:0 0 0 6px rgba(226,179,74,.35)}}
+  @media (prefers-reduced-motion:reduce){#tutBtn.nyala{animation:none}}
   .tut{position:fixed;inset:0;z-index:80}.tut[hidden]{display:none}
   .tut-spot{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,20,36,.66);transition:all .35s ease;pointer-events:none}
   .tut-spot.none{left:50%!important;top:40%!important;width:0!important;height:0!important}
@@ -243,6 +249,7 @@
   </div></nav>
   <div class="dash">
   <section data-panel="utama">
+    <div class="tban" id="tutBan" hidden><img src="/affiliate/a/nasrol.jpg" alt="Nasrol"><div><b>Mula di sini: tonton tutorial dahulu</b><span>Sebelum kongsi apa-apa, biar saya tunjuk cara guna dashboard ni. 12 langkah, lebih kurang 2 minit, ada suara.</span></div><button type="button" class="btn" id="tutBanGo">▶ Mula tutorial</button></div>
     <div class="box">
       <div class="pl-h"><h2>Pelawat</h2>
         <div class="seg" id="plSeg" role="tablist"><button type="button" data-m="h" class="on">Harian</button><button type="button" data-m="m">Mingguan</button><button type="button" data-m="b">Bulanan</button></div></div>
@@ -752,10 +759,13 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
       Object.assign(sp.style, { left:(r.left - 6) + "px", top:(r.top - 6) + "px", width:(r.width + 12) + "px", height:Math.max(60, Math.min(r.height + 12, maxH)) + "px" }); }, 60);
   }
   function tutMula(){ tutI = 0; $("tut").hidden = false; tutTunjuk(); }
-  function tutTamat(){ $("tut").hidden = true; try { tutAu.pause(); } catch (e) {} try { localStorage.setItem("afTut", "1"); } catch (e) {} tab("utama"); window.scrollTo(0, 0); }
-  $("tutNx").onclick = () => { if (++tutI >= TUT.length) tutTamat(); else tutTunjuk(); };
+  function tutSiap(){ try { return !!localStorage.getItem("afTutSiap"); } catch (e) { return false; } }
+  function tutBan(){ const s = tutSiap(); $("tutBan").hidden = s; $("tutBtn").classList.toggle("nyala", !s); }
+  function tutTamat(habis){ $("tut").hidden = true; try { tutAu.pause(); } catch (e) {} try { localStorage.setItem("afTut", "1"); if (habis === true) localStorage.setItem("afTutSiap", "1"); } catch (e) {} tutBan(); tab("utama"); window.scrollTo(0, 0); if (habis === true) toast("Tahniah! Sekarang mula dengan tab Link."); }
+  $("tutNx").onclick = () => { if (++tutI >= TUT.length) tutTamat(true); else tutTunjuk(); };
+  $("tutBanGo").onclick = tutMula; tutBan();
   $("tutBk").onclick = () => { if (tutI > 0) { tutI--; tutTunjuk(); } };
-  $("tutSk").onclick = tutTamat; $("tutBtn").onclick = tutMula;
+  $("tutSk").onclick = () => tutTamat(false); $("tutBtn").onclick = tutMula;
   addEventListener("resize", () => { if (!$("tut").hidden) tutTunjuk(); });
 
   /* ---------- lead ujian ---------- */
