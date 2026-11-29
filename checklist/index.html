@@ -190,6 +190,7 @@
     $("vForm").hidden = true; $("vDone").hidden = false;
     $("dTitle").textContent = "Terima kasih, " + nama + "!";
     if (d.grup) {
+      try { localStorage.setItem("ss_grup", d.grup); } catch (e) {}
       $("dText").textContent = "Satu langkah lagi. Masuk group WhatsApp" + (d.af ? " yang diurus oleh " + d.af : "") + " untuk dapatkan link web app.";
       $("grp").href = d.grup;
       $("grp").onclick = () => tr("wa");
