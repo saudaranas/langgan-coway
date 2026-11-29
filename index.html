@@ -313,6 +313,8 @@
   .bub img.pimg{width:180px;height:180px;object-fit:contain;background:#fff;cursor:default;padding:6px}
   .bub img{display:block;width:100%;max-width:280px;border-radius:8px;border:1px solid #d5dbe0;margin-bottom:6px;cursor:zoom-in}
   .topbar.wait>*{visibility:hidden}
+  .topbar.denyut .go{animation:denyut 1.6s ease-in-out 3}
+  @keyframes denyut{0%,100%{background:transparent;color:#fff}50%{background:#fff;color:var(--coway,#0079c2)}}
   #pop-img.wait{visibility:hidden}
   .choices{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:4px}
   .choices button{background:#fff;border:1px solid #c9d4d1;color:var(--wa-dark);border-radius:999px;padding:7px 12px;font-size:14.5px;font-weight:600;cursor:pointer}
@@ -1319,6 +1321,8 @@
   document.getElementById("pop-skip").onclick = ()=>{ closePop(); document.getElementById("produk").scrollIntoView(); };
   document.getElementById("pop-wa").addEventListener("click", ()=>{ track("claim"); closePop(); });
   pop.addEventListener("click", e=>{ if(e.target===pop) closePop(); });
+  /* Datang dari artikel / app (atau terus ke kategori) = memang nak tengok produk. Jangan ganggu dengan pop-up; promo tetap ada di bar atas. */
+  const NIAT_PRODUK = (()=>{ try{ const r = document.referrer ? new URL(document.referrer) : null; if(r && r.origin === location.origin && /^\/(artikel|checklist|l)\//.test(r.pathname)) return true; }catch(e){} return new URLSearchParams(location.search).has("cat"); })();
   const DEEP = (new URLSearchParams(location.search).get("p")||"").toLowerCase();
   const deepI = DEEP ? products.findIndex(x=>slug(x.n)===DEEP) : -1;
   if(deepI >= 0){
@@ -1326,7 +1330,8 @@
     document.getElementById("produk").scrollIntoView();
     openModal(deepI, null);
   } else if(CHAT_ONLY){ openChat(null); }
-  else setTimeout(()=>consReady.then(openPop), 1200);
+  else if(!NIAT_PRODUK) setTimeout(()=>consReady.then(openPop), 1200);
+  else { const tb = document.getElementById("topbar"); setTimeout(()=>tb.classList.add("denyut"), 1500); }
 
   /* kira klik ke WhatsApp dari mana-mana butang */
   document.addEventListener("click", e=>{
