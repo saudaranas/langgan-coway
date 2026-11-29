@@ -137,6 +137,7 @@
   .al-f{display:flex;gap:6px;overflow-x:auto;margin:0 -4px 6px;padding:2px 4px 6px;scrollbar-width:none}.al-f::-webkit-scrollbar{display:none}.al-f button{flex:none}.al-f button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.al-f button.on{background:var(--ink,#163a5c);color:#fff;border-color:transparent}
   .al{border-top:1px solid var(--line);padding:10px 0}.al:first-child{border-top:0}.al-t{font-weight:600;line-height:1.35}.al-t em{font-style:normal;font-size:12px;font-weight:600;border-radius:99px;padding:2px 8px;margin-right:6px;vertical-align:1px;background:#fff1e6;color:#9a4a12}.al-t em.s{background:#e8f6ee;color:#13723a}
   .al .row{display:flex;gap:6px;margin-top:8px}.al .row .btn{flex:1 1 0;width:auto;min-width:0;margin-top:0;padding:8px 4px;font-size:13px;text-align:center}#ptBox{scroll-margin-top:70px}
+  .vk{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.vk video{width:150px;aspect-ratio:9/16;border-radius:12px;background:#000;flex:none}.vk-b{flex:1 1 160px;display:flex;flex-direction:column;gap:8px}.vk-b .btn{margin-top:0;text-align:center}
   .pt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}.pt-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pt-t b{word-break:break-all}.pt-t span{font-size:13px;white-space:nowrap;background:#e8f6ee;color:#13723a;border-radius:99px;padding:2px 8px}
   .pt small{display:block;color:var(--muted);font-size:13px}.pt .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pt .btn{width:auto;margin:0;padding:7px 12px;font-size:14px}
   .ujb{border:0;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:2px 0;display:block}
@@ -271,6 +272,12 @@
         <button class="btn" type="button" id="grpSave" style="width:auto;margin-top:0;padding:11px 16px">Simpan</button>
       </div>
       <p class="hint" id="grpHint">Dalam group WhatsApp: Tetapan group → Jemput melalui link → Salin link.</p>
+    </div>
+    <div class="box">
+      <h2>Video Kak Manis (untuk status &amp; TikTok)</h2>
+      <p class="hint" style="margin:-4px 0 10px">Video 42 saat terangkan app, tanpa menjual. Muat turun, post di status, kemudian letak link borang anda dalam kapsyen.</p>
+      <div class="vk"><video src="/checklist/kakmanis-app.mp4" poster="/checklist/kakmanis-app.jpg" controls playsinline preload="none"></video>
+        <div class="vk-b"><button class="btn" type="button" id="vkShare" hidden>Kongsi video</button><a class="btn ghost" id="vkDl" href="/checklist/kakmanis-app.mp4" download="kak-manis-sweet-sour.mp4">Muat turun video</a><button class="btn ghost" type="button" id="vkCap">Salin kapsyen + link</button></div></div>
     </div>
     <div class="box">
       <h2>Link chatbot (untuk yang dah bersedia)</h2>
@@ -638,6 +645,17 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     if(p){ $("ptTuj").value = "/artikel/" + p + ".html"; $("ptKod").value = p.replace(/^solusi-/, "").split("-").slice(0, 3).join("-");
       $("ptBox").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("ptKod").focus(), 400); toast("Semak kod, kemudian tekan Cipta link."); }
   };
+
+  /* ---------- video Kak Manis ---------- */
+  const vkKap = () => { const l = (DATA && DATA.profil && DATA.profil.linkOptin) || (location.origin + "/checklist/?ref=" + (DATA ? DATA.profil.id : ""));
+    return `Baru dapat kunci rumah? 🏡\n\nAku jumpa web app percuma untuk pasangan: senarai barang rumah pertama, bajet, bil bulanan dan tarikh penting. Semua dalam telefon.\n\nAmbil di sini 👉 ${l}`; };
+  $("vkCap").onclick = () => cp(vkKap(), "Kapsyen + link disalin. Tampal masa post video.");
+  try { if (navigator.canShare && navigator.canShare({ files: [new File([""], "a.mp4", { type: "video/mp4" })] })) $("vkShare").hidden = false; } catch (e) {}
+  $("vkShare").onclick = async () => { const b = $("vkShare"); b.disabled = true; b.textContent = "Menyediakan…";
+    try { const blob = await (await fetch("/checklist/kakmanis-app.mp4")).blob(); const f = new File([blob], "kak-manis-sweet-sour.mp4", { type: "video/mp4" });
+      try { await navigator.clipboard.writeText(vkKap()); toast("Kapsyen disalin. Tampal dalam post."); } catch (e) {}
+      await navigator.share({ files: [f], text: vkKap() }); } catch (e) {}
+    b.disabled = false; b.textContent = "Kongsi video"; };
 
   /* ---------- lead ujian ---------- */
   $("leads").addEventListener("click", async e => {
