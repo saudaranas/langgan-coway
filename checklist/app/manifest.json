@@ -10,25 +10,25 @@
   "lang": "ms",
   "icons": [
     {
-      "src": "a/icon-any-192.png",
+      "src": "a/icon-any-192.png?2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "a/icon-any-512.png",
+      "src": "a/icon-any-512.png?2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "a/icon-mask-192.png",
+      "src": "a/icon-mask-192.png?2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "a/icon-mask-512.png",
+      "src": "a/icon-mask-512.png?2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
