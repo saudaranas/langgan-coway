@@ -308,7 +308,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <div class="hud"><div class="quest" id="rq"><b>Ujian <span id="rn">1</span>/3</b><br><span id="rqt"></span></div><div class="toast2" id="rt"></div></div>
 <div class="kad" id="rkad" hidden><div class="kad-h"><b id="rNm"></b></div><p class="kad-p" id="rPe"></p><div class="kad-o" id="rOp"></div><p class="kad-f" id="rFb"></p><button class="pri" id="rGo" hidden>Teruskan ›</button></div></section>
 <section class="scr" id="s21"><div class="peta kitab1"><div class="pt-h">Kitab Rimba</div><p class="kb-i">Tiga ilmu pemanah</p>
-<ol class="kb-l" id="kb2L"><li><b>Satu sasaran sahaja.</b> Pasangan yang baru berkahwin dan rumah pertama, sama dengan umpan kau.</li><li><b>Busur yang lurus.</b> Empat akaun peribadi (Facebook, Instagram, TikTok, Threads) dengan wajah sebenar, bio yang sebut siapa yang kau bantu, dan link borang.</li><li><b>Empat panah nilai, satu panah umpan.</b> Memanah setiap hari, jangan berhenti.</li></ol>
+<ol class="kb-l" id="kb2L"><li><b>Laut perlukan perhatian ramai.</b> Fokus niche umum yang ramai rasa: rumah tangga dan keluarga. Personal branding dulu, bukan produk.</li><li><b>Busur yang lurus.</b> Empat akaun peribadi (Facebook, Instagram, TikTok, Threads), wajah sebenar, bio yang sama, dan Linktree. Tiada mata kail di depan.</li><li><b>Panah setiap hari ikut 3 tiang.</b> Kewangan rumah tangga, petua rumah, pasangan dan keluarga. Corong buat kerja selebihnya: kenal, suka tips, percaya, chatbot.</li></ol>
 <div class="pt-nav"><button class="pri" id="kb2Go" hidden>Uji kefahaman ›</button></div></div></section>
 <section class="scr" id="s22"><div class="quiz"><div style="color:var(--gold);font:600 15px Cinzel">Kuiz Rimba <span id="q3n">1</span>/3</div><div class="q" id="q3t"></div><div class="opts" id="q3o" style="justify-content:center"></div><div class="fb" id="q3f"></div></div></section>
 <section class="scr" id="s23"><div class="end"><div class="slots" style="position:static;transform:none" id="slots4"></div>
@@ -603,9 +603,10 @@ function kitabIlmu(){const ik=ikrarAmbil(),m0=h1Buka(),h1=LS.get("tk_h1")=="1",h
     <li><b>Jangan campak batu.</b> Jualan yang dipaksa buat semua ikan lari.</li>
     <li><b>Ikut suhu:</b> Sejuk, tanya khabar dan jaga hubungan. Suam, artikel masalah. Panas, link chatbot.</li></ul>`:`<p>${m0?'Mainkan Hikayat Pertama untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="13">Mula Hikayat Pertama</button>':""}`}</div>`);
   C.push(`<div class="ki-c${h2?"":" kunci"}"><h3>Hikayat Kedua · Keris Rimba</h3>${h2?`<ul>
-    <li><b>Satu sasaran sahaja.</b> Pasangan yang baru berkahwin dan rumah pertama, sama dengan umpan kau.</li>
-    <li><b>Busur yang lurus.</b> Empat akaun peribadi: Facebook, Instagram, TikTok dan Threads. Wajah sebenar dan bio yang sama di semua akaun: siapa yang kau bantu, dan link borang.<span class="bio">${BIO}</span></li>
-    <li><b>Empat panah nilai, satu panah umpan.</b> Memanah setiap hari, jangan berhenti.</li></ul><button data-bio="1">Salin contoh bio</button>`:`<p>${m0?'Mainkan Hikayat Kedua untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="19">Mula Hikayat Kedua</button>':""}`}</div>`);
+    <li><b>Laut perlukan perhatian ramai.</b> Niche umum: rumah tangga dan keluarga. Personal branding dulu, bukan produk.</li>
+    <li><b>Busur yang lurus.</b> Empat akaun peribadi: Facebook, Instagram, TikTok dan Threads. Wajah sebenar, bio yang sama, dan Linktree di bio. Domain jualan tak kelihatan.<span class="bio">${BIO}</span></li>
+    <li><b>3 tiang kandungan:</b> kewangan rumah tangga, petua rumah, pasangan dan keluarga. Sekali-sekala ajak ambil app percuma di Linktree.</li>
+    <li><b>Corong:</b> tarik perhatian → kenal → suka tips → ambil app & masuk group → percaya → chatbot.</li></ul><button data-bio="1">Salin contoh bio</button>`:`<p>${m0?'Mainkan Hikayat Kedua untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="19">Mula Hikayat Kedua</button>':""}`}</div>`);
   C.push(`<div class="ki-c kunci"><h3>Hikayat Ketiga hingga Ketujuh</h3><p>Sedang disiapkan.</p></div>`);
   $("#kiL").innerHTML=C.join("");$("#kiV").hidden=true}
 $("#kiL").addEventListener("click",e=>{if(e.target.dataset.kv){const v=$("#kiVid");if(!v.src)v.src="a/kitab0.mp4?5";$("#kiV").hidden=false;v.play().catch(()=>{})}
@@ -613,7 +614,7 @@ $("#kiL").addEventListener("click",e=>{if(e.target.dataset.kv){const v=$("#kiVid
 $("#kiVx").onclick=()=>{$("#kiVid").pause();$("#kiV").hidden=true};
 $("#kiBal").onclick=()=>go(kiDari||0);
 // ===== Hikayat Kedua: Pemanah di Rimba =====
-const BIO="Kongsi tips rumah tangga & bajet untuk pasangan baru 🏡 | Aplikasi percuma 👇";
+const BIO="Kongsi tips rumah tangga, kewangan & keluarga 🏡 | Aplikasi percuma di link 👇";
 const AD=[["Kau tentu orang yang Tok Malik ceritakan. Aku Andak, pemanah rimba ini.","a1"],
  ["Kolam kau masih kecil. Untuk tambah ikan, kau perlu dikenali orang yang belum kenal kau. Itulah gunanya akaun media sosial peribadi kau.","a2",[["Macam mana nak mula, Pak Andak?"]]],
  ["Tapi pemanah yang memanah ke semua arah, tak kena satu pun. Pilih satu sasaran dulu.","a3"],
@@ -624,18 +625,18 @@ function h2Show(){const d=AD[adi];if(!d){go(20);return}$("#h2line").textContent=
   const o=d[2]||[["Teruskan ›"]];$("#h2opts").innerHTML=o.map(x=>`<button class="pri">${x[0]}</button>`).join("");
   $$("#h2opts button").forEach(b=>b.onclick=()=>{adi++;h2Show()})}
 const UJ=[
- ["Pilih sasaran","Siapa yang akaun media sosial kau mahu bantu?",[
-   ["Semua orang. Lagi ramai, lagi bagus.",0,"Panah ke semua arah, tak kena satu pun. Orang tak tahu akaun kau untuk siapa."],
-   ["Pasangan yang baru berkahwin dan yang baru dapat rumah pertama",1,"Tepat! Sasaran ini sama dengan umpan kau, app Sweet & Sour. Setiap posting membawa mereka ke kolam kau."],
-   ["Sesiapa yang nak beli penapis air sekarang",0,"Itu sasaran yang dah panas, tapi sangat sedikit, dan kau bersaing dengan semua penjual. Sasarkan peristiwa, bukan produk."]]],
+ ["Pilih sasaran","Akaun peribadi kau untuk laut lepas (cold market). Apa fokusnya?",[
+   ["Niche umum yang ramai orang rasa: rumah tangga dan keluarga",1,"Tepat! Laut perlukan perhatian ramai. Niche umum menarik ramai orang mengenali kau, dan dari situ mereka masuk corong: kenal, suka tips kau, percaya."],
+   ["Hanya orang yang nak beli penapis air sekarang",0,"Terlalu sempit, dan terus nampak menjual. Di laut, orang belum kenal kau. Tarik perhatian dulu, jangan hulur mata kail."],
+   ["Apa sahaja yang tengah trending: bola, gosip, politik",0,"Perhatian ada, tapi dari orang yang salah. Mereka datang untuk drama, bukan untuk kau."]]],
  ["Luruskan busur","Profil mana yang buat orang mahu follow kau?",[
-   ["Gambar: logo produk. Bio: “Ejen penapis air. PM untuk harga.”",0,"Orang follow manusia, bukan risalah. Profil jualan buat orang menjauh sebelum mereka kenal kau."],
-   ["Gambar: wajah kau, senyum dan jelas. Bio: “"+BIO+"” dan link borang",1,"Tepat! Wajah membina percaya, bio terus beritahu siapa yang kau bantu, dan link borang membawa mereka ke kolam."],
-   ["Gambar: kartun comel. Bio kosong supaya nampak misteri",0,"Misteri tak membina kepercayaan. Orang perlu tahu siapa kau dan apa yang kau bantu."]]],
- ["Susun anak panah","Lima posting untuk minggu ini. Susunan mana yang paling kena?",[
-   ["5 posting promosi produk, setiap hari",0,"Semua panah jualan. Pengikut penat dan berhenti melihat."],
-   ["4 posting nilai (tips bajet, cerita rumah pertama, petua rumah) dan 1 posting umpan (app percuma, link borang)",1,"Tepat! 80:20. Panah nilai membina kepercayaan, panah umpan membawa mereka ke kolam."],
-   ["1 posting sahaja, kemudian tunggu viral",0,"Pemanah yang jarang berlatih tak akan tepat. Konsisten lebih penting daripada viral."]]]];
+   ["Gambar: wajah kau, senyum dan jelas. Bio: “"+BIO+"” dengan link Linktree",1,"Tepat! Wajah membina percaya, bio beritahu apa yang kau kongsi, dan Linktree nampak natural. Tiada mata kail di depan."],
+   ["Gambar: wajah kau. Bio sama, tapi link terus ke halaman produk",0,"Mata kail terdedah. Ikan laut yang belum kenal kau akan lari bila nampak jualan."],
+   ["Gambar: logo produk. Bio: “Ejen penapis air. PM untuk harga.”",0,"Orang follow manusia, bukan risalah. Profil jualan buat orang menjauh sebelum mereka kenal kau."]]],
+ ["Susun anak panah","Apa yang kau post setiap hari?",[
+   ["Tips harian ikut 3 tiang: kewangan rumah tangga, petua rumah, pasangan dan keluarga. Sekali-sekala ajak ambil app percuma di Linktree",1,"Tepat! Tiga tiang membina personal brand. Umpan app percuma membawa mereka ke kolam, dan corong buat kerja selebihnya."],
+   ["Promosi produk setiap hari",0,"Semua panah jualan. Orang yang belum kenal kau akan berhenti melihat."],
+   ["Ikut apa sahaja yang viral hari itu",0,"Viral tanpa tiang tak membina siapa kau. Esok mereka lupa."]]]];
 let ui=0;
 function rToast(m){const t=$("#rt");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),4000)}
 function rimbaMula(){ui=+(LS.get("h2_uji")||0);if(ui>=UJ.length)ui=0;$$("#sasar i").forEach(x=>x.classList.remove("kena"));vo("a5");setTimeout(()=>{if($("#s20").classList.contains("on"))ujiShow()},1400)}
@@ -650,12 +651,12 @@ function panah(kena){const g=$("#s20"),a=document.createElement("span");a.classN
   setTimeout(()=>{if(kena)T.classList.add("kena");a.style.opacity=0},560);setTimeout(()=>a.remove(),1000)}
 $("#rGo").onclick=()=>{$("#rkad").hidden=true;ui++;if(ui<UJ.length){rToast(`Ujian ${ui} lulus. Seterusnya: ${UJ[ui][0].toLowerCase()}.`);setTimeout(()=>{if($("#s20").classList.contains("on"))ujiShow()},1200)}else{LS.set("h2_uji","0");rToast("Tiga ujian lulus! Pak Andak nak tunjuk sesuatu.");setTimeout(()=>{if($("#s20").classList.contains("on"))go(21)},2000)}};
 async function kitabRimba(){$$("#kb2L li").forEach(l=>l.classList.remove("on"));$("#kb2Go").hidden=true;await tunggu(500);vo("a6");const L=$$("#kb2L li");
-  [0,11500,21000].forEach((t,k)=>setTimeout(()=>{if($("#s21").classList.contains("on")){L[k].classList.add("on");bunyi("interaksi")}},t));
-  setTimeout(()=>{if($("#s21").classList.contains("on"))$("#kb2Go").hidden=false},26000)}
+  [1800,13800,27400].forEach((t,k)=>setTimeout(()=>{if($("#s21").classList.contains("on")){L[k].classList.add("on");bunyi("interaksi")}},t));
+  setTimeout(()=>{if($("#s21").classList.contains("on"))$("#kb2Go").hidden=false},31000)}
 $("#kb2Go").onclick=()=>go(22);
-const Q3=[["Akaun peribadi kau patut bercakap kepada siapa?",["Satu sasaran: pasangan baru dan rumah pertama","Semua orang, supaya lebih ramai"],0],
- ["Bio mana yang paling kena?",["Siapa yang kau bantu, dan link borang","Harga produk dan nombor telefon"],0],
- ["Dalam 5 posting seminggu, berapa panah umpan?",["Satu","Lima"],0]];
+const Q3=[["Untuk laut lepas (cold market), akaun peribadi kau fokus pada apa?",["Niche umum yang ramai rasa: rumah tangga dan keluarga","Hanya produk penapis air"],0],
+ ["Link apa yang diletak di bio?",["Linktree, dengan butang app percuma","Link terus ke halaman produk"],0],
+ ["Selepas orang kenal dan suka tips kau, ke mana mereka pergi?",["Ambil app percuma dan masuk group, kemudian bila percaya, ke chatbot","Terus beli pada hari pertama"],0]];
 let q3i=0;
 function q3Start(){q3i=0;q3Show()}
 function q3Show(){const q=Q3[q3i];$("#q3n").textContent=q3i+1;$("#q3t").textContent=q[0];$("#q3f").textContent="";
@@ -673,9 +674,10 @@ $("#iKit").onclick=()=>{kiDari=23;go(18)};
 function tugasan2(){const T=[
   ["h2_4akaun","Sediakan 4 akaun media sosial peribadi","Satu busur, empat medan. Tanda setiap akaun yang dah siap:",0,1],
   ["h2_gambar","Guna gambar profil yang sama di keempat-empat akaun: wajah kau yang jelas","Senyum, cahaya terang, tanpa logo produk. Orang kenal kau di mana-mana platform."],
-  ["h2_bio","Tulis bio yang sama: siapa yang kau bantu, dan link borang",`Contoh: “${BIO}” Letak link borang Sweet & Sour kau di bahagian link setiap akaun.`,1],
-  ["h2_cerita","Post satu cerita tentang peristiwa","Contohnya rumah pertama, bajet bulan pertama, atau barang yang paling perlu. Tanpa sebut produk."],
-  ["h2_minggu","Rancang 5 posting minggu ini: 4 nilai, 1 umpan","Panah umpan boleh guna ayat 3 langkah dan poster di tab Kongsi."]];
+  ["h2_bio","Tulis bio yang sama di keempat-empat akaun",`Contoh: “${BIO}”`,1],
+  ["h2_linktree","Buat Linktree dan letak di bio setiap akaun","Butang pertama: “📱 App rumah tangga percuma” (link borang kau). Boleh tambah 1–2 artikel tips. Domain jualan tak kelihatan di bio."],
+  ["h2_tiang","Tulis 3 tiang kandungan kau","Contoh: kewangan rumah tangga, petua rumah, pasangan dan keluarga."],
+  ["h2_minggu","Post satu tips setiap hari minggu ini, ikut 3 tiang","Sekali-sekala ajak ambil app percuma di Linktree. Tanpa sebut produk."]];
   const PF=["Facebook","Instagram","TikTok","Threads"];
   $("#tugas2").innerHTML=T.map(([k,t,d,b,pf])=>`<li><label><input type="checkbox" data-k="${k}" ${LS.get(k)=="1"?"checked":""}><span><b>${t}</b><br><small>${d}</small></span></label>${pf?`<div class="pf4">${PF.map(x=>`<label><input type="checkbox" data-pf="${x}" ${LS.get("h2_pf_"+x)=="1"?"checked":""}>${x}</label>`).join("")}</div>`:""}${b?`<button class="bt" data-bio2="1" style="margin:6px 0 0 28px">Salin contoh bio</button>`:""}</li>`).join("");
   $$("#tugas2 [data-pf]").forEach(c=>c.addEventListener("change",()=>{LS.set("h2_pf_"+c.dataset.pf,c.checked?"1":"0");const all=PF.every(x=>LS.get("h2_pf_"+x)=="1"),m=$('#tugas2 [data-k="h2_4akaun"]');m.checked=all;LS.set("h2_4akaun",all?"1":"0");bunyi(c.checked?"interaksi":"klik")}));
