@@ -722,7 +722,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     ["utama", "#plBars", "Ini pelawat dari semua link awak: laman utama, chatbot, borang dan artikel. Tukar Harian, Mingguan atau Bulanan untuk nampak trend."],
     ["utama", "#ramal", "Ramalan ikut nombor magik 100:10:1. Lebih kurang 100 pelawat jadi 10 lead, dan 10 lead jadi 1 jualan. Ini anggaran untuk bantu awak rancang, bukan janji."],
     ["utama", "#komisen", "Komisen bulan ini, dan berapa produk lagi untuk capai kadar yang lebih tinggi. Kiraan bermula semula setiap bulan."],
-    ["link", "#alList", "Tab Link. Semua artikel di sini dah ada ID awak. Hantar artikel Masalah dulu sebagai umpan. Artikel Solusi untuk yang dah sedar masalahnya."],
+    ["link", "#alList", "Tab Link. Semua artikel di sini dah ada kod affiliate awak. Hantar artikel Masalah dulu sebagai umpan. Artikel Solusi untuk yang dah sedar masalahnya."],
     ["link", "#ptBox", "Nak link pendek yang kemas? Buat di sini. Awak boleh nampak berapa kali setiap link diklik."],
     ["link", "#grpIn", "Yang ini paling penting. Isi link group WhatsApp awak. Orang yang isi borang Sweet and Sour melalui link awak akan masuk group awak, bukan group lain."],
     ["link", "#vkCap", "Video Kak Manis untuk status dan TikTok. Muat turun, post, kemudian tampal kapsyen. Link awak dah ada dalam kapsyen tu."],
@@ -737,7 +737,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     const [t, sel, txt] = TUT[tutI]; tab(t); const el = tutBox(sel), sp = $("tutSpot");
     $("tutN").textContent = (tutI + 1) + " / " + TUT.length; $("tutP").textContent = txt;
     $("tutBk").hidden = tutI === 0; $("tutNx").textContent = tutI === TUT.length - 1 ? "Mula sekarang" : "Seterusnya";
-    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + (tutI + 1) + ".mp3?3"; tutAu.play().catch(() => {}); } catch (e) {}
+    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + (tutI + 1) + ".mp3?4"; tutAu.play().catch(() => {}); } catch (e) {}
     if (!el) { sp.classList.add("none"); window.scrollTo(0, 0); return; }
     sp.classList.remove("none");
     const r0 = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r0.top - 70);
