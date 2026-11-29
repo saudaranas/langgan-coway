@@ -236,6 +236,7 @@
     <button type="button" data-tab="utama" class="on">Utama</button>
     <button type="button" data-tab="link">Link</button>
     <button type="button" data-tab="kawan">Kawan</button>
+    <button type="button" data-tab="bahan">Bahan Marketing</button>
     <button type="button" data-tab="kit">Kit Follow Up</button>
     <button type="button" data-tab="lead">Lead</button>
     <button type="button" data-tab="belajar">Belajar</button>
@@ -297,13 +298,6 @@
       <p class="hint" id="grpHint">Dalam group WhatsApp: Tetapan group → Jemput melalui link → Salin link.</p>
     </div>
     <div class="box">
-      <h2>Video &amp; poster app (untuk status &amp; media sosial)</h2>
-      <p class="hint" style="margin:-4px 0 10px">Video 42 saat dan poster 1:1 terangkan app, tanpa menjual dan tanpa link. Post di status atau media sosial, kemudian letak link borang anda dalam kapsyen.</p>
-      <div class="vk"><video src="/checklist/kakmanis-app.mp4" poster="/checklist/kakmanis-app.jpg" controls playsinline preload="none"></video>
-        <div class="vk-b"><button class="btn" type="button" id="vkShare" hidden>Kongsi video</button><a class="btn ghost" id="vkDl" href="/checklist/kakmanis-app.mp4" download="kak-manis-sweet-sour.mp4">Muat turun video</a><a class="btn ghost" href="/checklist/poster-app.jpg" download="poster-app-sweet-sour.jpg">Muat turun poster</a><button class="btn ghost" type="button" id="vkCap">Pilih kapsyen PASTOR (4 sudut)</button></div></div>
-      <div id="vkCapBox" hidden><p class="hint" style="margin:14px 0 8px">Ditulis ikut formula <b>PASTOR</b>: Problem, Amplify, Story &amp; Solution, Transformation, Offer, Response. Semua sudah ada link borang anda dan tiada nama jenama, jadi yang orang nampak cuma umpan.</p><div id="vkCapList"></div></div>
-    </div>
-    <div class="box">
       <h2>Link chatbot (untuk yang dah bersedia)</h2>
       <div class="linkrow">
         <code id="myLink"></code>
@@ -311,11 +305,6 @@
         <a class="btn wa" id="shareWa" href="#" target="_blank" rel="noopener">Kongsi di WhatsApp</a>
       </div>
       <p class="hint" style="margin-top:8px">Beri link ini bila prospek sendiri tanya harga atau nak ambil produk. Ia terus buka chat dengan consultant Coway, dan lead dikira untuk anda selama 30 hari.</p>
-    </div>
-    <div class="box">
-      <h2>Ayat siap untuk kongsi</h2>
-      <p class="hint" style="margin:-4px 0 10px"><b>Ini contoh sahaja.</b> Ubah ayat dalam kotak ikut gaya bahasa anda sendiri, supaya bunyi macam anda yang bercakap. Link anda dah dimasukkan. Tekan Salin atau Kongsi selepas siap ubah.</p>
-      <div id="ayat"></div>
     </div>
   </section>
 
@@ -337,6 +326,20 @@
     </div>
   </section>
 
+  <section data-panel="bahan" hidden>
+    <div class="box">
+      <h2>Video &amp; poster app (untuk status &amp; media sosial)</h2>
+      <p class="hint" style="margin:-4px 0 10px">Video 42 saat dan poster 1:1 terangkan app, tanpa menjual dan tanpa link. Post di status atau media sosial, kemudian letak link borang anda dalam kapsyen.</p>
+      <div class="vk"><video src="/checklist/kakmanis-app.mp4" poster="/checklist/kakmanis-app.jpg" controls playsinline preload="none"></video>
+        <div class="vk-b"><button class="btn" type="button" id="vkShare" hidden>Kongsi video</button><a class="btn ghost" id="vkDl" href="/checklist/kakmanis-app.mp4" download="kak-manis-sweet-sour.mp4">Muat turun video</a><a class="btn ghost" href="/checklist/poster-app.jpg" download="poster-app-sweet-sour.jpg">Muat turun poster</a><button class="btn ghost" type="button" id="vkCap">Pilih kapsyen PASTOR (4 sudut)</button></div></div>
+      <div id="vkCapBox" hidden><p class="hint" style="margin:14px 0 8px">Ditulis ikut formula <b>PASTOR</b>: Problem, Amplify, Story &amp; Solution, Transformation, Offer, Response. Semua sudah ada link borang anda dan tiada nama jenama, jadi yang orang nampak cuma umpan.</p><div id="vkCapList"></div></div>
+    </div>
+    <div class="box">
+      <h2>Ayat siap: untuk yang dah bersedia</h2>
+      <p class="hint" style="margin:-4px 0 10px"><b>Ini contoh sahaja.</b> Ubah ayat dalam kotak ikut gaya bahasa anda sendiri, supaya bunyi macam anda yang bercakap. Link anda dah dimasukkan. Tekan Salin atau Kongsi selepas siap ubah.</p>
+      <div id="ayat"></div>
+    </div>
+  </section>
   <section data-panel="kit" hidden>
     <div class="box">
       <h2>Kit Follow Up WhatsApp Group</h2>
@@ -729,7 +732,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     ["link", "#alList", "Tab Link. Semua artikel di sini dah ada kod affiliate awak. Hantar artikel Masalah dulu sebagai umpan. Artikel Solusi untuk yang dah sedar masalahnya."],
     ["link", "#ptBox", "Nak link awak lebih kemas? Buat di sini. Link cloaking akan sembunyikan ref ID awak, iaitu nama awak dalam link. Awak juga boleh nampak berapa kali setiap link diklik."],
     ["link", "#grpIn", "Yang ini paling penting. Isi link group WhatsApp awak. Orang yang isi borang untuk dapatkan app Sweet and Sour Rumah Tangga melalui link awak akan masuk group awak, bukan group lain."],
-    ["link", "#vkCap", "Video dan poster app untuk status dan media sosial. Muat turun, post, kemudian pilih satu daripada empat kapsyen. Link awak ada dalam kapsyen, jadi poster kekal bersih tanpa mata kail."],
+    ["bahan", "#vkCap", "Video dan poster app untuk status dan media sosial. Muat turun, post, kemudian pilih satu daripada empat kapsyen. Link awak ada dalam kapsyen, jadi poster kekal bersih tanpa mata kail."],
     ["kawan", "#bkBox", "Buku 20 Kawan. Senaraikan orang yang dah kenal awak. Setiap kawan ada tahap kesedaran sendiri, dan dashboard cadangkan artikel yang sesuai untuk dia."],
     ["kit", "#kitList", "Kit Follow Up WhatsApp Group. Satu tip setiap minggu, siap dengan prompt poster dan kapsyen. Jana poster, kemudian hantar poster dan kapsyen dalam group awak. Kalau ahli ada soalan, mereka akan balas secara peribadi kepada awak."],
     ["lead", "#leads", "Semua lead dari link awak ada di sini. Status dikemas kini oleh consultant. Kalau awak isi sendiri untuk mencuba, tanda sebagai Ujian."],
