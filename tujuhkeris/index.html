@@ -34,7 +34,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #s0 .blur{filter:blur(18px) brightness(.55);transform:scale(1.1)}
 #s0 .poster{object-fit:contain;object-position:85% 50%;filter:drop-shadow(0 10px 30px #000)}
 #s0 .veil{background:linear-gradient(90deg,#000b 0,#0006 45%,#0000 70%)}
-#s0 .title{left:6%;right:auto;top:20%;width:52%;text-align:left}
+#s0 .title{left:6%;right:auto;top:9%;width:52%;text-align:left}#s0 .title b{font-size:clamp(34px,6vw,66px)}
 #s0 .menu{left:6%;right:auto;bottom:14%;width:52%;align-items:flex-start!important}
 #s0 #menuIn{justify-content:flex-start!important}
 @media(max-width:640px){#s0 .blur{display:none}#s0 .poster{object-fit:cover;object-position:50% 30%;filter:none}
@@ -186,6 +186,35 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .pt-nav button{background:var(--mar);color:#f6dc95}
 .e-ikr{background:radial-gradient(120% 90% at 50% 40%,#f3e2bb,#d9bd85);color:#3b2612;border-color:#8a5a22!important}.e-ikr b{color:#7a1f2b!important}.e-ikr p{font-style:italic;margin:6px 0 0}
 .tg-spin{display:inline-block;font:700 11px Cinzel,serif;background:var(--mar);color:#f6dc95;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+/* Hikayat Pertama: Kolam */
+#s13 .bg{object-position:0 20%}#s13 .h1tok{width:62%;right:auto;-webkit-mask-image:linear-gradient(90deg,#000 75%,#0000);mask-image:linear-gradient(90deg,#000 75%,#0000)}
+@media(max-width:640px){#s13 .h1tok{width:100%;height:62%;-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}}
+#riak{position:absolute;inset:0}
+.ikan{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;border-radius:50%;background:none;min-height:0}
+.ikan::before,.ikan::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ffe9a8;box-shadow:0 0 10px #ffcf5a;animation:riak 2.2s ease-out infinite}
+.ikan::after{animation-delay:1.1s}
+@keyframes riak{from{transform:scale(.25);opacity:1}to{transform:scale(1.15);opacity:0}}
+.ikan span{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(#fff6d0,#ffcf5a88 60%,#0000 70%)}
+.ikan.dah{pointer-events:none}.ikan.dah::before,.ikan.dah::after{animation:none;opacity:0}
+.ikan.dah span{inset:22%;background:none;font-size:clamp(18px,3vw,30px);display:grid;place-items:center;filter:drop-shadow(0 0 6px #ffcf5a)}
+.ikan.dah span::after{content:"🐟"}
+@media(prefers-reduced-motion:reduce){.ikan::before,.ikan::after{animation:none;transform:scale(.8)}}
+.kad{position:absolute;z-index:8;left:3%;right:3%;bottom:3%;max-height:88%;overflow-y:auto;background:#0b1416f2;border:1px solid var(--gold);border-radius:14px;padding:14px 16px;animation:in .35s ease}
+.kad[hidden]{display:none}
+.kad-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kad-h b{font:700 clamp(18px,2.3vw,22px) Cinzel,serif;color:#f6dc95}
+.suhu{display:inline-block;font:700 12px "Alegreya Sans";border-radius:99px;padding:2px 10px;color:#fff;background:#3b6fb0}.suhu.s1{background:#c08a1e}.suhu.s2{background:#b8322f}
+.kad-p{margin:6px 0 4px;font-size:clamp(15px,1.9vw,18px)}.kad-q{margin:0 0 8px;color:var(--gold);font-size:14px}
+.kad-o{display:grid;gap:8px}.kad-o button{text-align:left;border-radius:12px;font-weight:500;line-height:1.35;padding:10px 14px}
+.kad-o button.salah{border-color:#b8322f;opacity:.55}.kad-o button.betul{background:#1f6b3a;border-color:#7be09a}
+.kad-f{min-height:1.2em;margin:8px 0 6px;font-size:15px}#kGo{float:right}
+.kitab1{justify-content:center}.kb-i{margin:0;font-style:italic;color:#6b4a22}
+.kb-l{width:min(560px,96%);margin:4px 0;padding:0;list-style:none;counter-reset:k;display:grid;gap:8px}
+.kb-l li{counter-increment:k;background:#fff6e2cc;border:1px solid #6b4a2266;border-radius:10px;padding:10px 14px 10px 52px;position:relative;opacity:0;transform:translateY(8px);transition:.5s;font-size:clamp(15px,1.9vw,17px)}
+.kb-l li::before{content:counter(k);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--mar);color:#f6dc95;display:grid;place-items:center;font:800 16px Cinzel,serif}
+.kb-l li.on{opacity:1;transform:none}.kb-l b{color:var(--mar)}
+.kb-s{width:min(560px,96%);font-size:14px;line-height:2;opacity:0;transition:.5s}.kb-s.on{opacity:1}.kb-s .suhu{margin:0 4px 0 8px}
+.tugasL li{margin:6px 0}.tugasL label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.tugasL input{width:20px;height:20px;flex-shrink:0;margin-top:2px;accent-color:#d8b25a}
+.e-set1{margin-top:8px}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
@@ -224,8 +253,8 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <div class="e-box" id="eGan" hidden><b>Ganjaran</b><ul><li>Gelaran <b>Perantau</b></li><li>Keris tanpa nama mendapat ukiran pertama</li></ul></div>
 <div class="e-box e-ikr" id="eIkr" hidden><b>Ikrar kamu</b><p id="eIkrP"></p></div>
 <div class="e-box" id="eTug" hidden><b>Tugasan dunia sebenar</b><p class="e-kec">Buat satu demi satu. Tandakan bila siap.</p><ol id="tugas"></ol><a class="bt bt-dash" href="/affiliate/?dari=game">Buka dashboard affiliate</a><p class="e-kec" style="margin-top:6px">Di dashboard ada butang <b>Kembali ke Tujuh Keris</b>. Kemajuan kamu tersimpan.</p></div>
-<div class="e-box" id="eSet" hidden><b>Apa seterusnya?</b><p class="e-kec">Dua hikayat ini akan dibuka serentak dan boleh dimainkan selari.</p>
-<ul><li><b>Hikayat Pertama: Kolam Tok Malik.</b> Belajar berbual dengan kawan rapat yang dah kenal, suka dan percaya pada kamu.</li><li><b>Hikayat Kedua: Pemanah di Rimba.</b> Bina akaun media sosial peribadi dan pilih satu niche.</li></ul><span class="lencana">Sedang disiapkan</span></div>
+<div class="e-box" id="eSet" hidden><b>Apa seterusnya?</b><p class="e-kec">Dua hikayat ini boleh dimainkan selari.</p>
+<ul><li><b>Hikayat Pertama: Kolam Tok Malik.</b> Belajar berbual dengan kawan rapat yang dah kenal, suka dan percaya pada kamu.<br><button class="pri e-set1" data-go="13">Mula Hikayat Pertama ›</button></li><li><b>Hikayat Kedua: Pemanah di Rimba.</b> Bina akaun media sosial peribadi dan pilih satu niche. <span class="lencana">Sedang disiapkan</span></li></ul></div>
 <button data-go="0" id="eBal" hidden>Kembali ke menu</button></div></section>
 <section class="scr" id="s9"><video id="tvid" playsinline preload="none"></video><button class="skip pri" id="tSkip">Langkau ›</button></section>
 <section class="scr" id="s10"><div class="room" id="room"><img class="bg" src="a/room.jpg" alt="Bilik rumah sewa pada waktu malam">
@@ -236,7 +265,6 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 </svg>
 <div id="me2" class="me2 anim" role="img" aria-label="Watak anda"></div></div>
 <div class="hud"><button class="act pri" id="act" hidden>Periksa</button><div class="bar2"><span>Tenaga</span><i><b id="sem"></b></i></div><div class="quest"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
-</div>
 <section class="scr" id="s11"><div class="why-bg"></div><img class="why-tok" src="a/tok.jpg" alt="">
 <div class="why" id="why"><div class="why-q" id="whyQ"></div><div class="why-c" id="whyC"></div><input class="why-in" id="whyIn" maxlength="90" placeholder="Atau tulis sendiri">
 <div class="why-nav"><span class="why-n" id="whyN"></span><button class="pri" id="whyGo">Teruskan ›</button></div></div>
@@ -245,13 +273,29 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <div class="pt-row" id="ptRow"><i class="pt-l"></i><span data-i="0">S</span><span data-i="1">P</span><span data-i="2">I</span><span data-i="3">N</span></div>
 <div class="pt-card" id="ptCard"><p class="pt-intro">Beginilah pelanggan datang kepada kau.</p></div>
 <div class="pt-nav"><button class="pri" id="ptGo">Mula ›</button></div></div></section>
+<section class="scr" id="s13"><img class="bg" src="a/kolam.jpg" alt="" style="filter:blur(8px) brightness(.75)"><img class="bg h1tok" src="a/tok.jpg" alt="Tok Malik"><div class="dlg"><span class="who">Tok Malik</span><p id="h1line"></p><div class="opts" id="h1opts"></div></div></section>
+<section class="scr" id="s14"><div class="pv" id="kpv"><div class="pin" id="kpin"><img class="bg" src="a/kolam.jpg" alt="Kolam ikan di belakang pondok Tok Malik"><div id="riak"></div></div></div>
+<div class="hud"><div class="quest" id="kq"><b>Tugas</b><br>Pancing 5 ekor ikan · <span id="kn">0</span>/5</div><div class="toast2" id="kt"></div></div>
+<div class="kad" id="kad" hidden><div class="kad-h"><b id="kNm"></b><span class="suhu" id="kSu"></span></div><p class="kad-p" id="kPe"></p><p class="kad-q">Umpan mana yang paling kena?</p><div class="kad-o" id="kOp"></div><p class="kad-f" id="kFb"></p><button class="pri" id="kGo" hidden>Teruskan ›</button></div></section>
+<section class="scr" id="s15"><div class="peta kitab1"><div class="pt-h">Kitab Kolam</div><p class="kb-i">Tiga pantang memancing di kolam</p>
+<ol class="kb-l" id="kbL"><li><b>Tanya khabar dulu.</b> Sebelum beri apa-apa, dengar apa yang sedang berlaku dalam hidup dia.</li><li><b>Umpan ikut peristiwa.</b> Hantar artikel tentang masalah dia, bukan risalah produk.</li><li><b>Bila dia bertanya, hulurkan link chatbot.</b> Ikan yang dah makan umpan, tarik perlahan-lahan.</li></ol>
+<div class="kb-s" id="kbS"><span class="suhu s0">Sejuk</span> tanya khabar, jaga hubungan <span class="suhu s1">Suam</span> artikel masalah <span class="suhu s2">Panas</span> link chatbot</div>
+<div class="pt-nav"><button class="pri" id="kbGo" hidden>Uji kefahaman ›</button></div></div></section>
+<section class="scr" id="s16"><div class="quiz"><div style="color:var(--gold);font:600 15px Cinzel">Kuiz Kolam <span id="q2n">1</span>/3</div><div class="q" id="q2t"></div><div class="opts" id="q2o" style="justify-content:center"></div><div class="fb" id="q2f"></div></div></section>
+<section class="scr" id="s17"><div class="end"><div class="slots" style="position:static;transform:none" id="slots3"></div>
+<div class="e-sub" id="hSub"></div><h2 id="hTit"></h2><p class="e-txt" id="hTxt"></p>
+<div class="e-box" id="hGan" hidden><b>Ganjaran</b><ul><li>Gelaran <b>Pemancing Kolam</b></li><li>Keris kedua bercahaya</li></ul></div>
+<div class="e-box" id="hTug" hidden><b>Tugasan dunia sebenar</b><p class="e-kec">Ikan kolam kau ialah orang yang dah kenal kau. Buat satu demi satu.</p><ol id="tugas1" class="tugasL"></ol><a class="bt bt-dash" href="/affiliate/?dari=game&amp;tab=kawan">Buka Buku 20 Kawan</a></div>
+<div class="e-box" id="hSet" hidden><b>Apa seterusnya?</b><ul><li><b>Hikayat Kedua: Pemanah di Rimba.</b> Bina akaun media sosial peribadi dan pilih satu niche.</li></ul><span class="lencana">Sedang disiapkan</span></div>
+<button data-go="0" id="hBal" hidden>Kembali ke menu</button></div></section>
+</div>
 <div class="steps" id="steps" hidden></div>
 
 </div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat","Trailer","Bilik","Ikrar","Peta SPIN"];
+const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat","Trailer","Bilik","Ikrar","Peta SPIN","H1 Kolam: Tok","H1 Memancing","H1 Kitab","H1 Kuiz","H1 Tamat"];
 const st={g:"l",nama:""};
 const API="https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
 const call=(fn,...args)=>fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,args})}).then(r=>r.json(),()=>{throw"Tiada sambungan internet."}).then(r=>{if(!r.ok)throw r.error||"Ralat pelayan.";return r.data});
@@ -267,9 +311,9 @@ function go(i){if(i>=2)LS.set("tk_step",i==9?3:i);
   const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?2`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
   const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?2`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
   if(i==10)roomStart();if(i==4)JETI.mula();
-  lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok"}[i]||null);
+  lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok",13:"dialog",14:"pondok",15:"pondok",16:"kuiz",17:"tamat"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
-  vo(null);if(i==8)tamat();if(i==11)whyMula();if(i==12)petaMula();if(i==5)requestAnimationFrame(pondokMasuk);
+  vo(null);if(i==8)tamat();if(i==11)whyMula();if(i==12)petaMula();if(i==5)requestAnimationFrame(pondokMasuk);if(i==13)h1Dlg();if(i==14)kolamMula();if(i==15)kitabKolam();if(i==16)q2Start();if(i==17)h1Tamat();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go)});
 // pilih watak
@@ -334,12 +378,12 @@ function menu(){
   const m=$("#menuIn");
   if(PEMAIN){
     const ada=!!LS.get("tk_nama");
-    m.innerHTML=`<button class="pri" id="bSam">${ada?"Sambung":"Mula hikayat"}</button><button id="bOut">Log keluar</button>`;
+    m.innerHTML=`<button class="pri" id="bSam">${ada?"Sambung":"Mula hikayat"}</button>${h1Buka()?'<button id="bH1">Hikayat Pertama</button>':""}<button id="bOut">Log keluar</button>`;h1Btn();
     $("#bSam").onclick=()=>{if(ada){st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)}else go(1)};
     $("#bOut").onclick=()=>{["tk_t","tk_nama","tk_g","tk_step"].forEach(LS.del);try{sessionStorage.removeItem("aft")}catch(e){}TOKEN="";PEMAIN=null;menu()};
   }else{
     const ada=!!LS.get("tk_nama");
-    m.innerHTML=(ada?`<button class="pri" id="bSam">Sambung</button><button id="bBaru">Mula baru</button>`:`<button class="pri" id="bBaru">Mula hikayat</button>`)+`<button id="bIn">Affiliate? Log masuk</button>`;
+    m.innerHTML=(ada?`<button class="pri" id="bSam">Sambung</button><button id="bBaru">Mula baru</button>`:`<button class="pri" id="bBaru">Mula hikayat</button>`)+(h1Buka()?'<button id="bH1">Hikayat Pertama</button>':"")+`<button id="bIn">Affiliate? Log masuk</button>`;h1Btn();
     $("#bBaru").onclick=()=>{["tk_nama","tk_g","tk_step"].forEach(LS.del);go(1)};
     if(ada)$("#bSam").onclick=()=>{st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)};
     $("#bIn").onclick=()=>{$("#login").hidden=false;$("#lWa").focus()};
@@ -364,7 +408,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!
 function taip(el,txt,ms){return new Promise(r=>{el.textContent="";let i=0;const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i%3==1)bunyi("taip");if(i>=txt.length){clearInterval(t);r()}},ms||38)})}
 const tunggu=ms=>new Promise(r=>setTimeout(r,ms));
 let tamatId=0;
-async function tamat(){const id=++tamatId,ok=()=>id===tamatId&&$("#s8").classList.contains("on");
+async function tamat(){LS.set("tk_m0","1");const id=++tamatId,ok=()=>id===tamatId&&$("#s8").classList.contains("on");
   ["eGan","eIkr","eTug","eSet","eBal"].forEach(k=>$("#"+k).hidden=true);$("#eSub").textContent="";$("#eTit").textContent="";$("#eTxt").textContent="";
   $("#slots2").innerHTML=slotHTML(0);await tunggu(600);if(!ok())return;
   $("#slots2").innerHTML=slotHTML(1);bunyi("pilih");await tunggu(700);if(!ok())return;
@@ -425,6 +469,90 @@ function petaShow(){const x=PT[pti];$$("#ptRow span").forEach((s,k)=>s.className
   vo(x.v);bunyi("interaksi");$("#ptGo").textContent=pti<PT.length-1?"Seterusnya ›":"Bina kolam ›"}
 $$("#ptRow span").forEach(s=>s.onclick=()=>{const k=+s.dataset.i;if(k<=pti+1){pti=k;petaShow()}});
 $("#ptGo").onclick=()=>{bunyi("klik");if(pti<PT.length-1){pti++;petaShow()}else{$$("#ptRow span").forEach(s=>s.className="done");vo("p5");setTimeout(()=>go(8),1700)}};
+
+// ===== Hikayat Pertama: Kolam Tok Malik =====
+function h1Buka(){const k=+(LS.get("tk_step")||0);return LS.get("tk_m0")=="1"||k==8||k>=13}
+function h1Btn(){const b=$("#bH1");if(b)b.onclick=()=>{st.nama=LS.get("tk_nama")||st.nama;st.g=LS.get("tk_g")||st.g;const k=+(LS.get("tk_step")||0);go(k>=13&&k<=17?k:13)}}
+const HD=[["Kau dah ada kolam sendiri. Sekarang, aku nak ajar kau cara memancing di kolam.","k1"],
+ ["Ikan di kolam ini dah kenal kau. Kawan, saudara, jiran. Mereka kenal, suka, dan percaya pada kau.","k2"],
+ ["Tapi ingat. Kalau kau campak batu ke dalam kolam, semua ikan lari. Batu itu ialah jualan yang dipaksa.","k3",[["Jadi macam mana nak memancing, Tok?"]]],
+ ["Pancing seekor demi seekor. Kenali dulu apa yang sedang berlaku dalam hidup dia. Pilih umpan yang kena, dan biar dia sendiri yang datang.","k4",[["Ajar saya, Tok ›"]]]];
+let hdi=0;
+function h1Dlg(){hdi=0;h1Show()}
+function h1Show(){const d=HD[hdi];if(!d){go(14);return}$("#h1line").textContent=d[0];vo(d[1]);
+  const o=d[2]||[["Teruskan ›"]];$("#h1opts").innerHTML=o.map(x=>`<button class="pri">${x[0]}</button>`).join("");
+  $$("#h1opts button").forEach(b=>b.onclick=()=>{hdi++;h1Show()})}
+// ikan: [nama, peristiwa, suhu 0-2, [[umpan, betul?, maklum balas]...], x%, y%]
+const IKAN=[
+ ["Aina · kawan sekolah","Baru kahwin bulan lepas. Sedang cari rumah sewa dan pening senarai barang.",0,[
+   ["“Tahniah, Aina! Aku ada app senarai barang rumah pertama, percuma. Nak aku kongsi?”",1,"Umpan kena dengan peristiwa dia: rumah baru. Kau beri nilai dulu, tanpa sebut produk."],
+   ["“Aina, jom langgan penapis air. Bayar bulanan je!”",0,"Batu! Dia baru kahwin, bukan sedang cari penapis air. Jualan paksa buat ikan lari."],
+   ["Hantar 10 link produk sekali gus supaya dia pilih sendiri",0,"Terlalu banyak, terlalu awal. Ikan kolam pun boleh lari bila dibaling umpan bertubi-tubi."]],30,72],
+ ["Abang Long · abang sendiri","Dua anak kecil. Setiap minggu angkut air botol dan galon dari kedai.",1,[
+   ["Hantar artikel “Pernah kira kos air minum sebulan?”",1,"Artikel masalah buat dia kira sendiri. Bila dia sedar, dia yang akan bertanya."],
+   ["“Abang beli je penapis air, aku ada link.”",0,"Dia belum sedar masalahnya. Mata kail tanpa umpan, ikan tak makan."],
+   ["Diam saja, takut dia fikir aku menjual",0,"Kalau kau tahu masalah dia tapi diam, kau tak membantu. Umpan yang jujur bukan menjual."]],47,63],
+ ["Kak Ros · jiran sebelah","Selalu mengadu badan lenguh bila bangun pagi dan susah nak lena.",0,[
+   ["Tanya khabar dulu: “Kak Ros, lenguh tu dah lama ke? Tidur macam mana sekarang?”",1,"Dengar dulu. Bila dia rasa didengari, dia percaya. Artikel boleh dihantar kemudian, bila dia bersedia."],
+   ["“Kak, tilam akak dah lama tu. Tukar la, ada promosi.”",0,"Batu! Kau terus menjual sebelum dia sempat bercerita."],
+   ["Hantar link chatbot terus",0,"Dia masih sejuk. Link chatbot untuk ikan yang dah bertanya sendiri."]],63,80],
+ ["Faiz · rakan sekerja","Semalam dia sendiri bertanya: “Kau pakai penapis air apa kat rumah?”",2,[
+   ["Jawab jujur dan beri link chatbot: “Ni link, boleh tanya terus. Tiada paksaan.”",1,"Dia sendiri yang bertanya. Ikan dah makan umpan, sekarang tarik perlahan-lahan."],
+   ["Hantar artikel masalah lagi, biar dia baca dulu",0,"Dia dah panas. Kalau terus beri artikel masalah, dia penat menunggu dan cari tempat lain."],
+   ["“Nanti-nanti la aku cerita.”",0,"Ikan dah makan umpan, tapi kau tak tarik. Dia akan lepas."]],80,67],
+ ["Mak Su · ibu saudara","Tiada masalah besar sekarang. Cuma suka berbual dan bertanya khabar.",0,[
+   ["Simpan dalam Buku 20 Kawan, dan terus jaga silaturahim",1,"Bukan setiap ikan perlu ditarik hari ini. Jaga hubungan. Bila peristiwa datang, kau orang pertama yang dia ingat."],
+   ["Minta dia isi borang dan masuk group sekarang juga",0,"Batu! Dia tiada peristiwa. Desakan buat hubungan jadi renggang."],
+   ["Hantar semua artikel yang ada supaya dia tahu",0,"Umpan tanpa peristiwa tiada rasa. Dia akan abaikan, dan lama-lama bosan."]],56,91]];
+const SUHU=["Sejuk","Suam","Panas"];
+let kDah=new Set(),kAktif=-1;
+const acak=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function kolamMula(){kDah=new Set(JSON.parse(LS.get("h1_ikan")||"[]"));$("#kad").hidden=true;
+  $("#riak").innerHTML=IKAN.map((f,i)=>`<button class="ikan${kDah.has(i)?" dah":""}" data-i="${i}" style="left:${f[4]}%;top:${f[5]}%" aria-label="Ikan: ${f[0]}"><span></span></button>`).join("");
+  $$("#riak .ikan").forEach(b=>b.onclick=()=>kadBuka(+b.dataset.i));kKira();
+  const pv=$("#kpv");requestAnimationFrame(()=>{const m=pv.scrollWidth-pv.clientWidth;if(m>2)pv.scrollTo({left:m*.4})});
+  if(kDah.size<IKAN.length){vo("k5");kToast(sentuh?"Sentuh riak air yang bercahaya. Seret gambar ke kiri dan kanan untuk cari ikan lain.":"Klik riak air yang bercahaya untuk kenali ikan.")}else h1Selesai()}
+function kKira(){$("#kn").textContent=kDah.size}
+function kToast(m){const t=$("#kt");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),4200)}
+function kadBuka(i){kAktif=i;const f=IKAN[i];bunyi("interaksi");vo(null);
+  $("#kNm").textContent=f[0];const su=$("#kSu");su.textContent="Suhu: "+SUHU[f[2]];su.className="suhu s"+f[2];$("#kPe").textContent=f[1];$("#kFb").textContent="";$("#kGo").hidden=true;
+  const O=acak(f[3].map((o,k)=>[o,k]));
+  $("#kOp").innerHTML=O.map(([o,k])=>`<button data-k="${k}">${o[0]}</button>`).join("");
+  $$("#kOp button").forEach(b=>b.onclick=()=>{const o=f[3][+b.dataset.k];
+    if(o[1]){b.classList.add("betul");$$("#kOp button").forEach(x=>x.disabled=true);$("#kFb").textContent="🐟 Dapat! "+o[2];setTimeout(()=>$("#kGo").scrollIntoView({block:"nearest",behavior:"smooth"}),60);bunyi("ganjaran");kDah.add(i);LS.set("h1_ikan",JSON.stringify([...kDah]));kKira();$("#kGo").hidden=false;
+      const r=$(`#riak .ikan[data-i="${i}"]`);if(r)r.classList.add("dah")}
+    else{b.classList.add("salah");b.disabled=true;$("#kFb").textContent="Plup! Ikan lari ke dasar. "+o[2];bunyi("klik")}});
+  $("#kad").hidden=false}
+$("#kGo").onclick=()=>{$("#kad").hidden=true;if(kDah.size>=IKAN.length)h1Selesai();else kToast(`${kDah.size} ekor dapat. Cari riak air seterusnya.`)};
+function h1Selesai(){kToast("Lima ekor ikan dapat! Tok Malik nak tunjuk sesuatu.");setTimeout(()=>{if($("#s14").classList.contains("on"))go(15)},2200)}
+async function kitabKolam(){$$("#kbL li").forEach(l=>l.classList.remove("on"));$("#kbS").classList.remove("on");$("#kbGo").hidden=true;
+  await tunggu(500);vo("k6");const L=$$("#kbL li"),T=[0,3200,8200];
+  T.forEach((t,k)=>setTimeout(()=>{if($("#s15").classList.contains("on")){L[k].classList.add("on");bunyi("interaksi")}},t));
+  setTimeout(()=>{if($("#s15").classList.contains("on")){$("#kbS").classList.add("on");$("#kbGo").hidden=false}},12500)}
+$("#kbGo").onclick=()=>go(16);
+const Q2=[["Sepupu kau baru dapat kunci rumah. Umpan yang paling kena?",["App senarai barang rumah pertama, percuma","Harga penapis air bulan ini"],0],
+ ["Kawan sekerja bertanya sendiri, “Tilam kau beli kat mana?” Apa kau buat?",["Beri link chatbot, dia dah panas","Hantar artikel masalah dulu, biar dia sedar"],0],
+ ["Apa maksud “campak batu ke dalam kolam”?",["Jualan yang dipaksa sebelum masanya","Tanya khabar kawan lama"],0]];
+let q2i=0;
+function q2Start(){q2i=0;q2Show()}
+function q2Show(){const q=Q2[q2i];$("#q2n").textContent=q2i+1;$("#q2t").textContent=q[0];$("#q2f").textContent="";
+  $("#q2o").innerHTML=acak(q[1].map((t,k)=>[t,k])).map(([t,k])=>`<button data-k="${k}">${t}</button>`).join("");
+  $$("#q2o button").forEach(b=>b.onclick=()=>{if(+b.dataset.k==q[2]){$("#q2f").textContent="Betul. Tenaga +10";bunyi("pilih");setTimeout(()=>{q2i++;q2i<Q2.length?q2Show():go(17)},900)}else $("#q2f").textContent="Ikan lari... cuba lagi."})}
+let h1Id=0;
+async function h1Tamat(){const id=++h1Id,ok=()=>id===h1Id&&$("#s17").classList.contains("on");LS.set("tk_h1","1");
+  ["hGan","hTug","hSet","hBal"].forEach(k=>$("#"+k).hidden=true);["hSub","hTit","hTxt"].forEach(k=>$("#"+k).textContent="");
+  $("#slots3").innerHTML=slotHTML(1);await tunggu(600);if(!ok())return;$("#slots3").innerHTML=slotHTML(2);bunyi("pilih");await tunggu(700);if(!ok())return;
+  await taip($("#hSub"),"Hikayat Pertama selesai",45);if(!ok())return;await taip($("#hTit"),"Keris Kolam",70);if(!ok())return;vo("k7");
+  await taip($("#hTxt"),"Bagus, "+(st.nama||"Perantau")+". Kolam kau dah mula hidup. Pergi, jaga ikan-ikan kau seekor demi seekor.",30);if(!ok())return;
+  await tunggu(300);$("#hGan").hidden=false;bunyi("ganjaran");await tunggu(1100);if(!ok())return;
+  tugasan1();$("#hTug").hidden=false;bunyi("interaksi");await tunggu(1100);if(!ok())return;$("#hSet").hidden=false;await tunggu(400);$("#hBal").hidden=false}
+function tugasan1(){const T=[
+  ["h1_20","Senaraikan 5 kawan dalam Buku 20 Kawan","Di dashboard affiliate, tab Kawan. Tulis hubungan dan peristiwa setiap seorang."],
+  ["h1_khabar","Tanya khabar seorang kawan hari ini","Tanpa jual apa-apa. Dengar apa yang sedang berlaku dalam hidup dia."],
+  ["h1_umpan","Hantar satu umpan yang kena dengan peristiwa dia","Buku 20 Kawan akan cadangkan artikel yang sesuai. Tekan Hantar dan tanda dah hantar."],
+  ["h1_tarik","Bila ada yang bertanya, beri link chatbot","Dia dah panas. Jawab jujur, beri link, dan biar consultant bantu selebihnya."]];
+  $("#tugas1").innerHTML=T.map(([k,t,d])=>`<li><label><input type="checkbox" data-k="${k}" ${LS.get(k)=="1"?"checked":""}><span><b>${t}</b><br><small>${d}</small></span></label></li>`).join("");
+  $$("#tugas1 input").forEach(c=>c.addEventListener("change",()=>{LS.set(c.dataset.k,c.checked?"1":"0");bunyi(c.checked?"interaksi":"klik")}))}
 // muzik
 const M={};["tema","bilik","jeti","dialog","pondok","kuiz","tamat"].forEach(k=>{const a=new Audio(k=="tema"?"a/tema.mp3?2":k=="bilik"?"a/bilik.mp3":`a/m_${k}.mp3`);a.loop=k!="tamat";a.volume=k=="dialog"||k=="pondok"?.35:.45;a.preload=k=="tema"?"auto":"none";M[k]=a});
 let senyap=LS.get("tk_mute")=="1",kini=null;

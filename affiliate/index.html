@@ -512,7 +512,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
       <tbody>${d.leads.map(l => `<tr data-sid="${esc(l.sid || "")}"><td>${esc(l.tarikh)}</td><td>${esc(l.nama)}${l.lengkap ? " ✅" : ""}${l.sid && l.status !== "Closed" ? `<button type="button" class="ujb" data-uj="${esc(l.sid)}">Tanda ujian</button>` : ""}</td><td>${esc(l.produk)}</td><td><span class="pill ${esc(l.status.split(" ")[0])}">${esc(l.status)}${l.bil > 1 ? " · " + l.bil + " produk" : ""}</span></td></tr>`).join("")}</tbody>
     </table>` : `<p class="empty">Belum ada lead. Kongsi link anda untuk mula 💪</p>`;
     if(d.ujian) $("leads").insertAdjacentHTML("beforeend", `<p class="hint">${d.ujian} lead ujian disembunyikan.</p>`);
-    DATA = d; pelawat(); ramalan(); ptRender(d.pautan || []); alRender(); kitRender(); gkRender(); lgRender();
+    DATA = d; pelawat(); ramalan(); ptRender(d.pautan || []); alRender(); kitRender(); gkRender(); lgRender(); try { const qt = new URLSearchParams(location.search).get("tab"); if (qt && !window.__qtab && document.querySelector(`.tabs [data-tab="${qt}"]`)) { window.__qtab = 1; setTimeout(() => tab(qt), 50); } } catch (e) {}
     try { if ($("tut").hidden && !window.__tutAuto && !localStorage.getItem("afTut") && !new URLSearchParams(location.search).get("dari")) { window.__tutAuto = 1; setTimeout(tutMula, 700); } } catch (e) {}
     show("vDash");
     PROF = p; top10(); kawanMuat();
