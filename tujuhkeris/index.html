@@ -246,9 +246,17 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .tr-d{font-size:22px;letter-spacing:6px;min-height:28px}#trGo{min-width:160px}
 .meter.kena{animation:mkena .3s}.meter.silap{animation:msilap .3s}
 @keyframes mkena{50%{box-shadow:0 0 20px #5fe08a}}@keyframes msilap{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.jIkon{position:absolute;z-index:3100;right:10px;top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:20px;background:#0b1416e6;border:1px solid var(--gold);box-shadow:0 0 12px #d8b25a66}
+.jIkon[hidden]{display:none}
+.jPanel{position:absolute;inset:0;z-index:3200;background:#050807e6;display:flex;align-items:center;justify-content:center;padding:16px}
+.jPanel[hidden]{display:none}.jp-in{width:min(420px,96%);max-height:96%;overflow:auto;background:#0b1416;border:1px solid var(--gold);border-radius:16px;padding:16px;display:grid;gap:10px}
+.jp-t{font:700 22px Cinzel,serif;color:#f6dc95;text-align:center}.jp-in p{margin:0;text-align:center}
+#jList{display:grid;gap:8px}#jList button{display:flex;align-items:center;gap:10px;text-align:left;border-radius:12px;padding:10px 14px}#jList button small{display:block;opacity:.75;font-size:12.5px}
+#jList button[disabled]{opacity:.45}
+body.jada .quest{right:64px}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
-<div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
+<div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan: hikayat dan Kitab Ilmu">📜</button><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
 
 <section class="scr on" id="s0"><img class="bg blur" src="a/poster.jpg" alt=""><img class="bg poster" src="a/poster.jpg" alt="Poster: dua pendekar membelakangi, tujuh keris bercahaya di langit Melaka">
 <div class="veil"></div><form class="login" id="login" hidden><b>Log masuk affiliate</b><span style="font-size:14px;color:var(--dim)">Sambung permainan anda dari mana-mana telefon.</span><input id="lWa" inputmode="tel" placeholder="No. WhatsApp" aria-label="No. WhatsApp" autocomplete="tel"><input id="lPin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="pri" type="submit" id="lGo">Masuk</button><span id="lErr" class="err"></span><a href="/affiliate/#daftar">Belum jadi affiliate? Daftar di sini</a><button type="button" id="lBatal">Batal</button></form><div class="title"><b>TUJUH KERIS</b><i>LOST IN MALACCA</i></div>
@@ -366,7 +374,7 @@ let PEMAIN=null;if(new URLSearchParams(location.search).has("dev"))$("#steps").h
 $("#steps").innerHTML=names.map((n,i)=>`<button data-go="${i}">${i}. ${n}</button>`).join("");
 const slotHTML=lit=>Array.from({length:7},(_,i)=>`<span class="${i<lit?"lit":""}">🗡</span>`).join("");
 $("#slots2").innerHTML=slotHTML(1);
-function go(i){if(i>=2&&i!=18)LS.set("tk_step",i==9?3:i);if(i!=18&&i!=0)kiDari=i;
+function go(i){if(HIK_AFF.has(i)&&!TOKEN){$("#jKunci").hidden=false;bunyi("klik");return}if(i>=2&&i!=18)LS.set("tk_step",i==9?3:i);if(i!=18&&i!=0)kiDari=i;
   $$(".scr").forEach((s,k)=>s.classList.toggle("on",k==i));
   $$("#steps button").forEach((b,k)=>b.classList.toggle("on",k==i));
   const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?2`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
@@ -435,16 +443,16 @@ function qShow(){const q=Q[qi];$("#qn").textContent=qi+1;$("#qt").textContent=q[
     if(+b.dataset.k==q[2]){$("#fb").textContent="Betul. Tenaga +10";setTimeout(()=>{qi++;qi<Q.length?qShow():go(12)},900)}
     else $("#fb").textContent="Ikan lari... cuba lagi.";}));
 }
-function menu(){
+function menu(){jIkonUI();
   const m=$("#menuIn");
   if(PEMAIN){
     const ada=!!LS.get("tk_nama");
-    m.innerHTML=`<button class="pri" id="bSam">${ada?"Sambung":"Mula hikayat"}</button>${h1Buka()?'<button id="bH1">Hikayat Pertama</button><button id="bH2">Hikayat Kedua</button><button id="bKI">Kitab Ilmu</button>':""}<button id="bOut">Log keluar</button>`;h1Btn();
+    m.innerHTML=`<button class="pri" id="bSam">${ada?"Sambung":"Mula hikayat"}</button><button id="bOut">Log keluar</button>`;
     $("#bSam").onclick=()=>{if(ada){st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)}else go(1)};
     $("#bOut").onclick=()=>{["tk_t","tk_nama","tk_g","tk_step"].forEach(LS.del);try{sessionStorage.removeItem("aft")}catch(e){}TOKEN="";PEMAIN=null;menu()};
   }else{
     const ada=!!LS.get("tk_nama");
-    m.innerHTML=(ada?`<button class="pri" id="bSam">Sambung</button><button id="bBaru">Mula baru</button>`:`<button class="pri" id="bBaru">Mula hikayat</button>`)+(h1Buka()?'<button id="bH1">Hikayat Pertama</button><button id="bH2">Hikayat Kedua</button><button id="bKI">Kitab Ilmu</button>':"")+`<button id="bIn">Affiliate? Log masuk</button>`;h1Btn();
+    m.innerHTML=(ada?`<button class="pri" id="bSam">Sambung</button><button id="bBaru">Mula baru</button>`:`<button class="pri" id="bBaru">Mula hikayat</button>`)+`<button id="bIn">Affiliate? Log masuk</button>`;h1Btn();
     $("#bBaru").onclick=()=>{["tk_nama","tk_g","tk_step"].forEach(LS.del);go(1)};
     if(ada)$("#bSam").onclick=()=>{st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)};
     $("#bIn").onclick=()=>{$("#login").hidden=false;$("#lWa").focus()};
@@ -771,6 +779,28 @@ function tarikMula(selesai){const T=$("#tarik"),seru=$("#trSeru"),M=$("#trM"),Z=
       else P.textContent=`Terlepas zon! (${silap}/3) Tunggu jarum masuk hijau.`}};
   G.onclick=tekan;M.onclick=tekan;
   tunggu()}
+
+// ===== ikon perjalanan (affiliate sahaja) =====
+const HIK_AFF=new Set([13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]);
+function jIkonUI(){const on=!!TOKEN;$("#jIkon").hidden=!on;document.body.classList.toggle("jada",on)}
+function jBuka(){const m0=h1Buka(),k=+(LS.get("tk_step")||0),h1=LS.get("tk_h1")=="1",h2=LS.get("tk_h2")=="1";
+  const L=[["m0","📖","Mukadimah · Keris Tanpa Nama",m0?"Selesai ✓":"Sedang dijalani",true],
+   ["h1","🎣","Hikayat Pertama · Kolam",h1?"Selesai ✓":m0?"Dibuka":"Tamatkan Mukadimah dahulu",m0],
+   ["h2","🏹","Hikayat Kedua · Rimba",h2?"Selesai ✓":m0?"Dibuka":"Tamatkan Mukadimah dahulu",m0],
+   ["ki","📜","Kitab Ilmu","Semua ilmu & video Kitab",true],
+   ["db","📊","Dashboard affiliate","Buku 20 Kawan, bahan kongsi, hasil",true]];
+  $("#jList").innerHTML=L.map(([id,ic,t,d,ok])=>`<button data-j="${id}" ${ok?"":"disabled"}><span style="font-size:22px">${ic}</span><span><b>${t}</b><small>${d}</small></span></button>`).join("");
+  $("#jPanel").hidden=false;bunyi("klik")}
+$("#jIkon").onclick=jBuka;$("#jTutup").onclick=()=>$("#jPanel").hidden=true;
+$("#jList").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(!b||b.disabled)return;const j=b.dataset.j,k=+(LS.get("tk_step")||0);$("#jPanel").hidden=true;
+  st.nama=LS.get("tk_nama")||st.nama;st.g=LS.get("tk_g")||st.g||"l";
+  if(j=="m0")go(LS.get("tk_m0")=="1"?8:(k&&k<13?k:3));
+  if(j=="h1")go([13,14,16,17,24,26].includes(k)?k:13);
+  if(j=="h2")go([19,20,22,23,25,27].includes(k)?k:19);
+  if(j=="ki"){kiDari=$(".scr.on")?[...$$(".scr")].indexOf($(".scr.on")):0;go(18)}
+  if(j=="db")location.href="/affiliate/?dari=game"});
+$("#jkTutup").onclick=()=>$("#jKunci").hidden=true;
+$("#jkIn").onclick=()=>{$("#jKunci").hidden=true;go(0);setTimeout(()=>{$("#login").hidden=false;$("#lWa").focus()},300)};
 // muzik
 const M={};["tema","bilik","jeti","dialog","pondok","kuiz","tamat"].forEach(k=>{const a=new Audio(k=="tema"?"a/tema.mp3?2":k=="bilik"?"a/bilik.mp3":`a/m_${k}.mp3`);a.loop=k!="tamat";a.volume=k=="dialog"||k=="pondok"?.35:.45;a.preload=k=="tema"?"auto":"none";M[k]=a});
 let senyap=LS.get("tk_mute")=="1",kini=null;
