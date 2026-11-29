@@ -229,7 +229,7 @@
 <header id="hdr">
   <svg class="sprig" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#F3C9CD" stroke-width="2.5" stroke-linecap="round"><path d="M20 110 C50 80 70 50 100 10"/><path d="M45 78 C30 70 22 56 24 44 C38 48 46 62 45 78Z" fill="#F3C9CD" fill-opacity=".25"/><path d="M62 54 C76 50 86 38 86 26 C72 28 62 40 62 54Z" fill="#F3C9CD" fill-opacity=".25"/></g></svg>
   <div class="c">
-  <div class="hrow"><p class="kicker">Sweet &amp; Sour Rumah Tangga</p><span style="display:flex;gap:8px"><button type="button" class="bunyi" id="kongsi" aria-label="Kongsi app dengan kawan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button type="button" class="bunyi" id="bunyi" aria-label="Bunyi">🔊</button></span></div>
+  <div class="hrow"><p class="kicker">Sweet &amp; Sour Rumah Tangga</p><span style="display:flex;gap:8px"><button type="button" class="bunyi" id="kongsi" aria-label="Kongsi app dengan kawan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button type="button" class="bunyi" id="bantu" aria-label="Panduan app" style="font-weight:800;font-size:17px;color:#fff">?</button><button type="button" class="bunyi" id="bunyi" aria-label="Bunyi">🔊</button></span></div>
   <h1 id="judul">Rumah pertama kita</h1>
   <div class="names">
     <input id="n1" maxlength="14" placeholder="Nama anda" aria-label="Nama anda" autocomplete="off">
@@ -753,16 +753,16 @@
     { p:"rumah", v:"o_1", t:"Assalamualaikum! Kak Manis di sini. Selamat datang ke <b>Sweet &amp; Sour Rumah Tangga</b>. Boleh Kak tahu nama korang berdua?", nama:1 },
     { p:"rumah", v:"o_2", t:"Ini menu <b>Rumah</b>. Sentuh barang yang bercahaya, Kak kongsi petua untuk setiap bilik." },
     { p:"barang", v:"o_3", t:"Dalam menu <b>Barang</b>, senaraikan barang rumah pertama dan tulis anggaran harga. Bajet dikira sendiri." },
-    { p:"komitmen", v:"o_4", t:"Menu <b>Komitmen</b> untuk semua bayaran bulanan dan tarikh penting. Tanda bila dah bayar." },
+    { p:"komitmen", v:"o_4", t:"Menu <b>Komitmen</b> untuk bil bulanan, rekod belanja dan tarikh penting. Tanda bila dah bayar, dan pasang peringatan di kalendar telefon." },
     { p:"tips", v:"o_5", t:"Tips rumah tangga setiap minggu ada dalam <b>group WhatsApp</b> korang." },
     { p:"tanya", v:"o_6", t:"Ada soalan? <b>Tanya</b> je Kak. Jom mula!" }];
-  let oi = 0;
+  let oi = 0, onbUlang = false;
   function onb(){
     const o = ONB[oi]; if (o.p !== S.menu) menu(o.p);
     document.querySelectorAll("#bnav button").forEach(b => b.classList.toggle("sorot", oi > 0 && b.dataset.n === o.p));
     $("onbC").innerHTML = `<div class="onb-h"><img src="a/kakmanis.jpg" alt=""><b>Kak Manis</b></div><p>${o.t}</p>
       ${o.nama ? `<div class="nm2"><input id="oN1" maxlength="14" placeholder="Nama anda" value="${esc(S.n1)}"><input id="oN2" maxlength="14" placeholder="Nama pasangan" value="${esc(S.n2)}"></div>` : ""}
-      <div class="row2"><span class="dots2">${ONB.map((_, i) => `<i class="${i === oi ? "on" : ""}"></i>`).join("")}</span><span>${oi ? "" : `<button type="button" class="lk" id="oSkip">Langkau</button>`}<button type="button" id="oGo">${oi < ONB.length - 1 ? "Seterusnya" : "Mula guna"}</button></span></div>`;
+      <div class="row2"><span class="dots2">${ONB.map((_, i) => `<i class="${i === oi ? "on" : ""}"></i>`).join("")}</span><span>${oi && !onbUlang ? "" : `<button type="button" class="lk" id="oSkip">${onbUlang ? "Tutup" : "Langkau"}</button>`}<button type="button" id="oGo">${oi < ONB.length - 1 ? "Seterusnya" : "Mula guna"}</button></span></div>`;
     $("onb").hidden = false; vo(o.v);
     $("oGo").onclick = () => { bunyi("klik");
       if (o.nama) { S.n1 = $("oN1").value.trim(); S.n2 = $("oN2").value.trim(); $("n1").value = S.n1; $("n2").value = S.n2; judul();
@@ -770,8 +770,9 @@
       if (++oi < ONB.length) onb(); else tamatOnb(); };
     const sk = $("oSkip"); if (sk) sk.onclick = tamatOnb;
   }
-  function tamatOnb(){ S.onb = 1; save(); $("onb").hidden = true; vo(null); document.querySelectorAll("#bnav button").forEach(b => b.classList.remove("sorot")); menu("rumah"); sambut(); pasangTunjuk(); }
+  function tamatOnb(){ onbUlang = false; S.onb = 1; save(); $("onb").hidden = true; vo(null); document.querySelectorAll("#bnav button").forEach(b => b.classList.remove("sorot")); menu("rumah"); sambut(); pasangTunjuk(); }
   if (!S.onb) setTimeout(onb, 400); else pasangTunjuk();
+  $("bantu").onclick = () => { bunyi("klik"); onbUlang = true; oi = 0; onb(); };
 
   /* Kongsi: hantar link BORANG (bukan link checklist), dengan ID affiliate yang sama */
   const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); setTimeout(() => $("toast").classList.remove("on"), 2200); };
