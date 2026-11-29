@@ -150,6 +150,13 @@
   .kw2 pre{white-space:pre-wrap;font:inherit;font-size:14.5px;line-height:1.55;background:#f2f7f4;border-radius:12px;padding:12px 14px;margin:0;max-height:340px;overflow:auto}
   .kw2 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.kw2 .row .btn{flex:1 1 120px;width:auto;margin-top:0}
   .dh-r{display:flex;gap:8px;flex:none}
+  .tabs button i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e6edf4;color:var(--navy);font-size:12px;font-weight:800;margin-right:6px;vertical-align:1px}.tabs button.on i{background:var(--navy);color:#fff}
+  .lhd{margin:0 0 14px;padding:0 4px}.lhd b{display:block;font-size:19px;color:var(--navy)}.lhd span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+  .lg-pr{height:8px;border-radius:8px;background:#e6edf4;overflow:hidden;margin:0 0 12px}.lg-pr i{display:block;height:100%;width:0;background:#21a35a;transition:width .4s}
+  .lg{list-style:none;margin:0;padding:0;display:grid;gap:10px}.lg li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .lg .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#e6edf4;color:var(--navy)}.lg li.ok .n{background:#21a35a;color:#fff}
+  .lg .t{flex:1;min-width:0}.lg .t b{display:block;font-size:15px}.lg .t small{display:block;color:var(--muted);font-size:13px;line-height:1.4}.lg li.ok .t b{text-decoration:line-through;text-decoration-color:#21a35a}
+  .lg .btn{flex:none;width:auto;margin-top:0;padding:7px 12px;font-size:13px}
   .tban{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff8e6;border:2px solid #e2b34a;border-radius:16px;padding:14px 16px;margin:0 0 16px}.tban[hidden]{display:none}
   .tban img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.tban div{flex:1 1 220px;min-width:0}.tban b{display:block;font-size:16px;color:var(--navy)}.tban span{display:block;font-size:14px;color:#5b4a2a;margin-top:2px}
   .tban .btn{width:auto;margin-top:0;flex:0 0 auto;background:#e2b34a;color:#1d2a3a;border-color:#e2b34a;font-weight:800}
@@ -239,38 +246,48 @@
     <span class="dh-r"><button id="tutBtn" type="button" aria-label="Tutorial dashboard">? Tutorial</button><button id="out" type="button">Keluar</button></span>
   </div></div>
   <nav class="tabs" id="tabs" aria-label="Menu dashboard"><div class="in">
-    <button type="button" data-tab="utama" class="on">Utama</button>
-    <button type="button" data-tab="link">Link</button>
-    <button type="button" data-tab="kawan">Kawan</button>
-    <button type="button" data-tab="bahan">Bahan Marketing</button>
-    <button type="button" data-tab="kit">Kit Follow Up</button>
-    <button type="button" data-tab="lead">Lead</button>
+    <button type="button" data-tab="utama" class="on">Mula</button>
+    <button type="button" data-tab="sedia"><i>1</i>Sediakan</button>
+    <button type="button" data-tab="kongsi"><i>2</i>Kongsi</button>
+    <button type="button" data-tab="kit"><i>3</i>Follow Up</button>
+    <button type="button" data-tab="kawan"><i>4</i>Kawan</button>
+    <button type="button" data-tab="hasil"><i>5</i>Hasil</button>
     <button type="button" data-tab="belajar">Belajar</button>
   </div></nav>
   <div class="dash">
   <section data-panel="utama">
-    <div class="tban" id="tutBan" hidden><img src="/affiliate/a/nasrol.jpg" alt="Nasrol"><div><b>Mula di sini: tonton tutorial dahulu</b><span>Sebelum kongsi apa-apa, biar saya tunjuk cara guna dashboard ni. 12 langkah, lebih kurang 2 minit, ada suara.</span></div><button type="button" class="btn" id="tutBanGo">▶ Mula tutorial</button></div>
-    <div class="box">
-      <div class="pl-h"><h2>Pelawat</h2>
-        <div class="seg" id="plSeg" role="tablist"><button type="button" data-m="h" class="on">Harian</button><button type="button" data-m="m">Mingguan</button><button type="button" data-m="b">Bulanan</button></div></div>
-      <div class="pl-big"><b id="plNow">0</b><span id="plLbl">pelawat hari ini</span><small id="plCmp"></small></div>
-      <div class="bars" id="plBars"></div>
-      <p class="hint" style="margin-top:8px">Pelawat dikira dari semua link anda: laman utama, chatbot, borang dan artikel. Seorang pelawat dikira sekali sehari.</p>
-    </div>
-    <div class="box">
-      <h2>Ramalan bulan ini</h2>
-      <div id="ramal"></div>
-    </div>
+    <div class="tban" id="tutBan" hidden><img src="/affiliate/a/nasrol.jpg" alt="Nasrol"><div><b>Mula di sini: tonton tutorial dahulu</b><span>Sebelum kongsi apa-apa, biar saya tunjuk cara guna dashboard ni. 13 langkah, lebih kurang 2 minit, ada suara.</span></div><button type="button" class="btn" id="tutBanGo">▶ Mula tutorial</button></div>
+    <div class="box" id="lgBox"><h2>Langkah anda</h2><p class="hint" style="margin:-4px 0 10px">Ikut dari atas ke bawah. Tanda hijau muncul sendiri bila siap.</p><div class="lg-pr"><i id="lgBar"></i></div><ol class="lg" id="lgList"></ol></div>
     <div class="stat hi kom" id="komisen"></div>
-    <div class="box">
-      <h2>🏆 Top 10 bulan ini</h2>
-      <div id="top10"><p class="empty">Memuatkan…</p></div>
-      <p class="hint" style="margin-top:8px">Dikira ikut produk yang closed bulan ini. Nama disingkatkan untuk privasi.</p>
-    </div>
     <div class="box ikrar" id="ikBox" hidden><h2>Kenapa saya berjuang</h2><p id="ikTxt"></p><p class="hint" style="margin:6px 0 0">Ikrar ini kamu tulis dalam game Tujuh Keris. Baca semula bila rasa penat.</p></div>
   </section>
-
-  <section data-panel="link" hidden>
+  <section data-panel="sedia" hidden>
+    <div class="lhd"><b>Langkah 1: Sediakan</b><span>Sekali sahaja. Tanpa link group, prospek tidak masuk group anda.</span></div>
+    <div class="box">
+      <h2>Link borang &amp; group WhatsApp anda</h2>
+      <p class="hint" style="margin:-4px 0 10px">Kongsi link borang ini di bio, status dan group. Prospek isi borang, kemudian masuk <b>group WhatsApp anda</b> untuk dapatkan web app percuma.</p>
+      <div class="linkrow">
+        <code id="optLink"></code>
+        <button class="btn ghost" type="button" id="copyOpt">Salin</button>
+        <a class="btn wa" id="shareOpt" href="#" target="_blank" rel="noopener">Kongsi di WhatsApp</a>
+      </div>
+      <label for="grpIn" style="margin-top:16px">Link group WhatsApp anda</label>
+      <div class="linkrow">
+        <input type="text" id="grpIn" placeholder="https://chat.whatsapp.com/..." style="flex:1 1 240px;border:1px solid var(--line);border-radius:8px;padding:11px 12px">
+        <button class="btn" type="button" id="grpSave" style="width:auto;margin-top:0;padding:11px 16px">Simpan</button>
+      </div>
+      <p class="hint" id="grpHint">Dalam group WhatsApp: Tetapan group → Jemput melalui link → Salin link.</p>
+    </div>
+  </section>
+  <section data-panel="kongsi" hidden>
+    <div class="lhd"><b>Langkah 2: Kongsi umpan</b><span>Setiap hari. Kongsi poster, video atau artikel masalah, bukan produk.</span></div>
+    <div class="box">
+      <h2>Video &amp; poster app (untuk status &amp; media sosial)</h2>
+      <p class="hint" style="margin:-4px 0 10px">Video 42 saat dan poster 1:1 terangkan app, tanpa menjual dan tanpa link. Post di status atau media sosial, kemudian letak link borang anda dalam kapsyen.</p>
+      <div class="vk"><video src="/checklist/kakmanis-app.mp4" poster="/checklist/kakmanis-app.jpg" controls playsinline preload="none"></video>
+        <div class="vk-b"><button class="btn" type="button" id="vkShare" hidden>Kongsi video</button><a class="btn ghost" id="vkDl" href="/checklist/kakmanis-app.mp4" download="kak-manis-sweet-sour.mp4">Muat turun video</a><a class="btn ghost" href="/checklist/poster-app.jpg" download="poster-app-sweet-sour.jpg">Muat turun poster</a><button class="btn ghost" type="button" id="vkCap">Pilih kapsyen PASTOR (4 sudut)</button></div></div>
+      <div id="vkCapBox" hidden><p class="hint" style="margin:14px 0 8px">Ditulis ikut formula <b>PASTOR</b>: Problem, Amplify, Story &amp; Solution, Transformation, Offer, Response. Semua sudah ada link borang anda dan tiada nama jenama, jadi yang orang nampak cuma umpan.</p><div id="vkCapList"></div></div>
+    </div>
     <div class="box">
       <h2>Link artikel</h2>
       <p class="hint" style="margin:-4px 0 10px">Setiap link di bawah sudah ada ID affiliate anda. <b>Masalah</b> = umpan, hantar dulu. <b>Solusi</b> = untuk yang dah sedar masalah. Tekan <b>Cloak</b> untuk sembunyikan ID anda dalam link.</p>
@@ -289,33 +306,18 @@
       <p class="err" id="ptErr"></p>
       <div id="ptList"></div>
     </div>
-    <div class="box">
-      <h2>Borang Sweet &amp; Sour Rumah Tangga (kumpul lead)</h2>
-      <p class="hint" style="margin:-4px 0 10px">Kongsi link borang ini di bio, status dan group. Prospek isi borang, kemudian masuk <b>group WhatsApp anda</b> untuk dapatkan web app percuma.</p>
-      <div class="linkrow">
-        <code id="optLink"></code>
-        <button class="btn ghost" type="button" id="copyOpt">Salin</button>
-        <a class="btn wa" id="shareOpt" href="#" target="_blank" rel="noopener">Kongsi di WhatsApp</a>
-      </div>
-      <label for="grpIn" style="margin-top:16px">Link group WhatsApp anda</label>
-      <div class="linkrow">
-        <input type="text" id="grpIn" placeholder="https://chat.whatsapp.com/..." style="flex:1 1 240px;border:1px solid var(--line);border-radius:8px;padding:11px 12px">
-        <button class="btn" type="button" id="grpSave" style="width:auto;margin-top:0;padding:11px 16px">Simpan</button>
-      </div>
-      <p class="hint" id="grpHint">Dalam group WhatsApp: Tetapan group → Jemput melalui link → Salin link.</p>
-    </div>
-    <div class="box">
-      <h2>Link chatbot (untuk yang dah bersedia)</h2>
-      <div class="linkrow">
-        <code id="myLink"></code>
-        <button class="btn ghost" type="button" id="copyLink">Salin</button>
-        <a class="btn wa" id="shareWa" href="#" target="_blank" rel="noopener">Kongsi di WhatsApp</a>
-      </div>
-      <p class="hint" style="margin-top:8px">Beri link ini bila prospek sendiri tanya harga atau nak ambil produk. Ia terus buka chat dengan consultant Coway, dan lead dikira untuk anda selama 30 hari.</p>
-    </div>
   </section>
-
+  <section data-panel="kit" hidden>
+    <div class="lhd"><b>Langkah 3: Follow up dalam group</b><span>Seminggu sekali. Poster + kapsyen untuk ahli group anda.</span></div>
+    <div class="box">
+      <h2>Kit Follow Up WhatsApp Group</h2>
+      <p class="hint" style="margin:-4px 0 0">Borang Sweet &amp; Sour janji <b>tips rumah tangga setiap minggu</b> dalam group anda. Ini 12 minggu follow up siap guna: poster + kapsyen. Link dalam setiap tip sudah ada ID anda.</p>
+      <ol class="kit-cara"><li>Untuk tip <b>minggu ini</b>: salin prompt poster, jana poster di Gemini, kemudian hantar poster dalam group anda.</li><li>Tampal kapsyen sebagai mesej seterusnya.</li><li>Tekan <b>Tanda dah kongsi</b>.</li><li>Group anda <b>hanya admin boleh hantar mesej</b>. Ahli yang ada soalan akan balas secara peribadi kepada anda. Layan mereka dengan baik, itulah peluang sebenar.</li></ol>
+    </div>
+    <div id="kitList"></div>
+  </section>
   <section data-panel="kawan" hidden>
+    <div class="lhd"><b>Langkah 4: Kawan yang kenal anda</b><span>Hot market. Hantar artikel ikut tahap kesedaran setiap kawan.</span></div>
     <div class="box" id="bkBox">
       <h2>Buku 20 Kawan (hot market)</h2>
       <p class="hint" style="margin:-4px 0 10px">Senaraikan kawan dan keluarga yang dah kenal, suka dan percaya pada anda. Mereka tak perlu dipujuk, cuma belum tentu sedar masalah sendiri. Untuk setiap produk, tandakan tahap kesedaran dia. Dashboard akan cadangkan langkah seterusnya.</p>
@@ -332,30 +334,19 @@
       <div id="bkList"><p class="empty">Memuatkan…</p></div>
     </div>
   </section>
-
-  <section data-panel="bahan" hidden>
+  <section data-panel="hasil" hidden>
+    <div class="lhd"><b>Langkah 5: Tengok hasil</b><span>Pelawat, lead dan ramalan. Bila prospek dah bersedia, guna link chatbot dan ayat siap.</span></div>
     <div class="box">
-      <h2>Video &amp; poster app (untuk status &amp; media sosial)</h2>
-      <p class="hint" style="margin:-4px 0 10px">Video 42 saat dan poster 1:1 terangkan app, tanpa menjual dan tanpa link. Post di status atau media sosial, kemudian letak link borang anda dalam kapsyen.</p>
-      <div class="vk"><video src="/checklist/kakmanis-app.mp4" poster="/checklist/kakmanis-app.jpg" controls playsinline preload="none"></video>
-        <div class="vk-b"><button class="btn" type="button" id="vkShare" hidden>Kongsi video</button><a class="btn ghost" id="vkDl" href="/checklist/kakmanis-app.mp4" download="kak-manis-sweet-sour.mp4">Muat turun video</a><a class="btn ghost" href="/checklist/poster-app.jpg" download="poster-app-sweet-sour.jpg">Muat turun poster</a><button class="btn ghost" type="button" id="vkCap">Pilih kapsyen PASTOR (4 sudut)</button></div></div>
-      <div id="vkCapBox" hidden><p class="hint" style="margin:14px 0 8px">Ditulis ikut formula <b>PASTOR</b>: Problem, Amplify, Story &amp; Solution, Transformation, Offer, Response. Semua sudah ada link borang anda dan tiada nama jenama, jadi yang orang nampak cuma umpan.</p><div id="vkCapList"></div></div>
+      <div class="pl-h"><h2>Pelawat</h2>
+        <div class="seg" id="plSeg" role="tablist"><button type="button" data-m="h" class="on">Harian</button><button type="button" data-m="m">Mingguan</button><button type="button" data-m="b">Bulanan</button></div></div>
+      <div class="pl-big"><b id="plNow">0</b><span id="plLbl">pelawat hari ini</span><small id="plCmp"></small></div>
+      <div class="bars" id="plBars"></div>
+      <p class="hint" style="margin-top:8px">Pelawat dikira dari semua link anda: laman utama, chatbot, borang dan artikel. Seorang pelawat dikira sekali sehari.</p>
     </div>
     <div class="box">
-      <h2>Ayat siap: untuk yang dah bersedia</h2>
-      <p class="hint" style="margin:-4px 0 10px"><b>Ini contoh sahaja.</b> Ubah ayat dalam kotak ikut gaya bahasa anda sendiri, supaya bunyi macam anda yang bercakap. Link anda dah dimasukkan. Tekan Salin atau Kongsi selepas siap ubah.</p>
-      <div id="ayat"></div>
+      <h2>Ramalan bulan ini</h2>
+      <div id="ramal"></div>
     </div>
-  </section>
-  <section data-panel="kit" hidden>
-    <div class="box">
-      <h2>Kit Follow Up WhatsApp Group</h2>
-      <p class="hint" style="margin:-4px 0 0">Borang Sweet &amp; Sour janji <b>tips rumah tangga setiap minggu</b> dalam group anda. Ini 12 minggu follow up siap guna: poster + kapsyen. Link dalam setiap tip sudah ada ID anda.</p>
-      <ol class="kit-cara"><li>Untuk tip <b>minggu ini</b>: salin prompt poster, jana poster di Gemini, kemudian hantar poster dalam group anda.</li><li>Tampal kapsyen sebagai mesej seterusnya.</li><li>Tekan <b>Tanda dah kongsi</b>.</li><li>Group anda <b>hanya admin boleh hantar mesej</b>. Ahli yang ada soalan akan balas secara peribadi kepada anda. Layan mereka dengan baik, itulah peluang sebenar.</li></ol>
-    </div>
-    <div id="kitList"></div>
-  </section>
-  <section data-panel="lead" hidden>
     <div class="stats" id="stats"></div>
     <div class="box">
       <h2>Lead anda</h2>
@@ -366,9 +357,28 @@
       <h2>Borang Sweet &amp; Sour diisi</h2>
       <div id="optin"></div>
     </div>
+    <div class="box">
+      <h2>🏆 Top 10 bulan ini</h2>
+      <div id="top10"><p class="empty">Memuatkan…</p></div>
+      <p class="hint" style="margin-top:8px">Dikira ikut produk yang closed bulan ini. Nama disingkatkan untuk privasi.</p>
+    </div>
+    <div class="box">
+      <h2>Link chatbot (untuk yang dah bersedia)</h2>
+      <div class="linkrow">
+        <code id="myLink"></code>
+        <button class="btn ghost" type="button" id="copyLink">Salin</button>
+        <a class="btn wa" id="shareWa" href="#" target="_blank" rel="noopener">Kongsi di WhatsApp</a>
+      </div>
+      <p class="hint" style="margin-top:8px">Beri link ini bila prospek sendiri tanya harga atau nak ambil produk. Ia terus buka chat dengan consultant Coway, dan lead dikira untuk anda selama 30 hari.</p>
+    </div>
+    <div class="box">
+      <h2>Ayat siap: untuk yang dah bersedia</h2>
+      <p class="hint" style="margin:-4px 0 10px"><b>Ini contoh sahaja.</b> Ubah ayat dalam kotak ikut gaya bahasa anda sendiri, supaya bunyi macam anda yang bercakap. Link anda dah dimasukkan. Tekan Salin atau Kongsi selepas siap ubah.</p>
+      <div id="ayat"></div>
+    </div>
   </section>
-
   <section data-panel="belajar" hidden>
+    <div class="lhd"><b>Belajar</b><span>Ilmu affiliate sambil bermain.</span></div>
     <a class="box" href="/tujuhkeris/" style="display:flex;gap:14px;align-items:center;text-decoration:none;background:#0f2f33;color:#f5ead3">
       <span style="font-size:34px" aria-hidden="true">🗡️</span>
       <span><b style="display:block;font-size:18px;color:#f1d27a">Tujuh Keris: Lost in Malacca</b><span style="font-size:14px">Belajar marketing affiliate sambil bermain. Mula dengan Mukadimah.</span></span>
@@ -481,7 +491,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
       <tbody>${d.leads.map(l => `<tr data-sid="${esc(l.sid || "")}"><td>${esc(l.tarikh)}</td><td>${esc(l.nama)}${l.lengkap ? " ✅" : ""}${l.sid && l.status !== "Closed" ? `<button type="button" class="ujb" data-uj="${esc(l.sid)}">Tanda ujian</button>` : ""}</td><td>${esc(l.produk)}</td><td><span class="pill ${esc(l.status.split(" ")[0])}">${esc(l.status)}${l.bil > 1 ? " · " + l.bil + " produk" : ""}</span></td></tr>`).join("")}</tbody>
     </table>` : `<p class="empty">Belum ada lead. Kongsi link anda untuk mula 💪</p>`;
     if(d.ujian) $("leads").insertAdjacentHTML("beforeend", `<p class="hint">${d.ujian} lead ujian disembunyikan.</p>`);
-    DATA = d; pelawat(); ramalan(); ptRender(d.pautan || []); alRender(); kitRender();
+    DATA = d; pelawat(); ramalan(); ptRender(d.pautan || []); alRender(); kitRender(); lgRender();
     try { if ($("tut").hidden && !window.__tutAuto && !localStorage.getItem("afTut") && !new URLSearchParams(location.search).get("dari")) { window.__tutAuto = 1; setTimeout(tutMula, 700); } } catch (e) {}
     show("vDash");
     PROF = p; top10(); kawanMuat();
@@ -536,7 +546,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     if(lv === 3) return { tx: "Dia dah tanya pasal Coway. Hantar link pakej dan jawab soalan dia.", msg: "Ni pakej dan harga terkini, ada promo bulanan:\n" + location.origin + "/?cat=" + p + "&ref=" + encodeURIComponent(PROF.id), slug: "prod:" + p, btn: "Salin mesej + link" };
     return { tx: "Dia dah sedia. Beri link chatbot supaya consultant bantu uruskan.", msg: "Boleh isi sini, consultant akan bantu uruskan:\n" + PROF.link, slug: "chat:" + p, btn: "Salin mesej + link" };
   }
-  function kwRender(){
+  function kwRender(){ setTimeout(() => { try { lgRender(); } catch (e) {} }, 0);
     $("bkN").textContent = KW.length + " / 20 kawan";
     $("bkBar").style.width = Math.min(100, KW.length * 5) + "%";
     if(!KW.length){ $("bkList").innerHTML = `<p class="empty">Belum ada nama. Mula dengan 3 orang paling rapat dengan anda.</p>`; return; }
@@ -583,7 +593,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     try{ sessionStorage.setItem("afTab", t); }catch(e){}
   }
   document.querySelectorAll("#tabs [data-tab]").forEach(b => b.onclick = () => { tab(b.dataset.tab); window.scrollTo(0, 0); });
-  try{ const t = sessionStorage.getItem("afTab"); if(t) tab(t); }catch(e){}
+  try{ let t = sessionStorage.getItem("afTab"); t = { link:"kongsi", bahan:"kongsi", lead:"hasil" }[t] || t; if(t && document.querySelector(`[data-panel="${t}"]`)) tab(t); }catch(e){}
 
   /* ---------- pelawat harian / mingguan / bulanan ---------- */
   let DATA = null, MOD = "h";
@@ -727,31 +737,51 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     const c = e.target.dataset.kc, d = e.target.dataset.kd;
     if (c !== undefined) cp(kitTeks(KIT[+c]), "Kapsyen disalin. Tampal selepas poster.");
     const pp = e.target.dataset.kpp; if (pp !== undefined) cp(kitPrompt(KIT[+pp]), "Prompt poster disalin. Tampal di Gemini.");
-    if (d !== undefined) { const dah = kitLS.get("kitDah") || {}; if (dah[d]) delete dah[d]; else dah[d] = Date.now(); kitLS.set("kitDah", dah); kitRender(); if (dah[d]) toast("Bagus! Jumpa minggu depan."); }
+    if (d !== undefined) { const dah = kitLS.get("kitDah") || {}; if (dah[d]) delete dah[d]; else dah[d] = Date.now(); kitLS.set("kitDah", dah); kitRender(); lgRender(); if (dah[d]) toast("Bagus! Jumpa minggu depan."); }
   });
+
+  /* ---------- langkah anda (senarai semak) ---------- */
+  const lgLS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  function lgKitIni(){ const m = +lgLS("kitMula") || 0; if (!m) return false; const ini = Math.floor((Date.now() - m) / 6048e5) % KIT.length; try { return !!(JSON.parse(lgLS("kitDah") || "{}")[ini]); } catch (e) { return false; } }
+  const LG = [
+    ["Tonton tutorial", "2 minit. Faham dulu cara guna dashboard ni.", () => !!lgLS("afTutSiap"), () => tutMula()],
+    ["Isi link group WhatsApp", "Supaya prospek masuk group anda sendiri.", () => !!(DATA && DATA.profil && DATA.profil.grup) || !!lgLS("afGrup"), () => lgPergi("sedia", "#grpIn")],
+    ["Kongsi umpan pertama", "Poster, video atau artikel Masalah di status.", () => !!lgLS("afKongsi"), () => lgPergi("kongsi", "#vkCap")],
+    ["Hantar tip Follow Up minggu ini", "Poster + kapsyen dalam group anda.", lgKitIni, () => lgPergi("kit", "#kitList")],
+    ["Senaraikan 5 kawan", "Orang yang dah kenal anda (hot market).", () => KW.length >= 5, () => lgPergi("kawan", "#bkBox")]
+  ];
+  function lgPergi(t, sel){ tab(t); setTimeout(() => { const e = document.querySelector(sel); if (e) { const r = e.getBoundingClientRect(); window.scrollTo({ top:window.scrollY + r.top - 80, behavior:"smooth" }); } }, 50); }
+  function lgRender(){ if (!$("lgList")) return; let n = 0;
+    $("lgList").innerHTML = LG.map(([t, d, ok], i) => { const y = ok(); if (y) n++;
+      return `<li class="${y ? "ok" : ""}"><span class="n">${y ? "✓" : i + 1}</span><span class="t"><b>${esc(t)}</b><small>${esc(d)}</small></span>${y ? "" : `<button class="btn${i === LG.findIndex(x => !x[2]()) ? "" : " ghost"}" type="button" data-lg="${i}">Buat</button>`}</li>`; }).join("");
+    $("lgBar").style.width = (n / LG.length * 100) + "%"; }
+  $("lgList").addEventListener("click", e => { const i = e.target.dataset.lg; if (i !== undefined) LG[+i][3](); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-panel=kongsi] .btn, [data-panel=kongsi] a.btn, #copyOpt, #shareOpt, #vkShare");
+    if (b && !lgLS("afKongsi") && /Salin|Kongsi|Muat turun|Hantar/i.test(b.textContent)) { try { localStorage.setItem("afKongsi", "1"); } catch (er) {} lgRender(); } });
 
   /* ---------- tutorial dashboard (dipandu Nasrol) ---------- */
   const TUT = [
-    ["utama", null, "Assalamualaikum! Saya Nasrol. Jom saya bawa awak pusing dashboard ni. Sekejap je, lebih kurang satu minit."],
-    ["utama", "#plBars", "Ini pelawat dari semua link awak: laman utama, chatbot, borang dan artikel. Tukar Harian, Mingguan atau Bulanan untuk nampak trend."],
-    ["utama", "#ramal", "Ramalan ikut nombor magik 100:10:1. Lebih kurang 100 pelawat jadi 10 lead, dan 10 lead jadi 1 jualan. Ini anggaran untuk bantu awak rancang, bukan janji."],
-    ["utama", "#komisen", "Komisen bulan ini, dan berapa produk lagi untuk capai kadar yang lebih tinggi. Kiraan bermula semula setiap bulan."],
-    ["link", "#alList", "Tab Link. Semua artikel di sini dah ada kod affiliate awak. Hantar artikel Masalah dulu sebagai umpan. Artikel Solusi untuk yang dah sedar masalahnya."],
-    ["link", "#ptBox", "Nak link awak lebih kemas? Buat di sini. Link cloaking akan sembunyikan ref ID awak, iaitu nama awak dalam link. Awak juga boleh nampak berapa kali setiap link diklik."],
-    ["link", "#grpIn", "Yang ini paling penting. Isi link group WhatsApp awak. Orang yang isi borang untuk dapatkan app Sweet and Sour Rumah Tangga melalui link awak akan masuk group awak, bukan group lain."],
-    ["bahan", "#vkCap", "Video dan poster app untuk status dan media sosial. Muat turun, post, kemudian pilih satu daripada empat kapsyen. Link awak ada dalam kapsyen, jadi poster kekal bersih tanpa mata kail."],
-    ["kawan", "#bkBox", "Buku 20 Kawan. Senaraikan orang yang dah kenal awak. Setiap kawan ada tahap kesedaran sendiri, dan dashboard cadangkan artikel yang sesuai untuk dia."],
-    ["kit", "#kitList", "Kit Follow Up WhatsApp Group. Satu tip setiap minggu, siap dengan prompt poster dan kapsyen. Jana poster, kemudian hantar poster dan kapsyen dalam group awak. Kalau ahli ada soalan, mereka akan balas secara peribadi kepada awak."],
-    ["lead", "#leads", "Semua lead dari link awak ada di sini. Status dikemas kini oleh consultant. Kalau awak isi sendiri untuk mencuba, tanda sebagai Ujian."],
-    ["belajar", "[data-panel=belajar] a.box", "Akhir sekali, belajar sambil main dalam Tujuh Keris. Mula hari ni dengan satu langkah kecil: kongsi satu artikel kepada seorang kawan. Semoga berjaya!"]
+    ["utama", null, "Assalamualaikum! Saya Nasrol. Jom saya bawa awak pusing dashboard ni. Sekejap je, lebih kurang satu minit.", 1],
+    ["utama", "#lgBox", "Ini Langkah Anda. Ikut satu demi satu dari atas, dan tanda hijau akan muncul sendiri bila siap. Menu di atas pun dah bernombor ikut langkah yang sama.", 13],
+    ["utama", "#komisen", "Komisen bulan ini, dan berapa produk lagi untuk capai kadar yang lebih tinggi. Kiraan bermula semula setiap bulan.", 4],
+    ["sedia", "#grpIn", "Yang ini paling penting. Isi link group WhatsApp awak. Orang yang isi borang untuk dapatkan app Sweet and Sour Rumah Tangga melalui link awak akan masuk group awak, bukan group lain.", 7],
+    ["kongsi", "#vkCap", "Video dan poster app untuk status dan media sosial. Muat turun, post, kemudian pilih satu daripada empat kapsyen. Link awak ada dalam kapsyen, jadi poster kekal bersih tanpa mata kail.", 8],
+    ["kongsi", "#alList", "Link artikel pula. Semua artikel di sini dah ada kod affiliate awak. Hantar artikel Masalah dulu sebagai umpan. Artikel Solusi untuk yang dah sedar masalahnya.", 5],
+    ["kongsi", "#ptBox", "Nak link awak lebih kemas? Buat di sini. Link cloaking akan sembunyikan ref ID awak, iaitu nama awak dalam link. Awak juga boleh nampak berapa kali setiap link diklik.", 6],
+    ["kit", "#kitList", "Kit Follow Up WhatsApp Group. Satu tip setiap minggu, siap dengan prompt poster dan kapsyen. Jana poster, kemudian hantar poster dan kapsyen dalam group awak. Kalau ahli ada soalan, mereka akan balas secara peribadi kepada awak.", 10],
+    ["kawan", "#bkBox", "Buku 20 Kawan. Senaraikan orang yang dah kenal awak. Setiap kawan ada tahap kesedaran sendiri, dan dashboard cadangkan artikel yang sesuai untuk dia.", 9],
+    ["hasil", "#plBars", "Ini pelawat dari semua link awak: laman utama, chatbot, borang dan artikel. Tukar Harian, Mingguan atau Bulanan untuk nampak trend.", 2],
+    ["hasil", "#ramal", "Ramalan ikut nombor magik 100:10:1. Lebih kurang 100 pelawat jadi 10 lead, dan 10 lead jadi 1 jualan. Ini anggaran untuk bantu awak rancang, bukan janji.", 3],
+    ["hasil", "#leads", "Semua lead dari link awak ada di sini. Status dikemas kini oleh consultant. Kalau awak isi sendiri untuk mencuba, tanda sebagai Ujian.", 11],
+    ["belajar", "[data-panel=belajar] a.box", "Akhir sekali, belajar sambil main dalam Tujuh Keris. Mula hari ni dengan satu langkah kecil: kongsi satu artikel kepada seorang kawan. Semoga berjaya!", 12]
   ];
   let tutI = 0; const tutAu = new Audio();
   function tutBox(sel){ if (!sel) return null; const el = document.querySelector(sel); return el ? (el.closest(".box") || el) : null; }
   function tutTunjuk(){
-    const [t, sel, txt] = TUT[tutI]; tab(t); const el = tutBox(sel), sp = $("tutSpot");
+    const [t, sel, txt, clip] = TUT[tutI]; tab(t); const el = tutBox(sel), sp = $("tutSpot");
     $("tutN").textContent = (tutI + 1) + " / " + TUT.length; $("tutP").textContent = txt;
     $("tutBk").hidden = tutI === 0; $("tutNx").textContent = tutI === TUT.length - 1 ? "Mula sekarang" : "Seterusnya";
-    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + (tutI + 1) + ".mp3?8"; tutAu.play().catch(() => {}); } catch (e) {}
+    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + clip + ".mp3?9"; tutAu.play().catch(() => {}); } catch (e) {}
     if (!el) { sp.classList.add("none"); window.scrollTo(0, 0); return; }
     sp.classList.remove("none");
     const r0 = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r0.top - 70);
@@ -761,7 +791,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
   function tutMula(){ tutI = 0; $("tut").hidden = false; tutTunjuk(); }
   function tutSiap(){ try { return !!localStorage.getItem("afTutSiap"); } catch (e) { return false; } }
   function tutBan(){ const s = tutSiap(); $("tutBan").hidden = s; $("tutBtn").classList.toggle("nyala", !s); }
-  function tutTamat(habis){ $("tut").hidden = true; try { tutAu.pause(); } catch (e) {} try { localStorage.setItem("afTut", "1"); if (habis === true) localStorage.setItem("afTutSiap", "1"); } catch (e) {} tutBan(); tab("utama"); window.scrollTo(0, 0); if (habis === true) toast("Tahniah! Sekarang mula dengan tab Link."); }
+  function tutTamat(habis){ setTimeout(lgRender, 0); $("tut").hidden = true; try { tutAu.pause(); } catch (e) {} try { localStorage.setItem("afTut", "1"); if (habis === true) localStorage.setItem("afTutSiap", "1"); } catch (e) {} tutBan(); tab("utama"); window.scrollTo(0, 0); if (habis === true) toast("Tahniah! Sekarang mula dengan tab Link."); }
   $("tutNx").onclick = () => { if (++tutI >= TUT.length) tutTamat(true); else tutTunjuk(); };
   $("tutBanGo").onclick = tutMula; tutBan();
   $("tutBk").onclick = () => { if (tutI > 0) { tutI--; tutTunjuk(); } };
@@ -785,7 +815,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     try{
       const r = await call("affSetGrup", TOKEN, $("grpIn").value.trim());
       $("grpHint").innerHTML = r.grup ? "✅ Disimpan. Prospek akan masuk group ini selepas isi borang." : "Link group dibuang. Prospek akan dihantar ke group utama.";
-      toast("Link group disimpan.");
+      toast("Link group disimpan."); try { r.grup ? localStorage.setItem("afGrup", "1") : localStorage.removeItem("afGrup"); } catch (e) {} if (DATA && DATA.profil) DATA.profil.grup = r.grup; lgRender();
     }catch(err){ $("grpHint").textContent = "⚠️ " + err; }
     b.disabled = false; b.textContent = "Simpan";
   };
