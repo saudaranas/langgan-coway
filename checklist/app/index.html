@@ -182,7 +182,7 @@
 <header id="hdr">
   <svg class="sprig" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#F3C9CD" stroke-width="2.5" stroke-linecap="round"><path d="M20 110 C50 80 70 50 100 10"/><path d="M45 78 C30 70 22 56 24 44 C38 48 46 62 45 78Z" fill="#F3C9CD" fill-opacity=".25"/><path d="M62 54 C76 50 86 38 86 26 C72 28 62 40 62 54Z" fill="#F3C9CD" fill-opacity=".25"/></g></svg>
   <div class="c">
-  <div class="hrow"><p class="kicker">Sweet &amp; Sour Rumah Tangga</p><button type="button" class="bunyi" id="bunyi" aria-label="Bunyi">🔊</button></div>
+  <div class="hrow"><p class="kicker">Sweet &amp; Sour Rumah Tangga</p><span style="display:flex;gap:8px"><button type="button" class="bunyi" id="kongsi" aria-label="Kongsi app dengan kawan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button type="button" class="bunyi" id="bunyi" aria-label="Bunyi">🔊</button></span></div>
   <h1 id="judul">Rumah pertama kita</h1>
   <div class="names">
     <input id="n1" maxlength="14" placeholder="Nama anda" aria-label="Nama anda" autocomplete="off">
@@ -223,6 +223,7 @@
     <div class="gaji"><label for="gaji">Pendapatan bersih berdua sebulan</label><span class="price"><span>RM</span><input id="gaji" inputmode="numeric" maxlength="6" placeholder="0"></span></div>
     <p class="gres" id="gRes"></p>
   </div>
+  <div class="km" id="kLebih" hidden><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub"><b class="who">Kak Manis</b>Komitmen korang dah lebih 60% daripada pendapatan. Ramai pasangan lalui ini pada tahun pertama. Biasanya ada dua jalan: kurangkan komitmen, atau tambah pendapatan.<div class="acts"><button type="button" data-tq="2">Cara urus duit berdua</button><button type="button" data-tq="6">Cara tambah pendapatan</button></div></div></div>
   <ul class="kom" id="kList"></ul>
   <form class="add c" id="kAdd" style="padding:0 16px"><input id="kAddIn" maxlength="30" placeholder="Tambah bayaran lain…" aria-label="Tambah bayaran"><button>Tambah</button></form>
   <div class="km"><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub" id="kTip"></div></div>
@@ -233,8 +234,7 @@
 <section class="panel c" data-p="tips" hidden>
   <div class="grp"><h2>Tips rumah tangga setiap minggu</h2><p>Tips baru tentang kewangan, pasangan dan urusan rumah dikongsi dalam group WhatsApp anda. Ringkas, boleh terus buat.</p><a id="grpLink" href="/checklist/" target="_blank" rel="noopener">Buka group WhatsApp</a></div>
   <div id="tList"></div>
-  <button type="button" class="kongsi2" id="kongsi">Kongsi app ini dengan kawan</button>
-  <p class="note" style="margin:8px 18px">Ada kawan nak kahwin atau baru pindah? Mereka boleh dapat app ini percuma juga.</p>
+  <p class="note" style="margin:14px 18px">Ada kawan nak kahwin atau baru pindah? Tekan ikon kongsi di atas, mereka boleh dapat app ini percuma juga.</p>
 </section>
 
 <!-- 5. Tanya Kak Manis -->
@@ -473,6 +473,7 @@
     $("kBar").style.width = (jum ? dah / jum * 100 : 0) + "%";
     $("gaji").value = S.gaji || "";
     const g = +S.gaji || 0;
+    const lebih = g && jum / g >= 0.6; if (lebih && $("kLebih").hidden && S.menu === "komitmen") setTimeout(() => vo("k_lebih"), 400); $("kLebih").hidden = !lebih;
     $("gRes").innerHTML = g && jum ? `Komitmen <b>${Math.round(jum / g * 100)}%</b> daripada pendapatan. Baki selepas komitmen: <b>${RM(g - jum)}</b>.` : "";
     const hbOpt = v => `<option value="">tarikh</option>` + Array.from({ length:31 }, (_, i) => `<option value="${i + 1}" ${String(i + 1) === String(v) ? "selected" : ""}>${i + 1}hb</option>`).join("");
     $("kList").innerHTML = S.kom.slice().sort((a, c) => (+a.hb || 99) - (+c.hb || 99)).map(x => {
@@ -486,6 +487,7 @@
     $("kTip").innerHTML = `<b class="who">Kak Manis</b>` + KTIP[new Date().getDate() % KTIP.length] + ` <button type="button" class="dgr" id="kDgr" aria-label="Dengar Kak Manis">🔈 Dengar</button>`;
     $("kDgr").onclick = () => vo("k_" + (new Date().getDate() % KTIP.length));
   }
+  $("kLebih").addEventListener("click", e => { const q = e.target.dataset.tq; if (q === undefined) return; bunyi("klik"); if (!$("chat").children.length) cMsg("Assalamualaikum! Kak Manis di sini."); menu("tanya"); tanya(+q); });
   $("kList").addEventListener("click", e => {
     const li = e.target.closest(".ki"); if (!li) return; const id = li.dataset.id, P = S.bayar[blnKini()];
     if (e.target.closest(".tick")) { P[id] = !P[id]; if (!P[id]) delete P[id]; else bunyi("ganjaran"); save(); komitmen(); }
@@ -523,12 +525,14 @@
     ["Macam mana urus duit berdua?", "Ramai pasangan guna cara 3 bahagian: komitmen, simpanan dan belanja sendiri. Senaraikan semua bayaran dalam menu <b>Komitmen</b> dulu, baru nampak berapa baki sebenar."],
     ["Petua elak gaduh pasal duit?", "Bincang sebelum beli barang besar, dan setuju satu had. Contohnya, apa-apa lebih RM300 kena bincang dulu. Senang, tak ada yang terasa."],
     ["Kami selalu terlupa bayar bil", "Letak tarikh bayar untuk setiap bil dalam menu <b>Komitmen</b>. Bila tinggal 3 hari, app tunjuk tanda oren. Tanda ✓ bila dah bayar."],
-    ["Nak tanya pasal penapis air, tilam atau aircond", "Boleh! Kak sambungkan dengan consultant, dia boleh terangkan pilihan dan harga. Tanya dulu, tak wajib ambil. <a href=\"/?mode=chat\" target=\"_blank\" rel=\"noopener\" id=\"kmChat\">Buka chat consultant</a>"]];
+    ["Nak tanya pasal penapis air, tilam atau aircond", "Boleh! Kak sambungkan dengan consultant, dia boleh terangkan pilihan dan harga. Tanya dulu, tak wajib ambil. <a href=\"/?mode=chat\" target=\"_blank\" rel=\"noopener\" id=\"kmChat\">Buka chat consultant</a>"],
+    ["Ada cara tambah pendapatan dari rumah?", "Ada beberapa cara. Satu yang Kak tahu: jadi <b>affiliate</b>. Kongsi link dan cerita di media sosial, tak perlu simpan stok barang. Ilmunya boleh belajar sambil main game <b>Tujuh Keris</b>. Hasilnya bergantung pada usaha, tak ada jaminan pendapatan. <a href=\"/tujuhkeris/\" target=\"_blank\" rel=\"noopener\" id=\"kmGame\">Main game Tujuh Keris</a>"]];
   function cMsg(html, me){ const d = document.createElement("div"); d.className = "msg" + (me ? " me" : ""); d.innerHTML = (me ? "" : `<img src="a/kakmanis.jpg" alt="">`) + `<div class="t">${html}</div>`; $("chat").appendChild(d); d.scrollIntoView({ behavior:"smooth", block:"end" }); return d; }
-  function cBalas(html, k){ const d = cMsg('<span class="dots"><span></span><span></span><span></span></span>'); setTimeout(() => { d.querySelector(".t").innerHTML = html; if (k) vo(k); else bunyi("interaksi"); const c = d.querySelector("#kmChat"); if (c) c.onclick = () => tr("wa"); chips(); }, 900); }
+  function cBalas(html, k){ const d = cMsg('<span class="dots"><span></span><span></span><span></span></span>'); setTimeout(() => { d.querySelector(".t").innerHTML = html; if (k) vo(k); else bunyi("interaksi"); const c = d.querySelector("#kmChat"); if (c) c.onclick = () => tr("wa"); const g = d.querySelector("#kmGame"); if (g) g.onclick = () => tr("prod"); chips(); }, 900); }
   function chips(){ $("chips").innerHTML = QA.map((q, i) => `<button type="button" data-q="${i}">${q[0]}</button>`).join(""); }
   function chatMula(){ cBalas(`Assalamualaikum${S.n1.trim() ? " " + esc(S.n1.trim()) : ""}! Kak Manis di sini. Nak tanya apa tentang rumah pertama? Pilih soalan di bawah.`, "c_hai"); }
-  $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const q = QA[+b.dataset.q]; bunyi("klik"); $("chips").innerHTML = ""; cMsg(esc(q[0]), true); cBalas(q[1], "c_" + b.dataset.q); });
+  function tanya(i){ const q = QA[i]; $("chips").innerHTML = ""; cMsg(esc(q[0]), true); cBalas(q[1], "c_" + i); }
+  $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; bunyi("klik"); tanya(+b.dataset.q); });
 
   rumah(); sambut(); komitmen();
   menu(S.menu && document.querySelector(`.panel[data-p="${S.menu}"]`) ? S.menu : "rumah");
