@@ -170,7 +170,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .ikrar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1deg);width:min(500px,88%);padding:26px 26px 22px;border-radius:4px;color:#3b2612;background:radial-gradient(120% 90% at 50% 40%,#f3e2bb,#d9bd85 70%,#b58e52);box-shadow:0 20px 60px #000c,inset 0 0 40px #8a5a2255;animation:in .8s ease}
 .ik-t{font:700 clamp(20px,2.6vw,26px) Cinzel,serif;text-align:center;margin-bottom:10px;border-bottom:1px solid #6b4a2266;padding-bottom:8px}
 .ik-p{font:italic 500 clamp(17px,2.1vw,20px)/1.55 "Alegreya Sans",serif;margin:0 0 14px;min-height:5em}
-#ikGo{display:block;margin:0 auto;background:var(--mar);color:#f6dc95}
+#ikGo{display:block;margin:0 auto;background:var(--mar);color:#f6dc95}.ik-ul{display:block;margin:12px auto 0;background:none;border:0;color:#6b4a2a;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}.ik-ul[hidden]{display:none}
 /* Peta SPIN */
 .peta{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 40%,#e9d3a2,#c9a76a 70%,#8d6a37);color:#3b2612;display:flex;flex-direction:column;align-items:center;padding:4% 5%;gap:12px;overflow-y:auto}
 .pt-h{font:800 clamp(22px,3vw,34px) Cinzel,serif;letter-spacing:.02em}
@@ -240,7 +240,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <section class="scr" id="s11"><div class="why-bg"></div><img class="why-tok" src="a/tok.jpg" alt="">
 <div class="why" id="why"><div class="why-q" id="whyQ"></div><div class="why-c" id="whyC"></div><input class="why-in" id="whyIn" maxlength="90" placeholder="Atau tulis sendiri">
 <div class="why-nav"><span class="why-n" id="whyN"></span><button class="pri" id="whyGo">Teruskan ›</button></div></div>
-<div class="ikrar" id="ikrar" hidden><div class="ik-t" id="ikT"></div><p class="ik-p" id="ikP"></p><button class="pri" id="ikGo" hidden>Aku berikrar</button></div></section>
+<div class="ikrar" id="ikrar" hidden><div class="ik-t" id="ikT"></div><p class="ik-p" id="ikP"></p><button class="pri" id="ikGo" hidden>Aku berikrar</button><button class="ik-ul" id="ikUl" type="button" hidden>Tulis semula ikrar</button></div></section>
 <section class="scr" id="s12"><div class="peta"><div class="pt-h">Peta Pelanggan</div>
 <div class="pt-row" id="ptRow"><i class="pt-l"></i><span data-i="0">S</span><span data-i="1">P</span><span data-i="2">I</span><span data-i="3">N</span></div>
 <div class="pt-card" id="ptCard"><p class="pt-intro">Beginilah pelanggan datang kepada kau.</p></div>
@@ -296,7 +296,7 @@ const D=()=>[
 ];
 let di=0;
 function dlgStart(){di=0;dlgShow()}
-function dlgShow(){const d=D()[di];if(!d){go(LS.get("tk_why")?4:11);return}
+function dlgShow(){const d=D()[di];if(!d){go(11);return}
   $("#who").textContent=d[0];$("#line").textContent=d[1];
   const o=d[2]||[["Teruskan ›",1]];
   $("#opts").innerHTML=o.map(x=>`<button class="pri">${x[0].replace(/[<>&]/g,"")}</button>`).join("");
@@ -392,7 +392,10 @@ const WQ=[
  {k:"jika",q:"Kalau tiada apa yang berubah, apa yang akan jadi?",v:"w3",c:["hutang makin bertambah","aku terus penat tanpa arah","keluarga terus susah","aku menyesal tak mencuba"],multi:1}];
 let wi=0,WA={};
 const gabung=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" dan "+a[a.length-1];
-function whyMula(){wi=0;WA={};$("#why").hidden=false;$("#ikrar").hidden=true;whyShow()}
+function whyMula(){const ik=ikrarAmbil();if(ik&&ik.siapa){ikrarUlang(ik);return}wi=0;WA={};$("#why").hidden=false;$("#ikrar").hidden=true;$("#ikUl").hidden=true;$("#ikGo").textContent="Aku berikrar";whyShow()}
+async function ikrarUlang(ik){$("#why").hidden=true;$("#ikrar").hidden=false;$("#ikGo").hidden=true;$("#ikUl").hidden=true;$("#ikGo").textContent="Teruskan ›";
+  $("#ikT").textContent="Ingat ikrar kamu, "+(ik.nama||st.nama||"Perantau");vo("w4");await taip($("#ikP"),ikrarTeks(ik),18);$("#ikGo").hidden=false;$("#ikUl").hidden=false}
+$("#ikUl").onclick=()=>{bunyi("klik");LS.del("tk_why");wi=0;WA={};$("#why").hidden=false;$("#ikrar").hidden=true;$("#ikUl").hidden=true;$("#ikGo").textContent="Aku berikrar";whyShow()};
 function whyShow(){const q=WQ[wi];WA[q.k]=WA[q.k]||[];$("#whyN").textContent=`${wi+1} / ${WQ.length}`;$("#whyIn").value="";
   taip($("#whyQ"),q.q,28);vo(q.v);
   $("#whyC").innerHTML=q.c.map(x=>`<button type="button">${x}</button>`).join("");
