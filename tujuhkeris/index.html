@@ -213,7 +213,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .kb-l li::before{content:counter(k);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--mar);color:#f6dc95;display:grid;place-items:center;font:800 16px Cinzel,serif}
 .kb-l li.on{opacity:1;transform:none}.kb-l b{color:var(--mar)}
 .kb-s{width:min(560px,96%);font-size:14px;line-height:2;opacity:0;transition:.5s}.kb-s.on{opacity:1}.kb-s .suhu{margin:0 4px 0 8px}
-.tugasL li{margin:6px 0}.tugasL label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.tugasL input{width:20px;height:20px;flex-shrink:0;margin-top:2px;accent-color:#d8b25a}
+.tugasL li{margin:6px 0}.pf4{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0 28px;font-size:14px}.pf4 label{display:flex!important;gap:6px;align-items:center}.pf4 input{width:18px!important;height:18px!important;margin:0!important}.tugasL label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.tugasL input{width:20px;height:20px;flex-shrink:0;margin-top:2px;accent-color:#d8b25a}
 .e-set1{margin-top:8px}
 /* Kitab Ilmu & Hikayat Kedua */
 .kilmu{justify-content:flex-start}.ki-l{width:min(620px,98%);display:grid;gap:10px}
@@ -308,13 +308,13 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <div class="hud"><div class="quest" id="rq"><b>Ujian <span id="rn">1</span>/3</b><br><span id="rqt"></span></div><div class="toast2" id="rt"></div></div>
 <div class="kad" id="rkad" hidden><div class="kad-h"><b id="rNm"></b></div><p class="kad-p" id="rPe"></p><div class="kad-o" id="rOp"></div><p class="kad-f" id="rFb"></p><button class="pri" id="rGo" hidden>Teruskan ›</button></div></section>
 <section class="scr" id="s21"><div class="peta kitab1"><div class="pt-h">Kitab Rimba</div><p class="kb-i">Tiga ilmu pemanah</p>
-<ol class="kb-l" id="kb2L"><li><b>Satu sasaran sahaja.</b> Pasangan yang baru berkahwin dan rumah pertama, sama dengan umpan kau.</li><li><b>Busur yang lurus.</b> Wajah sebenar, bio yang sebut siapa yang kau bantu, dan link borang.</li><li><b>Empat panah nilai, satu panah umpan.</b> Memanah setiap hari, jangan berhenti.</li></ol>
+<ol class="kb-l" id="kb2L"><li><b>Satu sasaran sahaja.</b> Pasangan yang baru berkahwin dan rumah pertama, sama dengan umpan kau.</li><li><b>Busur yang lurus.</b> Empat akaun peribadi (Facebook, Instagram, TikTok, Threads) dengan wajah sebenar, bio yang sebut siapa yang kau bantu, dan link borang.</li><li><b>Empat panah nilai, satu panah umpan.</b> Memanah setiap hari, jangan berhenti.</li></ol>
 <div class="pt-nav"><button class="pri" id="kb2Go" hidden>Uji kefahaman ›</button></div></div></section>
 <section class="scr" id="s22"><div class="quiz"><div style="color:var(--gold);font:600 15px Cinzel">Kuiz Rimba <span id="q3n">1</span>/3</div><div class="q" id="q3t"></div><div class="opts" id="q3o" style="justify-content:center"></div><div class="fb" id="q3f"></div></div></section>
 <section class="scr" id="s23"><div class="end"><div class="slots" style="position:static;transform:none" id="slots4"></div>
 <div class="e-sub" id="iSub"></div><h2 id="iTit"></h2><p class="e-txt" id="iTxt"></p>
 <div class="e-box" id="iGan" hidden><b>Ganjaran</b><ul><li>Gelaran <b>Pemanah Rimba</b></li><li>Keris ketiga bercahaya</li></ul></div>
-<div class="e-box" id="iTug" hidden><b>Tugasan dunia sebenar</b><p class="e-kec">Akaun media sosial peribadi kau ialah busur kau. Buat satu demi satu.</p><ol id="tugas2" class="tugasL"></ol><a class="bt bt-dash" href="/affiliate/?dari=game&amp;tab=kongsi">Buka bahan Kongsi di dashboard</a></div>
+<div class="e-box" id="iTug" hidden><b>Tugasan dunia sebenar</b><p class="e-kec">Akaun media sosial peribadi kau ialah busur kau: Facebook, Instagram, TikTok dan Threads. Buat satu demi satu.</p><ol id="tugas2" class="tugasL"></ol><a class="bt bt-dash" href="/affiliate/?dari=game&amp;tab=kongsi">Buka bahan Kongsi di dashboard</a></div>
 <div class="e-box" id="iSet" hidden><b>Apa seterusnya?</b><p class="e-kec">Hikayat ketiga hingga ketujuh sedang disiapkan. Semua ilmu kau tersimpan dalam <b>Kitab Ilmu</b> di menu utama.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button id="iKit" hidden>Buka Kitab Ilmu</button><button data-go="0" id="iBal" hidden>Kembali ke menu</button></div></div></section>
 </div>
@@ -604,7 +604,7 @@ function kitabIlmu(){const ik=ikrarAmbil(),m0=h1Buka(),h1=LS.get("tk_h1")=="1",h
     <li><b>Ikut suhu:</b> Sejuk, tanya khabar dan jaga hubungan. Suam, artikel masalah. Panas, link chatbot.</li></ul>`:`<p>${m0?'Mainkan Hikayat Pertama untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="13">Mula Hikayat Pertama</button>':""}`}</div>`);
   C.push(`<div class="ki-c${h2?"":" kunci"}"><h3>Hikayat Kedua · Keris Rimba</h3>${h2?`<ul>
     <li><b>Satu sasaran sahaja.</b> Pasangan yang baru berkahwin dan rumah pertama, sama dengan umpan kau.</li>
-    <li><b>Busur yang lurus.</b> Wajah sebenar, bio yang sebut siapa yang kau bantu, dan link borang.<span class="bio">${BIO}</span></li>
+    <li><b>Busur yang lurus.</b> Empat akaun peribadi: Facebook, Instagram, TikTok dan Threads. Wajah sebenar dan bio yang sama di semua akaun: siapa yang kau bantu, dan link borang.<span class="bio">${BIO}</span></li>
     <li><b>Empat panah nilai, satu panah umpan.</b> Memanah setiap hari, jangan berhenti.</li></ul><button data-bio="1">Salin contoh bio</button>`:`<p>${m0?'Mainkan Hikayat Kedua untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="19">Mula Hikayat Kedua</button>':""}`}</div>`);
   C.push(`<div class="ki-c kunci"><h3>Hikayat Ketiga hingga Ketujuh</h3><p>Sedang disiapkan.</p></div>`);
   $("#kiL").innerHTML=C.join("");$("#kiV").hidden=true}
@@ -671,11 +671,14 @@ async function h2Tamat(){const id=++h2Id,ok=()=>id===h2Id&&$("#s23").classList.c
   tugasan2();$("#iTug").hidden=false;bunyi("interaksi");await tunggu(1100);if(!ok())return;$("#iSet").hidden=false;await tunggu(400);$("#iBal").hidden=false;$("#iKit").hidden=false}
 $("#iKit").onclick=()=>{kiDari=23;go(18)};
 function tugasan2(){const T=[
-  ["h2_gambar","Tukar gambar profil kepada wajah kau yang jelas","Senyum, cahaya terang, tanpa logo produk."],
-  ["h2_bio","Tulis bio: siapa yang kau bantu, dan link borang",`Contoh: “${BIO}” Letak link borang Sweet & Sour kau di bahagian link.`,1],
+  ["h2_4akaun","Sediakan 4 akaun media sosial peribadi","Satu busur, empat medan. Tanda setiap akaun yang dah siap:",0,1],
+  ["h2_gambar","Guna gambar profil yang sama di keempat-empat akaun: wajah kau yang jelas","Senyum, cahaya terang, tanpa logo produk. Orang kenal kau di mana-mana platform."],
+  ["h2_bio","Tulis bio yang sama: siapa yang kau bantu, dan link borang",`Contoh: “${BIO}” Letak link borang Sweet & Sour kau di bahagian link setiap akaun.`,1],
   ["h2_cerita","Post satu cerita tentang peristiwa","Contohnya rumah pertama, bajet bulan pertama, atau barang yang paling perlu. Tanpa sebut produk."],
   ["h2_minggu","Rancang 5 posting minggu ini: 4 nilai, 1 umpan","Panah umpan boleh guna ayat 3 langkah dan poster di tab Kongsi."]];
-  $("#tugas2").innerHTML=T.map(([k,t,d,b])=>`<li><label><input type="checkbox" data-k="${k}" ${LS.get(k)=="1"?"checked":""}><span><b>${t}</b><br><small>${d}</small></span></label>${b?`<button class="bt" data-bio2="1" style="margin:6px 0 0 28px">Salin contoh bio</button>`:""}</li>`).join("");
+  const PF=["Facebook","Instagram","TikTok","Threads"];
+  $("#tugas2").innerHTML=T.map(([k,t,d,b,pf])=>`<li><label><input type="checkbox" data-k="${k}" ${LS.get(k)=="1"?"checked":""}><span><b>${t}</b><br><small>${d}</small></span></label>${pf?`<div class="pf4">${PF.map(x=>`<label><input type="checkbox" data-pf="${x}" ${LS.get("h2_pf_"+x)=="1"?"checked":""}>${x}</label>`).join("")}</div>`:""}${b?`<button class="bt" data-bio2="1" style="margin:6px 0 0 28px">Salin contoh bio</button>`:""}</li>`).join("");
+  $$("#tugas2 [data-pf]").forEach(c=>c.addEventListener("change",()=>{LS.set("h2_pf_"+c.dataset.pf,c.checked?"1":"0");const all=PF.every(x=>LS.get("h2_pf_"+x)=="1"),m=$('#tugas2 [data-k="h2_4akaun"]');m.checked=all;LS.set("h2_4akaun",all?"1":"0");bunyi(c.checked?"interaksi":"klik")}));
   $$("#tugas2 input").forEach(c=>c.addEventListener("change",()=>{LS.set(c.dataset.k,c.checked?"1":"0");bunyi(c.checked?"interaksi":"klik")}));
   const bb=$("#tugas2 [data-bio2]");if(bb)bb.onclick=()=>{try{navigator.clipboard.writeText(BIO)}catch(x){}bb.textContent="Bio disalin ✓"}}
 // muzik
