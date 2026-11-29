@@ -322,7 +322,7 @@
         <div>
           <h3>${esc(x.nama)} ${statusPill(x.status)}</h3>
           <div class="meta">+${esc(x.wa)} · daftar ${esc(x.tarikh)}</div>
-          <div class="meta">${L.length} lead · ${c} produk closed · jumlah komisen RM${K.jumlah.toLocaleString("en-MY")}</div>
+          <div class="meta">${L.length} lead · ${c} produk closed · jumlah komisyen RM${K.jumlah.toLocaleString("en-MY")}</div>
           <div class="meta">📅 Bulan ini: ${K.ini.produk} produk x RM${K.ini.kadar} = <b>RM${K.ini.komisen.toLocaleString("en-MY")}</b>${K.ini.produk >= 11 ? " 🔥" : ` (lagi ${11 - K.ini.produk} untuk RM200)`}</div>
           <div class="meta">🗡️ Hikayat: ${x.game ? `Bab ${x.game.siap}/9 · ${esc(x.game.gelaran)} · watak ${esc(x.game.watak)}` : "belum mula"}</div>
           ${x.game && x.game.masalah ? `<div class="meta">💭 “${esc(x.game.masalah)}”</div>` : ""}
@@ -704,7 +704,7 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
     }catch(err){ toast(err, 5000); s.disabled = false; }
   };
   function bilOf(l){ return Math.max(Number(l["Bil Produk"]) || 1, 1); }
-  /* komisen affiliate: RM100/produk, 11+ produk dalam sebulan = RM200/produk (reset setiap bulan, ikut Tarikh Closed) */
+  /* komisyen affiliate: RM100/produk, 11+ produk dalam sebulan = RM200/produk (reset setiap bulan, ikut Tarikh Closed) */
   function bulanOf(l){
     const t = String(l["Tarikh Closed"] || l["Masa Mula"] || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
     return t ? t[3] + "-" + t[2] : "";
