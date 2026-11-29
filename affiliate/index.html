@@ -298,9 +298,9 @@
     <div class="lhd"><b>Langkah 2: Kongsi umpan</b><span>Setiap hari. Kongsi poster, video atau artikel masalah, bukan produk.</span></div>
     <div class="box">
       <h2>Video &amp; poster app (untuk status &amp; media sosial)</h2>
-      <p class="hint" style="margin:-4px 0 10px">Video 42 saat dan poster 1:1 terangkan app, tanpa menjual dan tanpa link. Post di status atau media sosial, kemudian letak link borang anda dalam kapsyen.</p>
-      <div class="vk"><video src="/checklist/kakmanis-app.mp4" poster="/checklist/kakmanis-app.jpg" controls playsinline preload="none"></video>
-        <div class="vk-b"><button class="btn" type="button" id="vkShare" hidden>Kongsi video</button><a class="btn ghost" id="vkDl" href="/checklist/kakmanis-app.mp4" download="kak-manis-sweet-sour.mp4">Muat turun video</a><a class="btn ghost" href="/checklist/poster-app.jpg" download="poster-app-sweet-sour.jpg">Muat turun poster</a><button class="btn ghost" type="button" id="vkCap">Pilih kapsyen PASTOR (4 sudut)</button><button class="btn ghost" type="button" id="l3Btn">Ayat 3 langkah (status, FB, mesej)</button></div></div>
+      <p class="hint" style="margin:-4px 0 10px">Video 47 saat dan poster 1:1 terangkan app, tanpa menjual dan tanpa link. Post di status atau media sosial, kemudian letak link borang anda dalam kapsyen.</p>
+      <div class="vk"><video src="/checklist/kakmanis-app.mp4?2" poster="/checklist/kakmanis-app.jpg" controls playsinline preload="none"></video>
+        <div class="vk-b"><button class="btn" type="button" id="vkShare" hidden>Kongsi video</button><a class="btn ghost" id="vkDl" href="/checklist/kakmanis-app.mp4?2" download="kak-manis-sweet-sour.mp4">Muat turun video</a><a class="btn ghost" href="/checklist/poster-app.jpg" download="poster-app-sweet-sour.jpg">Muat turun poster</a><button class="btn ghost" type="button" id="vkCap">Pilih kapsyen PASTOR (4 sudut)</button><button class="btn ghost" type="button" id="l3Btn">Ayat 3 langkah (status, FB, mesej)</button></div></div>
       <div id="vkCapBox" hidden><p class="hint" style="margin:14px 0 8px">Ditulis ikut formula <b>PASTOR</b>: Problem, Amplify, Story &amp; Solution, Transformation, Offer, Response. Semua sudah ada link borang anda dan tiada nama jenama, jadi yang orang nampak cuma umpan.</p><div id="vkCapList"></div></div>
       <div id="l3Box" hidden><p class="hint" style="margin:14px 0 8px">Ayat ringkas yang terus beritahu caranya: <b>isi borang → masuk group → dapat aplikasi</b>. Sesuai untuk status, post group Facebook dan mesej kepada kenalan. Link borang anda sudah dimasukkan.</p><div id="l3List"></div></div>
     </div>
@@ -736,7 +736,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
   $("vkCapList").addEventListener("click", e => { const n = e.target.dataset.vc; if (n !== undefined) cp(vkKap(+n), "Kapsyen disalin. Tampal bersama poster atau video."); });
   try { if (navigator.canShare && navigator.canShare({ files: [new File([""], "a.mp4", { type: "video/mp4" })] })) $("vkShare").hidden = false; } catch (e) {}
   $("vkShare").onclick = async () => { const b = $("vkShare"); b.disabled = true; b.textContent = "Menyediakan…";
-    try { const blob = await (await fetch("/checklist/kakmanis-app.mp4")).blob(); const f = new File([blob], "kak-manis-sweet-sour.mp4", { type: "video/mp4" });
+    try { const blob = await (await fetch("/checklist/kakmanis-app.mp4?2")).blob(); const f = new File([blob], "kak-manis-sweet-sour.mp4", { type: "video/mp4" });
       try { await navigator.clipboard.writeText(vkKap()); toast("Kapsyen disalin. Tampal dalam post."); } catch (e) {}
       await navigator.share({ files: [f], text: vkKap() }); } catch (e) {}
     b.disabled = false; b.textContent = "Kongsi video"; };
