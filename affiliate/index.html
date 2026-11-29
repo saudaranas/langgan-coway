@@ -147,6 +147,17 @@
   .kw2 .bd{padding:0 16px 16px}.kw2 .why{background:#fff8e6;border-radius:10px;padding:9px 12px;font-size:13.5px;margin:0 0 10px}
   .kw2 pre{white-space:pre-wrap;font:inherit;font-size:14.5px;line-height:1.55;background:#f2f7f4;border-radius:12px;padding:12px 14px;margin:0;max-height:340px;overflow:auto}
   .kw2 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.kw2 .row .btn{flex:1 1 120px;width:auto;margin-top:0}
+  .dh-r{display:flex;gap:8px;flex:none}
+  .tut{position:fixed;inset:0;z-index:80}.tut[hidden]{display:none}
+  .tut-spot{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,20,36,.66);transition:all .35s ease;pointer-events:none}
+  .tut-spot.none{left:50%!important;top:40%!important;width:0!important;height:0!important}
+  .tut-b{position:fixed;left:12px;right:12px;bottom:14px;max-width:520px;margin:0 auto;background:#fff;border-radius:18px;padding:14px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:grid;grid-template-columns:56px 1fr;gap:4px 12px}
+  .tut-b .av{grid-row:span 2;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;overflow:hidden}.tut-b .av img{width:100%;height:100%;object-fit:cover}
+  .tut-b .nm{font-weight:800;font-size:14px;color:var(--navy)}.tut-b .nm small{font-weight:600;color:var(--muted);margin-left:6px}
+  .tut-b p{margin:0;font-size:15.5px;line-height:1.5}
+  .tut-b .ctl{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:10px}
+  .tut-b .ctl .sk{margin-right:auto;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:8px 4px}
+  .tut-b .ctl .btn{width:auto;margin-top:0;padding:10px 16px}
   .pt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}.pt-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pt-t b{word-break:break-all}.pt-t span{font-size:13px;white-space:nowrap;background:#e8f6ee;color:#13723a;border-radius:99px;padding:2px 8px}
   .pt small{display:block;color:var(--muted);font-size:13px}.pt .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pt .btn{width:auto;margin:0;padding:7px 12px;font-size:14px}
   .ujb{border:0;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:2px 0;display:block}
@@ -217,7 +228,7 @@
 <div id="vDash" hidden>
   <div class="dhead"><div class="in">
     <h1 id="dName">Affiliate</h1>
-    <button id="out" type="button">Keluar</button>
+    <span class="dh-r"><button id="tutBtn" type="button" aria-label="Tutorial dashboard">? Tutorial</button><button id="out" type="button">Keluar</button></span>
   </div></div>
   <nav class="tabs" id="tabs" aria-label="Menu dashboard"><div class="in">
     <button type="button" data-tab="utama" class="on">Utama</button>
@@ -364,6 +375,10 @@
 
 <div class="toast" id="toast"></div>
 
+<div class="tut" id="tut" hidden role="dialog" aria-label="Tutorial dashboard"><div class="tut-spot" id="tutSpot"></div>
+  <div class="tut-b"><div class="av" id="tutAv"><img src="/affiliate/a/nasrol.jpg" alt="Nasrol" onerror="this.remove();document.getElementById('tutAv').textContent='N'"></div>
+  <div class="nm">Nasrol <small id="tutN"></small></div><p id="tutP"></p>
+  <div class="ctl"><button type="button" class="sk" id="tutSk">Langkau</button><button type="button" class="btn ghost" id="tutBk">‹</button><button type="button" class="btn" id="tutNx">Seterusnya</button></div></div></div>
 <script>
 try{const ik=JSON.parse(localStorage.getItem("tk_why")||"null");if(ik){document.getElementById("ikTxt").textContent=`Aku berjuang untuk ${ik.siapa}. Dalam 12 bulan, aku mahu ${ik.ubah}. Kerana kalau tiada apa yang berubah, ${ik.jika}.`;document.getElementById("ikBox").hidden=false}}catch(e){}
 
@@ -454,6 +469,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     </table>` : `<p class="empty">Belum ada lead. Kongsi link anda untuk mula 💪</p>`;
     if(d.ujian) $("leads").insertAdjacentHTML("beforeend", `<p class="hint">${d.ujian} lead ujian disembunyikan.</p>`);
     DATA = d; pelawat(); ramalan(); ptRender(d.pautan || []); alRender(); kitRender();
+    try { if ($("tut").hidden && !window.__tutAuto && !localStorage.getItem("afTut") && !new URLSearchParams(location.search).get("dari")) { window.__tutAuto = 1; setTimeout(tutMula, 700); } } catch (e) {}
     show("vDash");
     PROF = p; top10(); kawanMuat();
     if(!localStorage.getItem("tk_why")) call("gameState", TOKEN).then(g => { const ik = g && g.g && g.g.data && g.g.data.ikrar; if(ik && ik.siapa){ try{ localStorage.setItem("tk_why", JSON.stringify(ik)); }catch(x){} $("ikTxt").textContent = `Aku berjuang untuk ${ik.siapa}. Dalam 12 bulan, aku mahu ${ik.ubah}. Kerana kalau tiada apa yang berubah, ${ik.jika}.`; $("ikBox").hidden = false; } }).catch(() => {});
@@ -694,6 +710,41 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     if (c !== undefined) cp(kitTeks(KIT[+c]), "Tip disalin. Tampal dalam group anda.");
     if (d !== undefined) { const dah = kitLS.get("kitDah") || {}; if (dah[d]) delete dah[d]; else dah[d] = Date.now(); kitLS.set("kitDah", dah); kitRender(); if (dah[d]) toast("Bagus! Jumpa minggu depan."); }
   });
+
+  /* ---------- tutorial dashboard (dipandu Nasrol) ---------- */
+  const TUT = [
+    ["utama", null, "Assalamualaikum! Saya Nasrol. Jom saya bawa awak pusing dashboard ni. Sekejap je, lebih kurang satu minit."],
+    ["utama", "#plBars", "Ini pelawat dari semua link awak: laman utama, chatbot, borang dan artikel. Tukar Harian, Mingguan atau Bulanan untuk nampak trend."],
+    ["utama", "#ramal", "Ramalan ikut nombor magik 100:10:1. Lebih kurang 100 pelawat jadi 10 lead, dan 10 lead jadi 1 jualan. Ini anggaran untuk bantu awak rancang, bukan janji."],
+    ["utama", "#komisen", "Komisen bulan ini, dan berapa produk lagi untuk capai kadar yang lebih tinggi. Kiraan bermula semula setiap bulan."],
+    ["link", "#alList", "Tab Link. Semua artikel di sini dah ada ID awak. Hantar artikel Masalah dulu sebagai umpan. Artikel Solusi untuk yang dah sedar masalahnya."],
+    ["link", "#ptBox", "Nak link pendek yang kemas? Buat di sini. Awak boleh nampak berapa kali setiap link diklik."],
+    ["link", "#grpIn", "Yang ini paling penting. Isi link group WhatsApp awak. Orang yang isi borang Sweet and Sour melalui link awak akan masuk group awak, bukan group lain."],
+    ["link", "#vkCap", "Video Kak Manis untuk status dan TikTok. Muat turun, post, kemudian tampal kapsyen. Link awak dah ada dalam kapsyen tu."],
+    ["kawan", "#bkBox", "Buku 20 Kawan. Senaraikan orang yang dah kenal awak. Setiap kawan ada tahap kesedaran sendiri, dan dashboard cadangkan artikel yang sesuai untuk dia."],
+    ["kit", "#kitList", "Kit group. Satu tip setiap minggu untuk group WhatsApp awak. Salin, tampal, dan balas setiap komen. Perbualan lebih penting daripada link."],
+    ["lead", "#leads", "Semua lead dari link awak ada di sini. Status dikemas kini oleh consultant. Kalau awak isi sendiri untuk mencuba, tanda sebagai Ujian."],
+    ["belajar", "[data-panel=belajar] a.box", "Akhir sekali, belajar sambil main dalam Tujuh Keris. Mula hari ni dengan satu langkah kecil: kongsi satu artikel kepada seorang kawan. Semoga berjaya!"]
+  ];
+  let tutI = 0; const tutAu = new Audio();
+  function tutBox(sel){ if (!sel) return null; const el = document.querySelector(sel); return el ? (el.closest(".box") || el) : null; }
+  function tutTunjuk(){
+    const [t, sel, txt] = TUT[tutI]; tab(t); const el = tutBox(sel), sp = $("tutSpot");
+    $("tutN").textContent = (tutI + 1) + " / " + TUT.length; $("tutP").textContent = txt;
+    $("tutBk").hidden = tutI === 0; $("tutNx").textContent = tutI === TUT.length - 1 ? "Mula sekarang" : "Seterusnya";
+    try { tutAu.pause(); tutAu.src = "/affiliate/a/tut/t" + (tutI + 1) + ".mp3"; tutAu.play().catch(() => {}); } catch (e) {}
+    if (!el) { sp.classList.add("none"); window.scrollTo(0, 0); return; }
+    sp.classList.remove("none");
+    const r0 = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r0.top - 70);
+    setTimeout(() => { const r = el.getBoundingClientRect(), bh = document.querySelector(".tut-b").offsetHeight + 24, maxH = innerHeight - bh - r.top - 8;
+      Object.assign(sp.style, { left:(r.left - 6) + "px", top:(r.top - 6) + "px", width:(r.width + 12) + "px", height:Math.max(60, Math.min(r.height + 12, maxH)) + "px" }); }, 60);
+  }
+  function tutMula(){ tutI = 0; $("tut").hidden = false; tutTunjuk(); }
+  function tutTamat(){ $("tut").hidden = true; try { tutAu.pause(); } catch (e) {} try { localStorage.setItem("afTut", "1"); } catch (e) {} tab("utama"); window.scrollTo(0, 0); }
+  $("tutNx").onclick = () => { if (++tutI >= TUT.length) tutTamat(); else tutTunjuk(); };
+  $("tutBk").onclick = () => { if (tutI > 0) { tutI--; tutTunjuk(); } };
+  $("tutSk").onclick = tutTamat; $("tutBtn").onclick = tutMula;
+  addEventListener("resize", () => { if (!$("tut").hidden) tutTunjuk(); });
 
   /* ---------- lead ujian ---------- */
   $("leads").addEventListener("click", async e => {
