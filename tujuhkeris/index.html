@@ -237,6 +237,15 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .jumpa[hidden]{display:none}.jumpa .jp-k{width:min(90px,16vw);height:min(280px,46vh);animation:jpk 1.2s cubic-bezier(.2,.8,.3,1.2)}.jumpa .jp-k svg{width:100%;height:100%;filter:drop-shadow(0 0 18px #ffcf5a)}
 .jumpa b{font:700 clamp(22px,3.4vw,34px) Cinzel,serif;color:#f6dc95}.jumpa p{max-width:520px;margin:0;font-size:clamp(15px,1.9vw,18px)}
 @keyframes jpk{from{transform:translateY(40px) scale(.6) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.tarik{margin:6px 0 8px;text-align:center}.tarik[hidden]{display:none}.tarik p{margin:4px 0 10px;font-size:15px}
+.seru{width:74px;height:74px;min-height:0;border-radius:50%;font:900 44px Cinzel,serif;color:#3b2612;background:radial-gradient(#fff3c4,#ffcf5a);border:3px solid #fff;box-shadow:0 0 0 0 #ffcf5a;animation:seru .5s ease-in-out infinite alternate;padding:0}
+@keyframes seru{to{transform:scale(1.15);box-shadow:0 0 0 14px #ffcf5a44}}
+.meter{position:relative;height:30px;border-radius:99px;background:linear-gradient(90deg,#3b1a16,#6b2a22 50%,#3b1a16);border:2px solid #d8b25a;margin:6px auto 10px;max-width:460px;overflow:hidden;touch-action:manipulation}
+.meter i{position:absolute;top:0;bottom:0;background:linear-gradient(#5fe08a,#1f8a4c);border-left:2px solid #c8ffd8;border-right:2px solid #c8ffd8}
+.meter b{position:absolute;top:-3px;bottom:-3px;width:5px;margin-left:-2.5px;background:#fff;box-shadow:0 0 8px #fff}
+.tr-d{font-size:22px;letter-spacing:6px;min-height:28px}#trGo{min-width:160px}
+.meter.kena{animation:mkena .3s}.meter.silap{animation:msilap .3s}
+@keyframes mkena{50%{box-shadow:0 0 20px #5fe08a}}@keyframes msilap{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
@@ -298,7 +307,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <section class="scr" id="s13"><img class="bg" src="a/kolam.jpg" alt="" style="filter:blur(8px) brightness(.75)"><img class="bg h1tok" src="a/tok.jpg" alt="Tok Malik"><div class="dlg"><span class="who">Tok Malik</span><p id="h1line"></p><div class="opts" id="h1opts"></div></div></section>
 <section class="scr" id="s14"><div class="pv" id="kpv"><div class="pin" id="kpin"><img class="bg" src="a/kolam.jpg" alt="Kolam ikan di belakang pondok Tok Malik"><div id="riak"></div></div></div>
 <div class="hud"><div class="quest" id="kq"><b>Tugas</b><br>Pancing 5 ekor ikan · <span id="kn">0</span>/5</div><div class="toast2" id="kt"></div></div>
-<div class="kad" id="kad" hidden><div class="kad-h"><b id="kNm"></b><span class="suhu" id="kSu"></span></div><p class="kad-p" id="kPe"></p><p class="kad-q">Umpan mana yang paling kena?</p><div class="kad-o" id="kOp"></div><p class="kad-f" id="kFb"></p><button class="pri" id="kGo" hidden>Teruskan ›</button></div></section>
+<div class="kad" id="kad" hidden><div class="kad-h"><b id="kNm"></b><span class="suhu" id="kSu"></span></div><p class="kad-p" id="kPe"></p><p class="kad-q">Umpan mana yang paling kena?</p><div class="kad-o" id="kOp"></div><p class="kad-f" id="kFb"></p><div class="tarik" id="tarik" hidden><p id="trT"></p><button class="seru" id="trSeru" hidden aria-label="Tarik sekarang">!</button><div class="meter" id="trM" hidden><i id="trZ"></i><b id="trN"></b></div><div class="tr-d" id="trD"></div><button class="pri" id="trGo" hidden>Tarik!</button></div><button class="pri" id="kGo" hidden>Teruskan ›</button></div></section>
 <section class="scr" id="s15"><div class="peta kitab1"><div class="pt-h">Kitab Kolam</div><p class="kb-i">Tiga pantang memancing di kolam</p>
 <ol class="kb-l" id="kbL"><li><b>Tanya khabar dulu.</b> Sebelum beri apa-apa, dengar apa yang sedang berlaku dalam hidup dia.</li><li><b>Umpan ikut peristiwa.</b> Hantar artikel tentang masalah dia, bukan risalah produk.</li><li><b>Bila dia bertanya, hulurkan link chatbot.</b> Ikan yang dah makan umpan, tarik perlahan-lahan.</li></ol>
 <div class="kb-s" id="kbS"><span class="suhu s0">Sejuk</span> tanya khabar, jaga hubungan <span class="suhu s1">Suam</span> artikel masalah <span class="suhu s2">Panas</span> link chatbot</div>
@@ -569,16 +578,16 @@ function kolamMula(){kDah=new Set(JSON.parse(LS.get("h1_ikan")||"[]"));$("#kad")
   if(kDah.size<IKAN.length){vo("k5");kToast(sentuh?"Sentuh riak air yang bercahaya. Seret gambar ke kiri dan kanan untuk cari ikan lain.":"Klik riak air yang bercahaya untuk kenali ikan.")}else h1Selesai()}
 function kKira(){$("#kn").textContent=kDah.size}
 function kToast(m){const t=$("#kt");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),4200)}
-function kadBuka(i){kAktif=i;const f=IKAN[i];bunyi("interaksi");vo(null);
+function kadBuka(i){kAktif=i;tarikHenti();$("#tarik").hidden=true;const f=IKAN[i];bunyi("interaksi");vo(null);
   $("#kNm").textContent=f[0];const su=$("#kSu");su.textContent="Suhu: "+SUHU[f[2]];su.className="suhu s"+f[2];$("#kPe").textContent=f[1];$("#kFb").textContent="";$("#kGo").hidden=true;
   const O=acak(f[3].map((o,k)=>[o,k]));
   $("#kOp").innerHTML=O.map(([o,k])=>`<button data-k="${k}">${o[0]}</button>`).join("");
   $$("#kOp button").forEach(b=>b.onclick=()=>{const o=f[3][+b.dataset.k];
-    if(o[1]){b.classList.add("betul");$$("#kOp button").forEach(x=>x.disabled=true);$("#kFb").textContent="🐟 Dapat! "+o[2];setTimeout(()=>$("#kGo").scrollIntoView({block:"nearest",behavior:"smooth"}),60);bunyi("ganjaran");kDah.add(i);LS.set("h1_ikan",JSON.stringify([...kDah]));kKira();$("#kGo").hidden=false;
-      const r=$(`#riak .ikan[data-i="${i}"]`);if(r)r.classList.add("dah")}
+    if(o[1]){b.classList.add("betul");$$("#kOp button").forEach(x=>x.disabled=true);$("#kFb").textContent="Umpan tepat! "+o[2];tarikMula(()=>{$("#kFb").textContent="🐟 Dapat! "+o[2];setTimeout(()=>$("#kGo").scrollIntoView({block:"nearest",behavior:"smooth"}),60);$$("#kOp button").forEach(x=>x.style.display="");bunyi("ganjaran");kDah.add(i);LS.set("h1_ikan",JSON.stringify([...kDah]));kKira();$("#kGo").hidden=false;
+      const r=$(`#riak .ikan[data-i="${i}"]`);if(r)r.classList.add("dah")})}
     else{b.classList.add("salah");b.disabled=true;$("#kFb").textContent="Plup! Ikan lari ke dasar. "+o[2];bunyi("klik")}});
   $("#kad").hidden=false}
-$("#kGo").onclick=()=>{$("#kad").hidden=true;if(kDah.size>=IKAN.length)h1Selesai();else kToast(`${kDah.size} ekor dapat. Cari riak air seterusnya.`)};
+$("#kGo").onclick=()=>{tarikHenti();$("#kad").hidden=true;if(kDah.size>=IKAN.length)h1Selesai();else kToast(`${kDah.size} ekor dapat. Cari riak air seterusnya.`)};
 function h1Selesai(){kToast("Lima ekor ikan dapat! Ada sesuatu berkilau di tebing kolam...");LS.set("h1_fasa","2");setTimeout(()=>{if($("#s14").classList.contains("on"))go(24)},2200)}
 async function kitabKolam(){$$("#kbL li").forEach(l=>l.classList.remove("on"));$("#kbS").classList.remove("on");$("#kbGo").hidden=true;
   await tunggu(500);vo("k6");const L=$$("#kbL li"),T=[0,3200,8200];
@@ -739,6 +748,29 @@ function gelQ(){const f=+(LS.get("h2_fasa")||0),b=LS.get("h2_busur")=="1",p=LS.g
   $("#gKer").hidden=f!=2;$("#gKer").style.left="71%";$("#gKer").style.top="53%";
   $("#gq").innerHTML="<b>Tugas</b><br>"+(f>=3?"Keris Rimba ditemui ✓":f==2?"Periksa kilauan di akar pokok tua":`${b?"✓":"•"} Ambil busur<br>${p?"✓":"•"} Ambil anak panah<br>• Berdiri di garisan memanah`);
   $("#gGar").style.display=f>=2?"none":""}
+
+// ===== tarik ikan: tanda seru + meter =====
+let trRaf=0,trTm=0;
+function tarikHenti(){cancelAnimationFrame(trRaf);clearTimeout(trTm)}
+function tarikMula(selesai){const T=$("#tarik"),seru=$("#trSeru"),M=$("#trM"),Z=$("#trZ"),N=$("#trN"),D=$("#trD"),G=$("#trGo"),P=$("#trT");
+  const PERLU=3;let kena=0,silap=0,pos=0,arah=1,laju=.9,zx=0,zw=24,fasa="";
+  T.hidden=false;$$("#kOp button:not(.betul)").forEach(x=>x.style.display="none");const lihat=()=>setTimeout(()=>T.scrollIntoView({block:"nearest",behavior:"smooth"}),30);lihat();
+  const titik=()=>{D.textContent="🐟".repeat(kena)+"○".repeat(PERLU-kena)};
+  function tunggu(){fasa="tunggu";tarikHenti();M.hidden=true;G.hidden=true;seru.hidden=true;P.textContent="Umpan dihulur... tunggu ikan menyambar.";titik();
+    trTm=setTimeout(()=>{fasa="seru";seru.hidden=false;lihat();P.textContent="Ikan menyambar! Tekan cepat!";bunyi("interaksi");
+      trTm=setTimeout(()=>{if(fasa=="seru"){P.textContent="Terlambat, ikan lepaskan umpan. Cuba lagi...";seru.hidden=true;trTm=setTimeout(tunggu,1200)}},1300)},1200+Math.random()*1800)}
+  seru.onclick=()=>{if(fasa!="seru")return;clearTimeout(trTm);seru.hidden=true;meter()};
+  function zon(){zw=Math.max(12,24-kena*5);zx=8+Math.random()*(84-zw);Z.style.left=zx+"%";Z.style.width=zw+"%"}
+  function meter(){fasa="meter";M.hidden=false;G.hidden=false;lihat();silap=0;laju=.9+kena*.35;zon();P.textContent="Tekan Tarik! bila jarum di zon hijau.";bunyi("klik");
+    let t0=performance.now();const jalan=t=>{const dt=Math.min(50,t-t0);t0=t;pos+=arah*laju*dt/10;if(pos>=100){pos=100;arah=-1}if(pos<=0){pos=0;arah=1}N.style.left=pos+"%";trRaf=requestAnimationFrame(jalan)};trRaf=requestAnimationFrame(jalan)}
+  const tekan=()=>{if(fasa!="meter")return;if(pos>=zx&&pos<=zx+zw){kena++;titik();M.classList.remove("kena");void M.offsetWidth;M.classList.add("kena");bunyi("pilih");
+      if(kena>=PERLU){fasa="dah";tarikHenti();M.hidden=true;G.hidden=true;P.textContent="";T.hidden=true;selesai();return}
+      laju+=.35;zon();P.textContent=kena==PERLU-1?"Sikit lagi! Sekali lagi di zon hijau.":"Bagus! Ikan melawan, tarik lagi."}
+    else{silap++;M.classList.remove("silap");void M.offsetWidth;M.classList.add("silap");bunyi("klik");
+      if(silap>=3){fasa="lepas";tarikHenti();kena=0;P.textContent="Tali kendur, ikan terlepas! Hulur umpan semula...";M.hidden=true;G.hidden=true;trTm=setTimeout(tunggu,1500)}
+      else P.textContent=`Terlepas zon! (${silap}/3) Tunggu jarum masuk hijau.`}};
+  G.onclick=tekan;M.onclick=tekan;
+  tunggu()}
 // muzik
 const M={};["tema","bilik","jeti","dialog","pondok","kuiz","tamat"].forEach(k=>{const a=new Audio(k=="tema"?"a/tema.mp3?2":k=="bilik"?"a/bilik.mp3":`a/m_${k}.mp3`);a.loop=k!="tamat";a.volume=k=="dialog"||k=="pondok"?.35:.45;a.preload=k=="tema"?"auto":"none";M[k]=a});
 let senyap=LS.get("tk_mute")=="1",kini=null;
