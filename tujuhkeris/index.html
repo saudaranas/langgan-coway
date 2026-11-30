@@ -524,7 +524,7 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 <button class="pgeser kiri" data-ke="0" aria-label="Lihat pancing">‹ Pancing</button><button class="pgeser kanan" data-ke="1" aria-label="Lihat jala">Jala ›</button>
 <div class="dlg" id="pd" style="display:none"><span class="who">Tok Malik</span><p id="pl"></p><div class="opts"><button class="pri" id="pnext" style="display:none" data-go="6">Buka Kitab Tok Malik</button></div></div></section>
 
-<section class="scr" id="s6"><video id="kvid" src="a/kitab0.mp4?5" poster="a/kitab0.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="7">Uji kefahaman ›</button></section>
+<section class="scr" id="s6"><video id="kvid" src="a/kitab0.mp4?s" poster="a/kitab0.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="7">Uji kefahaman ›</button></section>
 
 <section class="scr" id="s7"><div class="quiz"><div style="color:var(--gold);font:600 15px Cinzel">Kuiz <span id="qn">1</span>/3</div><div class="q" id="qt"></div><div class="opts" id="qo" style="justify-content:center"></div><div class="fb" id="fb"></div></div></section>
 
@@ -609,8 +609,8 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 <div id="me5" class="me2 anim" role="img" aria-label="Watak anda"></div></div>
 <div class="hud"><button class="act pri" id="act6" hidden>Ambil</button><div class="quest" id="gq"></div><div class="toast2" id="t6"></div></div>
 <div class="jumpa" id="jp2" hidden><div class="jp-k"><svg viewBox="0 0 40 124" aria-hidden="true"><path d="M20 2C31 13 12 22 25 33C35 43 15 52 25 62C31 70 21 78 25.5 84H14.5C10 78 20 70 14 62C6 52 25 43 15 33C5 22 23 13 20 2Z" fill="#e3c06a" stroke="#6b4a14" stroke-width="1.2"/><path d="M9 84H31L28 90H12Z" fill="#7a1f2b" stroke="#3b0e14" stroke-width=".8"/><path d="M17 90H23C26 98 30 104 26 116C24 121 18 121 16 116C14 108 18 100 17 90Z" fill="#5a3d10" stroke="#2c1d08" stroke-width=".8"/></svg></div><b>Keris Rimba ditemui!</b><p>Tertancap pada akar pokok tua, di hujung gelanggang. Ilmu Kitab Rimba kini terbuka untuk kau.</p><button class="pri" data-go="27">Buka Kitab Rimba ›</button></div></section>
-<section class="scr" id="s26"><video id="kvid1" src="a/kitab1.mp4" poster="a/kitab1.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="16">Uji kefahaman ›</button></section>
-<section class="scr" id="s27"><video id="kvid2" src="a/kitab2.mp4" poster="a/kitab2.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="22">Uji kefahaman ›</button></section>
+<section class="scr" id="s26"><video id="kvid1" src="a/kitab1.mp4?s" poster="a/kitab1.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="16">Uji kefahaman ›</button></section>
+<section class="scr" id="s27"><video id="kvid2" src="a/kitab2.mp4?s" poster="a/kitab2.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="22">Uji kefahaman ›</button></section>
 <section class="scr" id="s28"><div class="room" id="lroom"><video class="bg hidup" src="a/luar_moden.mp4" poster="a/luar_moden.jpg" muted loop playsinline autoplay preload="auto" aria-label="Lorong taman perumahan di tepi Sungai Melaka, petang"></video>
 <svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="false">
 <polygon data-h="rumah" points="8,62 23,62 23,84 8,84" aria-label="Rumah anda"/>
@@ -947,7 +947,7 @@ function kitabIlmu(){const ik=ikrarAmbil(),m0=h1Buka(),h1=LS.get("tk_h1")=="1",h
     <li><b>Corong:</b> tarik perhatian → kenal → suka tips → ambil app & masuk group → percaya → chatbot.</li></ul><button data-kv="kitab2">▶ Tonton Kitab Rimba</button> <button data-bio="1">Salin contoh bio</button>`:`<p>${m0?'Mainkan Hikayat Kedua untuk membuka ilmu ini.':'Tamatkan Mukadimah dahulu.'}</p>${m0?'<button data-go="19">Mula Hikayat Kedua</button>':""}`}</div>`);
   HK_LIST.forEach(h=>{const D=HKD[h],ok=LS.get("tk_"+h)=="1";C.push(`<div class="ki-c${ok?"":" kunci"}"><h3>${D.nama} · ${D.keris=="Penyatuan"?"Penyatuan":D.keris}</h3>${ok?`<ul>${D.kitab.map(k=>`<li><b>${k[0]}:</b> ${k[2]}</li>`).join("")}</ul><button data-kv="kitab${D.no}">▶ Tonton Kitab ${KN[h]}</button>`:`<p>${hkBuka(h)?"Mainkan "+D.nama+" untuk membuka ilmu ini.":"Tamatkan hikayat sebelumnya dahulu."}</p>${hkBuka(h)?`<button data-hk="${h}">Mula ${D.nama} ›</button>`:""}`}</div>`)});
   $("#kiL").innerHTML=C.join("");$("#kiV").hidden=true}
-$("#kiL").addEventListener("click",e=>{if(e.target.dataset.kv){const v=$("#kiVid"),kv=e.target.dataset.kv,src=kv=="1"?"a/kitab0.mp4?5":`a/${kv}.mp4`;if(!v.src.endsWith(src)){v.src=src;v.poster=kv=="1"?"a/kitab0.jpg":`a/${kv}.jpg`}$("#kiV").hidden=false;v.play().catch(()=>{})}
+$("#kiL").addEventListener("click",e=>{if(e.target.dataset.kv){const v=$("#kiVid"),kv=e.target.dataset.kv,src=kv=="1"?"a/kitab0.mp4?s":`a/${kv}.mp4`;if(!v.src.endsWith(src)){v.src=src;v.poster=kv=="1"?"a/kitab0.jpg":`a/${kv}.jpg`}$("#kiV").hidden=false;v.play().catch(()=>{})}
   if(e.target.dataset.hk){hkMula(e.target.dataset.hk);return}
   if(e.target.dataset.bio){try{navigator.clipboard.writeText(BIO)}catch(x){}e.target.textContent="Bio disalin ✓"}});
 $("#kiVx").onclick=()=>{$("#kiVid").pause();$("#kiV").hidden=true};
@@ -1393,7 +1393,7 @@ function penyatuan(){const o=$("#hkPen");o.hidden=false;if(!$("#penG"))o.insertA
 // --- video Kitab (fallback slaid teks jika video belum siap)
 function hkVid(){const d=HKD[HK],v=$("#hvV"),n=d.no;$("#hvNada").hidden=true;v.hidden=false;
   v.onerror=()=>{v.hidden=true;$("#hvT").textContent="Kitab "+KN[HK];$("#hvL").innerHTML=d.kitab.map(k=>`<div><b>${k[0]}</b><small>${k[1]}</small><p>${k[2]}</p></div>`).join("");$("#hvNada").hidden=false};
-  v.src=`a/kitab${n}.mp4`;v.poster=`a/${HK}_por.jpg`;v.load();v.play().catch(()=>{});v.onended=()=>go(32)}
+  v.src=`a/kitab${n}.mp4?s`;v.poster=`a/${HK}_por.jpg`;v.load();v.play().catch(()=>{});v.onended=()=>go(32)}
 $("#hvX").onclick=()=>go(32);
 // --- kuiz
 let hqi=0;
