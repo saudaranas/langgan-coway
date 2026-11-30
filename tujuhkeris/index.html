@@ -475,6 +475,7 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 .splash .kr{color:#ffe2a0;text-shadow:0 4px 0 #3b220f,0 8px 24px #000}
 .splash span:last-child{font:800 17px "Baloo 2",sans-serif!important;padding:8px 26px;border-radius:999px;background:linear-gradient(#4a9a55,#2f7a3c 55%,#1f5a2a);border:2px solid #f0d28c;box-shadow:0 3px 0 #1d0f05}
 @media(max-width:640px){#s0 .veil{background:linear-gradient(#0000 28%,#140a04e8 55%,#140a04f5)!important}}
+.card video[hidden]{display:none}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan">📜</button><div class="pen" id="hkPen" hidden><div class="pen-k" id="penK"></div><p id="penT"></p><button class="pri" id="penB" hidden>Buka Kitab Penyatuan ›</button></div><div class="ivid" id="ivid" hidden><video id="ivV" playsinline muted preload="auto"></video><div class="iv-t"><small id="ivS"></small><b id="ivJ"></b></div><button class="skip pri" id="ivX">Langkau ›</button></div><nav class="hBar" id="hBar" hidden><button data-hb="kitab" aria-label="Kitab Ilmu"><i>📜</i><span>Kitab</span></button><button data-hb="peta" aria-label="Peta perjalanan"><i>🗺️</i><span>Peta</span></button><button data-hb="tugas" aria-label="Tugasan"><i>✅</i><span>Tugasan</span></button><button data-hb="keris" aria-label="Keris terkumpul"><i>🗡️</i><span>Keris</span></button></nav><div class="jPanel" id="hPanel" hidden><div class="jp-in"><b class="jp-t" id="hpT"></b><div id="hpB"></div><button id="hpX">Tutup</button></div></div><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
@@ -484,8 +485,8 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 <div class="menu" style="flex-direction:column;align-items:center"><p class="tag">Setiap pendekar pernah bermula dari malam yang berat. Tujuh guru menanti untuk mengubah cara kamu mencari rezeki.</p><span style="font:600 14px Cinzel;color:#f6dc95;text-shadow:0 2px 8px #000">Mukadimah · Keris Tanpa Nama</span><div id="menuIn" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"></div></div></section>
 
 <section class="scr" id="s1"><div class="hint" id="pickHint">Pilih perantau anda</div>
-<div class="pick"><button class="card" data-g="l" aria-label="Watak lelaki"><video src="a/pilih_m.mp4" poster="a/pilih_m.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><span class="tag">Perantau lelaki</span></button>
-<button class="card" data-g="w" aria-label="Watak wanita"><video src="a/pilih_w.mp4" poster="a/pilih_w.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><span class="tag">Perantau wanita</span></button></div>
+<div class="pick"><button class="card" data-g="l" aria-label="Watak lelaki"><video src="a/pilih_m.mp4" poster="a/pilih_m.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><video class="vt" src="a/pilih_m_t.mp4" muted playsinline preload="auto" aria-hidden="true" hidden></video><video class="vp" src="a/pilih_m_p.mp4" poster="a/pilih_m_p.jpg" muted loop playsinline preload="auto" aria-hidden="true" hidden></video><span class="tag">Perantau lelaki</span></button>
+<button class="card" data-g="w" aria-label="Watak wanita"><video src="a/pilih_w.mp4" poster="a/pilih_w.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><video class="vt" src="a/pilih_w_t.mp4" muted playsinline preload="auto" aria-hidden="true" hidden></video><video class="vp" src="a/pilih_w_p.mp4" poster="a/pilih_w_p.jpg" muted loop playsinline preload="auto" aria-hidden="true" hidden></video><span class="tag">Perantau wanita</span></button></div>
 <form class="namebar" id="nameForm"><input id="nama" maxlength="16" placeholder="Nama anda" aria-label="Nama anda" autocomplete="off"><button class="pri" type="submit">Mulakan</button><span id="err" style="width:100%;text-align:center;color:#ffb4a8;font-size:14px"></span></form></section>
 
 <section class="scr" id="s2"><video id="vid" playsinline preload="auto"></video><button class="skip pri" data-go="3">Langkau ›</button></section>
@@ -645,11 +646,14 @@ function go(i){bidikHenti();if(!$("#ivid").hidden){$("#ivid").hidden=true;$("#iv
   vo(null);if(i==8)tamat();if(i==11)whyMula();if(i==12)petaMula();if(i==5)requestAnimationFrame(pondokMasuk);if(i==13)h1Dlg();if(i==14)kolamMula();if(i==15)kitabKolam();if(i==16)q2Start();if(i==17)h1Tamat();if(i==18)kitabIlmu();if(i==19)h2Dlg();if(i==20)rimbaMula();if(i==21)kitabRimba();if(i==22)q3Start();if(i==23)h2Tamat();if(i!=18)$("#kiVid").pause();if(i==24)TEBING.mula();if(i==25)GELANG.mula();if(i==28)LUAR.mula();if(i!=31)$("#hvV").pause();if(i!=30)cancelAnimationFrame(tnRaf);if(i==29)hkDlg();if(i==30)hkGame();if(i==31)hkVid();if(i==32)hkKuiz();if(i==33)hkTamat();if(i>=34&&i<=38)HKB[HK_LIST[i-34]].mula();hudUI(i);if(i!=26)$("#kvid1").pause();if(i!=27)$("#kvid2").pause();if(i==26||i==27){const v=$(i==26?"#kvid1":"#kvid2");v.currentTime=0;v.play().catch(()=>{})}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go)});
-// pilih watak
+// pilih watak: pakaian bertukar jadi pendekar
+function pakaiPendekar(c,ya){const [v0,vt,vp]=c.querySelectorAll("video");if(ya){if(c._pd)return;c._pd=1;vp.hidden=true;vt.hidden=false;vt.currentTime=0;vt.play().catch(()=>{vt.hidden=true;vp.hidden=false;vp.play().catch(()=>{})});v0.hidden=true;
+    typeof sxMain=="function"&&sxMain("loceng",.5);vt.onended=()=>{vp.currentTime=0;vp.hidden=false;vp.play().catch(()=>{});vt.hidden=true}}
+  else{if(!c._pd)return;c._pd=0;vt.pause();vp.pause();vt.hidden=vp.hidden=true;v0.hidden=false;v0.play().catch(()=>{})}}
 $$(".card").forEach(c=>c.addEventListener("click",()=>{bunyi("pilih");
   st.g=c.dataset.g;
   $$(".card").forEach(o=>{const me=o==c;o.classList.toggle("sel",me);o.classList.toggle("dim",!me);
-    o.querySelector(".tag").textContent=(me?"✓ ":"")+(o.dataset.g=="l"?"Perantau lelaki":"Perantau wanita")});
+    o.querySelector(".tag").textContent=me?"✓ Pakaian pendekar Melaka":(o.dataset.g=="l"?"Perantau lelaki":"Perantau wanita");pakaiPendekar(o,me)});
   $("#pickHint").textContent="Siapa nama anda, pendekar?";$("#nama").focus();
 }));
 $("#nama").addEventListener("input",()=>$("#err").textContent="");
