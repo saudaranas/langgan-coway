@@ -201,6 +201,28 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 @media(prefers-reduced-motion:reduce){.ikan::before,.ikan::after{animation:none;transform:scale(.8)}}
 .kad{position:absolute;z-index:8;left:3%;right:3%;bottom:3%;max-height:88%;overflow-y:auto;background:#0b1416f2;border:1px solid var(--gold);border-radius:14px;padding:14px 16px;animation:in .35s ease}
 .kad[hidden]{display:none}
+.air{position:relative;height:120px;margin:8px 0 4px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#2f6f6a,#123a3c 60%,#0a2224);border:1px solid #2c5552}
+.air::before{content:"";position:absolute;left:50%;top:72%;width:120px;height:26px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #9fd6c955;animation:rk 2.4s ease-out infinite}
+@keyframes rk{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+.tali{position:absolute;left:50%;top:-10px;width:1px;height:calc(72% - 4px);background:#e9e2cf88;transform-origin:top}
+.pel{position:absolute;left:50%;top:72%;width:16px;height:38px;margin:-30px 0 0 -8px;border-radius:8px 8px 10px 10px;background:linear-gradient(#e8402f 0 48%,#fff 48% 62%,#1d1d1d 62%);box-shadow:0 2px 0 #0004;animation:apung 2.2s ease-in-out infinite;transition:transform .2s}
+.pel i{position:absolute;left:7px;top:-12px;width:2px;height:12px;background:#e8402f}
+@keyframes apung{50%{transform:translateY(3px)}}
+.pel.kocak{animation:kocak .55s ease-in-out}@keyframes kocak{20%{transform:translateY(7px) rotate(-8deg)}45%{transform:translateY(-1px) rotate(6deg)}70%{transform:translateY(5px)}}
+.pel.tenggelam{animation:none;transform:translateY(26px);opacity:.55;transition:transform .25s ease-in,opacity .25s}
+.pel.lari{animation:none;transform:translateY(-6px) rotate(25deg);transition:.2s}
+.air .seru{position:absolute;left:calc(50% + 26px);top:10px;width:56px;height:56px;font-size:34px}
+#trSen{min-width:170px}.tarik{margin-top:4px}
+.tangkap{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:repeating-linear-gradient(90deg,#6b4423 0 2px,#8a5a30 2px 60px,#7a4f2a 60px 62px,#93623a 62px 120px);border:2px solid #4a2e16;box-shadow:inset 0 0 30px #0007;animation:tkIn .6s cubic-bezier(.2,.8,.3,1.2)}
+.tangkap img{width:56%;max-width:300px;aspect-ratio:3/2;object-fit:contain;filter:drop-shadow(0 6px 6px #0009)}
+.tangkap img.tiada{background:center/40% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ctext y='8' font-size='8'%3E%F0%9F%90%9F%3C/text%3E%3C/svg%3E")}
+.tk-i{display:flex;flex-direction:column;gap:2px;color:#fff6e0;text-shadow:0 1px 2px #000}.tk-i small{font-size:12px;opacity:.85}.tk-i b{font:700 clamp(18px,2.4vw,24px) Cinzel,serif;color:#ffe9a8}.tk-i i{font-size:13px;opacity:.9}.tk-i span{font-weight:700;font-size:16px}
+.tangkap.lepas{animation:tkLp .9s ease-in forwards}
+@keyframes tkIn{from{transform:scale(.7) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes tkLp{20%{transform:rotate(3deg)}40%{transform:rotate(-3deg)}100%{transform:translateY(30px) scale(.9);opacity:.25;filter:grayscale(1)}}
+.kenal{margin-top:10px;padding:8px 10px;border-left:3px solid var(--gold);background:#ffffff08;border-radius:0 10px 10px 0}
+#kUl{float:left}
+@media(max-width:640px){.tangkap img{width:58%}.air{height:104px}}
 .kad-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kad-h b{font:700 clamp(18px,2.3vw,22px) Cinzel,serif;color:#f6dc95}
 .suhu{display:inline-block;font:700 12px "Alegreya Sans";border-radius:99px;padding:2px 10px;color:#fff;background:#3b6fb0}.suhu.s1{background:#c08a1e}.suhu.s2{background:#b8322f}
 .kad-p{margin:6px 0 4px;font-size:clamp(15px,1.9vw,18px)}.kad-q{margin:0 0 8px;color:var(--gold);font-size:14px}
@@ -315,7 +337,14 @@ body.jada .quest{right:64px}
 <section class="scr" id="s13"><img class="bg" src="a/kolam.jpg" alt="" style="filter:blur(8px) brightness(.75)"><img class="bg h1tok" src="a/tok.jpg" alt="Tok Malik"><div class="dlg"><span class="who">Tok Malik</span><p id="h1line"></p><div class="opts" id="h1opts"></div></div></section>
 <section class="scr" id="s14"><div class="pv" id="kpv"><div class="pin" id="kpin"><img class="bg" src="a/kolam.jpg" alt="Kolam ikan di belakang pondok Tok Malik"><div id="riak"></div></div></div>
 <div class="hud"><div class="quest" id="kq"><b>Tugas</b><br>Pancing 5 ekor ikan · <span id="kn">0</span>/5</div><div class="toast2" id="kt"></div></div>
-<div class="kad" id="kad" hidden><div class="kad-h"><b id="kNm"></b><span class="suhu" id="kSu"></span></div><p class="kad-p" id="kPe"></p><p class="kad-q">Umpan mana yang paling kena?</p><div class="kad-o" id="kOp"></div><p class="kad-f" id="kFb"></p><div class="tarik" id="tarik" hidden><p id="trT"></p><button class="seru" id="trSeru" hidden aria-label="Tarik sekarang">!</button><div class="meter" id="trM" hidden><i id="trZ"></i><b id="trN"></b></div><div class="tr-d" id="trD"></div><button class="pri" id="trGo" hidden>Tarik!</button></div><button class="pri" id="kGo" hidden>Teruskan ›</button></div></section>
+<div class="kad" id="kad" hidden>
+<div id="kP1"><div class="kad-h"><b>Memancing</b><span class="suhu s0" id="kSab">Sabar</span></div>
+<div class="air" id="kAir"><div class="tali"></div><div class="pel" id="kPel"><i></i></div><button class="seru" id="trSeru" hidden aria-label="Tarik sekarang">!</button></div>
+<div class="tarik" id="tarik"><p id="trT"></p><div class="meter" id="trM" hidden><i id="trZ"></i><b id="trN"></b></div><div class="tr-d" id="trD"></div><button class="pri" id="trSen">Sentak!</button><button class="pri" id="trGo" hidden>Tarik!</button></div></div>
+<div id="kP2" hidden><div class="tangkap" id="kTk"><img id="kIm" alt="" onerror="this.removeAttribute('src');this.classList.add('tiada')"><div class="tk-i"><small>Ikan diperoleh</small><b id="kSp"></b><i id="kSl"></i><span id="kBr"></span></div></div>
+<div class="kenal"><div class="kad-h"><b id="kNm"></b><span class="suhu" id="kSu"></span></div><p class="kad-p" id="kPe"></p></div>
+<p class="kad-q">Kau dah dapat perhatian dia. Macam mana kau nak layan?</p><div class="kad-o" id="kOp"></div><p class="kad-f" id="kFb"></p><button id="kUl" hidden>↻ Pancing semula</button><button class="pri" id="kGo" hidden>Masuk bakul ›</button></div>
+</div></section>
 <section class="scr" id="s15"><div class="peta kitab1"><div class="pt-h">Kitab Kolam</div><p class="kb-i">Tiga pantang memancing di kolam</p>
 <ol class="kb-l" id="kbL"><li><b>Tanya khabar dulu.</b> Sebelum beri apa-apa, dengar apa yang sedang berlaku dalam hidup dia.</li><li><b>Umpan ikut peristiwa.</b> Hantar artikel tentang masalah dia, bukan risalah produk.</li><li><b>Bila dia bertanya, hulurkan link chatbot.</b> Ikan yang dah makan umpan, tarik perlahan-lahan.</li></ol>
 <div class="kb-s" id="kbS"><span class="suhu s0">Sejuk</span> tanya khabar, jaga hubungan <span class="suhu s1">Suam</span> artikel masalah <span class="suhu s2">Panas</span> link chatbot</div>
@@ -378,7 +407,7 @@ function go(i){if(HIK_AFF.has(i)&&!TOKEN){$("#jKunci").hidden=false;bunyi("klik"
   $$(".scr").forEach((s,k)=>s.classList.toggle("on",k==i));
   $$("#steps button").forEach((b,k)=>b.classList.toggle("on",k==i));
   const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?2`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
-  const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?2`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
+  const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?3`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
   if(i==10)roomStart();if(i==4)JETI.mula();
   lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok",13:"dialog",14:"pondok",15:"pondok",16:"kuiz",17:"tamat",18:"pondok",19:"dialog",20:"jeti",21:"pondok",22:"kuiz",23:"tamat",24:"pondok",25:"jeti"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
@@ -586,16 +615,27 @@ function kolamMula(){kDah=new Set(JSON.parse(LS.get("h1_ikan")||"[]"));$("#kad")
   if(kDah.size<IKAN.length){vo("k5");kToast(sentuh?"Sentuh riak air yang bercahaya. Seret gambar ke kiri dan kanan untuk cari ikan lain.":"Klik riak air yang bercahaya untuk kenali ikan.")}else h1Selesai()}
 function kKira(){$("#kn").textContent=kDah.size}
 function kToast(m){const t=$("#kt");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),4200)}
-function kadBuka(i){kAktif=i;tarikHenti();$("#tarik").hidden=true;const f=IKAN[i];bunyi("interaksi");vo(null);
-  $("#kNm").textContent=f[0];const su=$("#kSu");su.textContent="Suhu: "+SUHU[f[2]];su.className="suhu s"+f[2];$("#kPe").textContent=f[1];$("#kFb").textContent="";$("#kGo").hidden=true;
+// jenis ikan ikut kawan: [nama, saintifik, fail, kg min, kg max]
+const IKJ=[["Lampam Jawa","Barbonymus gonionotus","lampam",.3,.8],["Ikan Keli","Clarias batrachus","keli",.4,1.2],["Ikan Puyu","Anabas testudineus","puyu",.1,.3],["Ikan Haruan","Channa striata","haruan",.8,2.2],["Sepat Siam","Trichopodus pectoralis","sepat",.15,.4]];
+function kadBuka(i){kAktif=i;tarikHenti();bunyi("interaksi");vo(null);
+  $("#kP1").hidden=false;$("#kP2").hidden=true;$("#kad").hidden=false;$("#kad").scrollTop=0;
+  tarikMula(()=>kDapat(i))}
+function kDapat(i){const f=IKAN[i],j=IKJ[i];bunyi("ganjaran");
+  $("#kP1").hidden=true;$("#kP2").hidden=false;const tk=$("#kTk");tk.classList.remove("lepas");void tk.offsetWidth;
+  $("#kIm").classList.remove("tiada");$("#kIm").src="a/ikan_"+j[2]+".png";$("#kIm").alt=j[0];$("#kSp").textContent=j[0];$("#kSl").textContent=j[1];
+  $("#kBr").textContent=(j[3]+Math.random()*(j[4]-j[3])).toFixed(2).replace(".",",")+" kg";
+  $("#kNm").textContent=f[0];const su=$("#kSu");su.textContent="Suhu: "+SUHU[f[2]];su.className="suhu s"+f[2];$("#kPe").textContent=f[1];
+  $("#kFb").textContent="";$("#kGo").hidden=true;$("#kUl").hidden=true;
   const O=acak(f[3].map((o,k)=>[o,k]));
   $("#kOp").innerHTML=O.map(([o,k])=>`<button data-k="${k}">${o[0]}</button>`).join("");
-  $$("#kOp button").forEach(b=>b.onclick=()=>{const o=f[3][+b.dataset.k];
-    if(o[1]){b.classList.add("betul");$$("#kOp button").forEach(x=>x.disabled=true);$("#kFb").textContent="Umpan tepat! "+o[2];tarikMula(()=>{$("#kFb").textContent="🐟 Dapat! "+o[2];setTimeout(()=>$("#kGo").scrollIntoView({block:"nearest",behavior:"smooth"}),60);$$("#kOp button").forEach(x=>x.style.display="");bunyi("ganjaran");kDah.add(i);LS.set("h1_ikan",JSON.stringify([...kDah]));kKira();$("#kGo").hidden=false;
-      const r=$(`#riak .ikan[data-i="${i}"]`);if(r)r.classList.add("dah")})}
-    else{b.classList.add("salah");b.disabled=true;$("#kFb").textContent="Plup! Ikan lari ke dasar. "+o[2];bunyi("klik")}});
-  $("#kad").hidden=false}
-$("#kGo").onclick=()=>{tarikHenti();$("#kad").hidden=true;if(kDah.size>=IKAN.length)h1Selesai();else kToast(`${kDah.size} ekor dapat. Cari riak air seterusnya.`)};
+  $$("#kOp button").forEach(b=>b.onclick=()=>{const o=f[3][+b.dataset.k];$$("#kOp button").forEach(x=>x.disabled=true);
+    if(o[1]){b.classList.add("betul");$("#kFb").textContent="✓ Ikan tenang dalam bakul. "+o[2];bunyi("ganjaran");kDah.add(i);LS.set("h1_ikan",JSON.stringify([...kDah]));kKira();$("#kGo").hidden=false;
+      const r=$(`#riak .ikan[data-i="${i}"]`);if(r)r.classList.add("dah")}
+    else{b.classList.add("salah");tk.classList.add("lepas");$("#kFb").textContent="Ikan meronta dan terlepas balik ke kolam! "+o[2];bunyi("klik");if(!kadBuka.lp){kadBuka.lp=1;vo("lp1")}$("#kUl").hidden=false}
+    setTimeout(()=>$("#kFb").scrollIntoView({block:"nearest",behavior:"smooth"}),60)});
+  setTimeout(()=>tk.scrollIntoView({block:"nearest",behavior:"smooth"}),40)}
+$("#kUl").onclick=()=>{if(kAktif>=0)kadBuka(kAktif)};
+$("#kGo").onclick=()=>{tarikHenti();$("#kad").hidden=true;vo(null);if(kDah.size>=IKAN.length)h1Selesai();else kToast(`${kDah.size} ekor dapat. Cari riak air seterusnya.`)};
 function h1Selesai(){kToast("Lima ekor ikan dapat! Ada sesuatu berkilau di tebing kolam...");LS.set("h1_fasa","2");setTimeout(()=>{if($("#s14").classList.contains("on"))go(24)},2200)}
 async function kitabKolam(){$$("#kbL li").forEach(l=>l.classList.remove("on"));$("#kbS").classList.remove("on");$("#kbGo").hidden=true;
   await tunggu(500);vo("k6");const L=$$("#kbL li"),T=[0,3200,8200];
@@ -760,22 +800,30 @@ function gelQ(){const f=+(LS.get("h2_fasa")||0),b=LS.get("h2_busur")=="1",p=LS.g
 // ===== tarik ikan: tanda seru + meter =====
 let trRaf=0,trTm=0;
 function tarikHenti(){cancelAnimationFrame(trRaf);clearTimeout(trTm)}
-function tarikMula(selesai){const T=$("#tarik"),seru=$("#trSeru"),M=$("#trM"),Z=$("#trZ"),N=$("#trN"),D=$("#trD"),G=$("#trGo"),P=$("#trT");
+let sbN=0;
+function tarikMula(selesai){const seru=$("#trSeru"),M=$("#trM"),Z=$("#trZ"),N=$("#trN"),D=$("#trD"),G=$("#trGo"),S=$("#trSen"),P=$("#trT"),pel=$("#kPel");
   const PERLU=3;let kena=0,silap=0,pos=0,arah=1,laju=.9,zx=0,zw=24,fasa="";
-  T.hidden=false;$$("#kOp button:not(.betul)").forEach(x=>x.style.display="none");const lihat=()=>setTimeout(()=>T.scrollIntoView({block:"nearest",behavior:"smooth"}),30);lihat();
-  const titik=()=>{D.textContent="🐟".repeat(kena)+"○".repeat(PERLU-kena)};
-  function tunggu(){fasa="tunggu";tarikHenti();M.hidden=true;G.hidden=true;seru.hidden=true;P.textContent="Umpan dihulur... tunggu ikan menyambar.";titik();
-    trTm=setTimeout(()=>{fasa="seru";seru.hidden=false;lihat();P.textContent="Ikan menyambar! Tekan cepat!";bunyi("interaksi");
-      trTm=setTimeout(()=>{if(fasa=="seru"){P.textContent="Terlambat, ikan lepaskan umpan. Cuba lagi...";seru.hidden=true;trTm=setTimeout(tunggu,1200)}},1300)},1200+Math.random()*1800)}
-  seru.onclick=()=>{if(fasa!="seru")return;clearTimeout(trTm);seru.hidden=true;meter()};
+  const titik=()=>{D.textContent=fasa=="meter"?"🐟".repeat(kena)+"○".repeat(PERLU-kena):""};
+  const pk=c=>{pel.className="pel"+(c?" "+c:"")};
+  function tunggu(){fasa="tunggu";tarikHenti();M.hidden=true;G.hidden=true;seru.hidden=true;S.hidden=false;pk("");kena=0;titik();
+    P.textContent="Umpan dihulur. Perhati pelampung... sentak hanya bila ia tenggelam.";
+    let n=1+Math.floor(Math.random()*3);
+    const kocak=()=>{if(fasa!="tunggu")return;if(n-->0){pk("kocak");P.textContent="Pelampung bergoyang... ikan cuma menjamah.";trTm=setTimeout(()=>{pk("");kocak()},900+Math.random()*1300)}
+      else trTm=setTimeout(makan,700+Math.random()*1100)};
+    trTm=setTimeout(kocak,1300+Math.random()*1500)}
+  function makan(){if(fasa!="tunggu")return;fasa="seru";pk("tenggelam");seru.hidden=false;P.textContent="Pelampung tenggelam! Sentak sekarang!";bunyi("interaksi");
+    trTm=setTimeout(()=>{if(fasa=="seru"){fasa="x";seru.hidden=true;pk("");P.textContent="Terlambat. Ikan lepaskan umpan. Hulur semula...";trTm=setTimeout(tunggu,1400)}},1300)}
+  function sentak(){if(fasa=="seru"){clearTimeout(trTm);seru.hidden=true;S.hidden=true;meter();return}
+    if(fasa=="tunggu"){fasa="x";clearTimeout(trTm);pk("lari");bunyi("klik");P.textContent="Gopoh! Ikan terkejut dan lari. Tunggu pelampung betul-betul tenggelam.";vo(["sb1","sb2","sb3"][sbN++%3]);trTm=setTimeout(tunggu,2600)}}
+  seru.onclick=sentak;S.onclick=sentak;
   function zon(){zw=Math.max(12,24-kena*5);zx=8+Math.random()*(84-zw);Z.style.left=zx+"%";Z.style.width=zw+"%"}
-  function meter(){fasa="meter";M.hidden=false;G.hidden=false;lihat();silap=0;laju=.9+kena*.35;zon();P.textContent="Tekan Tarik! bila jarum di zon hijau.";bunyi("klik");
+  function meter(){fasa="meter";pk("tenggelam");M.hidden=false;G.hidden=false;silap=0;laju=.9+kena*.35;zon();titik();P.textContent="Ikan terkait dan melawan! Tekan Tarik! bila jarum di zon hijau.";bunyi("klik");
     let t0=performance.now();const jalan=t=>{const dt=Math.min(50,t-t0);t0=t;pos+=arah*laju*dt/10;if(pos>=100){pos=100;arah=-1}if(pos<=0){pos=0;arah=1}N.style.left=pos+"%";trRaf=requestAnimationFrame(jalan)};trRaf=requestAnimationFrame(jalan)}
   const tekan=()=>{if(fasa!="meter")return;if(pos>=zx&&pos<=zx+zw){kena++;titik();M.classList.remove("kena");void M.offsetWidth;M.classList.add("kena");bunyi("pilih");
-      if(kena>=PERLU){fasa="dah";tarikHenti();M.hidden=true;G.hidden=true;P.textContent="";T.hidden=true;selesai();return}
+      if(kena>=PERLU){fasa="dah";tarikHenti();M.hidden=true;G.hidden=true;P.textContent="";selesai();return}
       laju+=.35;zon();P.textContent=kena==PERLU-1?"Sikit lagi! Sekali lagi di zon hijau.":"Bagus! Ikan melawan, tarik lagi."}
     else{silap++;M.classList.remove("silap");void M.offsetWidth;M.classList.add("silap");bunyi("klik");
-      if(silap>=3){fasa="lepas";tarikHenti();kena=0;P.textContent="Tali kendur, ikan terlepas! Hulur umpan semula...";M.hidden=true;G.hidden=true;trTm=setTimeout(tunggu,1500)}
+      if(silap>=3){fasa="x";tarikHenti();P.textContent="Tali kendur, ikan terlepas! Hulur umpan semula...";M.hidden=true;G.hidden=true;trTm=setTimeout(tunggu,1500)}
       else P.textContent=`Terlepas zon! (${silap}/3) Tunggu jarum masuk hijau.`}};
   G.onclick=tekan;M.onclick=tekan;
   tunggu()}
