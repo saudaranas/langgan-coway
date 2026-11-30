@@ -316,7 +316,7 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 
 <section class="scr" id="s4"><div class="room" id="jroom"><img class="bg" src="a/jeti_bg_k.jpg" alt="Jeti Melaka lama"><div class="ombak"></div>
 <div class="spr anim" id="n1"></div><div class="spr anim" id="n2"></div>
-<img class="spr hot" id="jt" src="a/j_tok_k.png" alt="Tok Malik" data-h="tok"><img class="spr hot" id="jk" src="a/j_kancil.png" alt="Sang Kancil" data-h="kancil">
+<img class="spr hot" id="jt" src="a/j_tok_k.png" alt="Tok Malik" data-h="tok"><img class="spr hot" id="jk" src="a/j_kancil_k.png" alt="Sang Kancil" data-h="kancil">
 <div id="me3" class="me2 anim" role="img" aria-label="Watak anda"></div><div class="burung"><i></i><i></i><i></i></div></div>
 <div class="hud"><div class="quest" style="top:14px;right:64px"><b>Tugas</b><br>Ikut Sang Kancil ke pondok Tok Malik</div><button class="act pri" id="act4" hidden>Bercakap</button><div class="toast2" id="t4"></div></div></section>
 
@@ -938,8 +938,8 @@ const SPR={l:{f:"a/walk_l.png",ar:110/240,arah:1,amb:.45,F:{f:"a/walkF_l.png",ar
  w:{f:"a/walk_w.png",ar:107/240,arah:-1,amb:.45,F:{f:"a/walkF_w.png",ar:92/240},B:{f:"a/walkB_w.png",ar:98/240}},
  lk:{f:"a/walk_lk.png",ar:120/240,arah:1,amb:.45,F:{f:"a/walkF_lk.png",ar:95/240},B:{f:"a/walkB_lk.png",ar:92/240}},
  wk:{f:"a/walk_wk.png",ar:118/240,arah:1,amb:.45,F:{f:"a/walkF_wk.png",ar:97/240},B:{f:"a/walkB_wk.png",ar:96/240}},
- npc1:{f:"a/walk_npc1.png",ar:128/240,arah:-1,amb:.12,F:{f:"a/walkF_npc1.png",ar:131/240},B:{f:"a/walkB_npc1.png",ar:131/240}},
- npc2:{f:"a/walk_npc2.png",ar:123/240,arah:1,amb:.12,F:{f:"a/walkF_npc2.png",ar:123/240},B:{f:"a/walkB_npc2.png",ar:124/240}}};
+ npc1:{f:"a/walk_npc1k.png",ar:115/240,arah:1,amb:.12,F:{f:"a/walkF_npc1k.png",ar:120/240},B:{f:"a/walkB_npc1k.png",ar:133/240}},
+ npc2:{f:"a/walk_npc2k.png",ar:121/240,arah:1,amb:.12,F:{f:"a/walkF_npc2k.png",ar:107/240},B:{f:"a/walkB_npc2k.png",ar:120/240}}};
 // pilih pandangan ikut arah gerak di skrin: B membelakang (menjauh), F pandang kamera (mendekat), S sisi
 function pandang(m,dx,dy,R){if(!m||!m.F)return"S";const ax=Math.abs(dx*R);if(Math.hypot(dx*R,dy)<1e-6)return null;if(-dy>m.amb*ax)return"B";if(dy>m.amb*ax)return"F";return"S"}
 function pratonton(){Object.values(SPR).forEach(m=>[m.f,m.F&&m.F.f,m.B&&m.B.f].forEach(f=>{if(f){const i=new Image();i.src=f}}))}
@@ -1032,8 +1032,8 @@ const JETI=babak({sec:"#s4",room:"#jroom",me:"#me3",act:"#act4",toast:"#t4",awal
       else{n.x+=ex/d*lj*100/W;n.y+=ey/d*lj*100/H;if(Math.abs(ex)>0.5)n.muka=ex<0?-1:1;n.v=pandang(el._m,ex/W,ey/H,W/H)||n.v}
       letak(el,n.x,n.y,sz(n.y),n.muka,n.rehat<=0,dt,n.v,125)});
     const k=$("#jk");const kx=parseFloat(k.style.left)||KJ[0][0],ky=parseFloat(k.style.top)||KJ[0][1],[tx,ty]=KJ[ki],d=Math.hypot(tx-kx,ty-ky),st2=Math.min(d,.05*dt);
-    const nx=d>0.2?kx+(tx-kx)/d*st2:tx,ny=d>0.2?ky+(ty-ky)/d*st2:ty;letak(k,nx,ny,sz(ny)*0.42,tx<kx-0.1?-1:1,d>0.2);
-    letak($("#jt"),80,44,sz(44)*0.95,-1,false)}});
+    const nx=d>0.2?kx+(tx-kx)/d*st2:tx,ny=d>0.2?ky+(ty-ky)/d*st2:ty;letak(k,nx,ny,sz(ny)*0.42,tx<kx-0.1?1:-1,d>0.2);
+    letak($("#jt"),80,44,sz(44)*0.95,1,false)}});
 go(0);
 }
 </script></body></html>
