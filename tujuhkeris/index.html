@@ -476,6 +476,8 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 .splash span:last-child{font:800 17px "Baloo 2",sans-serif!important;padding:8px 26px;border-radius:999px;background:linear-gradient(#4a9a55,#2f7a3c 55%,#1f5a2a);border:2px solid #f0d28c;box-shadow:0 3px 0 #1d0f05}
 @media(max-width:640px){#s0 .veil{background:linear-gradient(#0000 28%,#140a04e8 55%,#140a04f5)!important}}
 .card video[hidden]{display:none}
+.game button.ulang{background:none!important;border:0!important;box-shadow:none!important;color:#e9cf9a!important;font:700 13px "Baloo 2",sans-serif!important;text-decoration:underline;text-underline-offset:3px;min-height:30px;padding:2px 8px}
+.penapis{position:absolute;left:84%;bottom:14%;width:14%;z-index:700;pointer-events:none;filter:sepia(.18) saturate(1.05) brightness(.93) drop-shadow(-6px 8px 6px #3b220f66)}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan">📜</button><div class="pen" id="hkPen" hidden><div class="pen-k" id="penK"></div><p id="penT"></p><button class="pri" id="penB" hidden>Buka Kitab Penyatuan ›</button></div><div class="ivid" id="ivid" hidden><video id="ivV" playsinline muted preload="auto"></video><div class="iv-t"><small id="ivS"></small><b id="ivJ"></b></div><button class="skip pri" id="ivX">Langkau ›</button></div><nav class="hBar" id="hBar" hidden><button data-hb="kitab" aria-label="Kitab Ilmu"><i>📜</i><span>Kitab</span></button><button data-hb="peta" aria-label="Peta perjalanan"><i>🗺️</i><span>Peta</span></button><button data-hb="tugas" aria-label="Tugasan"><i>✅</i><span>Tugasan</span></button><button data-hb="keris" aria-label="Keris terkumpul"><i>🗡️</i><span>Keris</span></button></nav><div class="jPanel" id="hPanel" hidden><div class="jp-in"><b class="jp-t" id="hpT"></b><div id="hpB"></div><button id="hpX">Tutup</button></div></div><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
@@ -518,7 +520,7 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 <ul><li><b>Hikayat Pertama: Kolam Tok Malik.</b> Belajar berbual dengan kawan rapat yang dah kenal, suka dan percaya pada kamu.<br><button class="pri e-set1" data-go="13">Mula Hikayat Pertama ›</button></li><li><b>Hikayat Kedua: Pemanah di Rimba.</b> Bina akaun media sosial peribadi dan pilih satu niche.<br><button class="pri e-set1" data-go="19">Mula Hikayat Kedua ›</button></li></ul></div>
 <button data-go="0" id="eBal" hidden>Kembali ke menu</button></div></section>
 <section class="scr" id="s9"><video id="tvid" playsinline preload="none"></video><button class="skip pri" id="tSkip">Langkau ›</button></section>
-<section class="scr" id="s10"><div class="room" id="room"><video class="bg hidup" src="a/bilik_moden.mp4" poster="a/bilik_moden.jpg" muted loop playsinline autoplay preload="auto" aria-label="Bilik rumah sewa pemain, petang"></video>
+<section class="scr" id="s10"><div class="room" id="room"><video class="bg hidup" src="a/bilik_moden.mp4" poster="a/bilik_moden.jpg" muted loop playsinline autoplay preload="auto" aria-label="Bilik rumah sewa pemain, petang"></video><img class="penapis" src="a/penapis_coway.png" alt="Penapis air Coway">
 <svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="false">
 <polygon data-h="bil" points="31,30 51,26 52,36 34,40" aria-label="Meja dengan bil"/>
 <polygon data-h="air" points="90,56 99,56 99,85 88,85" aria-label="Penapis air"/>
@@ -660,7 +662,7 @@ $("#nama").addEventListener("input",()=>$("#err").textContent="");
 $("#nameForm").addEventListener("submit",e=>{e.preventDefault();
   if(!$(".card.sel")){$("#err").textContent="Pilih watak dulu.";return}
   const n=$("#nama").value.trim();if(n.length<2){$("#err").textContent="Masukkan nama (sekurang-kurangnya 2 huruf).";return}
-  st.nama=n;LS.set("tk_nama",n);LS.set("tk_g",st.g);if(TOKEN)call("gameAct",TOKEN,"kisah",{watak:st.g=="w"?"P":"L",nama:n,s:{}}).catch(()=>{});go(9)});
+  st.nama=n;LS.set("tk_nama",n);LS.del("tk_baru");LS.set("tk_g",st.g);if(TOKEN)call("gameAct",TOKEN,"kisah",{watak:st.g=="w"?"P":"L",nama:n,s:{}}).catch(()=>{});go(9)});
 // dialog
 const D=()=>[
  ["Tok Malik","Sang Kancil jarang tunjuk diri pada orang. Kalau ia bawa kamu ke sini, tentu ada sebabnya."],
@@ -706,17 +708,21 @@ function qShow(){const q=Q[qi];$("#qn").textContent=qi+1;$("#qt").textContent=q[
     if(+b.dataset.k==q[2]){$("#fb").textContent="Betul. Tenaga +10";setTimeout(()=>{qi++;qi<Q.length?qShow():go(12)},900)}
     else $("#fb").textContent="Ikan lari... cuba lagi.";}));
 }
+function ulangBtn(m){if(!(LS.get("tk_nama")||LS.get("tk_m0")||LS.get("tk_step")))return;const b=document.createElement("button");b.type="button";b.className="ulang";b.textContent="↺ Mula semula dari awal";b.onclick=ulangSemua;m.appendChild(b)}
+function ulangSemua(){if(!confirm("Mula semula dari awal? Semua kemajuan permainan dalam peranti ini akan dipadam."))return;
+  const kekal=["tk_t","tk_mute"];try{Object.keys(localStorage).forEach(k=>{if(/^(tk_|h[0-9]_|hk_|iv_|tg_)/.test(k)&&!kekal.includes(k))localStorage.removeItem(k)});sessionStorage.clear()}catch(e){}
+  LS.set("tk_baru","1");location.reload()}
 function menu(){jIkonUI();
   const m=$("#menuIn");
   if(PEMAIN){
     const ada=!!LS.get("tk_nama");
     m.innerHTML=`<button class="pri" id="bSam">${ada?"Sambung":"Mula hikayat"}</button><button id="bOut">Log keluar</button>`;
     $("#bSam").onclick=()=>{if(ada){st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)}else go(1)};
-    $("#bOut").onclick=()=>{["tk_t","tk_nama","tk_g","tk_step"].forEach(LS.del);try{sessionStorage.removeItem("aft")}catch(e){}TOKEN="";PEMAIN=null;menu()};
+    ulangBtn(m);$("#bOut").onclick=()=>{["tk_t","tk_nama","tk_g","tk_step"].forEach(LS.del);try{sessionStorage.removeItem("aft")}catch(e){}TOKEN="";PEMAIN=null;menu()};
   }else{
     const ada=!!LS.get("tk_nama");
-    m.innerHTML=(ada?`<button class="pri" id="bSam">Sambung</button><button id="bBaru">Mula baru</button>`:`<button class="pri" id="bBaru">Mula hikayat</button>`)+`<button id="bIn">Affiliate? Log masuk</button>`;h1Btn();
-    $("#bBaru").onclick=()=>{["tk_nama","tk_g","tk_step"].forEach(LS.del);go(1)};
+    m.innerHTML=(ada?`<button class="pri" id="bSam">Sambung</button>`:`<button class="pri" id="bBaru">Mula hikayat</button>`)+`<button id="bIn">Affiliate? Log masuk</button>`;h1Btn();ulangBtn(m);
+    if(!ada)$("#bBaru").onclick=()=>{["tk_nama","tk_g","tk_step"].forEach(LS.del);go(1)};
     if(ada)$("#bSam").onclick=()=>{st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)};
     $("#bIn").onclick=()=>{$("#login").hidden=false;$("#lWa").focus()};
   }
@@ -725,7 +731,7 @@ $("#lBatal").onclick=()=>$("#login").hidden=true;
 $("#login").addEventListener("submit",async e=>{e.preventDefault();$("#lErr").textContent="";const b=$("#lGo");b.disabled=true;b.textContent="Menyemak…";
   try{const d=await call("affLogin",$("#lWa").value,$("#lPin").value);TOKEN=d.token;LS.set("tk_t",TOKEN);await muat();$("#login").hidden=true}
   catch(err){$("#lErr").textContent=String(err)}b.disabled=false;b.textContent="Masuk"});
-async function muat(){PEMAIN=await call("gameState",TOKEN);
+async function muat(){PEMAIN=await call("gameState",TOKEN);if(LS.get("tk_baru")){menu();return}
   try{const ik=PEMAIN.g&&PEMAIN.g.data&&PEMAIN.g.data.ikrar;if(ik&&ik.siapa&&!LS.get("tk_why"))LS.set("tk_why",JSON.stringify(Object.assign({nama:PEMAIN.g.namaWatak},ik)))}catch(e){}
   if(PEMAIN.g&&PEMAIN.g.namaWatak&&!LS.get("tk_nama")&&!/^(Hafiz|Aisyah)$/.test(PEMAIN.g.namaWatak)){LS.set("tk_nama",PEMAIN.g.namaWatak);LS.set("tk_g",PEMAIN.g.watak=="P"?"w":"l")}
   menu()}
@@ -1197,7 +1203,7 @@ const BILIK=babak({sec:"#s10",room:"#room",me:"#me2",act:"#act",toast:"#t2",awal
   poly:[[34,59],[50,58],[58,57],[64,59],[72,63],[80,69],[84,73],[82,90],[79,100],[42,100],[46,87],[47,74],[38,63]],saiz:y=>30+(y-60)*0.33,
   hot:{bil:{x:42,y:60,sx:42,sy:60,m:-1,label:"Periksa meja",f:t=>{if(m0Dah()){t("Keris Tanpa Nama berkilau di atas meja. Ke mana perjalanan seterusnya?");setTimeout(jBuka,900);return}
       bilDah=true;$("#bq").innerHTML="<b>Tugas</b><br>Keluar rumah, ambil angin";t("Bil elektrik... bil air... sewa rumah... Kepala serabut. Jom keluar ambil angin sekejap.")}},
-   air:{x:83,y:76,sx:83,sy:76,m:1,label:"Minum air",f:t=>{minum=true;$("#sem").style.width="100%";t("Segelas air sejuk dari penapis. Tenaga penuh semula.")}},
+   air:{x:83,y:76,sx:83,sy:76,m:1,label:"Minum air",f:t=>{minum=true;$("#sem").style.width="100%";t("Segelas air sejuk dari penapis air Coway. Tenaga penuh semula.")}},
    sejadah:{x:70,y:82,sx:70,sy:82,m:1,label:"Solat",f:t=>{$("#sem").style.width="100%";t("Solat dulu. Hati tenang sikit, fikiran lebih jernih.")}},
    katil:{x:47,y:80,sx:47,sy:80,m:-1,label:"Baring",f:t=>t(m0Dah()?"Rehat sekejap. Esok sambung perjalanan.":"Belum boleh tidur. Fikiran masih pada bil di atas meja.")},
    pintu:{x:83,y:72,sx:83,sy:72,m:1,label:"Keluar rumah",f:t=>{if(!bilDah&&!m0Dah()){t("Periksa bil di atas meja dulu.");return}go(28)}}},
