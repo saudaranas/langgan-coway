@@ -178,6 +178,9 @@
   .talian ul{list-style:none;margin:0;padding:0}.talian li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}.talian li b{display:block;font-size:15px;color:#3A1D3B}.talian li small{display:block;font-size:12.5px;line-height:1.4;color:#6b5a66}
   .talian li span{display:flex;flex-direction:column;gap:6px;flex:none}.talian li a{display:block;text-align:center;font-size:13px;font-weight:700;text-decoration:none;background:#3A1D3B;color:#fff;border-radius:99px;padding:6px 12px}.talian li a.wa{background:#1F8A4C}
   .talian .sm{margin:10px 0 0;font-size:13px;color:#6b5a66}.talian .sos{margin:6px 0 0;font-size:13.5px;font-weight:600;color:#C8323C}.talian .sos a{color:#C8323C}
+  .ajban{display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:12px 16px 0;border:0;border-radius:16px;padding:12px 14px;background:linear-gradient(150deg,#2A1A2B,#4a2c45);color:#fff;text-align:left;font:600 14px var(--sans)}
+  .ajban b{font-size:24px}.ajban span{flex:1;line-height:1.35}.ajban small{display:block;opacity:.8;font-weight:500;font-size:12.5px}.ajban i{font-style:normal;color:var(--gold);font-weight:800}
+  .bnav button .dot{position:absolute;top:4px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:#e0453a;box-shadow:0 0 0 2px #fff}
   .ajak{margin:14px 16px 0;border-radius:18px;padding:18px;background:linear-gradient(150deg,#2A1A2B,#4a2c45);color:#fff;box-shadow:0 8px 24px #2a1a2b33}
   .ajak h2{font:400 21px/1.2 var(--serif);margin:0 0 6px}.ajak>p{margin:0 0 12px;font-size:14px;opacity:.9}
   .ajak .kep{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ajak .kep button{border:1px solid #ffffff55;background:none;color:#fff;border-radius:99px;padding:7px 12px;font:600 13px var(--sans)}
@@ -287,6 +290,7 @@
   <div class="scene" id="scene"><img id="sImg" alt=""><svg id="sSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><span class="hint" id="sHint">Sentuh barang yang bercahaya</span></div>
   <div class="rprog"><span id="rProg"></span><span>Hijau = dah ada</span></div>
   <div class="km"><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub" id="kmBub"></div></div>
+  <button type="button" class="ajban" id="ajBan"><b>🎁</b><span>3 video eksklusif menunggu anda<small id="ajBanS">Roadmap pendapatan sampingan, bajet rumah tangga, komunikasi suami isteri</small></span><i>Lihat ›</i></button>
   <div class="pasang" id="pasang" hidden><img src="a/icon-192.png" alt=""><div><b>Pasang di skrin utama</b><span id="pasangTx">Buka terus macam app biasa, tanpa cari link.</span></div><button type="button" id="pasangGo">Pasang</button><button type="button" class="x" id="pasangX" aria-label="Tutup">×</button></div>
 </section>
 
@@ -893,6 +897,16 @@
   const AJ = { kod: "", kep: "", d: null };
   try { AJ.kod = localStorage.getItem("ss_kod") || ""; AJ.kep = localStorage.getItem("ss_kep") || ""; } catch (e) {}
   const KEP = [["jimat","Jimat belanja"],["bahagia","Rumah tangga bahagia"],["income","Tambah pendapatan"]];
+  const VINFO = { income: ["Roadmap pendapatan sampingan dari telefon", "Kiraan sebenar komisyen, langkah demi langkah, dan sneak preview kursus game Tujuh Keris."],
+    jimat: ["Bajet rumah tangga 50/30/20 versi Malaysia", "Susun gaji, bil dan simpanan supaya tak sesak hujung bulan."],
+    bahagia: ["Komunikasi suami isteri tanpa gaduh", "Cara bincang duit dan tugas rumah dengan tenang."] };
+  const ajBan = () => { const d = AJ.d, b = $("ajBan"); if (!b) return;
+    if (d && d.buka) { b.querySelector("span").firstChild.textContent = "Video eksklusif anda dah terbuka"; $("ajBanS").textContent = "Tonton di menu Tips"; }
+    else if (d) $("ajBanS").textContent = `${Math.min(d.kiraan, d.perlu)}/${d.perlu} kawan dah daftar. Ajak lagi untuk buka video.`; };
+  try { if (!localStorage.getItem("ss_ajlihat")) { const t = document.querySelector('#bnav [data-n="tips"]'); if (t) t.insertAdjacentHTML("beforeend", '<i class="dot" id="ajDot"></i>'); } } catch (e) {}
+  const ajLihat = () => { try { localStorage.setItem("ss_ajlihat", "1"); } catch (e) {} const d = $("ajDot"); if (d) d.remove(); };
+  document.querySelector('#bnav [data-n="tips"]')?.addEventListener("click", ajLihat);
+  $("ajBan").onclick = () => { bunyi("klik"); ajLihat(); menu("tips"); setTimeout(() => $("ajak").scrollIntoView({ behavior: "smooth", block: "start" }), 120); };
   const ajLink = () => location.origin + "/checklist/?" + [REF ? "ref=" + REF : "", AJ.kod ? "ajak=" + AJ.kod : ""].filter(Boolean).join("&");
   async function ajSemak(q){
     const r = await (await fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"ajakStatus", args:[Object.assign({ keperluan: AJ.kep }, q)] }) })).json();
@@ -904,13 +918,16 @@
   function ajLukis(){
     const el = $("ajak"), d = AJ.d;
     if (!AJ.kod) {
-      el.innerHTML = `<h2>🎁 Video eksklusif untuk anda</h2><p>Ajak 5 kawan dapatkan app ini percuma. Bila 5 orang dah daftar, video eksklusif terbuka.</p>
+      el.innerHTML = `<h2>🎁 3 video eksklusif untuk anda</h2><p>Kongsi app ini kepada kawan. Bila <b>5 kawan</b> isi borang melalui link anda, ketiga-tiga video ini terbuka:</p>
+        <div class="vl">${KEP.map(([k]) => `<div class="vc"><b>🔒 ${VINFO[k][0]}</b><small>${VINFO[k][1]}</small></div>`).join("")}</div>
+        <p style="margin:0 0 8px;font-size:13px">Masukkan nombor WhatsApp yang anda guna semasa daftar, untuk dapat link kongsi peribadi:</p>
         <input id="ajWa" inputmode="tel" placeholder="No. WhatsApp yang anda daftar" autocomplete="tel"><button class="bt" id="ajGo">Mula</button><p class="err" id="ajErr"></p>`;
       $("ajGo").onclick = async () => { $("ajErr").textContent = ""; $("ajGo").disabled = true; $("ajGo").textContent = "Menyemak…";
         try { await ajSemak({ wa: $("ajWa").value }); ajLukis(); } catch (x) { $("ajErr").textContent = typeof x === "string" ? x : "Tiada sambungan. Cuba lagi."; $("ajGo").disabled = false; $("ajGo").textContent = "Mula"; } };
       return;
     }
     if (!d) { el.innerHTML = `<h2>🎁 Video eksklusif untuk anda</h2><p>Menyemak kemajuan…</p>`; ajSemak({ kod: AJ.kod }).then(ajLukis, x => { el.innerHTML = `<h2>🎁 Video eksklusif untuk anda</h2><p>${typeof x === "string" ? x : "Tiada sambungan."}</p><button class="bt bt2" id="ajCuba">Cuba lagi</button>`; $("ajCuba").onclick = () => { AJ.d = null; ajLukis(); }; }); return; }
+    ajBan();
     const n = Math.min(d.kiraan, d.perlu), kep = AJ.kep || "jimat";
     const susun = [kep].concat(KEP.map(k => k[0]).filter(k => k !== kep));
     const vids = susun.map(k => { const v = d.vid[k]; if (!v) return ""; const ut = k === kep;
