@@ -477,6 +477,25 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 @media(max-width:640px){#s0 .veil{background:linear-gradient(#0000 28%,#140a04e8 55%,#140a04f5)!important}}
 .card video[hidden]{display:none}
 .game button.ulang{background:none!important;border:0!important;box-shadow:none!important;color:#e9cf9a!important;font:700 13px "Baloo 2",sans-serif!important;text-decoration:underline;text-underline-offset:3px;min-height:30px;padding:2px 8px}
+/* muat skrin: game sentiasa nampak penuh tanpa perlu skrol */
+.game{width:min(100%,calc((100svh - 74px)*16/9));margin:0 auto}
+@media(max-width:640px){.game{width:min(100%,calc((100svh - 64px)*3/4))}}
+/* tanda barang: lebih halus, berdenyut perlahan */
+.glow polygon{stroke-width:2px!important;filter:drop-shadow(0 0 5px #ffd36b)!important;animation:glowP 3.4s ease-in-out infinite!important}
+@keyframes glowP{0%,100%{stroke-opacity:.12}50%{stroke-opacity:.55}}
+/* paparan telefon untuk babak berjalan: bilik penuh di tengah, teks di luar bilik */
+@media(max-width:640px){
+ .scr:has(>.room){background:radial-gradient(120% 60% at 50% 40%,#4a2c16,#140a04)}
+ .scr:has(>.room) .room{top:19%;height:auto!important;width:100%!important;aspect-ratio:16/9;border-top:2px solid #d4a46488;border-bottom:2px solid #d4a46488;box-sizing:content-box}
+ .scr:has(>.room) .bar2{top:2.2%!important;left:3%!important;transform:scale(.9);transform-origin:left top}
+ .scr:has(>.room) .quest{top:64%!important;bottom:auto!important;left:3%!important;right:3%!important;max-width:none!important}
+ .scr:has(>.room) .toast2{top:77%!important;bottom:auto!important;width:92%!important;max-width:92%!important;box-sizing:border-box;font-size:14px;padding:8px 12px!important}
+ .scr:has(>.room) .quest{padding:6px 12px 7px!important}
+ .scr:has(>.room) .act{bottom:2.5%!important}
+ #game:has(.scr.on>.room) .hBar{flex-direction:row!important;top:1.5%!important;right:2%!important;gap:2px!important}
+ #game:has(.scr.on>.room) .hBar i{width:34px!important;height:34px!important;font-size:15px!important}
+ #game:has(.scr.on>.room) .hBar button{width:46px!important}
+}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan">📜</button><div class="pen" id="hkPen" hidden><div class="pen-k" id="penK"></div><p id="penT"></p><button class="pri" id="penB" hidden>Buka Kitab Penyatuan ›</button></div><div class="ivid" id="ivid" hidden><video id="ivV" playsinline muted preload="auto"></video><div class="iv-t"><small id="ivS"></small><b id="ivJ"></b></div><button class="skip pri" id="ivX">Langkau ›</button></div><nav class="hBar" id="hBar" hidden><button data-hb="kitab" aria-label="Kitab Ilmu"><i>📜</i><span>Kitab</span></button><button data-hb="peta" aria-label="Peta perjalanan"><i>🗺️</i><span>Peta</span></button><button data-hb="tugas" aria-label="Tugasan"><i>✅</i><span>Tugasan</span></button><button data-hb="keris" aria-label="Keris terkumpul"><i>🗡️</i><span>Keris</span></button></nav><div class="jPanel" id="hPanel" hidden><div class="jp-in"><b class="jp-t" id="hpT"></b><div id="hpB"></div><button id="hpX">Tutup</button></div></div><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
@@ -1135,7 +1154,7 @@ const M={};["tema","bilik","jeti","dialog","pondok","kuiz","tamat"].forEach(k=>{
 let senyap=LS.get("tk_mute")=="1",kini=null;
 function lagu(n){const baru=n!==kini;kini=n;Object.entries(M).forEach(([k,a])=>{if(k===n&&!senyap){if(baru&&k=="tamat")a.currentTime=0;a.play().catch(()=>{})}else a.pause()});$("#mute").style.opacity=senyap?.5:1}
 $("#mute").onclick=e=>{e.stopPropagation();senyap=!senyap;LS.set("tk_mute",senyap?"1":"0");lagu(kini)};
-$("#splash").onclick=()=>{$("#splash").hidden=true;if(new URLSearchParams(location.search).get("ke")=="kitab"){st.nama=LS.get("tk_nama")||"";st.g=LS.get("tk_g")||"l";history.replaceState(null,"",location.pathname);kiDari=0;go(18)}else if(new URLSearchParams(location.search).get("ke")=="tamat"&&LS.get("tk_nama")){st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";history.replaceState(null,"",location.pathname);go(8)}bunyi("pilih");Object.values(M).forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false})});setTimeout(()=>lagu(kini),120)};
+$("#splash").onclick=()=>{$("#splash").hidden=true;try{$("#game").scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}if(new URLSearchParams(location.search).get("ke")=="kitab"){st.nama=LS.get("tk_nama")||"";st.g=LS.get("tk_g")||"l";history.replaceState(null,"",location.pathname);kiDari=0;go(18)}else if(new URLSearchParams(location.search).get("ke")=="tamat"&&LS.get("tk_nama")){st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";history.replaceState(null,"",location.pathname);go(8)}bunyi("pilih");Object.values(M).forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false})});setTimeout(()=>lagu(kini),120)};
 document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini]&&M[kini].paused)M[kini].play().catch(()=>{})},{once:true});
 // enjin babak: gerak lancar (kekunci, seret jari, klik), kawasan berjalan sahaja
 const kekunci={};
