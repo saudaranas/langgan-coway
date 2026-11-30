@@ -290,6 +290,16 @@ body.jada .quest{right:64px}
 .ivid{position:absolute;inset:0;z-index:3050;background:#000}.ivid[hidden]{display:none}.ivid video{width:100%;height:100%;object-fit:cover}
 .iv-t{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#fff;text-shadow:0 2px 12px #000;animation:ivt 1.4s ease .6s both}.iv-t small{display:block;font:600 14px "Alegreya Sans",sans-serif;letter-spacing:2px;color:#f6dc95}.iv-t b{font:700 clamp(26px,4.4vw,46px) Cinzel,serif}
 @keyframes ivt{from{opacity:0;transform:translateY(14px)}}
+.room video.bg{object-fit:cover}
+.fauna{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.burung{position:absolute;width:3.2%;aspect-ratio:2/1;animation:terbang var(--d) linear forwards}
+.burung svg{width:100%;height:100%;animation:kepak .45s ease-in-out infinite alternate;transform-origin:center}
+@keyframes terbang{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes kepak{to{transform:scaleY(.35)}}
+.rama{position:absolute;width:1.6%;aspect-ratio:1;animation:rama var(--d) ease-in-out forwards}
+.rama svg{width:100%;height:100%;animation:kepak .18s ease-in-out infinite alternate}
+@keyframes rama{0%{transform:translate(0,0)}25%{transform:translate(calc(var(--dx)*.25),-30px)}50%{transform:translate(calc(var(--dx)*.5),10px)}75%{transform:translate(calc(var(--dx)*.75),-20px)}100%{transform:translate(var(--dx),0)}}
+@media (prefers-reduced-motion:reduce){.fauna{display:none}}
 .hBar{position:absolute;z-index:3100;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.hBar[hidden]{display:none}
 .hBar button{width:50px;min-height:0;padding:4px 0 3px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;background:linear-gradient(#5a3a1ef2,#3b2410f2);border:2px solid #d8b25a;box-shadow:0 3px 0 #2a180a,0 0 10px #0006;color:#fff3d6}
 .hBar i{font-style:normal;font-size:20px;line-height:1.1}.hBar span{font:700 10px "Alegreya Sans",sans-serif;letter-spacing:.2px}
@@ -361,7 +371,7 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 
 <section class="scr" id="s3"><img class="bg" src="a/jeti_bg_k.jpg" alt="" style="width:100%;filter:blur(10px) brightness(.8)"><img class="bg" src="a/tok_k.jpg" alt="Tok Malik di jeti"><img id="me" class="me" src="a/m_bust.jpg" alt="Watak anda"><div class="dlg"><span class="who" id="who">Tok Malik</span><p id="line"></p><div class="opts" id="opts"></div></div></section>
 
-<section class="scr" id="s4"><div class="room" id="jroom"><img class="bg" src="a/jeti_bg_k.jpg" alt="Jeti Melaka lama"><div class="ombak"></div>
+<section class="scr" id="s4"><div class="room" id="jroom"><video class="bg hidup" src="a/jeti_bg_k.mp4" poster="a/jeti_bg_k.jpg" muted loop playsinline autoplay preload="auto" aria-label="Jeti Melaka lama"></video><div class="ombak"></div>
 <div class="spr anim" id="n1"></div><div class="spr anim" id="n2"></div>
 <img class="spr hot" id="jt" src="a/j_tok_k.png" alt="Tok Malik" data-h="tok"><img class="spr hot" id="jk" src="a/j_kancil_k.png" alt="Sang Kancil" data-h="kancil">
 <div id="me3" class="me2 anim" role="img" aria-label="Watak anda"></div><div class="burung"><i></i><i></i><i></i></div></div>
@@ -386,7 +396,7 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 <ul><li><b>Hikayat Pertama: Kolam Tok Malik.</b> Belajar berbual dengan kawan rapat yang dah kenal, suka dan percaya pada kamu.<br><button class="pri e-set1" data-go="13">Mula Hikayat Pertama ›</button></li><li><b>Hikayat Kedua: Pemanah di Rimba.</b> Bina akaun media sosial peribadi dan pilih satu niche.<br><button class="pri e-set1" data-go="19">Mula Hikayat Kedua ›</button></li></ul></div>
 <button data-go="0" id="eBal" hidden>Kembali ke menu</button></div></section>
 <section class="scr" id="s9"><video id="tvid" playsinline preload="none"></video><button class="skip pri" id="tSkip">Langkau ›</button></section>
-<section class="scr" id="s10"><div class="room" id="room"><img class="bg" src="a/bilik_moden.jpg" alt="Bilik rumah sewa pemain, petang">
+<section class="scr" id="s10"><div class="room" id="room"><video class="bg hidup" src="a/bilik_moden.mp4" poster="a/bilik_moden.jpg" muted loop playsinline autoplay preload="auto" aria-label="Bilik rumah sewa pemain, petang"></video>
 <svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="false">
 <polygon data-h="bil" points="31,30 51,26 52,36 34,40" aria-label="Meja dengan bil"/>
 <polygon data-h="air" points="90,56 99,56 99,85 88,85" aria-label="Penapis air"/>
@@ -445,7 +455,7 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 <div class="e-box" id="iTug" hidden><b>Tugasan dunia sebenar</b><p class="e-kec">Akaun media sosial peribadi kau ialah busur kau: Facebook, Instagram, TikTok dan Threads. Buat satu demi satu.</p><ol id="tugas2" class="tugasL"></ol><a class="bt bt-dash" href="/affiliate/?dari=game&amp;tab=kongsi">Buka bahan Kongsi di dashboard</a></div>
 <div class="e-box" id="iSet" hidden><b>Apa seterusnya?</b><p class="e-kec"><b>Hikayat Ketiga: Syahbandar di Pelabuhan Melaka.</b> Fahami ToFu, MoFu dan BoFu.</p><button class="pri" id="iH3">Mula Hikayat Ketiga ›</button></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button id="iKit" hidden>Buka Kitab Ilmu</button><button data-go="0" id="iBal" hidden>Kembali ke menu</button></div></div></section>
-<section class="scr" id="s24"><div class="room" id="troom"><img class="bg" src="a/tebing_k.jpg" alt="Belakang pondok Tok Malik, tepi kolam">
+<section class="scr" id="s24"><div class="room" id="troom"><video class="bg hidup" src="a/tebing_k.mp4" poster="a/tebing_k.jpg" muted loop playsinline autoplay preload="auto" aria-label="Belakang pondok Tok Malik, tepi kolam"></video>
 <svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon data-h="bakul" points="30,60 35,59 35.5,70.5 30.5,71" aria-label="Bakul umpan"/><polygon data-h="joran" points="42.5,34 44,33 47.5,58 46,59" aria-label="Joran"/><polygon data-h="pelantar" id="tPel" points="61,75 72,65 81,70 72,82" aria-label="Pelantar memancing"/></svg>
 <img class="spr hot" id="tTok" src="a/j_tok_k.png" alt="Tok Malik" data-h="tok"><button class="keris-hs" id="tKer" data-h="keris" hidden aria-label="Sesuatu berkilau"><svg viewBox="0 0 40 124" aria-hidden="true"><path d="M20 2C31 13 12 22 25 33C35 43 15 52 25 62C31 70 21 78 25.5 84H14.5C10 78 20 70 14 62C6 52 25 43 15 33C5 22 23 13 20 2Z" fill="#e3c06a" stroke="#6b4a14" stroke-width="1.2"/><path d="M9 84H31L28 90H12Z" fill="#7a1f2b" stroke="#3b0e14" stroke-width=".8"/><path d="M17 90H23C26 98 30 104 26 116C24 121 18 121 16 116C14 108 18 100 17 90Z" fill="#5a3d10" stroke="#2c1d08" stroke-width=".8"/></svg></button>
 <div id="me4" class="me2 anim" role="img" aria-label="Watak anda"></div></div>
@@ -459,7 +469,7 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 <div class="jumpa" id="jp2" hidden><div class="jp-k"><svg viewBox="0 0 40 124" aria-hidden="true"><path d="M20 2C31 13 12 22 25 33C35 43 15 52 25 62C31 70 21 78 25.5 84H14.5C10 78 20 70 14 62C6 52 25 43 15 33C5 22 23 13 20 2Z" fill="#e3c06a" stroke="#6b4a14" stroke-width="1.2"/><path d="M9 84H31L28 90H12Z" fill="#7a1f2b" stroke="#3b0e14" stroke-width=".8"/><path d="M17 90H23C26 98 30 104 26 116C24 121 18 121 16 116C14 108 18 100 17 90Z" fill="#5a3d10" stroke="#2c1d08" stroke-width=".8"/></svg></div><b>Keris Rimba ditemui!</b><p>Tertancap pada akar pokok tua, di hujung gelanggang. Ilmu Kitab Rimba kini terbuka untuk kau.</p><button class="pri" data-go="27">Buka Kitab Rimba ›</button></div></section>
 <section class="scr" id="s26"><video id="kvid1" src="a/kitab1.mp4" poster="a/kitab1.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="16">Uji kefahaman ›</button></section>
 <section class="scr" id="s27"><video id="kvid2" src="a/kitab2.mp4" poster="a/kitab2.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="22">Uji kefahaman ›</button></section>
-<section class="scr" id="s28"><div class="room" id="lroom"><img class="bg" src="a/luar_moden.jpg" alt="Lorong taman perumahan di tepi Sungai Melaka, petang">
+<section class="scr" id="s28"><div class="room" id="lroom"><video class="bg hidup" src="a/luar_moden.mp4" poster="a/luar_moden.jpg" muted loop playsinline autoplay preload="auto" aria-label="Lorong taman perumahan di tepi Sungai Melaka, petang"></video>
 <svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="false">
 <polygon data-h="rumah" points="8,62 23,62 23,84 8,84" aria-label="Rumah anda"/>
 <polygon data-h="skuter" points="31,68 40,67 40,82 31,82" aria-label="Skuter"/>
@@ -1252,6 +1262,20 @@ $("#htKit").onclick=()=>{kiDari=33;go(18)};
 $("#penB").onclick=()=>{$("#hkPen").hidden=true;LS.set("h7_fasa","3");go(31)};
 window.__tk={HKD,HKR,HKB,get HK(){return HK},set HK(v){HK=v},get hqi(){return hqi},penyatuan};
 
+
+// ===== dunia hidup: burung & rama-rama di babak luar =====
+const FAUNA={"#lroom":["burung","rama"],"#troom":["burung","rama"],"#jroom":["burung"],"#h3room":["burung"],"#h4room":["burung","rama"],"#h5room":["rama"],"#h7room":["burung","rama"],"#groom":["burung","rama"],"#tebing":[]};
+const BURUNG='<svg viewBox="0 0 40 20"><path d="M2 12 Q10 2 20 11 Q30 2 38 12" fill="none" stroke="#2b2116" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const RAMA=c=>`<svg viewBox="0 0 20 20"><ellipse cx="6" cy="9" rx="5" ry="6" fill="${c}"/><ellipse cx="14" cy="9" rx="5" ry="6" fill="${c}"/><rect x="9.3" y="5" width="1.4" height="10" rx=".7" fill="#3a2a1a"/></svg>`;
+function faunaTick(){Object.keys(FAUNA).forEach(sel=>{const r=$(sel);if(!r||!FAUNA[sel].length)return;const sec=r.closest(".scr");if(!sec||!sec.classList.contains("on"))return;
+  let f=r.querySelector(".fauna");if(!f){f=document.createElement("div");f.className="fauna";r.appendChild(f)}
+  if(f.children.length>3)return;const j=FAUNA[sel][Math.floor(Math.random()*FAUNA[sel].length)],kiri=Math.random()<.5,e=document.createElement("div");
+  if(j=="burung"){e.className="burung";e.innerHTML=BURUNG;const y=4+Math.random()*22;e.style.top=y+"%";e.style.left=kiri?"-5%":"102%";e.style.setProperty("--dx",(kiri?1:-1)*r.offsetWidth*1.1+"px");e.style.setProperty("--dy",(Math.random()*40-25)+"px");e.style.setProperty("--d",(7+Math.random()*5)+"s");
+    if(Math.random()<.5){const e2=e.cloneNode(true);e2.style.top=(y+3)+"%";e2.style.marginLeft=(kiri?-3:3)+"%";e2.style.width="2.6%";f.appendChild(e2);setTimeout(()=>e2.remove(),13000)}}
+  else{e.className="rama";e.innerHTML=RAMA(["#f2b84b","#f08fb0","#fff3c4","#9ad0f5"][Math.floor(Math.random()*4)]);e.style.top=(55+Math.random()*35)+"%";e.style.left=kiri?"-3%":"101%";e.style.setProperty("--dx",(kiri?1:-1)*r.offsetWidth*(.4+Math.random()*.5)+"px");e.style.setProperty("--d",(8+Math.random()*4)+"s")}
+  f.appendChild(e);setTimeout(()=>e.remove(),13000)})}
+setInterval(faunaTick,3500);
+document.addEventListener("visibilitychange",()=>$$("video.hidup").forEach(v=>document.hidden?v.pause():v.play().catch(()=>{})));
 go(0);
 }
 </script></body></html>
