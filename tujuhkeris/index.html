@@ -447,6 +447,17 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 .gel{font-family:"Baloo 2","Alegreya Sans",sans-serif}
 .game .zon .z0{border-color:#8cc0f5!important}.game .zon .z1{border-color:#f0c25a!important}.game .zon .z2{border-color:#f08070!important}
 @media(max-width:640px){.toast2{bottom:21%!important;max-width:78%}body.hada .hg,body.hada .kad{right:56px!important;left:2%!important}}
+/* pilih perantau: kartun cozy */
+#s1{background:linear-gradient(#2a1608b0,#1a0d05d0),url(a/bilik_moden.jpg) center/cover!important}
+#s1 .hint{font:800 clamp(17px,2.4vw,24px) "Baloo 2",sans-serif!important;color:#ffe2a0!important;align-self:center;padding:4px 22px;border-radius:12px;background:linear-gradient(#6a4122,#3b220f);border:2px solid var(--tepi);box-shadow:0 3px 0 #1d0f05}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;background:#e9d6b4;transition:filter .4s,transform .4s}
+.game .card{border:3px solid var(--tepi)!important;box-shadow:0 0 0 3px #3b220f,0 6px 0 3px #1d0f05,0 12px 24px #0007!important;border-radius:16px}
+.card.dim video{filter:grayscale(.6) brightness(.55)}
+.card.sel video{transform:scale(1.03)}
+.game .card.sel{box-shadow:0 0 0 3px #3b220f,0 0 0 6px #8fe07a,0 0 30px #8fe07a88,0 6px 0 3px #1d0f05!important}
+.card .tag{z-index:1;left:50%!important;right:auto!important;bottom:10px!important;transform:translateX(-50%);width:max-content;padding:4px 16px!important;border-radius:10px;background:linear-gradient(#6a4122,#3b220f)!important;border:2px solid var(--tepi);font:800 15px "Baloo 2",sans-serif!important;color:#fdf0d4!important;text-shadow:none!important}
+.namebar input{background:linear-gradient(#fbefd6,#efdcb3)!important;color:var(--dakwat)!important;border:2px solid var(--tepi)!important;font:700 16px "Baloo 2",sans-serif!important;box-shadow:inset 0 2px 4px #0003,0 3px 0 #1d0f05}
+.namebar input::placeholder{color:#8a6a48}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan">📜</button><div class="pen" id="hkPen" hidden><div class="pen-k" id="penK"></div><p id="penT"></p><button class="pri" id="penB" hidden>Buka Kitab Penyatuan ›</button></div><div class="ivid" id="ivid" hidden><video id="ivV" playsinline muted preload="auto"></video><div class="iv-t"><small id="ivS"></small><b id="ivJ"></b></div><button class="skip pri" id="ivX">Langkau ›</button></div><nav class="hBar" id="hBar" hidden><button data-hb="kitab" aria-label="Kitab Ilmu"><i>📜</i><span>Kitab</span></button><button data-hb="peta" aria-label="Peta perjalanan"><i>🗺️</i><span>Peta</span></button><button data-hb="tugas" aria-label="Tugasan"><i>✅</i><span>Tugasan</span></button><button data-hb="keris" aria-label="Keris terkumpul"><i>🗡️</i><span>Keris</span></button></nav><div class="jPanel" id="hPanel" hidden><div class="jp-in"><b class="jp-t" id="hpT"></b><div id="hpB"></div><button id="hpX">Tutup</button></div></div><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
@@ -456,8 +467,8 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 <div class="menu" style="flex-direction:column;align-items:center"><p class="tag">Setiap pendekar pernah bermula dari malam yang berat. Tujuh guru menanti untuk mengubah cara kamu mencari rezeki.</p><span style="font:600 14px Cinzel;color:#f6dc95;text-shadow:0 2px 8px #000">Mukadimah · Keris Tanpa Nama</span><div id="menuIn" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"></div></div></section>
 
 <section class="scr" id="s1"><div class="hint" id="pickHint">Pilih perantau anda</div>
-<div class="pick"><button class="card" data-g="l" aria-label="Watak lelaki"><img src="a/m_normal.jpg" alt=""><span class="tag">Perantau lelaki</span></button>
-<button class="card" data-g="w" aria-label="Watak wanita"><img src="a/w_normal.jpg" alt=""><span class="tag">Perantau wanita</span></button></div>
+<div class="pick"><button class="card" data-g="l" aria-label="Watak lelaki"><video src="a/pilih_m.mp4" poster="a/pilih_m.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><span class="tag">Perantau lelaki</span></button>
+<button class="card" data-g="w" aria-label="Watak wanita"><video src="a/pilih_w.mp4" poster="a/pilih_w.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><span class="tag">Perantau wanita</span></button></div>
 <form class="namebar" id="nameForm"><input id="nama" maxlength="16" placeholder="Nama anda" aria-label="Nama anda" autocomplete="off"><button class="pri" type="submit">Mulakan</button><span id="err" style="width:100%;text-align:center;color:#ffb4a8;font-size:14px"></span></form></section>
 
 <section class="scr" id="s2"><video id="vid" playsinline preload="auto"></video><button class="skip pri" data-go="3">Langkau ›</button></section>
@@ -621,8 +632,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!
 $$(".card").forEach(c=>c.addEventListener("click",()=>{bunyi("pilih");
   st.g=c.dataset.g;
   $$(".card").forEach(o=>{const me=o==c;o.classList.toggle("sel",me);o.classList.toggle("dim",!me);
-    o.querySelector("img").src=`a/${o.dataset.g=="l"?"m":"w"}_${me?"silat":"normal"}.jpg`;
-    o.querySelector(".tag").textContent=me?"Pakaian pendekar Melaka":(o.dataset.g=="l"?"Perantau lelaki":"Perantau wanita")});
+    o.querySelector(".tag").textContent=(me?"✓ ":"")+(o.dataset.g=="l"?"Perantau lelaki":"Perantau wanita")});
   $("#pickHint").textContent="Siapa nama anda, pendekar?";$("#nama").focus();
 }));
 $("#nama").addEventListener("input",()=>$("#err").textContent="");
