@@ -178,6 +178,19 @@
   .talian ul{list-style:none;margin:0;padding:0}.talian li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}.talian li b{display:block;font-size:15px;color:#3A1D3B}.talian li small{display:block;font-size:12.5px;line-height:1.4;color:#6b5a66}
   .talian li span{display:flex;flex-direction:column;gap:6px;flex:none}.talian li a{display:block;text-align:center;font-size:13px;font-weight:700;text-decoration:none;background:#3A1D3B;color:#fff;border-radius:99px;padding:6px 12px}.talian li a.wa{background:#1F8A4C}
   .talian .sm{margin:10px 0 0;font-size:13px;color:#6b5a66}.talian .sos{margin:6px 0 0;font-size:13.5px;font-weight:600;color:#C8323C}.talian .sos a{color:#C8323C}
+  .ajak{margin:14px 16px 0;border-radius:18px;padding:18px;background:linear-gradient(150deg,#2A1A2B,#4a2c45);color:#fff;box-shadow:0 8px 24px #2a1a2b33}
+  .ajak h2{font:400 21px/1.2 var(--serif);margin:0 0 6px}.ajak>p{margin:0 0 12px;font-size:14px;opacity:.9}
+  .ajak .kep{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ajak .kep button{border:1px solid #ffffff55;background:none;color:#fff;border-radius:99px;padding:7px 12px;font:600 13px var(--sans)}
+  .ajak .kep button.on{background:var(--gold);border-color:var(--gold);color:#241505}
+  .ajak .mtr{height:12px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:4px 0 6px}.ajak .mtr i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f3d48a);transition:width .8s}
+  .ajak .kira{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
+  .ajak .vl{display:grid;gap:8px;margin:12px 0}.ajak .vc{background:#ffffff12;border-radius:12px;padding:10px 12px}.ajak .vc.utama{background:#ffffff22;border:1px solid var(--gold)}
+  .ajak .vc b{display:block;font-size:14.5px}.ajak .vc small{display:block;font-size:12.5px;opacity:.8;margin-top:2px}.ajak .vc em{font-style:normal;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.3px}
+  .ajak .vc video{width:100%;border-radius:10px;margin-top:8px;background:#000}
+  .ajak .bt{display:flex;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;background:var(--gold);color:#241505;font:800 15px var(--sans);padding:13px;margin-top:6px}
+  .ajak .bt2{background:none;border:1px solid #ffffff55;color:#fff;font-weight:700;font-size:13px;padding:9px}
+  .ajak input{width:100%;border:0;border-radius:12px;padding:12px;font:16px var(--sans);margin-bottom:6px}
+  .ajak .err{color:#ffb4a8;font-size:13px;min-height:1em;margin:4px 0 0}
   .grp{background:linear-gradient(135deg,#1fa855,#178a45);color:#fff;border-radius:18px;padding:18px;margin:14px 16px 0}
   .grp h2{font:400 22px/1.2 var(--serif);margin:0 0 6px}.grp p{margin:0 0 12px;font-size:14.5px;opacity:.95}
   .grp a{display:flex;justify-content:center;gap:8px;align-items:center;background:#fff;color:#14713a;border-radius:12px;padding:13px;font-weight:800;text-decoration:none}
@@ -344,6 +357,7 @@
 
 <!-- 4. Tips -->
 <section class="panel c" data-p="tips" hidden>
+  <div class="ajak" id="ajak"></div>
   <div class="grp"><h2>Tips rumah tangga setiap minggu</h2><p>Tips baru tentang kewangan, pasangan dan urusan rumah dikongsi dalam group WhatsApp anda. Ringkas, boleh terus buat.</p><a id="grpLink" href="/checklist/" target="_blank" rel="noopener">Buka group WhatsApp</a></div>
   <div class="vidC" id="vidC"><h3>Video panduan aplikasi</h3><p>Kak Manis tunjuk semua menu dalam 2 minit.</p><video src="a/panduan.mp4" poster="a/panduan.jpg" controls playsinline preload="none"></video></div>
   <div id="tList"></div>
@@ -874,15 +888,57 @@
   if (!S.onb) setTimeout(onb, 400); else pasangTunjuk();
   $("bantu").onclick = () => { bunyi("klik"); onbUlang = true; oi = 0; onb(); };
 
+
+  /* ---------- Ajak 5 kawan: unlock video eksklusif ---------- */
+  const AJ = { kod: "", kep: "", d: null };
+  try { AJ.kod = localStorage.getItem("ss_kod") || ""; AJ.kep = localStorage.getItem("ss_kep") || ""; } catch (e) {}
+  const KEP = [["jimat","Jimat belanja"],["bahagia","Rumah tangga bahagia"],["income","Tambah pendapatan"]];
+  const ajLink = () => location.origin + "/checklist/?" + [REF ? "ref=" + REF : "", AJ.kod ? "ajak=" + AJ.kod : ""].filter(Boolean).join("&");
+  async function ajSemak(q){
+    const r = await (await fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"ajakStatus", args:[Object.assign({ keperluan: AJ.kep }, q)] }) })).json();
+    if (!r.ok) throw r.error || "Ralat pelayan.";
+    if (!r.data.ok) throw r.data.error;
+    AJ.d = r.data; AJ.kod = r.data.kod; if (r.data.keperluan) AJ.kep = r.data.keperluan;
+    try { localStorage.setItem("ss_kod", AJ.kod); if (AJ.kep) localStorage.setItem("ss_kep", AJ.kep); } catch (e) {}
+  }
+  function ajLukis(){
+    const el = $("ajak"), d = AJ.d;
+    if (!AJ.kod) {
+      el.innerHTML = `<h2>🎁 Video eksklusif untuk anda</h2><p>Ajak 5 kawan dapatkan app ini percuma. Bila 5 orang dah daftar, video eksklusif terbuka.</p>
+        <input id="ajWa" inputmode="tel" placeholder="No. WhatsApp yang anda daftar" autocomplete="tel"><button class="bt" id="ajGo">Mula</button><p class="err" id="ajErr"></p>`;
+      $("ajGo").onclick = async () => { $("ajErr").textContent = ""; $("ajGo").disabled = true; $("ajGo").textContent = "Menyemak…";
+        try { await ajSemak({ wa: $("ajWa").value }); ajLukis(); } catch (x) { $("ajErr").textContent = typeof x === "string" ? x : "Tiada sambungan. Cuba lagi."; $("ajGo").disabled = false; $("ajGo").textContent = "Mula"; } };
+      return;
+    }
+    if (!d) { el.innerHTML = `<h2>🎁 Video eksklusif untuk anda</h2><p>Menyemak kemajuan…</p>`; ajSemak({ kod: AJ.kod }).then(ajLukis, x => { el.innerHTML = `<h2>🎁 Video eksklusif untuk anda</h2><p>${typeof x === "string" ? x : "Tiada sambungan."}</p><button class="bt bt2" id="ajCuba">Cuba lagi</button>`; $("ajCuba").onclick = () => { AJ.d = null; ajLukis(); }; }); return; }
+    const n = Math.min(d.kiraan, d.perlu), kep = AJ.kep || "jimat";
+    const susun = [kep].concat(KEP.map(k => k[0]).filter(k => k !== kep));
+    const vids = susun.map(k => { const v = d.vid[k]; if (!v) return ""; const ut = k === kep;
+      return `<div class="vc${ut ? " utama" : ""}">${ut ? "<em>UNTUK ANDA</em>" : ""}<b>${d.buka ? "▶" : "🔒"} ${v.t}</b><small>${v.d}</small>${d.buka ? (v.src ? `<video src="${v.src}" controls playsinline preload="none"></video>` : `<small>Video sedang disiapkan. Akan muncul di sini.</small>`) : ""}</div>`; }).join("");
+    el.innerHTML = `<h2>🎁 ${d.buka ? "Video eksklusif anda dah terbuka!" : "Video eksklusif untuk anda"}</h2>
+      ${d.buka ? `<p>Terima kasih kerana berkongsi. Tonton bila-bila masa.</p>` : `<p>Kongsi app ini kepada kawan. Bila <b>${d.perlu} kawan</b> isi borang melalui link anda, video terbuka.</p>`}
+      ${AJ.kep ? "" : `<p style="margin:0 0 6px;font-size:13px">Apa paling anda perlukan sekarang?</p>`}
+      <div class="kep">${KEP.map(([k,t]) => `<button data-k="${k}" class="${k === kep ? "on" : ""}">${t}</button>`).join("")}</div>
+      ${d.buka ? "" : `<div class="kira"><span>Kawan dah daftar</span><b>${n}/${d.perlu}</b></div><div class="mtr"><i style="width:${n / d.perlu * 100}%"></i></div>`}
+      <div class="vl">${vids}</div>
+      <button class="bt" id="ajKongsi">Kongsi kepada kawan</button>
+      ${d.buka ? "" : `<button class="bt bt2" id="ajRef">↻ Semak kemajuan</button>`}`;
+    el.querySelectorAll(".kep button").forEach(b => b.onclick = () => { AJ.kep = b.dataset.k; try { localStorage.setItem("ss_kep", AJ.kep); } catch (e) {} ajSemak({ kod: AJ.kod }).catch(() => {}); ajLukis(); });
+    $("ajKongsi").onclick = kongsiApp;
+    if ($("ajRef")) $("ajRef").onclick = () => { $("ajRef").textContent = "Menyemak…"; ajSemak({ kod: AJ.kod }).then(ajLukis, ajLukis); };
+  }
+  ajLukis();
+
   /* Kongsi: hantar link BORANG (bukan link checklist), dengan ID affiliate yang sama */
   const toast = t => { $("toast").textContent = t; $("toast").classList.add("on"); setTimeout(() => $("toast").classList.remove("on"), 2200); };
-  $("kongsi").onclick = () => {
-    const link = location.origin + "/checklist/" + (REF ? "?ref=" + REF : "");
+  function kongsiApp(){
+    const link = ajLink();
     const msg = "Aku tengah guna aplikasi Sweet & Sour Rumah Tangga ni. Senang nak susun barang rumah pertama ikut bilik, siap kira bajet sekali.\n\nPercuma. Daftar sini kalau nak:\n" + link;
     tr("wa");
     if (navigator.share) navigator.share({ text: msg }).catch(() => {});
     else window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-  };
+  }
+  $("kongsi").onclick = kongsiApp;
 
   /* statistik: sekali sehari bagi setiap telefon */
   tr("view");

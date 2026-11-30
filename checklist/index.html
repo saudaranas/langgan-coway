@@ -136,6 +136,15 @@
         </div>
       </fieldset>
 
+      <fieldset>
+        <legend>Apa paling anda perlukan sekarang?</legend>
+        <div class="chips">
+          <label><input type="radio" name="kep" value="jimat" checked><span>Jimat belanja rumah</span></label>
+          <label><input type="radio" name="kep" value="bahagia"><span>Rumah tangga bahagia</span></label>
+          <label><input type="radio" name="kep" value="income"><span>Tambah pendapatan</span></label>
+        </div>
+      </fieldset>
+
       <button class="btn" type="submit" id="go">Dapatkan aplikasi percuma</button>
       <p class="err" id="err" role="alert"></p>
       <p class="small">Link aplikasi dikongsi dalam group WhatsApp, bersama tips rumah tangga. Kami tak minta maklumat bank atau IC, dan anda boleh keluar group bila-bila masa.</p>
@@ -168,6 +177,17 @@
     } catch (e) {}
     return q;
   })();
+  /* Kod ajak (kawan yang kongsi app): disimpan 30 hari */
+  const AJAK = (() => {
+    const c = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
+    const q = c(new URLSearchParams(location.search).get("ajak"));
+    try {
+      if (q) { localStorage.setItem("ss_ajak", JSON.stringify({ k: q, t: Date.now() })); return q; }
+      const o = JSON.parse(localStorage.getItem("ss_ajak") || "null");
+      if (o && o.k && Date.now() - o.t < 30 * 864e5) return c(o.k);
+    } catch (e) {}
+    return q;
+  })();
   const tr = k => { try { fetch(GAS_URL, { method:"POST", mode:"no-cors", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ ev:"art", a:SLUG, k:k, uid: REF ? "af-" + REF : "utama" }) }).catch(() => {}); } catch (e) {} };
   tr("view");
 
@@ -182,12 +202,14 @@
     const b = $("go"); b.disabled = true; b.textContent = "Menghantar…";
     try {
       const f = { nama, wa, peringkat: document.querySelector("[name=pk]:checked").value,
-        niat: document.querySelector("[name=niat]:checked").value, ref: REF, sumber: "checklist" };
+        niat: document.querySelector("[name=niat]:checked").value, keperluan: document.querySelector("[name=kep]:checked").value,
+        ajak: AJAK, ref: REF, sumber: "checklist" };
       const r = await fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"optinDaftar", args:[f] }) })
         .then(x => x.json(), () => { throw "Tiada sambungan internet. Cuba lagi."; });
       if (!r.ok) throw r.error || "Ralat pelayan. Cuba lagi.";
       if (!r.data || !r.data.ok) throw (r.data && r.data.error) || "Ralat pelayan. Cuba lagi.";
       tr("done");
+      try { if (r.data.kod) localStorage.setItem("ss_kod", r.data.kod); localStorage.setItem("ss_kep", f.keperluan); } catch (e) {}
       selesai(nama.split(" ")[0], r.data);
     } catch (x) {
       err.textContent = typeof x === "string" ? x : "Ralat. Cuba lagi.";
