@@ -114,6 +114,44 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .me2{position:absolute;width:auto;height:30%;transform:translate(-50%,-94%);pointer-events:none;backface-visibility:hidden}
 .me2::after{content:"";position:absolute;left:18%;right:18%;bottom:-2.5%;height:6%;border-radius:50%;background:radial-gradient(#0008,#0000 70%);z-index:-1}
 .room{will-change:transform}
+.ejen{position:absolute;left:0;top:0;width:auto;height:8%;background-repeat:no-repeat;background-size:1200% 100%;cursor:pointer;touch-action:none;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
+.ejen::after{content:"";position:absolute;left:15%;right:15%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(#0007,#0000 70%);z-index:-1}
+.ejen.lompat{animation:lompat .45s ease-out}
+@keyframes lompat{35%{margin-top:-1.6%}}
+.gel{position:absolute;left:0;top:0;z-index:2100;pointer-events:none;max-width:min(46vw,340px);width:max-content;padding:.4em .75em;border-radius:14px;background:#fff8e8;border:2px solid #7a5230;color:#3b2716;font-weight:700;font-size:clamp(11px,1.45vw,15px);line-height:1.3;box-shadow:0 4px 0 #0003;opacity:0;scale:.6;transition:opacity .2s,scale .25s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
+.gel::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff8e8;border-right:2px solid #7a5230;border-bottom:2px solid #7a5230;transform:translateX(-50%) rotate(45deg)}
+.gel.on{opacity:1;scale:1}
+.brg{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:none;padding:0;cursor:pointer;z-index:1500;-webkit-tap-highlight-color:transparent}
+.brg:focus-visible{outline:3px solid #ffd77a}
+.brg.baru::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(#fff,#ffe9a8 35%,#ffd06000 70%);animation:brgK 3.2s ease-in-out infinite;animation-delay:inherit}
+@media (hover:hover){.brg:hover::before{content:"";position:absolute;inset:15%;border-radius:50%;box-shadow:0 0 0 2px #ffe9a8aa,0 0 18px #ffd77a88}}
+@keyframes brgK{0%,70%,100%{opacity:0;scale:.4}80%{opacity:1;scale:1.3}90%{opacity:.6;scale:.9}}
+.hdlap{position:absolute;inset:0;pointer-events:none;z-index:1400}
+.pt{position:absolute;display:block;font-style:normal;pointer-events:none}
+.pt.daun,.pt.kelopak{width:10px;height:7px;border-radius:0 100% 0 100%;animation:ptJatuh 3.2s ease-in forwards}
+.pt.kelopak{width:9px;height:9px;border-radius:60% 0 60% 0}
+@keyframes ptJatuh{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}10%{opacity:1}50%{transform:translate(calc(var(--dx)*-.6),110px) rotate(calc(var(--r) + 200deg))}100%{opacity:0;transform:translate(var(--dx),260px) rotate(calc(var(--r) + 420deg))}}
+.pt.wap{width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(#fffffff0,#fff0 70%);animation:ptWap 2.6s ease-out forwards}
+@keyframes ptWap{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-120px) scale(2.4)}}
+.pt.riak,.pt.cincin{width:60px;height:22px;margin:-11px -30px;border-radius:50%;border:2px solid #ffffffd0;animation:ptRiak 1.8s ease-out forwards}
+.pt.cincin{width:44px;height:44px;margin:-22px;border-color:#ffe08a}
+@keyframes ptRiak{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(2.6)}}
+.pt.kilau,.pt.nota{color:#fff3b0;font-size:22px;text-shadow:0 0 8px #ffd34d;margin:-11px;animation:ptKilau 1.6s ease-out forwards}
+.pt.nota{color:#fff;text-shadow:0 1px 3px #000a;animation:ptNota 2.2s ease-out forwards}
+@keyframes ptKilau{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}30%{opacity:1;transform:translate(calc(var(--dx)*1.5),-14px) scale(1.2) rotate(40deg)}100%{opacity:0;transform:translate(calc(var(--dx)*2.5),-30px) scale(.3) rotate(120deg)}}
+@keyframes ptNota{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(calc(var(--dx)*3),-90px)}}
+.pt.angin{width:46px;height:3px;border-radius:3px;background:linear-gradient(90deg,#fff0,#ffffffd0,#fff0);animation:ptAngin 1.4s ease-out forwards}
+@keyframes ptAngin{0%{opacity:0;transform:translate(-20px,var(--dx))}30%{opacity:1}100%{opacity:0;transform:translate(90px,calc(var(--dx)*1.4))}}
+.pelita{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffd27a99,#ff9a3a33 40%,#ff9a3a00 70%);mix-blend-mode:screen;animation:kelip 2.2s ease-in-out infinite}
+@keyframes kelip{0%,100%{opacity:.85;scale:1}20%{opacity:1;scale:1.08}45%{opacity:.7;scale:.95}70%{opacity:.95;scale:1.04}}
+.kunang{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6a0;box-shadow:0 0 8px 3px #f4ff7a99;animation:kunang 6s ease-in-out infinite alternate,kelipK 2s ease-in-out infinite}
+@keyframes kunang{to{transform:translate(var(--dx),var(--dy))}}
+@keyframes kelipK{0%,100%{opacity:.15}50%{opacity:1}}
+.wapk{position:absolute}.wapk b{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;background:radial-gradient(#ffffffc8,#fff0 70%);animation:wapK 3s ease-out infinite}
+.wapk b:nth-child(2){animation-delay:1s}.wapk b:nth-child(3){animation-delay:2s}
+@keyframes wapK{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:.85}100%{opacity:0;transform:translate(14px,-110px) scale(2.6)}}
+@media (prefers-reduced-motion:reduce){.kunang,.pelita,.wapk b,.brg.baru::before{animation:none}}
+
 .me2.walk{animation:bob .4s infinite}
 @keyframes bob{50%{margin-top:-6px}}
 @keyframes nafas{0%,100%{scale:1 1}50%{scale:1.012 1.022}}
@@ -1053,12 +1091,12 @@ function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=
       if(d<0.6){S.tuju=null;S.vx=S.vy=0;if(S.aksi){const k=S.aksi;S.aksi=null;buat(k)}}else{const v=Math.min(sp,d*0.35+sp*0.25);wx=ex/d*Math.min(v,d);wy=ey/d*Math.min(v,d)}}
     const a=Math.min(1,dt/90);S.vx+=(wx-S.vx)*a;S.vy+=(wy-S.vy)*a;   // pecutan & brek lembut
     if(Math.hypot(S.vx,S.vy)>0.002){g=langkah(S.vx,S.vy);if(!g){S.vx=S.vy=0;if(S.tuju&&!(dx||dy))S.tuju=null}}else{S.vx=S.vy=0}
-    lukis(g,dt*Math.min(1.3,Math.hypot(S.vx,S.vy)/Math.max(sp,1e-6)*1.1));kamera(dt);c.tick&&c.tick(dt,S,letak,room);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
+    lukis(g,dt*Math.min(1.3,Math.hypot(S.vx,S.vy)/Math.max(sp,1e-6)*1.1));kamera(dt);c.tick&&c.tick(dt,S,letak,room);if(S.hd===undefined)S.hd=hidupPasang(c.room,{room,poly:c.poly,dalam,saiz:c.saiz,S,toast,letak,RW:()=>RW,RH:()=>RH});S.hd&&S.hd.tick(dt);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
     requestAnimationFrame(tick)}
   function titik(e){const r=room.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
     if(!dalam(x,y)){let best=null;for(let yy=0;yy<=100;yy+=4)for(let xx=0;xx<=100;xx+=4)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}
       if(best){const bx=best.x,by=best.y;for(let yy=by-4;yy<=by+4;yy+=.5)for(let xx=bx-4;xx<=bx+4;xx+=.5)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}else{x=S.pos.x;y=S.pos.y}}return{x,y}}
-  room.addEventListener("pointerdown",e=>{if(e.target.closest("[data-h]"))return;S.seret=e.pointerId;room.setPointerCapture(S.seret);S.tuju=titik(e);S.aksi=null});
+  room.addEventListener("pointerdown",e=>{if(e.target.closest("[data-h],[data-x]"))return;S.seret=e.pointerId;room.setPointerCapture(S.seret);S.tuju=titik(e);S.aksi=null});
   room.addEventListener("pointermove",e=>{if(e.pointerId===S.seret){S.tuju=titik(e);S.aksi=null}});
   ["pointerup","pointercancel"].forEach(t=>room.addEventListener(t,e=>{if(e.pointerId===S.seret)S.seret=null}));
   room.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const k=b.dataset.h,h=c.hot[k];
@@ -1274,6 +1312,122 @@ $("#htKit").onclick=()=>{kiDari=33;go(18)};
 $("#penB").onclick=()=>{$("#hkPen").hidden=true;LS.set("h7_fasa","3");go(31)};
 window.__tk={HKD,HKR,HKB,get HK(){return HK},set HK(v){HK=v},get hqi(){return hqi},penyatuan};
 
+// ===== dunia hidup 2: NPC & haiwan berjalan sendiri + barang yang bertindak balas bila diklik =====
+const EJ={kucing:{f:"a/walk_kucing.webp",ar:442/240,i:{f:"a/idle_kucing.webp",ar:302/240},sk:.31,laju:.42,tempo:158,jarak:[5,16],bunyi:["meow","purr"],kata:["Meow!","Purrr..."],lari:.35},
+ ayam:{f:"a/walk_ayam.webp",ar:225/240,i:{f:"a/idle_ayam.webp",ar:261/240},sk:.28,laju:.3,tempo:82,jarak:[3,10],bunyi:["ayam","kepak"],kata:["Kok kok kok!","Kokkk!"],lari:.7},
+ kambing:{f:"a/walk_kambing.webp",ar:297/240,sk:.46,laju:.3,tempo:154,jarak:[4,12],bunyi:["kambing"],kata:["Mbeee!","Mbek mbek!"],lari:0},
+ mak:{f:"a/walk_mak.webp",ar:117/240,sk:.97,laju:.42,tempo:179,jarak:[12,35],vo:"mak"},
+ pak:{f:"a/walk_pak.webp",ar:126/240,sk:1,laju:.46,tempo:125,jarak:[12,35],vo:"pak"},
+ npc1:{spr:"npc1",sk:.98,laju:.46,tempo:125,jarak:[12,35],vo:"n1"},
+ npc2:{spr:"npc2",sk:.96,laju:.42,tempo:125,jarak:[12,35],vo:"n2"}};
+const VOL={mak:["Assalamualaikum! Nak ke mana petang-petang ni?","Ambil angin, ya? Elok tu, tenangkan fikiran.","Kirim salam kat mak, ya.","Sayur naik harga lagi. Kena pandai berjimat."],
+ pak:["Assalamualaikum! Sihat?","Bil naik lagi bulan ni, kan?","Jalan elok-elok, nak.","Rezeki tu ada di mana-mana. Kena rajin cari."],
+ n1:["Ikan segar! Baru naik dari laut!","Assalamualaikum. Orang jauh, ya?","Hati-hati jalan, ya. Tanah ni licin.","Rezeki laut, rezeki halal."],
+ n2:["Assalamualaikum. Singgahlah, tengok-tengok dulu.","Rezeki tak salah alamat.","Mari, mari! Barang elok hari ni.","Jaga diri baik-baik, ya."]};
+// barang: x,y (pusat, % bilik), r (jejari, % lebar), s bunyi, t teks, fx kesan
+const HIDUP={
+ "#room":{ejen:["kucing"],barang:[
+   {x:21,y:10,r:3,s:"jam",t:"Tik tok... Dah petang. Masa berjalan, bil pun berjalan.",fx:"goyang"},
+   {x:61,y:37,r:4,s:"kipas",t:"Kipas berpusing laju. Sejuk sikit kepala.",fx:"angin"},
+   {x:60,y:15,r:6,s:"burung",t:"Angin petang masuk ikut tingkap. Burung berkicau di luar.",fx:"nota"},
+   {x:77,y:30,r:5,s:"pintu",t:"Almari baju. Baju kerja lama tergantung, dah lama tak dipakai.",fx:"goyang"},
+   {x:13,y:22,r:3,s:"daun",t:"Pokok kecil atas rak. Kena siram, macam impian juga.",fx:"daun"},
+   {x:82,y:61,r:3,s:"kain",t:"Bakul baju belum berlipat. Esok-esoklah...",fx:"goyang"}]},
+ "#lroom":{ejen:["kucing","mak","pak"],barang:[
+   {x:65,y:16,r:7,s:"daun",t:"Angin petang meniup daun pokok tepi sungai.",fx:"daun"},
+   {x:28,y:38,r:4,s:"burung",t:"Bunga kertas jiran sebelah. Cantik, rama-rama pun suka.",fx:"kelopak"},
+   {x:91,y:38,r:2.5,s:"pop",t:"Lampu jalan mula menyala. Senja dah dekat.",fx:"kilau"},
+   {x:18,y:35,r:2.5,s:"kipas",t:"Aircond jiran menderu. Bil dia mesti lagi besar.",fx:"angin"}]},
+ "#troom":{ejen:["ayam","ayam","kucing"],amb:[{j:"daun"}],barang:[
+   {x:82,y:50,r:5,s:"air",t:"Ikan berkocak dalam kolam. Ada yang lapar.",fx:"riak"},
+   {x:8,y:72,r:6,s:"daun",t:"Daun pisang bergoyang ditiup angin.",fx:"daun"},
+   {x:86,y:12,r:6,s:"daun",t:"Pokok kelapa melambai. Buahnya lebat.",fx:"daun"},
+   {x:62,y:33,r:4,s:"burung",t:"Bunga raya kembang merah. Burung kelicap singgah.",fx:"nota"}]},
+ "#groom":{ejen:["ayam","kambing"],amb:[{j:"daun"}],barang:[
+   {x:45,y:42,r:3,s:"kayu",t:"Sasaran jerami. Belum masa memanah lagi.",fx:"goyang"},
+   {x:66,y:42,r:3,s:"kayu",t:"Sasaran jerami. Sabar, ambil busur dulu.",fx:"goyang"},
+   {x:54,y:53,r:3,s:"kayu",t:"Sasaran paling dekat. Pak Andak kata, mula dari yang dekat.",fx:"goyang"},
+   {x:84,y:28,r:8,s:"daun",t:"Pokok tua rimba. Dah ratus tahun berdiri di sini.",fx:"daun"}]},
+ "#jroom":{ejen:["kucing"],barang:[
+   {x:62,y:73,r:5,s:"ombak",t:"Perahu nelayan dibuai ombak.",fx:"riak"},
+   {x:22,y:62,r:4,s:"ombak",t:"Perahu kecil, tali tertambat kemas.",fx:"riak"},
+   {x:12,y:44,r:6,s:"air",t:"Air laut Selat Melaka jernih kebiruan.",fx:"riak"}]},
+ "#h3room":{ejen:["npc1","npc2","kucing"],barang:[
+   {x:63,y:40,r:7,s:"kapal",t:"Jong dari jauh berlabuh. Muatannya rempah dan kain.",fx:"kilau"},
+   {x:22,y:71,r:4,s:"duit",t:"Lada hitam, kunyit, cengkih. Harumnya rempah!",fx:"kilau"},
+   {x:44,y:42,r:4,s:"ombak",t:"Ombak memukul tiang jeti.",fx:"riak"},
+   {x:82,y:6,r:5,s:"burung",t:"Burung camar berlegar mencari ikan.",fx:"nota"}]},
+ "#h4room":{ejen:["kambing","ayam","ayam","npc2"],amb:[{j:"wap",x:66,y:44},{j:"wap",x:83,y:51}],barang:[
+   {x:66,y:55,r:5,s:"periuk",t:"Gulai kawah menggelegak. Baunya sampai ke hujung kampung.",fx:"wap"},
+   {x:83,y:62,r:5,s:"periuk",t:"Kenduri sekampung. Semua orang dapat makan.",fx:"wap"},
+   {x:60,y:21,r:6,s:"kain",t:"Bendera kecil berkibar. Meriah!",fx:"goyang"}]},
+ "#h5room":{ejen:["npc1","npc2","ayam","kucing"],barang:[
+   {x:5,y:74,r:4,s:"duit",t:"Buah-buahan segar dari dusun.",fx:"kilau"},
+   {x:13,y:60,r:4,s:"pop",t:"Rempah ratus berwarna-warni.",fx:"kilau"},
+   {x:6,y:89,r:3,s:"ayam",t:"Telur ayam kampung, sebakul penuh.",fx:"goyang"},
+   {x:68,y:33,r:4,s:"kain",t:"Kain songket tergantung. Benangnya halus.",fx:"goyang"}]},
+ "#h6room":{ejen:["npc1","kucing"],amb:[{j:"kunang"},{j:"pelita",x:38,y:62},{j:"pelita",x:55,y:62},{j:"pelita",x:63,y:62}],barang:[
+   {x:38,y:62,r:2.5,s:"pop",t:"Pelita minyak kelapa menyala tenang.",fx:"kilau"},
+   {x:85,y:52,r:5,s:"kayu",t:"Rumah kampung. Pelitanya masih menyala.",fx:"kilau"},
+   {x:30,y:10,r:7,s:"loceng",t:"Bintang penuh di langit Melaka.",fx:"kilau"}]},
+ "#h7room":{ejen:["npc2","kambing","ayam"],amb:[{j:"kelopak"}],barang:[
+   {x:52,y:30,r:8,s:"daun",t:"Bunga kemboja gugur ditiup angin.",fx:"kelopak"},
+   {x:88,y:35,r:6,s:"ombak",t:"Laut tenang. Matahari hampir terbenam.",fx:"riak"},
+   {x:85,y:62,r:3,s:"ombak",t:"Perahu nelayan pulang ke pantai.",fx:"riak"}]}};
+let hdSuara=null,hdKunci=0;
+function sxMain(n,v){if(typeof senyap!="undefined"&&senyap)return;const a=new Audio(`a/sx_${n}.mp3`);a.volume=v||.55;a.play().catch(()=>{})}
+function hdCakap(k,i){if(typeof senyap!="undefined"&&senyap)return;if(hdSuara)hdSuara.pause();hdSuara=new Audio(`a/hd_${k}${i+1}.mp3`);hdSuara.volume=.9;hdSuara.play().catch(()=>{})}
+function hidupPasang(sel,X){const H=HIDUP[sel];if(!H)return null;const room=X.room,P=X.poly;
+  let bx0=100,bx1=0,by0=100,by1=0;P.forEach(([x,y])=>{bx0=Math.min(bx0,x);bx1=Math.max(bx1,x);by0=Math.min(by0,y);by1=Math.max(by1,y)});
+  const acak=(cx,cy,r0,r1)=>{for(let n=0;n<40;n++){let x,y;if(cx==null){x=bx0+Math.random()*(bx1-bx0);y=by0+Math.random()*(by1-by0)}else{const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0);x=cx+Math.cos(a)*r;y=cy+Math.sin(a)*r*.55}
+      if(x>1&&x<99&&y<99&&X.dalam(x,y))return{x,y}}return null};
+  const lap=document.createElement("div");lap.className="hdlap";room.appendChild(lap);
+  function zarah(j,x,y,n){for(let i=0;i<(n||1);i++){const e=document.createElement("i");e.className="pt "+j;e.style.left=x+"%";e.style.top=y+"%";
+      e.style.setProperty("--dx",(Math.random()*2-1)*(j=="daun"||j=="kelopak"?60:18)+"px");e.style.setProperty("--r",(Math.random()*360|0)+"deg");e.style.animationDelay=(i*.12)+"s";
+      if(j=="kelopak")e.style.background=["#fff6e8","#ffd6e6","#fff"][i%3];if(j=="daun")e.style.background=["#6fae4a","#9cc458","#c9a43c"][i%3];
+      if(j=="nota")e.textContent=["♪","♫"][i%2];if(j=="kilau")e.textContent="✦";
+      lap.appendChild(e);setTimeout(()=>e.remove(),3200+i*120)}}
+  // kesan sekeliling yang sentiasa ada
+  (H.amb||[]).forEach(a=>{if(a.j=="pelita"){const e=document.createElement("i");e.className="pelita";e.style.left=a.x+"%";e.style.top=a.y+"%";e.style.animationDelay=(-Math.random()*2)+"s";lap.appendChild(e)}
+    if(a.j=="kunang")for(let i=0;i<16;i++){const e=document.createElement("i");e.className="kunang";e.style.left=(5+Math.random()*90)+"%";e.style.top=(30+Math.random()*60)+"%";
+      e.style.setProperty("--dx",(Math.random()*80-40)+"px");e.style.setProperty("--dy",(Math.random()*-60)+"px");e.style.animationDuration=(4+Math.random()*4)+"s,"+(1.5+Math.random()*2)+"s";e.style.animationDelay=(-Math.random()*6)+"s";lap.appendChild(e)}
+    if(a.j=="wap"){const e=document.createElement("i");e.className="wapk";e.style.left=a.x+"%";e.style.top=a.y+"%";e.innerHTML="<b></b><b></b><b></b>";lap.appendChild(e)}});
+  const gugur=(H.amb||[]).find(a=>a.j=="daun"||a.j=="kelopak");let gT=0;
+  // barang reaktif
+  (H.barang||[]).forEach((b,i)=>{const e=document.createElement("button");e.className="brg"+(sessionStorage.getItem("brg"+sel+i)?"":" baru");e.dataset.x="1";e.setAttribute("aria-label",b.t);
+    e.style.left=b.x+"%";e.style.top=b.y+"%";e.style.width=b.r*2+"%";e.style.animationDelay=(i*.7)+"s";room.appendChild(e);
+    e.addEventListener("pointerdown",ev=>ev.stopPropagation());
+    e.addEventListener("click",ev=>{ev.stopPropagation();e.classList.remove("baru");sessionStorage.setItem("brg"+sel+i,"1");sxMain(b.s);X.toast(b.t);
+      zarah(b.fx=="goyang"?"cincin":b.fx,b.x,b.y,{daun:6,kelopak:6,wap:3,kilau:4,nota:3,angin:3,riak:3}[b.fx]||1)})});
+  // ejen
+  const EJN=(H.ejen||[]).map((k,i)=>{const d=EJ[k],el=document.createElement("div");el.className="ejen anim";el.dataset.x="1";el.setAttribute("role","button");el.setAttribute("aria-label",k);room.appendChild(el);
+    if(d.spr)pakai(el,d.spr);else{el.style.backgroundImage=`url(${d.f})`;el.style.aspectRatio=d.ar;el._m={f:d.f,ar:d.ar,arah:1}}
+    const p=acak()||{x:X.S.pos.x,y:X.S.pos.y};const a={k,d,el,x:p.x,y:p.y,tuju:null,rehat:500+Math.random()*3000+i*900,muka:Math.random()<.5?1:-1,v:"S",it:0,ifr:-1,idle:false,salam:0,cakap:0,lj:1,bub:null,bubT:0};
+    el.addEventListener("pointerdown",ev=>ev.stopPropagation());el.addEventListener("click",ev=>{ev.stopPropagation();sentuhEj(a,true)});return a});
+  function gelembung(a,t,ms){if(!a.bub){a.bub=document.createElement("div");a.bub.className="gel";room.appendChild(a.bub)}a.bub.textContent=t;a.bub.classList.remove("on");void a.bub.offsetWidth;a.bub.classList.add("on");a.bubT=ms||2600}
+  function lari(a,kuat){const S=X.S,ax=a.x-S.pos.x,ay=a.y-S.pos.y,dd=Math.hypot(ax,ay)||1;let t=null;for(let n=0;n<20&&!t;n++){const q=acak(a.x+ax/dd*8,a.y+ay/dd*8,0,6);if(q&&Math.hypot(q.x-S.pos.x,q.y-S.pos.y)>dd)t=q}
+    if(t){a.tuju=t;a.rehat=0;a.lj=kuat?3:2.2}}
+  function sentuhEj(a,klik){const d=a.d,S=X.S,now=performance.now();
+    if(d.vo){if(now<hdKunci&&!klik)return;a.cakap=klik?(a.cakap%3)+1:(a.salam?1+Math.floor(Math.random()*3):0);a.salam=now;hdKunci=now+3500;
+      a.tuju=null;a.rehat=3800;a.muka=S.pos.x<a.x?-1:1;a.v="S";hdCakap(d.vo,a.cakap);gelembung(a,VOL[d.vo][a.cakap],3600)}
+    else{const j=Math.floor(Math.random()*d.bunyi.length);sxMain(d.bunyi[j],.6);gelembung(a,d.kata[j],1600);a.el.classList.remove("lompat");void a.el.offsetWidth;a.el.classList.add("lompat");
+      if(d.lari&&(klik||Math.random()<d.lari))lari(a,j==1);else{a.tuju=null;a.rehat=1600;a.muka=S.pos.x<a.x?-1:1}}}
+  return{tick(dt){const S=X.S,W=X.RW(),Hh=X.RH(),now=performance.now();
+    if(gugur){gT-=dt;if(gT<=0){gT=900+Math.random()*1400;zarah(gugur.j,5+Math.random()*90,-2,1)}}
+    EJN.forEach(a=>{const d=a.d,hu=X.saiz(a.y),h=hu*d.sk;let g=false;
+      const jp=Math.hypot(a.x-S.pos.x,(a.y-S.pos.y)*1.6);
+      if(d.vo&&jp<7&&now-a.salam>40000)sentuhEj(a,false);
+      else if(!d.vo&&jp<4.5&&now-a.salam>6000){a.salam=now;if(d.lari&&Math.random()<d.lari)sentuhEj(a,false)}
+      if(a.rehat>0){a.rehat-=dt}
+      else{if(!a.tuju){a.tuju=acak(a.x,a.y,d.jarak[0],d.jarak[1]);a.lj=1;if(!a.tuju)a.rehat=1500}
+        if(a.tuju){const ex=(a.tuju.x-a.x)*W/100,ey=(a.tuju.y-a.y)*Hh/100,dd=Math.hypot(ex,ey),st=hu/100*Hh*d.laju*a.lj/1000*dt;
+          if(dd<=st){a.x=a.tuju.x;a.y=a.tuju.y;a.tuju=null;a.lj=1;a.rehat=d.vo?2000+Math.random()*5000:1200+Math.random()*4500}
+          else{const nx=a.x+ex/dd*st*100/W,ny=a.y+ey/dd*st*100/Hh;if(X.dalam(nx,ny)){a.x=nx;a.y=ny;g=true;if(Math.abs(ex)>.5)a.muka=ex<0?-1:1;a.v=pandang(a.el._m,ex/W,ey/Hh,W/Hh)||a.v}else{a.tuju=null;a.rehat=800}}}}
+      const el=a.el;
+      if(d.i){const nak=!g;if(nak!==a.idle){a.idle=nak;el.style.backgroundImage=`url(${nak?d.i.f:d.f})`;el.style.aspectRatio=nak?d.i.ar:d.ar;el._fr=-1;a.ifr=-1;a.it=0}}
+      X.letak(el,a.x,a.y,h,a.muka,g,dt*(a.lj||1),g?a.v:(a.v=="B"?"S":a.v),d.tempo);
+      if(d.i&&a.idle){a.it+=dt;const f=Math.floor(a.it/120)%12;if(f!==a.ifr){a.ifr=f;el.style.backgroundPosition=`${f*100/11}% 0`}}
+      if(a.bub){a.bubT-=dt;if(a.bubT<=0){a.bub.classList.remove("on")}a.bub.style.transform=`translate3d(${(a.x*W/100).toFixed(1)}px,${((a.y-h*.96)*Hh/100).toFixed(1)}px,0) translate(-50%,-100%)`}})}}}
 
 // ===== dunia hidup: burung & rama-rama di babak luar =====
 const FAUNA={"#lroom":["burung","rama"],"#troom":["burung","rama"],"#jroom":["burung"],"#h3room":["burung"],"#h4room":["burung","rama"],"#h5room":["rama"],"#h7room":["burung","rama"],"#groom":["burung","rama"],"#tebing":[]};
