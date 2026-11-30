@@ -276,9 +276,16 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 #jList{display:grid;gap:8px}#jList button{display:flex;align-items:center;gap:10px;text-align:left;border-radius:12px;padding:10px 14px}#jList button small{display:block;opacity:.75;font-size:12.5px}
 #jList button[disabled]{opacity:.45}
 body.jada .quest{right:64px}
+.hBar{position:absolute;z-index:3100;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.hBar[hidden]{display:none}
+.hBar button{width:50px;min-height:0;padding:4px 0 3px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;background:linear-gradient(#5a3a1ef2,#3b2410f2);border:2px solid #d8b25a;box-shadow:0 3px 0 #2a180a,0 0 10px #0006;color:#fff3d6}
+.hBar i{font-style:normal;font-size:20px;line-height:1.1}.hBar span{font:700 10px "Alegreya Sans",sans-serif;letter-spacing:.2px}
+.hBar button:active{transform:translateY(2px);box-shadow:0 1px 0 #2a180a}
+body.hada .quest{right:68px}body.hada .jIkon{display:none}
+.kr-l{display:grid;gap:6px}.kr-l div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#ffffff0a}.kr-l div.lit{background:#d8b25a22;border:1px solid #d8b25a88}.kr-l b{font-size:22px;filter:grayscale(1) opacity(.4)}.kr-l .lit b{filter:drop-shadow(0 0 6px #ffcf5a)}.kr-l small{display:block;opacity:.75}
+@media(max-width:640px){.hBar button{width:44px}.hBar i{font-size:17px}.hBar span{font-size:9px}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
-<div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan: hikayat dan Kitab Ilmu">📜</button><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
+<div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan">📜</button><nav class="hBar" id="hBar" hidden><button data-hb="kitab" aria-label="Kitab Ilmu"><i>📜</i><span>Kitab</span></button><button data-hb="peta" aria-label="Peta perjalanan"><i>🗺️</i><span>Peta</span></button><button data-hb="tugas" aria-label="Tugasan"><i>✅</i><span>Tugasan</span></button><button data-hb="keris" aria-label="Keris terkumpul"><i>🗡️</i><span>Keris</span></button></nav><div class="jPanel" id="hPanel" hidden><div class="jp-in"><b class="jp-t" id="hpT"></b><div id="hpB"></div><button id="hpX">Tutup</button></div></div><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
 
 <section class="scr on" id="s0"><img class="bg blur" src="a/poster.jpg" alt=""><img class="bg poster" src="a/poster.jpg" alt="Poster: dua pendekar membelakangi, tujuh keris bercahaya di langit Melaka">
 <div class="veil"></div><form class="login" id="login" hidden><b>Log masuk affiliate</b><span style="font-size:14px;color:var(--dim)">Sambung permainan anda dari mana-mana telefon.</span><input id="lWa" inputmode="tel" placeholder="No. WhatsApp" aria-label="No. WhatsApp" autocomplete="tel"><input id="lPin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="pri" type="submit" id="lGo">Masuk</button><span id="lErr" class="err"></span><a href="/affiliate/#daftar">Belum jadi affiliate? Daftar di sini</a><button type="button" id="lBatal">Batal</button></form><div class="title"><b>TUJUH KERIS</b><i>LOST IN MALACCA</i></div>
@@ -318,14 +325,16 @@ body.jada .quest{right:64px}
 <ul><li><b>Hikayat Pertama: Kolam Tok Malik.</b> Belajar berbual dengan kawan rapat yang dah kenal, suka dan percaya pada kamu.<br><button class="pri e-set1" data-go="13">Mula Hikayat Pertama ›</button></li><li><b>Hikayat Kedua: Pemanah di Rimba.</b> Bina akaun media sosial peribadi dan pilih satu niche.<br><button class="pri e-set1" data-go="19">Mula Hikayat Kedua ›</button></li></ul></div>
 <button data-go="0" id="eBal" hidden>Kembali ke menu</button></div></section>
 <section class="scr" id="s9"><video id="tvid" playsinline preload="none"></video><button class="skip pri" id="tSkip">Langkau ›</button></section>
-<section class="scr" id="s10"><div class="room" id="room"><img class="bg" src="a/room.jpg" alt="Bilik rumah sewa pada waktu malam">
+<section class="scr" id="s10"><div class="room" id="room"><img class="bg" src="a/bilik_moden.jpg" alt="Bilik rumah sewa pemain, petang">
 <svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="false">
-<polygon data-h="bil" points="24,31 34.5,31 33.5,52 31.5,56.5 21,56.5 21,51" aria-label="Meja dengan bil"/>
-<polygon data-h="air" points="60,15 66.5,15 67,35 66.5,46 60,46 59.3,35" aria-label="Penapis air"/>
-<polygon data-h="katil" points="55.5,65 57.5,62 86,61 92,88 90,93 56,93" aria-label="Katil"/>
+<polygon data-h="bil" points="31,30 51,26 52,36 34,40" aria-label="Meja dengan bil"/>
+<polygon data-h="air" points="90,56 99,56 99,85 88,85" aria-label="Penapis air"/>
+<polygon data-h="sejadah" points="66,73 79,76 82,97 61,92" aria-label="Sejadah"/>
+<polygon data-h="katil" points="0,62 30,57 46,70 44,88 33,100 0,100" aria-label="Katil"/>
+<polygon data-h="pintu" points="88,14 99,18 99,70 87,68" aria-label="Pintu keluar"/>
 </svg>
 <div id="me2" class="me2 anim" role="img" aria-label="Watak anda"></div></div>
-<div class="hud"><button class="act pri" id="act" hidden>Periksa</button><div class="bar2"><span>Tenaga</span><i><b id="sem"></b></i></div><div class="quest"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
+<div class="hud"><button class="act pri" id="act" hidden>Periksa</button><div class="bar2"><span>Tenaga</span><i><b id="sem"></b></i></div><div class="quest" id="bq"><b>Tugas</b><br>Periksa bil di atas meja</div><div class="toast2" id="t2"></div></div></section>
 <section class="scr" id="s11"><div class="why-bg"></div><img class="why-tok" src="a/tok.jpg" alt="">
 <div class="why" id="why"><div class="why-q" id="whyQ"></div><div class="why-c" id="whyC"></div><input class="why-in" id="whyIn" maxlength="90" placeholder="Atau tulis sendiri">
 <div class="why-nav"><span class="why-n" id="whyN"></span><button class="pri" id="whyGo">Teruskan ›</button></div></div>
@@ -386,6 +395,17 @@ body.jada .quest{right:64px}
 <div class="jumpa" id="jp2" hidden><div class="jp-k"><svg viewBox="0 0 40 124" aria-hidden="true"><path d="M20 2C31 13 12 22 25 33C35 43 15 52 25 62C31 70 21 78 25.5 84H14.5C10 78 20 70 14 62C6 52 25 43 15 33C5 22 23 13 20 2Z" fill="#e3c06a" stroke="#6b4a14" stroke-width="1.2"/><path d="M9 84H31L28 90H12Z" fill="#7a1f2b" stroke="#3b0e14" stroke-width=".8"/><path d="M17 90H23C26 98 30 104 26 116C24 121 18 121 16 116C14 108 18 100 17 90Z" fill="#5a3d10" stroke="#2c1d08" stroke-width=".8"/></svg></div><b>Keris Rimba ditemui!</b><p>Tertancap pada akar pokok tua, di hujung gelanggang. Ilmu Kitab Rimba kini terbuka untuk kau.</p><button class="pri" data-go="27">Buka Kitab Rimba ›</button></div></section>
 <section class="scr" id="s26"><video id="kvid1" src="a/kitab1.mp4" poster="a/kitab1.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="16">Uji kefahaman ›</button></section>
 <section class="scr" id="s27"><video id="kvid2" src="a/kitab2.mp4" poster="a/kitab2.jpg" playsinline controls preload="none"></video><button class="skip pri" data-go="22">Uji kefahaman ›</button></section>
+<section class="scr" id="s28"><div class="room" id="lroom"><img class="bg" src="a/luar_moden.jpg" alt="Lorong taman perumahan di tepi Sungai Melaka, petang">
+<svg class="glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="false">
+<polygon data-h="rumah" points="8,62 23,62 23,84 8,84" aria-label="Rumah anda"/>
+<polygon data-h="skuter" points="31,68 40,67 40,82 31,82" aria-label="Skuter"/>
+<polygon data-h="surat" points="41.5,58 45,58 45,70 41.5,70" aria-label="Peti surat"/>
+<polygon data-h="kedai" points="42,42 55,47 55,62 44,64" aria-label="Kedai runcit"/>
+<polygon data-h="bangku" points="61,55 67,55 67,62 61,62" aria-label="Bangku"/>
+<polygon data-h="sungai" points="70,49 77,52 88,61 99,72 99,90 95,87 86,66 74,56" aria-label="Tebing Sungai Melaka"/>
+</svg>
+<div id="me6" class="me2 anim" role="img" aria-label="Watak anda"></div></div>
+<div class="hud"><button class="act pri" id="act7" hidden>Periksa</button><div class="quest" id="lq"><b>Tugas</b><br>Ambil angin di tepi Sungai Melaka</div><div class="toast2" id="t7"></div></div></section>
 </div>
 <div class="steps" id="steps" hidden></div>
 
@@ -393,7 +413,7 @@ body.jada .quest{right:64px}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat","Trailer","Bilik","Ikrar","Peta SPIN","H1 Kolam: Tok","H1 Memancing","H1 Kitab","H1 Kuiz","H1 Tamat","Kitab Ilmu","H2 Andak","H2 Memanah","H2 Kitab","H2 Kuiz","H2 Tamat","H1 Tebing","H2 Gelanggang","H1 Video","H2 Video"];
+const names=["Tajuk","Pilih watak","Prolog","Tok Malik","Jeti","Pondok","Kitab","Kuiz","Tamat","Trailer","Bilik","Ikrar","Peta SPIN","H1 Kolam: Tok","H1 Memancing","H1 Kitab","H1 Kuiz","H1 Tamat","Kitab Ilmu","H2 Andak","H2 Memanah","H2 Kitab","H2 Kuiz","H2 Tamat","H1 Tebing","H2 Gelanggang","H1 Video","H2 Video","Luar rumah"];
 const st={g:"l",nama:""};
 const API="https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
 const call=(fn,...args)=>fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,args})}).then(r=>r.json(),()=>{throw"Tiada sambungan internet."}).then(r=>{if(!r.ok)throw r.error||"Ralat pelayan.";return r.data});
@@ -409,9 +429,9 @@ function go(i){if(HIK_AFF.has(i)&&!TOKEN){$("#jKunci").hidden=false;bunyi("klik"
   const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?2`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
   const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?3`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
   if(i==10)roomStart();if(i==4)JETI.mula();
-  lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok",13:"dialog",14:"pondok",15:"pondok",16:"kuiz",17:"tamat",18:"pondok",19:"dialog",20:"jeti",21:"pondok",22:"kuiz",23:"tamat",24:"pondok",25:"jeti"}[i]||null);
+  lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok",13:"dialog",14:"pondok",15:"pondok",16:"kuiz",17:"tamat",18:"pondok",19:"dialog",20:"jeti",21:"pondok",22:"kuiz",23:"tamat",24:"pondok",25:"jeti",28:"bilik"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust.jpg`;dlgStart()}if(i==7)qStart();
-  vo(null);if(i==8)tamat();if(i==11)whyMula();if(i==12)petaMula();if(i==5)requestAnimationFrame(pondokMasuk);if(i==13)h1Dlg();if(i==14)kolamMula();if(i==15)kitabKolam();if(i==16)q2Start();if(i==17)h1Tamat();if(i==18)kitabIlmu();if(i==19)h2Dlg();if(i==20)rimbaMula();if(i==21)kitabRimba();if(i==22)q3Start();if(i==23)h2Tamat();if(i!=18)$("#kiVid").pause();if(i==24)TEBING.mula();if(i==25)GELANG.mula();if(i!=26)$("#kvid1").pause();if(i!=27)$("#kvid2").pause();if(i==26||i==27){const v=$(i==26?"#kvid1":"#kvid2");v.currentTime=0;v.play().catch(()=>{})}
+  vo(null);if(i==8)tamat();if(i==11)whyMula();if(i==12)petaMula();if(i==5)requestAnimationFrame(pondokMasuk);if(i==13)h1Dlg();if(i==14)kolamMula();if(i==15)kitabKolam();if(i==16)q2Start();if(i==17)h1Tamat();if(i==18)kitabIlmu();if(i==19)h2Dlg();if(i==20)rimbaMula();if(i==21)kitabRimba();if(i==22)q3Start();if(i==23)h2Tamat();if(i!=18)$("#kiVid").pause();if(i==24)TEBING.mula();if(i==25)GELANG.mula();if(i==28)LUAR.mula();hudUI(i);if(i!=26)$("#kvid1").pause();if(i!=27)$("#kvid2").pause();if(i==26||i==27){const v=$(i==26?"#kvid1":"#kvid2");v.currentTime=0;v.play().catch(()=>{})}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go)});
 // pilih watak
@@ -828,11 +848,25 @@ function tarikMula(selesai){const seru=$("#trSeru"),M=$("#trM"),Z=$("#trZ"),N=$(
   G.onclick=tekan;M.onclick=tekan;
   tunggu()}
 
+// ===== HUD ikon =====
+const HUD_OFF=new Set([0,1,2,6,9,26,27]);
+function hudUI(i){const on=!HUD_OFF.has(i);$("#hBar").hidden=!on;document.body.classList.toggle("hada",on);if(!on)$("#hPanel").hidden=true}
+function hpBuka(t,h){$("#hpT").textContent=t;$("#hpB").innerHTML=h;$("#hPanel").hidden=false;bunyi("klik")}
+$("#hpX").onclick=()=>$("#hPanel").hidden=true;
+function kerisDapat(){return[h1Buka(),LS.get("tk_h1")=="1"||+(LS.get("h1_fasa")||0)>=3,LS.get("tk_h2")=="1"||+(LS.get("h2_fasa")||0)>=3]}
+$("#hBar").addEventListener("click",e=>{const b=e.target.closest("[data-hb]");if(!b)return;const k=b.dataset.hb;
+  if(k=="kitab"){if(!TOKEN){$("#jKunci").hidden=false;bunyi("klik");return}kiDari=[...$$(".scr")].indexOf($(".scr.on"));go(18)}
+  if(k=="peta")jBuka();
+  if(k=="tugas"){const q=$(".scr.on .quest");const t=q?q.innerText.replace(/^Tugas\s*/,"").trim():"";
+    hpBuka("Tugasan",`<p><b>Misi sekarang</b><br>${t||"Teruskan perjalanan."}</p>`+(TOKEN?`<p style="margin-top:10px"><b>Tugasan dunia sebenar</b><br>Isi Buku 20 Kawan dan kongsi bahan di dashboard affiliate.</p><a class="bt bt-dash" href="/affiliate/?dari=game&amp;tab=kawan" style="text-align:center">Buka dashboard</a>`:""))}
+  if(k=="keris"){const d=kerisDapat(),N=[["Keris Tanpa Nama","Mukadimah · Jeti Melaka"],["Keris Kolam","Hikayat Pertama · Tok Malik"],["Keris Rimba","Hikayat Kedua · Pak Andak"]];
+    const n=d.filter(Boolean).length;
+    hpBuka(`Keris terkumpul ${n}/7`,`<div class="kr-l">`+Array.from({length:7},(_,i)=>{const ada=i<3&&d[i];const[nm,dr]=N[i]||["???","Hikayat akan datang"];return`<div class="${ada?"lit":""}"><b>🗡</b><span>${ada?nm:i<3?nm:"???"}<small>${ada?"Ditemui ✓":dr}</small></span></div>`}).join("")+`</div>`)}});
 // ===== ikon perjalanan (affiliate sahaja) =====
 const HIK_AFF=new Set([13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]);
 function jIkonUI(){const on=!!TOKEN;$("#jIkon").hidden=!on;document.body.classList.toggle("jada",on)}
 function jBuka(){const m0=h1Buka(),k=+(LS.get("tk_step")||0),h1=LS.get("tk_h1")=="1",h2=LS.get("tk_h2")=="1";
-  const L=[["m0","📖","Mukadimah · Keris Tanpa Nama",m0?"Selesai ✓":"Sedang dijalani",true],
+  const L=[["rumah","🏠","Rumah","Bilik dan taman tempat tinggal",true],["m0","📖","Mukadimah · Keris Tanpa Nama",m0?"Selesai ✓":"Sedang dijalani",true],
    ["h1","🎣","Hikayat Pertama · Kolam",h1?"Selesai ✓":m0?"Dibuka":"Tamatkan Mukadimah dahulu",m0],
    ["h2","🏹","Hikayat Kedua · Rimba",h2?"Selesai ✓":m0?"Dibuka":"Tamatkan Mukadimah dahulu",m0],
    ["ki","📜","Kitab Ilmu","Semua ilmu & video Kitab",true],
@@ -842,6 +876,7 @@ function jBuka(){const m0=h1Buka(),k=+(LS.get("tk_step")||0),h1=LS.get("tk_h1")=
 $("#jIkon").onclick=jBuka;$("#jTutup").onclick=()=>$("#jPanel").hidden=true;
 $("#jList").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(!b||b.disabled)return;const j=b.dataset.j,k=+(LS.get("tk_step")||0);$("#jPanel").hidden=true;
   st.nama=LS.get("tk_nama")||st.nama;st.g=LS.get("tk_g")||st.g||"l";
+  if(j=="rumah")go(10);
   if(j=="m0")go(LS.get("tk_m0")=="1"?8:(k&&k<13?k:3));
   if(j=="h1")go([13,14,16,17,24,26].includes(k)?k:13);
   if(j=="h2")go([19,20,22,23,25,27].includes(k)?k:19);
@@ -860,6 +895,8 @@ document.addEventListener("pointerdown",()=>{if(kini&&!senyap&&M[kini]&&M[kini].
 const kekunci={};
 const SPR={l:{f:"a/walk_l.png",ar:110/240,arah:1,amb:.45,F:{f:"a/walkF_l.png",ar:91/240},B:{f:"a/walkB_l.png",ar:91/240}},
  w:{f:"a/walk_w.png",ar:107/240,arah:-1,amb:.45,F:{f:"a/walkF_w.png",ar:92/240},B:{f:"a/walkB_w.png",ar:98/240}},
+ lk:{f:"a/walk_lk.png",ar:120/240,arah:1,amb:.45,F:{f:"a/walkF_lk.png",ar:95/240},B:{f:"a/walkB_lk.png",ar:92/240}},
+ wk:{f:"a/walk_wk.png",ar:118/240,arah:1,amb:.45,F:{f:"a/walkF_wk.png",ar:97/240},B:{f:"a/walkB_wk.png",ar:96/240}},
  npc1:{f:"a/walk_npc1.png",ar:128/240,arah:-1,amb:.12,F:{f:"a/walkF_npc1.png",ar:131/240},B:{f:"a/walkB_npc1.png",ar:131/240}},
  npc2:{f:"a/walk_npc2.png",ar:123/240,arah:1,amb:.12,F:{f:"a/walkF_npc2.png",ar:123/240},B:{f:"a/walkB_npc2.png",ar:124/240}}};
 // pilih pandangan ikut arah gerak di skrin: B membelakang (menjauh), F pandang kamera (mendekat), S sisi
@@ -898,7 +935,7 @@ function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=
   room.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const k=b.dataset.h,h=c.hot[k];
     S.tuju={x:typeof h.sx=="function"?h.sx():h.sx,y:typeof h.sy=="function"?h.sy():h.sy};S.aksi=k}));
   act.onclick=e=>{e.stopPropagation();if(act.dataset.k)buat(act.dataset.k)};
-  return{S,toast,mula(){pakai(me,st.g);S.v="S";pratonton();lukis(false);requestAnimationFrame(kamera);c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
+  return{S,toast,mula(){pakai(me,st.g+(c.spr||""));S.v="S";pratonton();lukis(false);requestAnimationFrame(kamera);c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
 document.addEventListener("keydown",e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"].includes(k)&&$(".scr.on .room")){kekunci[k]=true;e.preventDefault()}
   if((k=="e"||k=="Enter")){const a=$(".scr.on .act:not([hidden])");if(a){e.preventDefault();a.click()}}});
@@ -906,13 +943,27 @@ document.addEventListener("keyup",e=>{const k=e.key.length==1?e.key.toLowerCase(
 const sentuh=matchMedia("(pointer:coarse)").matches;
 // bilik
 let minum=false;
-const BILIK=babak({sec:"#s10",room:"#room",me:"#me2",act:"#act",toast:"#t2",awal:{x:45,y:75},
-  poly:[[38,46],[59,46],[60,49],[83,48],[84,60],[55,62],[54,95],[22,95],[22,70],[32,63],[37,58]],saiz:y=>22+(y-40)*0.16,
-  hot:{bil:{x:38,y:56,sx:38,sy:56,m:-1,f:t=>{t("Bil elektrik... bil air... sewa rumah...");setTimeout(()=>go(2),900)}},
-   air:{x:63,y:50,sx:63,sy:50,m:1,f:t=>{minum=true;$("#sem").style.width="100%";t("Segelas air sejuk dari penapis. Tenaga penuh semula.")}},
-   katil:{x:52,y:76,sx:52,sy:76,m:1,f:t=>t("Belum boleh tidur. Fikiran masih pada bil di atas meja.")}},
-  mula:t=>{$("#sem").style.width=minum?"100%":"45%";const v=$("#vid");v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=`a/thumb_${st.g}.jpg?2`;v.preload="auto";v.load();
-    t(sentuh?"Sentuh dan seret jari di lantai untuk berjalan. Pergi ke meja dan periksa bil.":"Klik atau seret di lantai, atau guna kekunci anak panah. Pergi ke meja dan periksa bil.")}});
+const m0Dah=()=>LS.get("tk_m0")=="1";let bilDah=false;
+const BILIK=babak({sec:"#s10",room:"#room",me:"#me2",act:"#act",toast:"#t2",awal:{x:62,y:66},spr:"k",laju:.012,
+  poly:[[34,59],[50,58],[58,57],[64,59],[72,63],[80,69],[84,73],[82,90],[79,100],[42,100],[46,87],[47,74],[38,63]],saiz:y=>30+(y-60)*0.33,
+  hot:{bil:{x:42,y:60,sx:42,sy:60,m:-1,label:"Periksa meja",f:t=>{if(m0Dah()){t("Keris Tanpa Nama berkilau di atas meja. Ke mana perjalanan seterusnya?");setTimeout(jBuka,900);return}
+      bilDah=true;$("#bq").innerHTML="<b>Tugas</b><br>Keluar rumah, ambil angin";t("Bil elektrik... bil air... sewa rumah... Kepala serabut. Jom keluar ambil angin sekejap.")}},
+   air:{x:83,y:76,sx:83,sy:76,m:1,label:"Minum air",f:t=>{minum=true;$("#sem").style.width="100%";t("Segelas air sejuk dari penapis. Tenaga penuh semula.")}},
+   sejadah:{x:70,y:82,sx:70,sy:82,m:1,label:"Solat",f:t=>{$("#sem").style.width="100%";t("Solat dulu. Hati tenang sikit, fikiran lebih jernih.")}},
+   katil:{x:47,y:80,sx:47,sy:80,m:-1,label:"Baring",f:t=>t(m0Dah()?"Rehat sekejap. Esok sambung perjalanan.":"Belum boleh tidur. Fikiran masih pada bil di atas meja.")},
+   pintu:{x:83,y:72,sx:83,sy:72,m:1,label:"Keluar rumah",f:t=>{if(!bilDah&&!m0Dah()){t("Periksa bil di atas meja dulu.");return}go(28)}}},
+  mula:t=>{$("#sem").style.width=minum?"100%":"45%";if(m0Dah())$("#bq").innerHTML="<b>Rumah</b><br>Periksa meja atau keluar rumah";
+    const v=$("#vid");v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=`a/thumb_${st.g}.jpg?2`;v.preload="auto";v.load();
+    t(m0Dah()?"Selamat pulang. Keris di atas meja menunggu.":sentuh?"Sentuh dan seret jari di lantai untuk berjalan. Pergi ke meja dan periksa bil.":"Klik atau seret di lantai, atau guna kekunci anak panah. Pergi ke meja dan periksa bil.")}});
+const LUAR=babak({sec:"#s28",room:"#lroom",me:"#me6",act:"#act7",toast:"#t7",awal:{x:27,y:88},spr:"k",laju:.012,
+  poly:[[22,90],[34,81],[46,74],[57,68],[70,62],[71,55],[70,50],[76,52],[84,60],[92,70],[99,82],[99,100],[16,100]],saiz:y=>14+(y-55)*0.3,
+  hot:{rumah:{x:26,y:88,sx:26,sy:88,m:-1,label:"Masuk rumah",f:()=>go(10)},
+   skuter:{x:40,y:85,sx:40,sy:85,m:-1,f:t=>t("Skuter kesayangan. Ansuran bulan ni pun belum berbayar.")},
+   surat:{x:47,y:74,sx:47,sy:74,m:-1,f:t=>t("Peti surat. Satu lagi sampul... notis bil tertunggak.")},
+   kedai:{x:55,y:69,sx:55,sy:69,m:-1,f:t=>t("Kedai runcit hujung lorong. Harga barang naik lagi, buku hutang makin tebal.")},
+   bangku:{x:66,y:63,sx:66,sy:63,m:1,f:t=>t("Duduk sekejap. Angin sungai petang menyapa, tapi hati masih serabut.")},
+   sungai:{x:86,y:68,sx:86,sy:68,m:1,label:"Berjalan di tepi sungai",f:t=>{if(m0Dah()){t("Sungai Melaka petang ini tenang. Di sinilah semuanya bermula.");return}t("Berjalan menyusur tebing Sungai Melaka...");setTimeout(()=>go(2),1100)}}},
+  mula:t=>t(m0Dah()?"Taman tempat tinggal kau. Tebing sungai di sebelah kanan.":sentuh?"Seret jari untuk berjalan. Pergi ke tebing Sungai Melaka di sebelah kanan.":"Berjalan ke tebing Sungai Melaka di sebelah kanan.")});
 function roomStart(){BILIK.mula()}
 // jeti
 const KJ=[[18,80],[31,69],[45,60],[57,51],[67,44],[76,41.5]];let ki=0;
