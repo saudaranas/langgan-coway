@@ -5,7 +5,7 @@
 <meta property="og:title" content="Tujuh Keris: Lost in Malacca">
 <meta property="og:image" content="https://langgancoway.store/tujuhkeris/a/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: wayang sinema — gelap, emas, tenang, seperti filem epik Melaka
    IDEA: prototaip game yang boleh ditekan dari skrin tajuk hingga tamat Bab 0
@@ -396,6 +396,57 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 .pen-k.satu span{left:45.5%;transform:rotate(calc((var(--k) - 3) * 9deg));filter:drop-shadow(0 0 26px #fff3c4)}
 .pen-g{display:flex;gap:2%;align-items:flex-end;justify-content:center;height:22%;width:min(560px,92%)}.pen-g img{height:100%;width:auto;filter:drop-shadow(0 0 8px #ffcf5a88);animation:in .8s ease both}
 .pen p{max-width:520px;margin:0;font-size:clamp(15px,1.9vw,18px)}.pen p b{font:700 clamp(22px,3.2vw,32px) Cinzel,serif;color:#f6dc95}
+/* ===== RESKIN: panel kayu cozy (ikut rujukan) ===== */
+:root{--kayu:#4f2f18;--kayu2:#2f1b0c;--tepi:#d4a464;--kertas:#f6e7c8;--dakwat:#45290f;--daun:#2f7a3c;--daun2:#1f5a2a}
+.game button:not(.brg):not(.ikan):not(.keris-hs):not(.card):not(.splash):not(.spot){font-family:"Baloo 2","Alegreya Sans",sans-serif;font-weight:700;letter-spacing:.1px;
+ background:linear-gradient(#6a4122,#4a2b14 55%,#3b220f);background-image:repeating-linear-gradient(176deg,#ffffff07 0 3px,#0000 3px 11px),linear-gradient(#6a4122,#4a2b14 55%,#3b220f);
+ color:#fdf0d4;border:2px solid var(--tepi);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #2a170a,0 3px 0 #1d0f05,0 6px 10px #0005;text-shadow:0 1px 0 #0008;transition:transform .08s,box-shadow .08s,filter .15s}
+.game button:not(.brg):not(.ikan):not(.keris-hs):not(.card):not(.splash):not(.spot):hover{filter:brightness(1.1)}
+.game button:not(.brg):not(.ikan):not(.keris-hs):not(.card):not(.splash):not(.spot):active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #2a170a,0 1px 0 #1d0f05}
+.game button.pri,.game .act,.game #ikGo{background:linear-gradient(#4a9a55,var(--daun) 55%,var(--daun2))!important;border-color:#f0d28c!important;color:#fffaea!important}
+.game button[disabled]{filter:grayscale(.5) brightness(.8)}
+.game .kad-o button.betul,.game .zon button.betul{background:linear-gradient(#4a9a55,var(--daun2))!important;border-color:#bff0c4!important}
+.game .kad-o button.salah,.game .zon button.salah{background:linear-gradient(#8a3a2a,#5a2016)!important}
+.game .why-c button.on,.steps button.on{background:linear-gradient(#f3cf7c,#c9973e)!important;color:#2a1a08!important;text-shadow:none}
+/* panel kayu */
+.kad,.hg-c,.jp-in,.login,.toast2,.bar2,.bar,.hg-ok{background:repeating-linear-gradient(178deg,#ffffff06 0 2px,#0000 2px 13px),linear-gradient(#5a361c,#3a2210)!important;
+ border:2px solid var(--tepi)!important;box-shadow:inset 0 0 0 2px #24130799,inset 0 2px 0 #ffffff22,0 4px 0 #1d0f05,0 10px 24px #0007!important;color:#fbecd0}
+.toast2{border-radius:14px;font-family:"Baloo 2","Alegreya Sans",sans-serif;font-weight:600;line-height:1.35}
+.hg-ok{background:linear-gradient(#2f6b38,#1c4a24)!important}
+.jPanel{background:#120a04cc}
+.jp-t,.kad-h b,.hg-c h3,.hg-h b{font-family:"Baloo 2",sans-serif!important;font-weight:800!important;color:#ffe2a0!important;letter-spacing:.2px}
+#jList button{border-radius:14px!important}
+/* dialog: kertas dengan bingkai kayu */
+.dlg{background:linear-gradient(#fbefd6,#f1dfb8)!important;color:var(--dakwat);border:3px solid #7a4d28!important;border-radius:16px!important;
+ box-shadow:0 0 0 3px #3b220f,0 0 0 5px var(--tepi),0 8px 0 3px #1d0f05,0 14px 30px #0008!important}
+.dlg p{color:var(--dakwat);font-family:"Baloo 2","Alegreya Sans",sans-serif;font-weight:600}
+.dlg .who{background:linear-gradient(#6a4122,#3b220f)!important;color:#ffe2a0!important;border:2px solid var(--tepi)!important;border-radius:10px!important;font:800 15px "Baloo 2",sans-serif!important;top:-18px!important;padding:2px 14px!important;box-shadow:0 3px 0 #1d0f05}
+/* tugasan: kertas tampal */
+.quest{background:linear-gradient(#fbefd6,#efdcb3)!important;color:var(--dakwat)!important;border:2px solid #b58a52!important;border-left-width:2px!important;border-radius:12px!important;
+ padding:9px 14px 10px!important;box-shadow:0 3px 0 #8a6236,0 8px 16px #0006!important;font:600 13.5px/1.4 "Baloo 2","Alegreya Sans",sans-serif!important}
+.quest b{color:#8a2d1c;font-weight:800;font-size:14.5px}
+.quest::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#c0392b 60%,#7a1f14);box-shadow:0 2px 2px #0006}
+/* HUD ikon bulat kayu */
+.hBar{gap:4px!important}
+.hBar button{width:56px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:0!important;text-shadow:none!important}
+.hBar i{display:grid!important;place-items:center;width:44px;height:44px;border-radius:50%;font-size:21px!important;
+ background:radial-gradient(circle at 40% 30%,#7a4d28,#4a2b14 65%,#341d0b);border:2.5px solid var(--tepi);box-shadow:inset 0 0 0 2px #24130799,0 3px 0 #1d0f05,0 6px 10px #0006}
+.hBar span{margin-top:2px;padding:0 6px;border-radius:8px;background:#2f1b0cd9;color:#fdf0d4;font:800 10px "Baloo 2",sans-serif!important}
+.hBar button:active i{transform:translateY(2px)}
+@media(max-width:640px){.hBar button{width:48px!important}.hBar i{width:38px;height:38px;font-size:17px!important}}
+.mute{border-radius:50%!important;padding:0!important;min-height:34px!important;opacity:.85!important}
+.jIkon{background:radial-gradient(circle at 40% 30%,#7a4d28,#3b220f)!important;border:2.5px solid var(--tepi)!important}
+/* bar tenaga */
+.bar2 i,.bar i{background:#1d0f05!important;border:1px solid #d4a46488;height:11px!important}
+.bar2 b,.bar i::after{background:linear-gradient(#8fe07a,#3f9a3a)!important;border-radius:9px}
+.bar2,.bar{border-radius:999px!important;font:700 13px "Baloo 2",sans-serif}
+/* jumpa keris & lain-lain kad gelap jadi hangat */
+.jumpa{background:radial-gradient(circle,#4a2d12ee,#1a0e05f5 70%)!important}
+.kad-p,.kad-f{font-family:"Baloo 2","Alegreya Sans",sans-serif}
+.kad-q{color:#ffd98a!important}
+.gel{font-family:"Baloo 2","Alegreya Sans",sans-serif}
+.game .zon .z0{border-color:#8cc0f5!important}.game .zon .z1{border-color:#f0c25a!important}.game .zon .z2{border-color:#f08070!important}
+@media(max-width:640px){.toast2{bottom:21%!important;max-width:78%}body.hada .hg,body.hada .kad{right:56px!important;left:2%!important}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan">📜</button><div class="pen" id="hkPen" hidden><div class="pen-k" id="penK"></div><p id="penT"></p><button class="pri" id="penB" hidden>Buka Kitab Penyatuan ›</button></div><div class="ivid" id="ivid" hidden><video id="ivV" playsinline muted preload="auto"></video><div class="iv-t"><small id="ivS"></small><b id="ivJ"></b></div><button class="skip pri" id="ivX">Langkau ›</button></div><nav class="hBar" id="hBar" hidden><button data-hb="kitab" aria-label="Kitab Ilmu"><i>📜</i><span>Kitab</span></button><button data-hb="peta" aria-label="Peta perjalanan"><i>🗺️</i><span>Peta</span></button><button data-hb="tugas" aria-label="Tugasan"><i>✅</i><span>Tugasan</span></button><button data-hb="keris" aria-label="Keris terkumpul"><i>🗡️</i><span>Keris</span></button></nav><div class="jPanel" id="hPanel" hidden><div class="jp-in"><b class="jp-t" id="hpT"></b><div id="hpB"></div><button id="hpX">Tutup</button></div></div><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
