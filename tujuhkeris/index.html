@@ -111,9 +111,13 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .room{position:absolute;top:0;left:0;height:100%;aspect-ratio:16/9;cursor:pointer;transition:transform .6s ease}
 .room .bg{object-fit:fill}
 #s10 .quest{top:64px}
-.me2{position:absolute;width:auto;height:30%;transform:translate(-50%,-94%);pointer-events:none;filter:drop-shadow(0 6px 4px #000a)}
+.me2{position:absolute;width:auto;height:30%;transform:translate(-50%,-94%);pointer-events:none;backface-visibility:hidden}
+.me2::after{content:"";position:absolute;left:18%;right:18%;bottom:-2.5%;height:6%;border-radius:50%;background:radial-gradient(#0008,#0000 70%);z-index:-1}
+.room{will-change:transform}
 .me2.walk{animation:bob .4s infinite}
 @keyframes bob{50%{margin-top:-6px}}
+@keyframes nafas{0%,100%{scale:1 1}50%{scale:1.012 1.022}}
+.me2.diam,.spr.diam{animation:nafas 2.8s ease-in-out infinite;transform-origin:50% 94%}
 .pv{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}.pv::-webkit-scrollbar{display:none}
 .pin{position:relative;height:100%;aspect-ratio:1376/768;min-width:100%}
 .pgeser{position:absolute;top:46%;z-index:6;display:none;padding:8px 12px;border-radius:99px;font-size:14px;background:#000a;color:#f6dc95;border:1px solid #d8b25a88}.pgeser.kiri{left:8px}.pgeser.kanan{right:8px}
@@ -1022,37 +1026,45 @@ function pratonton(){Object.values(SPR).forEach(m=>[m.f,m.F&&m.F.f,m.B&&m.B.f].f
 function pakai(el,k){const m=SPR[k];el.style.backgroundImage=`url(${m.f})`;el.style.aspectRatio=m.ar;el._m=m;el._fr=0;el._t=0;el._v="S"}
 function dalamP(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function babak(c){const sec=$(c.sec),room=$(c.room),me=$(c.me),act=$(c.act),tst=$(c.toast);
-  const S={pos:{...c.awal},tuju:null,aksi:null,muka:1,loop:false,last:0,seret:null};
+  const S={pos:{...c.awal},tuju:null,aksi:null,muka:1,loop:false,last:0,seret:null,vx:0,vy:0,cam:null};
+  let RW=room.offsetWidth||1,RH=room.offsetHeight||1;new ResizeObserver(()=>{RW=room.offsetWidth||1;RH=room.offsetHeight||1}).observe(room);
   const dalam=(x,y)=>dalamP(c.poly,x,y);
   function toast(m){tst.textContent=m;tst.classList.add("on");clearTimeout(tst._h);tst._h=setTimeout(()=>tst.classList.remove("on"),3400)}
-  function letak(el,x,y,h,muka,gerak,dt,v,tempo){el.style.left=x+"%";el.style.top=y+"%";el.style.height=h+"%";const m=el._m;let sx=m?muka*m.arah:muka;
+  // kedudukan guna transform (GPU), tinggi hanya ditukar bila berubah, frame langkah ikut jarak sebenar (tiada kaki tergelincir)
+  function letak(el,x,y,h,muka,gerak,dt,v,tempo){if(!el._px){el._px=1;el.style.left="0";el.style.top="0";el.style.willChange="transform"}
+    const hr=Math.round(h*10)/10;if(el._h!==hr){el._h=hr;el.style.height=hr+"%"}const m=el._m;let sx=m?muka*m.arah:muka;
     if(m&&m.F){v=v||el._v||"S";if(el._v!==v){el._v=v;const q=v=="S"?m:m[v];el.style.backgroundImage=`url(${q.f})`;el.style.aspectRatio=q.ar}if(v!="S")sx=1}
-    el.style.transform=`translate(-50%,-94%) scaleX(${sx})`;el.style.zIndex=Math.round(y*10);
-    if(m){if(gerak){el._t=(el._t||0)+(dt||16);el._fr=Math.floor(el._t/(tempo||115))%12}else{el._t=0;el._fr=0}el.style.backgroundPosition=`${el._fr*100/11}% 0`}else el.classList.toggle("walk",!!gerak)}
+    el.style.transform=`translate3d(${(x*RW/100).toFixed(1)}px,${(y*RH/100).toFixed(1)}px,0) translate(-50%,-94%) scaleX(${sx})`;const z=Math.round(y*10);if(el._z!==z){el._z=z;el.style.zIndex=z}
+    if(m){let fr=0;if(gerak){el._t=(el._t||0)+(dt||16)*115/(tempo||115);fr=Math.floor(el._t/78)%12}else el._t=0;if(el._fr!==fr){el._fr=fr;el.style.backgroundPosition=`${fr*100/11}% 0`}const dm=!gerak;if(el._dm!==dm){el._dm=dm;el.classList.toggle("diam",dm)}}else el.classList.toggle("walk",!!gerak)}
   function lukis(g,dt){letak(me,S.pos.x,S.pos.y,c.saiz(S.pos.y),S.muka,g,dt,S.v)}
-  function kamera(){const W=room.offsetWidth,F=$("#game").offsetWidth;if(W<=F+2){room.style.transform="";return}let off=W*S.pos.x/100-F/2;off=Math.max(0,Math.min(W-F,off));room.style.transform=`translateX(${-off}px)`}
+  const GM=$("#game");function kamera(dt){const W=RW,F=GM.offsetWidth;if(W<=F+2){if(S.cam!==0){S.cam=0;room.style.transform=""}return}let off=W*S.pos.x/100-F/2;off=Math.max(0,Math.min(W-F,off));
+    S.cam=S.cam==null||!dt?off:S.cam+(off-S.cam)*Math.min(1,dt/140);room.style.transform=`translate3d(${(-S.cam).toFixed(1)}px,0,0)`}
   function langkah(dx,dy){let nx=S.pos.x+dx,ny=S.pos.y+dy;
     if(dalam(nx,ny)){S.pos.x=nx;S.pos.y=ny}else if(dalam(nx,S.pos.y))S.pos.x=nx;else if(dalam(S.pos.x,ny))S.pos.y=ny;else return false;
     if(Math.abs(dx)>0.01)S.muka=dx<0?-1:1;const R=room.offsetWidth/Math.max(1,room.offsetHeight),v=pandang(me._m,dx,dy,R);if(v)S.v=v;return true}
   function dekat(){let best=null;for(const k in c.hot){const h=c.hot[k],hx=typeof h.x=="function"?h.x():h.x,hy=typeof h.y=="function"?h.y():h.y,d=Math.hypot(hx-S.pos.x,(hy-S.pos.y)*0.6);if(d<(h.r||6)&&(!best||d<best.d))best={k,d}}return best&&best.k}
   function buat(k){const h=c.hot[k];if(h.m){S.muka=h.m;S.v="S"}lukis(false);bunyi("interaksi");h.f(toast)}
   function tick(t){if(!sec.classList.contains("on")){S.loop=false;return}
-    const dt=Math.min(50,t-(S.last||t));S.last=t;const sp=(c.laju||0.014)*dt;let dx=0,dy=0,g=false;
+    const dt=Math.min(100,t-(S.last||t));S.last=t;const sp=(c.laju||0.014)*1.45*dt;let dx=0,dy=0,g=false;
     if(kekunci.ArrowLeft||kekunci.a)dx--;if(kekunci.ArrowRight||kekunci.d)dx++;if(kekunci.ArrowUp||kekunci.w)dy--;if(kekunci.ArrowDown||kekunci.s)dy++;
-    if(dx||dy){S.tuju=null;S.aksi=null;const n=Math.hypot(dx,dy);g=langkah(dx/n*sp,dy/n*sp*1.25)}
+    let wx=0,wy=0;
+    if(dx||dy){S.tuju=null;S.aksi=null;const n=Math.hypot(dx,dy);wx=dx/n*sp;wy=dy/n*sp*1.25}
     else if(S.tuju){const ex=S.tuju.x-S.pos.x,ey=S.tuju.y-S.pos.y,d=Math.hypot(ex,ey);
-      if(d<0.6){S.tuju=null;if(S.aksi){const k=S.aksi;S.aksi=null;buat(k)}}else{g=langkah(ex/d*Math.min(sp,d),ey/d*Math.min(sp,d));if(!g)S.tuju=null}}
-    lukis(g,dt);kamera();c.tick&&c.tick(dt,S,letak,room);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
+      if(d<0.6){S.tuju=null;S.vx=S.vy=0;if(S.aksi){const k=S.aksi;S.aksi=null;buat(k)}}else{const v=Math.min(sp,d*0.35+sp*0.25);wx=ex/d*Math.min(v,d);wy=ey/d*Math.min(v,d)}}
+    const a=Math.min(1,dt/90);S.vx+=(wx-S.vx)*a;S.vy+=(wy-S.vy)*a;   // pecutan & brek lembut
+    if(Math.hypot(S.vx,S.vy)>0.002){g=langkah(S.vx,S.vy);if(!g){S.vx=S.vy=0;if(S.tuju&&!(dx||dy))S.tuju=null}}else{S.vx=S.vy=0}
+    lukis(g,dt*Math.min(1.3,Math.hypot(S.vx,S.vy)/Math.max(sp,1e-6)*1.1));kamera(dt);c.tick&&c.tick(dt,S,letak,room);const k=dekat();act.hidden=!k;if(k){act.dataset.k=k;act.textContent=c.hot[k].label||"Periksa"}
     requestAnimationFrame(tick)}
   function titik(e){const r=room.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
-    if(!dalam(x,y)){let best=null;for(let yy=0;yy<=100;yy+=1)for(let xx=0;xx<=100;xx+=1)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}return{x,y}}
+    if(!dalam(x,y)){let best=null;for(let yy=0;yy<=100;yy+=4)for(let xx=0;xx<=100;xx+=4)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}
+      if(best){const bx=best.x,by=best.y;for(let yy=by-4;yy<=by+4;yy+=.5)for(let xx=bx-4;xx<=bx+4;xx+=.5)if(dalam(xx,yy)){const d=Math.hypot(xx-x,yy-y);if(d<best.d)best={x:xx,y:yy,d}}x=best.x;y=best.y}else{x=S.pos.x;y=S.pos.y}}return{x,y}}
   room.addEventListener("pointerdown",e=>{if(e.target.closest("[data-h]"))return;S.seret=e.pointerId;room.setPointerCapture(S.seret);S.tuju=titik(e);S.aksi=null});
   room.addEventListener("pointermove",e=>{if(e.pointerId===S.seret){S.tuju=titik(e);S.aksi=null}});
   ["pointerup","pointercancel"].forEach(t=>room.addEventListener(t,e=>{if(e.pointerId===S.seret)S.seret=null}));
   room.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const k=b.dataset.h,h=c.hot[k];
     S.tuju={x:typeof h.sx=="function"?h.sx():h.sx,y:typeof h.sy=="function"?h.sy():h.sy};S.aksi=k}));
   act.onclick=e=>{e.stopPropagation();if(act.dataset.k)buat(act.dataset.k)};
-  return{S,toast,mula(){pakai(me,st.g+(c.spr||""));S.v="S";pratonton();lukis(false);requestAnimationFrame(kamera);c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
+  return{S,toast,mula(){pakai(me,st.g+(c.spr||""));S.v="S";pratonton();lukis(false);S.cam=null;requestAnimationFrame(()=>kamera(0));c.mula&&c.mula(toast,S);if(!S.loop){S.loop=true;S.last=0;requestAnimationFrame(tick)}}}}
 document.addEventListener("keydown",e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"].includes(k)&&$(".scr.on .room")){kekunci[k]=true;e.preventDefault()}
   if((k=="e"||k=="Enter")){const a=$(".scr.on .act:not([hidden])");if(a){e.preventDefault();a.click()}}});
