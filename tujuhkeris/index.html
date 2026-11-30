@@ -639,8 +639,8 @@ $("#slots2").innerHTML=slotHTML(1);
 function go(i){bidikHenti();if(!$("#ivid").hidden){$("#ivid").hidden=true;$("#ivV").pause()}if(HIK_AFF.has(i)&&!TOKEN){$("#jKunci").hidden=false;bunyi("klik");return}if(i>=2&&i!=18)LS.set("tk_step",i==9?3:i);if(i!=18&&i!=0)kiDari=i;
   $$(".scr").forEach((s,k)=>s.classList.toggle("on",k==i));
   $$("#steps button").forEach((b,k)=>b.classList.toggle("on",k==i));
-  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4?k2":"a/prolog_w.mp4?k2";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?k2`;const dari=prologDari||0;prologDari=0;const mula=()=>{try{v.currentTime=dari}catch(e){}};if(v.readyState>=1)mula();else v.addEventListener("loadedmetadata",mula,{once:true});v.play().catch(()=>{v.controls=true})}else v.pause();
-  const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?k2`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
+  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4?k3":"a/prolog_w.mp4?k3";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?k3`;const dari=prologDari||0;prologDari=0;const mula=()=>{try{v.currentTime=dari}catch(e){}};if(v.readyState>=1)mula();else v.addEventListener("loadedmetadata",mula,{once:true});v.play().catch(()=>{v.controls=true})}else v.pause();
+  const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?k3`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
   if(i==10)roomStart();if(i==4)JETI.mula();
   lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok",13:"dialog",14:"pondok",15:"pondok",16:"kuiz",17:"tamat",18:"pondok",19:"dialog",20:"jeti",21:"pondok",22:"kuiz",23:"tamat",24:"pondok",25:"jeti",28:"bilik",29:"dialog",30:"kuiz",32:"kuiz",33:"tamat",34:"jeti",35:"pondok",36:"pondok",37:"bilik",38:"pondok"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust_k.jpg`;dlgStart()}if(i==7)qStart();
@@ -1207,7 +1207,7 @@ const BILIK=babak({sec:"#s10",room:"#room",me:"#me2",act:"#act",toast:"#t2",awal
    katil:{x:47,y:80,sx:47,sy:80,m:-1,label:"Baring",f:t=>t(m0Dah()?"Rehat sekejap. Esok sambung perjalanan.":"Belum boleh tidur. Fikiran masih pada bil di atas meja.")},
    pintu:{x:83,y:72,sx:83,sy:72,m:1,label:"Keluar rumah",f:t=>go(28)}},
   mula:t=>{$("#sem").style.width=minum?"100%":"45%";if(m0Dah())$("#bq").innerHTML="<b>Rumah</b><br>Periksa meja atau keluar rumah";
-    const v=$("#vid");v.src=st.g=="l"?"a/prolog_l.mp4?k2":"a/prolog_w.mp4?k2";v.poster=`a/thumb_${st.g}.jpg?k2`;v.preload="auto";v.load();
+    const v=$("#vid");v.src=st.g=="l"?"a/prolog_l.mp4?k3":"a/prolog_w.mp4?k3";v.poster=`a/thumb_${st.g}.jpg?k3`;v.preload="auto";v.load();
     t(m0Dah()?"Selamat pulang. Keris di atas meja menunggu.":sentuh?"Sentuh dan seret jari di lantai untuk berjalan. Pergi ke meja dan periksa bil.":"Klik atau seret di lantai, atau guna kekunci anak panah. Pergi ke meja dan periksa bil.")}});
 const LUAR=babak({sec:"#s28",room:"#lroom",me:"#me6",act:"#act7",toast:"#t7",awal:{x:27,y:88},spr:"k",laju:.012,
   poly:[[22,90],[34,81],[46,74],[57,68],[70,62],[71,55],[70,50],[76,52],[84,60],[92,70],[99,82],[99,100],[16,100]],saiz:y=>14+(y-55)*0.3,
@@ -1216,7 +1216,7 @@ const LUAR=babak({sec:"#s28",room:"#lroom",me:"#me6",act:"#act7",toast:"#t7",awa
    surat:{x:47,y:74,sx:47,sy:74,m:-1,f:t=>t("Peti surat. Satu lagi sampul... notis bil tertunggak.")},
    kedai:{x:55,y:69,sx:55,sy:69,m:-1,f:t=>t("Kedai runcit hujung lorong. Harga barang naik lagi, buku hutang makin tebal.")},
    bangku:{x:66,y:63,sx:66,sy:63,m:1,f:t=>t("Duduk sekejap. Angin sungai petang menyapa, tapi hati masih serabut.")},
-   sungai:{x:86,y:68,sx:86,sy:68,m:1,label:"Berjalan di tepi sungai",f:t=>{if(m0Dah()){t("Sungai Melaka petang ini tenang. Di sinilah semuanya bermula.");return}t("Berjalan menyusur tebing Sungai Melaka...");setTimeout(()=>{prologDari=st.g=="l"?9.0:10.5;go(2)},1100)}}},
+   sungai:{x:86,y:68,sx:86,sy:68,m:1,label:"Berjalan di tepi sungai",f:t=>{if(m0Dah()){t("Sungai Melaka petang ini tenang. Di sinilah semuanya bermula.");return}t("Berjalan menyusur tebing Sungai Melaka...");setTimeout(()=>{prologDari=9.0;go(2)},1100)}}},
   mula:t=>t(m0Dah()?"Taman tempat tinggal kau. Tebing sungai di sebelah kanan.":sentuh?"Seret jari untuk berjalan. Pergi ke tebing Sungai Melaka di sebelah kanan.":"Berjalan ke tebing Sungai Melaka di sebelah kanan.")});
 function roomStart(){BILIK.mula()}
 // jeti
