@@ -3,7 +3,7 @@
 <title>Tujuh Keris: Lost in Malacca</title>
 <meta name="description" content="Game pembelajaran affiliate: Tujuh Keris, Lost in Malacca.">
 <meta property="og:title" content="Tujuh Keris: Lost in Malacca">
-<meta property="og:image" content="https://langgancoway.store/tujuhkeris/a/poster.jpg">
+<meta property="og:image" content="https://langgancoway.store/tujuhkeris/a/poster_k.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -458,11 +458,28 @@ body.hada .quest{right:68px}body.hada .jIkon{display:none}
 .card .tag{z-index:1;left:50%!important;right:auto!important;bottom:10px!important;transform:translateX(-50%);width:max-content;padding:4px 16px!important;border-radius:10px;background:linear-gradient(#6a4122,#3b220f)!important;border:2px solid var(--tepi);font:800 15px "Baloo 2",sans-serif!important;color:#fdf0d4!important;text-shadow:none!important}
 .namebar input{background:linear-gradient(#fbefd6,#efdcb3)!important;color:var(--dakwat)!important;border:2px solid var(--tepi)!important;font:700 16px "Baloo 2",sans-serif!important;box-shadow:inset 0 2px 4px #0003,0 3px 0 #1d0f05}
 .namebar input::placeholder{color:#8a6a48}
+/* ikrar: cozy */
+.why-bg{background:url(a/pondok_k.jpg) center/cover!important;filter:brightness(.5) blur(3px) saturate(.95)!important}
+.why-tok{opacity:.5!important}
+.why{padding:16px 18px 14px;border-radius:16px;background:repeating-linear-gradient(178deg,#ffffff06 0 2px,#0000 2px 13px),linear-gradient(#5a361ce8,#3a2210f0);border:2px solid var(--tepi);box-shadow:inset 0 0 0 2px #24130799,0 4px 0 #1d0f05,0 12px 30px #0008}
+.why-q{font:800 clamp(19px,2.4vw,26px)/1.3 "Baloo 2",sans-serif!important;color:#ffe2a0!important;text-shadow:0 2px 0 #0006!important}
+.why-in{background:linear-gradient(#fbefd6,#efdcb3)!important;color:var(--dakwat)!important;border:2px solid var(--tepi)!important;font:700 15px "Baloo 2",sans-serif!important}
+.why-n{color:#e9cf9a!important;font:700 13px "Baloo 2",sans-serif}
+.ikrar{border:3px solid #7a4d28;box-shadow:0 0 0 3px #3b220f,0 0 0 5px var(--tepi),0 20px 60px #000c!important}
+video.poster{background:none!important}
+/* halaman & splash: hangat */
+body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important}
+.top h1{color:#ffe2a0!important}
+.game{box-shadow:0 0 0 3px #3b220f,0 0 0 5px #d4a464,0 20px 60px #000a!important}
+.splash{background:radial-gradient(circle,#2a160acc,#0d0602f2),url(a/poster_k.jpg) center 30%/cover!important}
+.splash .kr{color:#ffe2a0;text-shadow:0 4px 0 #3b220f,0 8px 24px #000}
+.splash span:last-child{font:800 17px "Baloo 2",sans-serif!important;padding:8px 26px;border-radius:999px;background:linear-gradient(#4a9a55,#2f7a3c 55%,#1f5a2a);border:2px solid #f0d28c;box-shadow:0 3px 0 #1d0f05}
+@media(max-width:640px){#s0 .veil{background:linear-gradient(#0000 28%,#140a04e8 55%,#140a04f5)!important}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan">📜</button><div class="pen" id="hkPen" hidden><div class="pen-k" id="penK"></div><p id="penT"></p><button class="pri" id="penB" hidden>Buka Kitab Penyatuan ›</button></div><div class="ivid" id="ivid" hidden><video id="ivV" playsinline muted preload="auto"></video><div class="iv-t"><small id="ivS"></small><b id="ivJ"></b></div><button class="skip pri" id="ivX">Langkau ›</button></div><nav class="hBar" id="hBar" hidden><button data-hb="kitab" aria-label="Kitab Ilmu"><i>📜</i><span>Kitab</span></button><button data-hb="peta" aria-label="Peta perjalanan"><i>🗺️</i><span>Peta</span></button><button data-hb="tugas" aria-label="Tugasan"><i>✅</i><span>Tugasan</span></button><button data-hb="keris" aria-label="Keris terkumpul"><i>🗡️</i><span>Keris</span></button></nav><div class="jPanel" id="hPanel" hidden><div class="jp-in"><b class="jp-t" id="hpT"></b><div id="hpB"></div><button id="hpX">Tutup</button></div></div><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
 
-<section class="scr on" id="s0"><img class="bg blur" src="a/poster.jpg" alt=""><img class="bg poster" src="a/poster.jpg" alt="Poster: dua pendekar membelakangi, tujuh keris bercahaya di langit Melaka">
+<section class="scr on" id="s0"><img class="bg blur" src="a/poster_k.jpg" alt=""><video class="bg poster" src="a/poster_k.mp4" poster="a/poster_k.jpg" muted loop playsinline autoplay preload="auto" aria-label="Poster: dua perantau berpakaian pendekar, tujuh keris bercahaya di langit Melaka"></video>
 <div class="veil"></div><form class="login" id="login" hidden><b>Log masuk affiliate</b><span style="font-size:14px;color:var(--dim)">Sambung permainan anda dari mana-mana telefon.</span><input id="lWa" inputmode="tel" placeholder="No. WhatsApp" aria-label="No. WhatsApp" autocomplete="tel"><input id="lPin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="pri" type="submit" id="lGo">Masuk</button><span id="lErr" class="err"></span><a href="/affiliate/#daftar">Belum jadi affiliate? Daftar di sini</a><button type="button" id="lBatal">Batal</button></form><div class="title"><b>TUJUH KERIS</b><i>LOST IN MALACCA</i></div>
 <div class="menu" style="flex-direction:column;align-items:center"><p class="tag">Setiap pendekar pernah bermula dari malam yang berat. Tujuh guru menanti untuk mengubah cara kamu mencari rezeki.</p><span style="font:600 14px Cinzel;color:#f6dc95;text-shadow:0 2px 8px #000">Mukadimah · Keris Tanpa Nama</span><div id="menuIn" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"></div></div></section>
 
