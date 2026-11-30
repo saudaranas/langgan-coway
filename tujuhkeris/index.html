@@ -493,7 +493,7 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 
 <section class="scr" id="s2"><video id="vid" playsinline preload="auto"></video><button class="skip pri" data-go="3">Langkau ›</button></section>
 
-<section class="scr" id="s3"><img class="bg" src="a/jeti_bg_k.jpg" alt="" style="width:100%;filter:blur(10px) brightness(.8)"><img class="bg" src="a/tok_k.jpg" alt="Tok Malik di jeti"><img id="me" class="me" src="a/m_bust.jpg" alt="Watak anda"><div class="dlg"><span class="who" id="who">Tok Malik</span><p id="line"></p><div class="opts" id="opts"></div></div></section>
+<section class="scr" id="s3"><img class="bg" src="a/jeti_bg_k.jpg" alt="" style="width:100%;filter:blur(10px) brightness(.8)"><img class="bg" src="a/tok_k.jpg" alt="Tok Malik di jeti"><img id="me" class="me" src="a/m_bust_k.jpg" alt="Watak anda"><div class="dlg"><span class="who" id="who">Tok Malik</span><p id="line"></p><div class="opts" id="opts"></div></div></section>
 
 <section class="scr" id="s4"><div class="room" id="jroom"><video class="bg hidup" src="a/jeti_bg_k.mp4" poster="a/jeti_bg_k.jpg" muted loop playsinline autoplay preload="auto" aria-label="Jeti Melaka lama"></video><div class="ombak"></div>
 <div class="spr anim" id="n1"></div><div class="spr anim" id="n2"></div>
@@ -640,8 +640,8 @@ $("#slots2").innerHTML=slotHTML(1);
 function go(i){bidikHenti();if(!$("#ivid").hidden){$("#ivid").hidden=true;$("#ivV").pause()}if(HIK_AFF.has(i)&&!TOKEN){$("#jKunci").hidden=false;bunyi("klik");return}if(i>=2&&i!=18)LS.set("tk_step",i==9?3:i);if(i!=18&&i!=0)kiDari=i;
   $$(".scr").forEach((s,k)=>s.classList.toggle("on",k==i));
   $$("#steps button").forEach((b,k)=>b.classList.toggle("on",k==i));
-  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?2`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
-  const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?3`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
+  const kv=$("#kvid");if(i!=6)kv.pause();const v=$("#vid");if(i==2){const src=st.g=="l"?"a/prolog_l.mp4?k":"a/prolog_w.mp4?k";if(!v.src.endsWith(src))v.src=src;v.poster=`a/thumb_${st.g}.jpg?k`;v.currentTime=0;v.play().catch(()=>{v.controls=true})}else v.pause();
+  const tv=$("#tvid");if(i==9){tv.src=`a/trailer_${st.g}.mp4?k`;tv.play().catch(()=>{tv.controls=true})}else tv.pause();
   if(i==10)roomStart();if(i==4)JETI.mula();
   lagu({0:"tema",1:"tema",3:"dialog",4:"jeti",5:"pondok",7:"kuiz",8:"tamat",10:"bilik",11:"bilik",12:"pondok",13:"dialog",14:"pondok",15:"pondok",16:"kuiz",17:"tamat",18:"pondok",19:"dialog",20:"jeti",21:"pondok",22:"kuiz",23:"tamat",24:"pondok",25:"jeti",28:"bilik",29:"dialog",30:"kuiz",32:"kuiz",33:"tamat",34:"jeti",35:"pondok",36:"pondok",37:"bilik",38:"pondok"}[i]||null);
   if(i==3){$("#me").src=`a/${st.g=="l"?"m":"w"}_bust_k.jpg`;dlgStart()}if(i==7)qStart();
@@ -1208,7 +1208,7 @@ const BILIK=babak({sec:"#s10",room:"#room",me:"#me2",act:"#act",toast:"#t2",awal
    katil:{x:47,y:80,sx:47,sy:80,m:-1,label:"Baring",f:t=>t(m0Dah()?"Rehat sekejap. Esok sambung perjalanan.":"Belum boleh tidur. Fikiran masih pada bil di atas meja.")},
    pintu:{x:83,y:72,sx:83,sy:72,m:1,label:"Keluar rumah",f:t=>{if(!bilDah&&!m0Dah()){t("Periksa bil di atas meja dulu.");return}go(28)}}},
   mula:t=>{$("#sem").style.width=minum?"100%":"45%";if(m0Dah())$("#bq").innerHTML="<b>Rumah</b><br>Periksa meja atau keluar rumah";
-    const v=$("#vid");v.src=st.g=="l"?"a/prolog_l.mp4":"a/prolog_w.mp4";v.poster=`a/thumb_${st.g}.jpg?2`;v.preload="auto";v.load();
+    const v=$("#vid");v.src=st.g=="l"?"a/prolog_l.mp4?k":"a/prolog_w.mp4?k";v.poster=`a/thumb_${st.g}.jpg?k`;v.preload="auto";v.load();
     t(m0Dah()?"Selamat pulang. Keris di atas meja menunggu.":sentuh?"Sentuh dan seret jari di lantai untuk berjalan. Pergi ke meja dan periksa bil.":"Klik atau seret di lantai, atau guna kekunci anak panah. Pergi ke meja dan periksa bil.")}});
 const LUAR=babak({sec:"#s28",room:"#lroom",me:"#me6",act:"#act7",toast:"#t7",awal:{x:27,y:88},spr:"k",laju:.012,
   poly:[[22,90],[34,81],[46,74],[57,68],[70,62],[71,55],[70,50],[76,52],[84,60],[92,70],[99,82],[99,100],[16,100]],saiz:y=>14+(y-55)*0.3,
