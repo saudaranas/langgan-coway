@@ -496,6 +496,24 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
  #game:has(.scr.on>.room) .hBar i{width:34px!important;height:34px!important;font-size:15px!important}
  #game:has(.scr.on>.room) .hBar button{width:46px!important}
 }
+/* telefon: butang & dialog lebih kecil */
+@media(max-width:640px){
+ .game button:not(.brg):not(.ikan):not(.keris-hs):not(.card):not(.splash):not(.spot):not(.ulang){font-size:14px!important;min-height:34px!important;padding:6px 14px!important;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #2a170a,0 2px 0 #1d0f05!important}
+ .game .opts{gap:6px}
+ .dlg{padding:10px 12px 10px!important;bottom:3%!important;left:2.5%!important;right:2.5%!important}
+ .dlg p{font-size:15px!important;margin:4px 0 8px!important;line-height:1.4}
+ .dlg .who{font-size:13px!important;padding:1px 10px!important;top:-14px!important}
+ .game .act{font-size:15px!important;padding:8px 18px!important}
+ .hBar button{width:40px!important}
+ .hBar i{width:32px!important;height:32px!important;font-size:14px!important;border-width:2px!important}
+ .hBar span{font-size:8.5px!important;padding:0 4px!important}
+ #game:has(.scr.on>.room) .hBar i{width:30px!important;height:30px!important}
+ #game:has(.scr.on>.room) .hBar button{width:42px!important}
+ .mute{min-height:28px!important;width:28px!important;font-size:13px!important}
+ .quest{font-size:12.5px!important}.quest b{font-size:13px!important}
+ .toast2{font-size:13.5px!important}
+ #game .hBar button{box-shadow:none!important;padding:0!important;min-height:0!important;border:0!important;background:none!important}
+}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Tujuh Keris: Lost in Malacca</h1><small>Satu perjalanan. Tujuh guru. Sebuah transformasi diri yang baru.</small></div>
 <div class="game" id="game"><button class="mute" id="mute" aria-label="Senyap atau buka bunyi">♪</button><button class="jIkon" id="jIkon" hidden aria-label="Perjalanan">📜</button><div class="pen" id="hkPen" hidden><div class="pen-k" id="penK"></div><p id="penT"></p><button class="pri" id="penB" hidden>Buka Kitab Penyatuan ›</button></div><div class="ivid" id="ivid" hidden><video id="ivV" playsinline muted preload="auto"></video><div class="iv-t"><small id="ivS"></small><b id="ivJ"></b></div><button class="skip pri" id="ivX">Langkau ›</button></div><nav class="hBar" id="hBar" hidden><button data-hb="kitab" aria-label="Kitab Ilmu"><i>📜</i><span>Kitab</span></button><button data-hb="peta" aria-label="Peta perjalanan"><i>🗺️</i><span>Peta</span></button><button data-hb="tugas" aria-label="Tugasan"><i>✅</i><span>Tugasan</span></button><button data-hb="keris" aria-label="Keris terkumpul"><i>🗡️</i><span>Keris</span></button></nav><div class="jPanel" id="hPanel" hidden><div class="jp-in"><b class="jp-t" id="hpT"></b><div id="hpB"></div><button id="hpX">Tutup</button></div></div><div class="jPanel" id="jPanel" hidden><div class="jp-in"><b class="jp-t">Perjalanan</b><div id="jList"></div><button id="jTutup">Tutup</button></div></div><div class="jPanel" id="jKunci" hidden><div class="jp-in"><b class="jp-t">Untuk affiliate</b><p>Hikayat seterusnya, video Kitab dan Kitab Ilmu dibuka untuk affiliate yang log masuk.</p><button class="pri" id="jkIn">Log masuk affiliate</button><a class="bt" href="/affiliate/" style="text-align:center">Daftar affiliate</a><button id="jkTutup">Tutup</button></div></div><button class="splash" id="splash"><span class="kr">TUJUH KERIS</span><span>Sentuh untuk mula</span></button>
