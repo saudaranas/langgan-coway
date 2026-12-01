@@ -13,13 +13,57 @@
   body{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;color:var(--ink);background:var(--panel);line-height:1.5}
   button,input,select,textarea{font:inherit}
   .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-  header{background:var(--navy);color:#fff}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
-  header b{font-size:17px}
-  header button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
-  .tabs{display:flex;gap:6px;margin:18px 0}
-  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--muted);cursor:pointer}
-  .tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  /* header + menu tab (gaya dashboard affiliate) */
+  .dhead{background:var(--navy);color:#fff}
+  .dhead .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+  .dhead h1{font-size:19px;line-height:1.25}
+  .dhead small{display:block;color:#c3d3e2;font-size:13.5px;font-weight:400}
+  .dhead button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}
+  .tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  .tabs .in{max-width:1000px;margin:0 auto;padding:0 8px;display:flex;overflow-x:auto;scrollbar-width:none}
+  .tabs .in::-webkit-scrollbar{display:none}
+  .tabs button{flex:1 0 auto;border:0;background:none;padding:13px 14px;font-weight:600;font-size:15px;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+  .tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+  .tabs button em{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#fde8e6;color:var(--red);font-size:12px;font-weight:700;margin-left:6px;vertical-align:1px}
+  .tabs button em:empty{display:none}
+  main.wrap{padding-top:20px}
+  .lhd{margin:0 0 14px;padding:0 2px}
+  .lhd b{display:block;font-size:19px;color:var(--navy)}
+  .lhd span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  .box h2{font-size:17px;margin-bottom:10px}
+  .box .bar{margin-bottom:10px}
+  /* ringkasan */
+  .todo{list-style:none}
+  .todo li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+  .todo li:first-child{border-top:0}
+  .todo li span{flex:1}
+  .todo li.ok{color:var(--muted)}
+  .stat.hi{border-color:var(--wa)}
+  .stat.hi b{color:var(--wa)}
+  /* gaji */
+  .gj-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+  .gj-big b{font-size:40px;line-height:1.1;color:var(--navy)}
+  .gj-big span{color:var(--muted);font-size:15px}
+  table.gj{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+  table.gj td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+  table.gj td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+  table.gj td small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+  table.gj td.note{text-align:left;white-space:normal;font-weight:400;padding-left:0}
+  table.gj tr.tot td{border-top:2px solid var(--ink);font-size:17px}
+  .kbar{height:10px;background:var(--panel);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+  .kbar i{display:block;height:100%;background:var(--wa)}
+  .addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}
+  .addgrid label{margin:0 0 4px}
+  .sale{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+  .sale:first-child{border-top:0}
+  .sale b{display:block;font-size:15px}
+  .sale small{color:var(--muted);font-size:13px}
+  .sale .pv{font-weight:700;color:var(--navy);white-space:nowrap}
+  .monthnav{display:flex;align-items:center;gap:8px}
+  .monthnav b{min-width:120px;text-align:center}
+  .pvtbl td:nth-child(2){text-align:left}
+  .warn{background:#fff4dc;border:1px solid #f3d9a4;color:#7a4f00;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
   .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
   .stat span{display:block;font-size:13px;color:var(--muted)}
@@ -93,6 +137,11 @@
   .filter select{width:auto}
   @media (max-width:640px){
     .stats{grid-template-columns:1fr 1fr}
+    .gj-big b{font-size:32px}
+    .pvtbl th:first-child,.pvtbl td:first-child{display:none}
+    .pvtbl th,.pvtbl td{padding:8px 6px}
+    .sale{grid-template-columns:1fr auto}
+    .sale .btn{grid-column:1 / -1;justify-self:start}
     .ag{grid-template-columns:52px 1fr}
     .ag img,.ag .ph{width:52px;height:52px}
     .ag .side{grid-column:1 / -1}
@@ -115,17 +164,95 @@
 </div>
 
 <div id="app" hidden>
-  <header><div class="wrap"><b>Admin Consultant Coway</b><button id="logout">Keluar</button></div></header>
-  <div class="wrap">
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-t="ejen">Ejen</button>
-      <button role="tab" aria-selected="false" data-t="lead">Lead</button>
-      <button role="tab" aria-selected="false" data-t="aff">Affiliate</button>
-      <button role="tab" aria-selected="false" data-t="stat">Statistik</button>
-      <button role="tab" aria-selected="false" data-t="set">Tetapan</button>
-    </div>
+  <div class="dhead"><div class="wrap"><h1>Admin Consultant Coway<small id="hSub">Langgan Coway · team PD</small></h1><button id="logout">Keluar</button></div></div>
+  <nav class="tabs" aria-label="Menu admin"><div class="in" role="tablist">
+    <button role="tab" aria-selected="true" data-t="utama">Utama</button>
+    <button role="tab" aria-selected="false" data-t="lead">Lead<em id="bLead"></em></button>
+    <button role="tab" aria-selected="false" data-t="gaji">Gaji</button>
+    <button role="tab" aria-selected="false" data-t="pv">Senarai PV</button>
+    <button role="tab" aria-selected="false" data-t="ejen">Ejen<em id="bEjen"></em></button>
+    <button role="tab" aria-selected="false" data-t="aff">Affiliate<em id="bAff"></em></button>
+    <button role="tab" aria-selected="false" data-t="stat">Statistik</button>
+    <button role="tab" aria-selected="false" data-t="set">Tetapan</button>
+  </div></nav>
+  <main class="wrap">
 
-    <section id="t-ejen">
+    <section id="t-utama">
+      <div class="lhd"><b>Ringkasan</b><span id="uDate"></span></div>
+      <div class="stats" id="uStats"></div>
+      <div class="box">
+        <div class="bar"><h2 style="margin:0">Gaji bulan ini (anggaran)</h2><button class="btn ghost sm" data-go="gaji">Buka kalkulator gaji</button></div>
+        <div id="uGaji"></div>
+      </div>
+      <div class="box">
+        <h2>Perlu tindakan</h2>
+        <ul class="todo" id="uTodo"></ul>
+      </div>
+    </section>
+
+    <section id="t-gaji" hidden>
+      <div class="lhd"><b>Gaji &amp; komisyen</b><span>Masukkan setiap jualan net. Gaji dikira ikut struktur team PD: basic ikut unit, komisyen PV × 15% dan bonus tier PV.</span></div>
+      <div class="box">
+        <div class="bar">
+          <div class="monthnav"><button class="btn ghost sm" id="gPrev" aria-label="Bulan sebelum">‹</button><b id="gMonth"></b><button class="btn ghost sm" id="gNext" aria-label="Bulan seterusnya">›</button></div>
+        </div>
+        <div class="gj-big"><b id="gTotal">RM0</b><span>anggaran diterima bulan ini</span></div>
+        <div class="kbar"><i id="gBar"></i></div>
+        <p class="hint" id="gNext2"></p>
+        <table class="gj" id="gTable"></table>
+      </div>
+      <div class="box">
+        <h2>Tambah jualan</h2>
+        <div class="addgrid">
+          <div><label for="aKat">Kategori</label><select id="aKat"></select></div>
+          <div><label for="aProd">Produk</label><select id="aProd"></select></div>
+          <div><label for="aPakej">Pakej / promosi</label><select id="aPakej"></select></div>
+          <div><label for="aNama">Pelanggan (pilihan)</label><input id="aNama" maxlength="60" placeholder="Nama pelanggan"></div>
+          <div><label for="aTarikh">Tarikh key-in</label><input id="aTarikh" type="date"></div>
+        </div>
+        <p class="hint" id="aPrev" style="margin-top:10px"></p>
+        <div class="row2" style="margin-top:10px"><button class="btn" id="aAdd">+ Tambah jualan</button></div>
+      </div>
+      <div class="box">
+        <div class="bar"><h2 style="margin:0">Jualan <span id="gMonth2"></span></h2><span class="hint" id="gCount"></span></div>
+        <div id="gList"></div>
+      </div>
+      <div class="box">
+        <h2>Tetapan tambahan bulan ini</h2>
+        <label for="gWsb">Weekly Sales Bonus (RM)</label>
+        <input id="gWsb" type="number" min="0" step="1" placeholder="0">
+        <p class="hint">Isi jika layak WSB (contoh: 3 unit setiap minggu, minimum 10 unit net sebulan). Sahkan jumlah dengan HM.</p>
+        <label class="switch"><input type="checkbox" id="gBasic" checked> Kira gaji basic ikut bilangan unit</label>
+        <p class="hint">Matikan jika basic bulan ini tidak layak.</p>
+      </div>
+      <div class="box">
+        <h2>Struktur gaji yang digunakan</h2>
+        <div class="setgrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+          <div><b>Basic ikut unit</b><table class="gj" id="gBasicTbl"></table></div>
+          <div><b>Bonus komisyen ikut jumlah PV</b><table class="gj" id="gBonusTbl"></table></div>
+        </div>
+        <p class="hint" style="margin-top:10px">Komisyen jualan = PV × 15%. Bulan pertama dibayar 70%, baki 30% dibayar sama rata selama 24 bulan. Data disimpan dalam browser ini sahaja; guna butang di bawah untuk salin simpanan ke peranti lain.</p>
+        <div class="row2 wrapbtn" style="justify-content:flex-start"><button class="btn ghost sm" id="gExport">Salin data jualan</button><button class="btn ghost sm" id="gImport">Tampal data jualan</button></div>
+      </div>
+    </section>
+
+    <section id="t-pv" hidden>
+      <div class="lhd"><b>Senarai PV produk</b><span id="pvInfo"></span></div>
+      <div class="warn">Dalaman sahaja. Memo Coway melarang perkongsian senarai harga dan PV di laman awam atau media sosial.</div>
+      <div class="box">
+        <div class="filter" style="margin-bottom:12px">
+          <input id="pvQ" placeholder="Cari produk, contoh: neo plus" style="flex:1 1 200px;width:auto">
+          <select id="pvKat"></select>
+          <select id="pvPromo"></select>
+          <select id="pvReg"><option value="WM">Semenanjung (WM)</option><option value="EM">Sabah / Sarawak (EM)</option></select>
+        </div>
+        <div class="tablewrap"><table class="st pvtbl" id="pvTable"></table></div>
+        <p class="hint" style="margin-top:8px">Komisyen = PV × 15% (70% bulan pertama). 2M / 4M = servis setiap 2 / 4 bulan. SS = Self-Service. Trade X ialah harga tukar produk lama (PV lebih rendah).</p>
+      </div>
+    </section>
+
+    <section id="t-ejen" hidden>
+      <div class="lhd"><b>Ejen team PD</b><span>Ejen dengan link sendiri. Lead dari link ejen dihantar ke Telegram ejen tersebut.</span></div>
       <div class="stats" id="agStats"></div>
       <div class="bar">
         <h2>Senarai ejen</h2>
@@ -136,6 +263,7 @@
     </section>
 
     <section id="t-lead" hidden>
+      <div class="lhd"><b>Lead</b><span>Lead dari chatbot dan website. Tukar status selepas follow up; Closed dikira untuk affiliate.</span></div>
       <div class="stats" id="leadStats"></div>
       <div class="bar">
         <h2>Lead terkini</h2>
@@ -147,6 +275,7 @@
       <div class="list" id="leadList"></div>
     </section>
     <section id="t-aff" hidden>
+      <div class="lhd"><b>Affiliate</b><span>Komisyen RM100 setiap produk; 11 produk atau lebih sebulan jadi RM200 setiap produk.</span></div>
       <div class="stats" id="afStats"></div>
       <div class="bar">
         <h2>Senarai affiliate</h2>
@@ -178,6 +307,7 @@
       <p class="hint" style="margin-top:8px">Pelawat dikira sekali sehari bagi setiap browser. Paparan dikira setiap kali website dibuka. Klik WhatsApp termasuk butang claim dan chatbot.</p>
     </section>
     <section id="t-set" hidden>
+      <div class="lhd"><b>Tetapan</b><span>Profil utama website, chatbot dan topbar promosi.</span></div>
       <div class="setgrid">
         <div class="setcard">
           <h2>Profil anda</h2>
@@ -215,7 +345,7 @@
       <p class="hint">Perubahan muncul di website dalam masa beberapa saat hingga 10 minit.</p>
     </section>
     <div style="height:40px"></div>
-  </div>
+  </main>
 </div>
 
 <div class="ov" id="ov">
@@ -290,16 +420,197 @@
   try{ const s = sessionStorage.getItem("pin"); if(s) login(s); }catch(e){}
 
   /* tabs */
-  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
-    document.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-selected", x === b));
-    ["ejen","lead","aff","stat","set"].forEach(t => $("t-" + t).hidden = b.dataset.t !== t);
-    if(b.dataset.t === "stat" && !STATS) loadStats();
-  });
+  const TABS = ["utama","lead","gaji","pv","ejen","aff","stat","set"];
+  function goTab(t){
+    if(!TABS.includes(t)) t = "utama";
+    document.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-selected", x.dataset.t === t));
+    TABS.forEach(x => $("t-" + x).hidden = x !== t);
+    if(t === "stat" && !STATS && PIN) loadStats();
+    if(t === "gaji") renderGaji();
+    if(t === "pv") renderPv();
+    try{ sessionStorage.setItem("adTab", t); }catch(e){}
+  }
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { goTab(b.dataset.t); window.scrollTo(0, 0); });
+  document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ goTab(g.dataset.go); window.scrollTo(0, 0); } });
 
   async function load(){
+    renderUtama();
     try{ DATA = await call("adminData", PIN); }catch(e){ toast(e); return; }
-    renderAgents(); renderLeadFilters(); renderLeads(); renderSettings(); renderAffs();
+    renderAgents(); renderLeadFilters(); renderLeads(); renderSettings(); renderAffs(); renderUtama();
+    if(!$("t-stat").hidden && !STATS) loadStats();
+    if(!PVD.length) loadPv();
   }
+
+  /* ---------- utama (ringkasan) ---------- */
+  const RM = n => "RM" + (Math.round(n * 100) / 100).toLocaleString("en-MY", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  function renderUtama(){
+    const now = new Date(Date.now() + 8 * 3600e3);
+    $("uDate").textContent = now.toLocaleDateString("ms-MY", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const G = kiraGaji(bulanKini());
+    $("uGaji").innerHTML = `
+      <div class="gj-big"><b>${RM(G.terima)}</b><span>${G.unit} unit · ${G.pv.toLocaleString("en-MY")} PV · bonus ${G.kadar}%</span></div>
+      <p class="hint">${G.unit ? nextTip(G) : "Belum ada jualan bulan ini. Tambah jualan di tab Gaji."}</p>`;
+    if(!DATA){ $("uStats").innerHTML = `<div class="stat"><span>Memuatkan…</span><b>–</b></div>`; $("uTodo").innerHTML = ""; return; }
+    const L = DATA.leads, today = new Date().toLocaleDateString("en-GB");
+    const baru = L.filter(l => !l["Status Follow-up"] || l["Status Follow-up"] === (DATA.statuses || [])[0]);
+    const agW = DATA.agents.filter(x => x.status === "Menunggu").length;
+    const afW = (DATA.affiliates || []).filter(x => x.status === "Menunggu").length;
+    $("uStats").innerHTML = `
+      <div class="stat"><span>Lead hari ini</span><b>${L.filter(l => String(l["Masa Mula"]).indexOf(today) === 0).length}</b><small>${L.length} jumlah lead</small></div>
+      <div class="stat"><span>Belum follow up</span><b>${baru.length}</b><small>status ${esc((DATA.statuses || ["Baru"])[0])}</small></div>
+      <div class="stat hi"><span>Unit bulan ini</span><b>${G.unit}</b><small>${G.pv.toLocaleString("en-MY")} PV</small></div>
+      <div class="stat"><span>Ejen &amp; affiliate</span><b>${DATA.agents.length + (DATA.affiliates || []).length}</b><small>${DATA.agents.length} ejen · ${(DATA.affiliates || []).length} affiliate</small></div>`;
+    const todo = [
+      [baru.length, `${baru.length} lead belum di-follow up`, "lead"],
+      [agW, `${agW} ejen menunggu kelulusan`, "ejen"],
+      [afW, `${afW} affiliate menunggu kelulusan`, "aff"]
+    ];
+    $("uTodo").innerHTML = todo.map(([n, t, go]) => n
+      ? `<li><span>⚠️ ${t}</span><button class="btn ghost sm" data-go="${go}">Buka</button></li>`
+      : `<li class="ok"><span>✅ ${t.replace(/^0 /, "Tiada ").replace("menunggu kelulusan", "menunggu").replace("belum di-follow up", "tertunggak")}</span></li>`).join("");
+    $("bLead").textContent = baru.length || ""; $("bEjen").textContent = agW || ""; $("bAff").textContent = afW || "";
+  }
+
+  /* ---------- PV ---------- */
+  /* Senarai PV TIDAK disimpan dalam repo (memo Coway: dilarang dikongsi di laman awam).
+     Ia dibaca dari tab "PV" dalam Google Sheet melalui GAS (adminPv) selepas login dengan PIN. */
+  const KAT = {"WP":"Penapis Air","AP":"Penapis Udara","DE":"Dehumidifier","BA":"Bidet","POE":"Outdoor Filter","LC":"Washer / Dryer","REF":"Peti Ais","MAT":"Tilam","MC":"Kerusi Urut","AC":"Aircond"};
+  let PVD = [], PV_INFO = {}, PV_ERR = "";
+  async function loadPv(){
+    PV_ERR = "";
+    try{
+      const d = await call("adminPv", PIN);
+      PV_INFO = d.info || {};
+      PVD = (d.rows || []).map((r, i) => ({ i, kat: String(r[0]).trim(), prod: String(r[1]).trim(), model: String(r[2] || ""), varian: String(r[3] || ""), promo: String(r[4] || ""), ob: String(r[5] || ""), harga: Number(r[6]) || 0, pv: Number(String(r[7]).replace(/,/g, "")) || 0, reg: String(r[8] || "ALL").trim(), memo: String(r[9] || "") }))
+        .filter(r => r.prod && r.pv);
+      if(!PVD.length) PV_ERR = "tiada data dalam tab PV";
+    }catch(e){ PV_ERR = String(e); PVD = []; }
+    $("pvKat").innerHTML = ""; $("aKat").innerHTML = "";
+    if(!$("t-pv").hidden) renderPv();
+    if(!$("t-gaji").hidden) renderGaji();
+  }
+  const pvKey = r => [r.kat, r.prod, r.varian, r.promo, r.reg].join("|");
+  function pvOpts(sel, list, all){ sel.innerHTML = (all ? `<option value="">${all}</option>` : "") + list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(""); }
+  function pvKosong(){
+    return PV_ERR ? `Senarai PV tidak dapat dimuat: ${esc(PV_ERR)}. Pastikan fungsi adminPv sudah ditambah dalam Code.gs dan tab "PV" wujud dalam Sheet.`
+      : (PIN ? "Memuatkan senarai PV…" : "Log masuk untuk lihat senarai PV.");
+  }
+  function renderPv(){
+    if(!PVD.length){ $("pvInfo").textContent = ""; $("pvTable").innerHTML = `<tbody><tr><td>${pvKosong()}</td></tr></tbody>`; return; }
+    if(!$("pvKat").options.length){
+      $("pvInfo").textContent = `${PVD.length} baris${PV_INFO.kemaskini ? " · dikemas kini " + PV_INFO.kemaskini : ""}${PV_INFO.sahHingga ? " · sah hingga " + PV_INFO.sahHingga : ""}`;
+      pvOpts($("pvKat"), Object.entries(KAT), "Semua kategori");
+      pvOpts($("pvPromo"), [...new Set(PVD.map(r => r.promo))].map(p => [p, p]), "Semua promosi");
+      $("pvPromo").value = "WOW 7";
+    }
+    const q = $("pvQ").value.trim().toLowerCase(), k = $("pvKat").value, p = $("pvPromo").value, reg = $("pvReg").value;
+    const rows = PVD.filter(r => (r.reg === "ALL" || r.reg === reg) && (!k || r.kat === k) && (!p || r.promo === p) &&
+      (!q || (r.prod + " " + r.model + " " + r.varian).toLowerCase().includes(q)));
+    $("pvTable").innerHTML = `<thead><tr><th>Kategori</th><th>Produk / pakej</th><th>Promosi</th><th>Bulanan</th><th>PV</th><th>Komisyen 70%</th></tr></thead><tbody>` +
+      (rows.length ? rows.map(r => `<tr><td>${esc(KAT[r.kat] || r.kat)}</td><td><b>${esc(r.prod)}</b><br><small class="hint">${esc(r.varian)}${r.model ? " · " + esc(r.model) : ""}</small></td><td>${esc(r.promo)}<br><small class="hint">${esc(r.ob)}</small></td><td>RM${r.harga.toLocaleString("en-MY")}</td><td><b>${r.pv.toLocaleString("en-MY")}</b></td><td>${RM(r.pv * .15 * .7)}</td></tr>`).join("")
+        : `<tr><td colspan="6">Tiada padanan.</td></tr>`) + `</tbody>`;
+  }
+  ["pvQ","pvKat","pvPromo","pvReg"].forEach(id => $(id).addEventListener(id === "pvQ" ? "input" : "change", renderPv));
+
+  /* ---------- gaji ---------- */
+  const BASIC = [[15, 4100], [10, 3300], [7, 2300], [6, 2100], [5, 1900], [4, 1600], [3, 1300], [2, 800]];
+  const BONUS = [[35001, 11], [22001, 10], [12001, 9], [5001, 8], [0, 5]];
+  const KOM = .15, BAYAR1 = .7, ANSUR = 24;
+  const SKEY = "adGaji1";
+  let GMON = "";
+  function simpanan(){ try{ return JSON.parse(localStorage.getItem(SKEY)) || { jualan: [], bulan: {} }; }catch(e){ return { jualan: [], bulan: {} }; } }
+  function simpan(S){ try{ localStorage.setItem(SKEY, JSON.stringify(S)); }catch(e){ toast("Tidak dapat simpan dalam browser ini."); } }
+  function bulanKini(){ const n = new Date(Date.now() + 8 * 3600e3); return n.toISOString().slice(0, 7); }
+  function tambahBulan(m, d){ const [y, mo] = m.split("-").map(Number), t = new Date(Date.UTC(y, mo - 1 + d, 1)); return t.toISOString().slice(0, 7); }
+  function namaBulan(m){ const [y, mo] = m.split("-").map(Number); return ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"][mo - 1] + " " + y; }
+  const basicOf = u => (BASIC.find(([n]) => u >= n) || [0, 0])[1];
+  const bonusOf = pv => (BONUS.find(([n]) => pv >= n) || [0, 5])[1];
+  function kiraGaji(m){
+    const S = simpanan(), J = S.jualan.filter(j => j.bulan === m), set = S.bulan[m] || {};
+    const pv = J.reduce((a, j) => a + j.pv, 0), unit = J.length, kadar = bonusOf(pv);
+    const kom = pv * KOM, kom1 = kom * BAYAR1, bonus = pv * kadar / 100;
+    const basic = set.basic === false ? 0 : basicOf(unit), wsb = Number(set.wsb) || 0;
+    /* baki 30% dari jualan bulan-bulan lepas: dibayar sama rata selama 24 bulan selepas bulan jualan */
+    let ansur = 0;
+    S.jualan.forEach(j => { const beza = (+m.slice(0, 4) - +j.bulan.slice(0, 4)) * 12 + (+m.slice(5) - +j.bulan.slice(5)); if(beza >= 1 && beza <= ANSUR) ansur += j.pv * KOM * (1 - BAYAR1) / ANSUR; });
+    return { J, pv, unit, kadar, kom, kom1, bonus, basic, wsb, ansur, terima: basic + kom1 + bonus + wsb + ansur, set };
+  }
+  function nextTip(G){
+    const tips = [];
+    const nb = BASIC.slice().reverse().find(([n]) => n > G.unit);
+    if(nb) tips.push(`${nb[0] - G.unit} unit lagi untuk basic ${RM(nb[1])}`);
+    const nt = BONUS.slice().reverse().find(([n]) => n > G.pv);
+    if(nt) tips.push(`${(nt[0] - G.pv).toLocaleString("en-MY")} PV lagi untuk bonus ${nt[1]}%`);
+    return tips.length ? "🎯 " + tips.join(" · ") : "🔥 Tier tertinggi dicapai.";
+  }
+  function renderGaji(){
+    if(!GMON) GMON = bulanKini();
+    if(!$("aKat").options.length && PVD.length) initTambah();
+    $("aAdd").disabled = !PVD.length;
+    if(!PVD.length) $("aPrev").innerHTML = pvKosong();
+    const G = kiraGaji(GMON);
+    $("gMonth").textContent = namaBulan(GMON); $("gMonth2").textContent = namaBulan(GMON);
+    $("gTotal").textContent = RM(G.terima);
+    const nb = BASIC.slice().reverse().find(([n]) => n > G.unit);
+    $("gBar").style.width = (nb ? Math.min(100, G.unit / nb[0] * 100) : 100) + "%";
+    $("gNext2").textContent = nextTip(G);
+    $("gTable").innerHTML = `
+      <tr><td>Gaji basic<small>${G.unit} unit${G.set.basic === false ? " · dimatikan" : ""}</small></td><td>${RM(G.basic)}</td></tr>
+      <tr><td>Komisyen jualan (70%)<small>${G.pv.toLocaleString("en-MY")} PV × 15% = ${RM(G.kom)}, bulan pertama 70%</small></td><td>${RM(G.kom1)}</td></tr>
+      <tr><td>Bonus komisyen<small>${G.pv.toLocaleString("en-MY")} PV × ${G.kadar}%</small></td><td>${RM(G.bonus)}</td></tr>
+      ${G.ansur ? `<tr><td>Ansuran 30% bulan lepas<small>baki komisyen jualan terdahulu, 1/24 sebulan</small></td><td>${RM(G.ansur)}</td></tr>` : ""}
+      ${G.wsb ? `<tr><td>Weekly Sales Bonus</td><td>${RM(G.wsb)}</td></tr>` : ""}
+      <tr class="tot"><td>Anggaran diterima</td><td>${RM(G.terima)}</td></tr>
+      <tr><td colspan="2" class="note"><small>Baki 30% jualan bulan ini: ${RM(G.kom * .3)}, dibayar ${RM(G.kom * .3 / ANSUR)} sebulan selama 24 bulan. Hanya jualan net (dipasang &amp; bayaran pertama berjaya) dibayar.</small></td></tr>`;
+    $("gCount").textContent = `${G.unit} unit · ${G.pv.toLocaleString("en-MY")} PV`;
+    $("gList").innerHTML = G.J.length ? G.J.map(j => `
+      <div class="sale">
+        <div><b>${esc(j.prod)}</b><small>${esc(j.varian)} · ${esc(j.promo)} · RM${j.harga}/bulan${j.nama ? " · " + esc(j.nama) : ""}${j.tarikh ? " · " + esc(j.tarikh.split("-").reverse().join("/")) : ""}</small></div>
+        <span class="pv">${j.pv.toLocaleString("en-MY")} PV</span>
+        <button class="btn del sm" data-del="${esc(j.id)}">Buang</button>
+      </div>`).join("") : `<div class="empty">Belum ada jualan untuk ${namaBulan(GMON)}.</div>`;
+    $("gWsb").value = G.set.wsb || ""; $("gBasic").checked = G.set.basic !== false;
+    $("gBasicTbl").innerHTML = BASIC.slice().reverse().map(([n, rm], i, a) => `<tr><td>${n}${a[i + 1] ? (a[i + 1][0] - 1 > n ? "–" + (a[i + 1][0] - 1) : "") : "+"} unit</td><td>${RM(rm)}</td></tr>`).join("");
+    $("gBonusTbl").innerHTML = BONUS.slice().reverse().map(([n, k], i, a) => `<tr><td>${a[i + 1] ? (n ? n.toLocaleString("en-MY") : "0") + " – " + (a[i + 1][0] - 1).toLocaleString("en-MY") : n.toLocaleString("en-MY") + " ke atas"} PV</td><td>${k}%</td></tr>`).join("");
+  }
+  function initTambah(){
+    pvOpts($("aKat"), Object.entries(KAT).filter(([k]) => PVD.some(r => r.kat === k)));
+    $("aTarikh").value = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    $("aKat").onchange = () => { pvOpts($("aProd"), [...new Set(PVD.filter(r => r.kat === $("aKat").value).map(r => r.prod))].map(p => [p, p])); $("aProd").onchange(); };
+    $("aProd").onchange = () => {
+      const rows = PVD.filter(r => r.kat === $("aKat").value && r.prod === $("aProd").value && r.reg !== "EM");
+      pvOpts($("aPakej"), rows.map(r => [r.i, `${r.promo} · ${r.varian} · RM${r.harga} · ${r.pv.toLocaleString("en-MY")} PV`]));
+      const w7 = rows.find(r => r.promo === "WOW 7"); if(w7) $("aPakej").value = w7.i;
+      $("aPakej").onchange();
+    };
+    $("aPakej").onchange = () => { const r = PVD[+$("aPakej").value]; $("aPrev").textContent = r ? `${r.pv.toLocaleString("en-MY")} PV → komisyen ${RM(r.pv * KOM)} (bulan pertama ${RM(r.pv * KOM * BAYAR1)}). Harga Semenanjung; untuk Sabah/Sarawak semak tab Senarai PV.` : ""; };
+    if(PVD.some(r => r.kat === "WP")) $("aKat").value = "WP";
+    $("aKat").onchange();
+  }
+  $("aAdd").onclick = () => {
+    const r = PVD[+$("aPakej").value]; if(!r){ toast("Pilih produk dan pakej."); return; }
+    const t = $("aTarikh").value || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    const S = simpanan();
+    S.jualan.push({ id: Date.now().toString(36), bulan: t.slice(0, 7), tarikh: t, nama: $("aNama").value.trim(), key: pvKey(r), kat: r.kat, prod: r.prod, varian: r.varian, promo: r.promo, harga: r.harga, pv: r.pv });
+    simpan(S); GMON = t.slice(0, 7); $("aNama").value = "";
+    toast(r.prod + " ditambah (" + r.pv.toLocaleString("en-MY") + " PV)."); renderGaji(); renderUtama();
+  };
+  $("gList").onclick = e => {
+    const b = e.target.closest("[data-del]"); if(!b) return;
+    const S = simpanan(), j = S.jualan.find(x => x.id === b.dataset.del); if(!j || !confirm("Buang jualan " + j.prod + "?")) return;
+    S.jualan = S.jualan.filter(x => x.id !== j.id); simpan(S); renderGaji(); renderUtama();
+  };
+  function setBulan(k, v){ const S = simpanan(); S.bulan[GMON] = Object.assign({}, S.bulan[GMON], { [k]: v }); simpan(S); renderGaji(); renderUtama(); }
+  $("gWsb").onchange = () => setBulan("wsb", Math.max(0, Number($("gWsb").value) || 0));
+  $("gBasic").onchange = () => setBulan("basic", $("gBasic").checked);
+  $("gPrev").onclick = () => { GMON = tambahBulan(GMON, -1); renderGaji(); };
+  $("gNext").onclick = () => { GMON = tambahBulan(GMON, 1); renderGaji(); };
+  $("gExport").onclick = () => copy(JSON.stringify(simpanan()), "Data jualan disalin. Tampal di peranti lain melalui butang Tampal data jualan.");
+  $("gImport").onclick = () => {
+    const t = prompt("Tampal data jualan yang disalin dari peranti lain:"); if(!t) return;
+    try{ const d = JSON.parse(t); if(!Array.isArray(d.jualan)) throw 0; if(!confirm(`Gantikan data di browser ini dengan ${d.jualan.length} jualan?`)) return; simpan({ jualan: d.jualan, bulan: d.bulan || {} }); renderGaji(); renderUtama(); toast("Data jualan dipulihkan."); }
+    catch(e){ toast("Data tidak sah."); }
+  };
 
   /* affiliate */
   function affLeads(id){ return DATA.leads.filter(l => l["Affiliate"] === id); }
@@ -799,6 +1110,8 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
       img.onerror = rej; img.src = url;
     });
   }
+  /* buka semula tab terakhir (selepas semua fungsi & data siap) */
+  try{ goTab(sessionStorage.getItem("adTab") || "utama"); }catch(e){ goTab("utama"); }
 </script>
 </body>
 </html>
