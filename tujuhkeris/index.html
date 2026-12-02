@@ -265,7 +265,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .kenal{margin-top:10px;padding:8px 10px;border-left:3px solid var(--gold);background:#ffffff08;border-radius:0 10px 10px 0}
 #kUl{float:left}
 @media(max-width:640px){.tangkap img{width:58%}.air{height:104px}}
-.kad-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kad-h b{font:700 clamp(18px,2.3vw,22px) Cinzel,serif;color:#f6dc95}
+.kad-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kad-x{margin-left:auto;background:none;border:1px solid #f6dc9566;color:#f6dc95;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:15px}#trBantu{display:block;margin:10px auto 0;background:none;border:1px dashed var(--gold);color:#f6dc95;border-radius:10px;padding:8px 12px;cursor:pointer}#trBantu[hidden]{display:none}.kad-h b{font:700 clamp(18px,2.3vw,22px) Cinzel,serif;color:#f6dc95}
 .suhu{display:inline-block;font:700 12px "Alegreya Sans";border-radius:99px;padding:2px 10px;color:#fff;background:#3b6fb0}.suhu.s1{background:#c08a1e}.suhu.s2{background:#b8322f}
 .kad-p{margin:6px 0 4px;font-size:clamp(15px,1.9vw,18px)}.kad-q{margin:0 0 8px;color:var(--gold);font-size:14px}
 .kad-o{display:grid;gap:8px}.kad-o button{text-align:left;border-radius:12px;font-weight:500;line-height:1.35;padding:10px 14px}
@@ -578,9 +578,9 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 <section class="scr" id="s14"><div class="pv" id="kpv"><div class="pin" id="kpin"><img class="bg" src="a/kolam_k.jpg" alt="Kolam ikan di belakang pondok Tok Malik"><div id="riak"></div></div></div>
 <div class="hud"><div class="quest" id="kq"><b>Tugas</b><br>Pancing 5 ekor ikan · <span id="kn">0</span>/5</div><div class="toast2" id="kt"></div></div>
 <div class="kad" id="kad" hidden>
-<div id="kP1"><div class="kad-h"><b>Memancing</b><span class="suhu s0" id="kSab">Sabar</span></div>
+<div id="kP1"><div class="kad-h"><b>Memancing</b><span class="suhu s0" id="kSab">Sabar</span><button class="kad-x" id="kX" aria-label="Tutup">✕</button></div>
 <div class="air" id="kAir"><div class="tali"></div><div class="pel" id="kPel"><i></i></div><button class="seru" id="trSeru" hidden aria-label="Tarik sekarang">!</button></div>
-<div class="tarik" id="tarik"><p id="trT"></p><div class="meter" id="trM" hidden><i id="trZ"></i><b id="trN"></b></div><div class="tr-d" id="trD"></div><button class="pri" id="trSen">Sentak!</button><button class="pri" id="trGo" hidden>Tarik!</button></div></div>
+<div class="tarik" id="tarik"><p id="trT"></p><div class="meter" id="trM" hidden><i id="trZ"></i><b id="trN"></b></div><div class="tr-d" id="trD"></div><button class="pri" id="trSen">Sentak!</button><button class="pri" id="trGo" hidden>Tarik!</button><button id="trBantu" hidden>🤝 Minta Tok Malik bantu tarik</button></div></div>
 <div id="kP2" hidden><div class="tangkap" id="kTk"><img id="kIm" alt="" onerror="this.removeAttribute('src');this.classList.add('tiada')"><div class="tk-i"><small>Ikan diperoleh</small><b id="kSp"></b><i id="kSl"></i><span id="kBr"></span></div></div>
 <div class="kenal"><div class="kad-h"><b id="kNm"></b><span class="suhu" id="kSu"></span></div><p class="kad-p" id="kPe"></p></div>
 <p class="kad-q">Kau dah dapat perhatian dia. Macam mana kau nak layan?</p><div class="kad-o" id="kOp"></div><p class="kad-f" id="kFb"></p><button id="kUl" hidden>↻ Pancing semula</button><button class="pri" id="kGo" hidden>Masuk bakul ›</button></div>
@@ -896,6 +896,7 @@ const IKJ=[["Lampam Jawa","Barbonymus gonionotus","lampam",.3,.8],["Ikan Keli","
 function kadBuka(i){kAktif=i;tarikHenti();bunyi("interaksi");vo(null);
   $("#kP1").hidden=false;$("#kP2").hidden=true;$("#kad").hidden=false;$("#kad").scrollTop=0;
   tarikMula(()=>kDapat(i))}
+$("#kX").onclick=()=>{tarikHenti();$("#kad").hidden=true;bunyi("klik")};
 function kDapat(i){const f=IKAN[i],j=IKJ[i];bunyi("ganjaran");
   $("#kP1").hidden=true;$("#kP2").hidden=false;const tk=$("#kTk");tk.classList.remove("lepas");void tk.offsetWidth;
   $("#kIm").classList.remove("tiada");$("#kIm").src="a/ikan_"+j[2]+".png";$("#kIm").alt=j[0];$("#kSp").textContent=j[0];$("#kSl").textContent=j[1];
@@ -1014,7 +1015,7 @@ $("#rUl").onclick=()=>ujiShow();
 var bdRaf=0;
 function bidikHenti(){cancelAnimationFrame(bdRaf)}
 function bidikMula(selesai){bidikHenti();const R=$("#ret"),N=$("#nfs"),T=$("#bT"),H=$("#bTahan"),L=$("#bLepas");
-  let t=Math.random()*10,nafas=1,tahan=false,dah=false,x=50,y=50,last=0;const A0=22+ui*4,ang=(Math.random()<.5?-1:1)*(4+ui*2);
+  let t=Math.random()*10,nafas=1,tahan=false,dah=false,x=50,y=50,last=0;const A0=20+ui*2,ang=(Math.random()<.5?-1:1)*(3+ui);let tersasar=0;
   $("#angin").textContent="🍃 Angin "+(ang<0?"←":"→");T.textContent="Tahan nafas supaya busur stabil, lepaskan bila tanda di tengah.";L.disabled=false;
   const jalan=ts=>{const dt=Math.min(50,ts-(last||ts))/1000;last=ts;t+=dt;
     if(tahan&&nafas>0){nafas=Math.max(0,nafas-dt/2.6)}else{if(tahan&&nafas<=0){tahan=false;H.classList.remove("on");T.textContent="Nafas habis! Busur bergoyang."}nafas=Math.min(1,nafas+dt/3.5)}
@@ -1024,9 +1025,9 @@ function bidikMula(selesai){bidikHenti();const R=$("#ret"),N=$("#nfs"),T=$("#bT"
   bdRaf=requestAnimationFrame(jalan);
   const on=e=>{e.preventDefault();if(dah||nafas<=0.05)return;tahan=true;H.classList.add("on")},off=()=>{tahan=false;H.classList.remove("on")};
   H.onpointerdown=on;H.onpointerup=off;H.onpointerleave=off;H.onpointercancel=off;H.onclick=e=>e.preventDefault();
-  L.onclick=()=>{if(dah)return;const d=Math.hypot(x-50,y-50);
-    if(d<=13){dah=true;bidikHenti();off();L.disabled=true;bunyi("ganjaran");panah(true);T.textContent=d<=6?"🎯 Tepat di tengah! Fokus kau tajam.":"🎯 Kena sasaran!";setTimeout(selesai,900)}
-    else{bunyi("klik");panah(false);T.textContent=d<=22?"Hampir! Tunggu tanda betul-betul di tengah.":"Tersasar jauh. Tahan nafas, jangan gopoh."}}}
+  L.onclick=()=>{if(dah)return;const d=Math.hypot(x-50,y-50),rad=tersasar>=3?20:14;
+    if(d<=rad){dah=true;bidikHenti();off();L.disabled=true;bunyi("ganjaran");panah(true);T.textContent=d<=6?"🎯 Tepat di tengah! Fokus kau tajam.":"🎯 Kena sasaran!";setTimeout(selesai,900)}
+    else{bunyi("klik");panah(false);tersasar++;T.textContent=tersasar==3?"Pak Andak pegang bahu kau dan luruskan busur. Sasaran kini lebih mudah. Tahan nafas, lepas!":d<=22?"Hampir! Tekan lama Tahan nafas, lepas bila tanda di tengah.":"Tersasar jauh. Tekan lama Tahan nafas, jangan gopoh."}}}
 function panah(kena){const g=$("#s20"),a=document.createElement("span");a.className="panah";a.textContent="➶";g.appendChild(a);
   const T=$$("#sasar i")[ui]||$$("#sasar i")[1],hp=getComputedStyle($("#sasar")).display=="none";requestAnimationFrame(()=>requestAnimationFrame(()=>{if(kena){a.style.left=hp?"52%":getComputedStyle(T).left;a.style.top=hp?"30%":getComputedStyle(T).top}else{a.style.left="92%";a.style.top="12%"}}));
   setTimeout(()=>{if(kena)T.classList.add("kena");a.style.opacity=0},560);setTimeout(()=>a.remove(),1000)}
@@ -1103,7 +1104,8 @@ let trRaf=0,trTm=0;
 function tarikHenti(){cancelAnimationFrame(trRaf);clearTimeout(trTm)}
 let sbN=0;
 function tarikMula(selesai){const seru=$("#trSeru"),M=$("#trM"),Z=$("#trZ"),N=$("#trN"),D=$("#trD"),G=$("#trGo"),S=$("#trSen"),P=$("#trT"),pel=$("#kPel");
-  const PERLU=3;let kena=0,silap=0,pos=0,arah=1,laju=.9,zx=0,zw=24,fasa="";
+  const PERLU=3;let kena=0,silap=0,pos=0,arah=1,laju=.6,zx=0,zw=28,fasa="",gagal=0;const B=$("#trBantu");B.hidden=true;B.onclick=()=>{fasa="dah";tarikHenti();B.hidden=true;M.hidden=true;G.hidden=true;S.hidden=true;seru.hidden=true;P.textContent="";selesai()};
+  const mudah=()=>gagal>=2;const gagalLagi=()=>{gagal++;if(gagal>=3)B.hidden=false};
   const titik=()=>{D.textContent=fasa=="meter"?"🐟".repeat(kena)+"○".repeat(PERLU-kena):""};
   const pk=c=>{pel.className="pel"+(c?" "+c:"")};
   function tunggu(){fasa="tunggu";tarikHenti();M.hidden=true;G.hidden=true;seru.hidden=true;S.hidden=false;pk("");kena=0;titik();
@@ -1113,18 +1115,18 @@ function tarikMula(selesai){const seru=$("#trSeru"),M=$("#trM"),Z=$("#trZ"),N=$(
       else trTm=setTimeout(makan,700+Math.random()*1100)};
     trTm=setTimeout(kocak,1300+Math.random()*1500)}
   function makan(){if(fasa!="tunggu")return;fasa="seru";pk("tenggelam");seru.hidden=false;P.textContent="Pelampung tenggelam! Sentak sekarang!";bunyi("interaksi");
-    trTm=setTimeout(()=>{if(fasa=="seru"){fasa="x";seru.hidden=true;pk("");P.textContent="Terlambat. Ikan lepaskan umpan. Hulur semula...";trTm=setTimeout(tunggu,1400)}},1300)}
+    trTm=setTimeout(()=>{if(fasa=="seru"){fasa="x";seru.hidden=true;pk("");gagalLagi();P.textContent="Terlambat. Ikan lepaskan umpan. Hulur semula...";trTm=setTimeout(tunggu,1400)}},mudah()?2400:1800)}
   function sentak(){if(fasa=="seru"){clearTimeout(trTm);seru.hidden=true;S.hidden=true;meter();return}
     if(fasa=="tunggu"){fasa="x";clearTimeout(trTm);pk("lari");bunyi("klik");P.textContent="Gopoh! Ikan terkejut dan lari. Tunggu pelampung betul-betul tenggelam.";vo(["sb1","sb2","sb3"][sbN++%3]);trTm=setTimeout(tunggu,2600)}}
   seru.onclick=sentak;S.onclick=sentak;
-  function zon(){zw=Math.max(12,24-kena*5);zx=8+Math.random()*(84-zw);Z.style.left=zx+"%";Z.style.width=zw+"%"}
-  function meter(){fasa="meter";pk("tenggelam");M.hidden=false;G.hidden=false;silap=0;laju=.9+kena*.35;zon();titik();P.textContent="Ikan terkait dan melawan! Tekan Tarik! bila jarum di zon hijau.";bunyi("klik");
+  function zon(){zw=mudah()?34:Math.max(18,28-kena*4);zx=8+Math.random()*(84-zw);Z.style.left=zx+"%";Z.style.width=zw+"%"}
+  function meter(){fasa="meter";pk("tenggelam");M.hidden=false;G.hidden=false;silap=0;laju=(mudah()?.45:.6)+kena*(mudah()?.1:.2);zon();titik();P.textContent="Ikan terkait dan melawan! Tekan Tarik! bila jarum di zon hijau.";bunyi("klik");
     let t0=performance.now();const jalan=t=>{const dt=Math.min(50,t-t0);t0=t;pos+=arah*laju*dt/10;if(pos>=100){pos=100;arah=-1}if(pos<=0){pos=0;arah=1}N.style.left=pos+"%";trRaf=requestAnimationFrame(jalan)};trRaf=requestAnimationFrame(jalan)}
   const tekan=()=>{if(fasa!="meter")return;if(pos>=zx&&pos<=zx+zw){kena++;titik();M.classList.remove("kena");void M.offsetWidth;M.classList.add("kena");bunyi("pilih");
       if(kena>=PERLU){fasa="dah";tarikHenti();M.hidden=true;G.hidden=true;P.textContent="";selesai();return}
-      laju+=.35;zon();P.textContent=kena==PERLU-1?"Sikit lagi! Sekali lagi di zon hijau.":"Bagus! Ikan melawan, tarik lagi."}
+      laju+=mudah()?.1:.2;zon();P.textContent=kena==PERLU-1?"Sikit lagi! Sekali lagi di zon hijau.":"Bagus! Ikan melawan, tarik lagi."}
     else{silap++;M.classList.remove("silap");void M.offsetWidth;M.classList.add("silap");bunyi("klik");
-      if(silap>=3){fasa="x";tarikHenti();P.textContent="Tali kendur, ikan terlepas! Hulur umpan semula...";M.hidden=true;G.hidden=true;trTm=setTimeout(tunggu,1500)}
+      if(silap>=3){fasa="x";tarikHenti();gagalLagi();P.textContent=mudah()?"Tali kendur, ikan terlepas! Tok Malik pegang joran bersama kau. Cuba lagi, kali ini lebih tenang...":"Tali kendur, ikan terlepas! Hulur umpan semula...";M.hidden=true;G.hidden=true;trTm=setTimeout(tunggu,1500)}
       else P.textContent=`Terlepas zon! (${silap}/3) Tunggu jarum masuk hijau.`}};
   G.onclick=tekan;M.onclick=tekan;
   tunggu()}
