@@ -181,6 +181,7 @@
   .pt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}.pt-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pt-t b{word-break:break-all}.pt-t span{font-size:13px;white-space:nowrap;background:#e8f6ee;color:#13723a;border-radius:99px;padding:2px 8px}
   .pt small{display:block;color:var(--muted);font-size:13px}.pt .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pt .btn{width:auto;margin:0;padding:7px 12px;font-size:14px}
   .ujb{border:0;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline;cursor:pointer;padding:2px 0;display:block}
+.ld{opacity:.85;cursor:wait}.ld::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ldp .7s linear infinite}@keyframes ldp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -452,26 +453,26 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
   $("fDaftar").onsubmit = async e => {
     e.preventDefault(); $("dErr").textContent = "";
     if(!$("dOk").checked){ $("dErr").textContent = "Sila tanda persetujuan dahulu."; return; }
-    const b = $("dGo"); b.disabled = true; b.textContent = "Menghantar…";
+    const b = $("dGo"); b.disabled = true; b.classList.add("ld"); b.textContent = "Menghantar…";
     try{
       const r = await call("daftarAffiliate", { nama: $("dNama").value, wa: $("dWa").value, pin: $("dPin").value, customId: $("dId").value });
       if(!r.ok) throw r.error;
       $("fDaftar").hidden = true; $("dSwitch").hidden = true; $("dDone").hidden = false;
     }catch(err){ $("dErr").textContent = err; }
-    b.disabled = false; b.textContent = "Hantar pendaftaran";
+    b.disabled = false; b.classList.remove("ld"); b.textContent = "Hantar pendaftaran";
   };
 
   /* log masuk */
   let TOKEN = "";
   $("fLogin").onsubmit = async e => {
     e.preventDefault(); $("lErr").textContent = "";
-    const b = $("lGo"); b.disabled = true; b.textContent = "Menyemak…";
+    const b = $("lGo"); b.disabled = true; b.classList.add("ld"); b.textContent = "Menyemak…";
     try{
       const d = await call("affLogin", $("lWa").value, $("lPin").value);
       TOKEN = d.token; try{ sessionStorage.setItem("aft", TOKEN); }catch(x){}
       render(d);
     }catch(err){ $("lErr").textContent = err; }
-    b.disabled = false; b.textContent = "Log masuk";
+    b.disabled = false; b.classList.remove("ld"); b.textContent = "Log masuk";
   };
   $("out").onclick = () => { try{ sessionStorage.removeItem("aft"); }catch(x){} TOKEN = ""; show("vLogin"); };
   try{
