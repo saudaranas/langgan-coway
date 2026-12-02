@@ -286,7 +286,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 .ki-c.kunci{opacity:.6;filter:grayscale(.6)}.ki-c.kunci h3::after{content:" 🔒"}
 .ki-c button{margin-top:8px;background:var(--mar);color:#f6dc95;border-color:var(--mar);min-height:38px;padding:6px 16px;font-size:14px}
 .ki-c .bio{display:block;margin-top:6px;background:#6b4a2218;border-left:3px solid var(--mar);padding:6px 10px;font-style:italic}
-.ki-v{position:absolute;inset:0;z-index:9;background:#000;display:flex;flex-direction:column}.ki-v[hidden]{display:none}.ki-v video{position:relative;flex:1}.ki-v button{border-radius:0;border:0}
+.ki-v{position:absolute;inset:0;z-index:9;background:#000;display:flex;flex-direction:column}.ki-v[hidden]{display:none}.ki-v video{position:relative;inset:auto;flex:1;min-height:0;width:100%;height:auto;object-fit:contain}.ki-v button{border-radius:0;border:0}
 .sasar{position:absolute;inset:0;pointer-events:none}.sasar i{position:absolute;width:11%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 0 #ffcf5a;transition:box-shadow .4s}
 .sasar i:nth-child(1){left:34.5%;top:56%;width:5.5%}.sasar i:nth-child(2){left:53%;top:56.5%;width:9.5%}.sasar i:nth-child(3){left:77.5%;top:57%;width:15%}@media(max-width:640px){.sasar{display:none}}
 .sasar i.kena{box-shadow:0 0 0 6px #ffe9a8,0 0 40px 14px #ffcf5a}
@@ -596,8 +596,8 @@ body{background:radial-gradient(120% 80% at 50% 0,#4a2c16,#140a04 75%)!important
 <div class="e-box" id="hTug" hidden><b>Tugasan dunia sebenar</b><p class="e-kec">Ikan kolam kau ialah orang yang dah kenal kau. Buat satu demi satu.</p><ol id="tugas1" class="tugasL"></ol><a class="bt bt-dash" href="/affiliate/?dari=game&amp;tab=kawan">Buka Buku 20 Kawan</a></div>
 <div class="e-box" id="hSet" hidden><b>Apa seterusnya?</b><ul><li><b>Hikayat Kedua: Pemanah di Rimba.</b> Bina akaun media sosial peribadi dan pilih satu niche.<br><button class="pri e-set1" data-go="19">Mula Hikayat Kedua ›</button></li></ul><p class="e-kec" style="margin-top:8px">Ilmu Kolam tersimpan dalam <b>Kitab Ilmu</b> di menu utama.</p></div>
 <button data-go="0" id="hBal" hidden>Kembali ke menu</button></div></section>
-<section class="scr" id="s18"><div class="peta kilmu"><div class="pt-h">Kitab Ilmu</div><p class="kb-i">Semua ilmu yang kau kumpul sepanjang perjalanan</p><div class="ki-l" id="kiL"></div><div class="pt-nav"><button class="pri" id="kiBal">‹ Kembali</button></div>
-<div class="ki-v" id="kiV" hidden><video id="kiVid" playsinline controls preload="none" poster="a/kitab0.jpg"></video><button id="kiVx">Tutup video</button></div></div></section>
+<section class="scr" id="s18"><div class="peta kilmu"><div class="pt-h">Kitab Ilmu</div><p class="kb-i">Semua ilmu yang kau kumpul sepanjang perjalanan</p><div class="ki-l" id="kiL"></div><div class="pt-nav"><button class="pri" id="kiBal">‹ Kembali</button></div></div>
+<div class="ki-v" id="kiV" hidden><video id="kiVid" playsinline controls preload="none" poster="a/kitab0.jpg"></video><button id="kiVx">Tutup video</button></div></section>
 <section class="scr" id="s19"><img class="bg" src="a/rimba_k.jpg" alt="" style="filter:blur(8px) brightness(.75)"><img class="bg h1tok" src="a/andak_k.jpg" alt="Pak Andak, pemanah rimba"><div class="dlg"><span class="who">Pak Andak</span><p id="h2line"></p><div class="opts" id="h2opts"></div></div></section>
 <section class="scr" id="s20"><img class="bg" src="a/rimba_k.jpg" alt="Gelanggang memanah di pinggir rimba"><div class="sasar" id="sasar"><i></i><i></i><i></i></div>
 <div class="hud"><div class="quest" id="rq"><b>Ujian <span id="rn">1</span>/3</b><br><span id="rqt"></span></div><div class="toast2" id="rt"></div></div>
