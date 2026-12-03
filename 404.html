@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langgan Coway</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Penapis air, penapis udara, tilam dan peralatan rumah Coway. Promo bulanan.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Langgan Coway">
+<meta property="og:title" content="Langgan Coway">
+<meta property="og:description" content="Penapis air, penapis udara, tilam dan peralatan rumah. Promo bulanan.">
+<meta property="og:image" content="https://langgancoway.store/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/coway-icon.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px system-ui,sans-serif;color:#14212b;background:#f3f6f8}p{text-align:center;padding:24px;line-height:1.5}.s{display:block;width:28px;height:28px;border:3px solid #dbe2e7;border-top-color:#163a5c;border-radius:50%;margin:0 auto 12px;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}a{color:#0079c2}</style>
+</head>
+<body>
+<p id="m"><span class="s" aria-hidden="true"></span>Membuka halaman…<br><a href="/" id="alt">Tekan di sini jika tidak terbuka</a></p>
+<script>
+(function(){
+  /* Link pendek bersih: langgancoway.store/KOD (GitHub Pages hantar semua alamat yang tiada ke fail ini).
+     1) cuba link ejen (qlGo), 2) jika tiada, cuba link affiliate (action=go, sama seperti /l/?KOD). */
+  var API = "https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
+  var RESERVED = ["admin","affiliate","artikel","chat","checklist","daftar","ejen","img","l","nota-pd","qualified-lead","qulified-lead","roda-impian","tools","tujuhkeris"];
+  var seg = "";
+  try { seg = decodeURIComponent(location.pathname.split("/").filter(Boolean)[0] || ""); } catch (e) {}
+  var kod = seg.toLowerCase();
+  var pergi = function(u){ location.replace(u || "/"); };
+  if (!/^[a-z0-9-]{1,30}$/.test(kod) || RESERVED.indexOf(kod) !== -1) {
+    /* halaman dalam folder sebenar yang tiada: tunjuk mesej, bukan link pendek */
+    document.getElementById("m").innerHTML = "Halaman ini tidak dijumpai.<br><a href=\"/\">Pergi ke laman utama</a>";
+    return;
+  }
+  var tamat = setTimeout(function(){ pergi("/"); }, 9000);
+  var simpan = function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return !!localStorage.getItem(k); } catch (e) { return false; } };
+  var bersih = function(t){ t = String(t || "/"); return /^\/(?!\/)/.test(t) ? t : "/"; };
+  var tambah = function(t, k, v){ return t + (t.indexOf("?") === -1 ? "?" : "&") + k + "=" + encodeURIComponent(v); };
+  var ejen = fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "qlGo", args: [kod] }) })
+    .then(function(r){ return r.json(); }).then(function(j){ return j && j.ok && j.data && j.data.ok ? j.data : null; }).catch(function(){ return null; });
+  var aff = fetch(API + "?action=go&k=" + encodeURIComponent(kod))
+    .then(function(r){ return r.json(); }).then(function(d){ return d && d.ok ? d : null; }).catch(function(){ return null; });
+  ejen.then(function(e){
+    if (e) {
+      clearTimeout(tamat);
+      var t = bersih(e.tujuan);
+      /* link ejen: simpan rujukan ejen 30 hari (kunci berasingan, aff_ref tidak diusik), dan bawa ?id= supaya halaman terus guna profil ejen */
+      if (e.id) { simpan("ejen_ref", { e: e.id, k: e.kod || kod, t: Date.now() }); t = tambah(t, "id", e.id); }
+      document.getElementById("alt").href = t;
+      return pergi(t);
+    }
+    return aff.then(function(d){
+      clearTimeout(tamat);
+      if (!d) return pergi("/");
+      var t = bersih(d.tujuan);
+      /* sama seperti /l/: simpan rujukan affiliate 30 hari; jika storan disekat, hantar ?ref= */
+      if (d.ref && !simpan("aff_ref", { r: d.ref, t: Date.now() })) t = tambah(t, "ref", d.ref);
+      document.getElementById("alt").href = t;
+      pergi(t);
+    });
+  });
+})();
+</script>
+</body>
+</html>

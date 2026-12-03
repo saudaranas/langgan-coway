@@ -177,6 +177,20 @@
     } catch (e) {}
     return q;
   })();
+  /* Ejen: ?id= atau rujukan dari link pendek ejen (ejen_ref, 30 hari). Klik paling baru menang (aff_ref lebih baru = affiliate).
+     Mod ejen: borang masuk ke Qualified Lead ejen (bukan sheet Optin), dan butang akhir buka WhatsApp ejen. */
+  const UID = (() => {
+    const p = new URLSearchParams(location.search), c = v => String(v || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+    const q = c(p.get("id")); if (q || p.get("ref")) return q;
+    try { const e = JSON.parse(localStorage.getItem("ejen_ref") || "null"), a = JSON.parse(localStorage.getItem("aff_ref") || "null");
+      if (e && e.e && Date.now() - e.t < 30 * 864e5 && !(a && a.r && a.t > e.t)) return c(e.e); } catch (x) {}
+    return "";
+  })();
+  const EJ_KOD = (() => { try { const e = JSON.parse(localStorage.getItem("ejen_ref") || "null"); return e && String(e.e).toLowerCase() === UID ? String(e.k || "") : ""; } catch (x) { return ""; } })();
+  const ejenP = !UID ? Promise.resolve(null) : Promise.race([
+    fetch(GAS_URL + "?action=config&id=" + encodeURIComponent(UID)).then(r => r.json()).then(r => r && r.ok && r.user && r.user.id !== "utama" && r.user.wa ? r.user : null),
+    new Promise(res => setTimeout(() => res(null), 6000))
+  ]).catch(() => null);
   /* Kod ajak (kawan yang kongsi app): disimpan 30 hari */
   const AJAK = (() => {
     const c = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
@@ -188,7 +202,7 @@
     } catch (e) {}
     return q;
   })();
-  const tr = k => { try { fetch(GAS_URL, { method:"POST", mode:"no-cors", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ ev:"art", a:SLUG, k:k, uid: REF ? "af-" + REF : "utama" }) }).catch(() => {}); } catch (e) {} };
+  const tr = k => { try { fetch(GAS_URL, { method:"POST", mode:"no-cors", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ ev:"art", a:SLUG, k:k, uid: UID || (REF ? "af-" + REF : "utama") }) }).catch(() => {}); } catch (e) {} };
   tr("view");
 
   const waOk = s => { let d = String(s).replace(/\D/g, ""); if (d[0] === "0") d = "6" + d; else if (d[0] === "1") d = "60" + d; return /^601\d{8,9}$/.test(d); };
@@ -204,6 +218,16 @@
       const f = { nama, wa, peringkat: document.querySelector("[name=pk]:checked").value,
         niat: document.querySelector("[name=niat]:checked").value, keperluan: document.querySelector("[name=kep]:checked").value,
         ajak: AJAK, ref: REF, sumber: "checklist" };
+      const EJ = await ejenP;
+      if (EJ) {
+        /* mod ejen: simpan sebagai Qualified Lead ejen, kemudian prospek WhatsApp ejen untuk dapatkan link app */
+        const cat = "Peringkat: " + f.peringkat + " · Keperluan: " + ({ jimat:"Jimat belanja rumah", bahagia:"Rumah tangga bahagia", income:"Tambah pendapatan" }[f.keperluan] || "-") + " · Minta app Sweet & Sour";
+        const r = await fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"qlUmpanLead", args:[EJ.id, { nama, telefon: wa, produk: f.niat === "produk" ? "Info peralatan rumah" : "", catatan: cat }, "checklist", EJ_KOD] }) })
+          .then(x => x.json(), () => { throw "Tiada sambungan internet. Cuba lagi."; });
+        if (!r.ok) throw r.error || "Ralat pelayan. Cuba lagi.";
+        tr("done");
+        return selesaiEjen(nama, EJ);
+      }
       const r = await fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"optinDaftar", args:[f] }) })
         .then(x => x.json(), () => { throw "Tiada sambungan internet. Cuba lagi."; });
       if (!r.ok) throw r.error || "Ralat pelayan. Cuba lagi.";
@@ -216,6 +240,18 @@
       b.disabled = false; b.textContent = "Dapatkan aplikasi percuma";
     }
   };
+
+  function selesaiEjen(nama, EJ) {
+    $("vForm").hidden = true; $("vDone").hidden = false;
+    const n1 = nama.split(" ")[0], e1 = String(EJ.nama || "consultant").split(" ")[0];
+    $("dTitle").textContent = "Terima kasih, " + n1 + "!";
+    $("dText").textContent = "Satu langkah lagi. WhatsApp " + e1 + " untuk dapatkan link aplikasi.";
+    $("grp").textContent = "💬 WhatsApp " + e1;
+    $("grp").href = "https://wa.me/" + EJ.wa + "?text=" + encodeURIComponent("Assalamualaikum, saya " + nama + ". Saya baru daftar untuk app Sweet & Sour Rumah Tangga. Boleh hantar link aplikasi? 😊");
+    $("grp").onclick = () => tr("wa");
+    $("why").textContent = e1 + " akan hantar link aplikasi Sweet & Sour Rumah Tangga dan bantu jawab soalan anda.";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   function selesai(nama, d) {
     $("vForm").hidden = true; $("vDone").hidden = false;

@@ -231,7 +231,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
   const GAS_URL = "https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
   const DEFAULT_WA = "60167388358";
   const WA_TEXT = "Hai, saya baca artikel di laman anda. Nak tanya pasal produk Coway.";
-  const UID = (new URLSearchParams(location.search).get("id")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30);
+  /* ejen: ?id= dalam alamat, atau rujukan ejen dari link pendek ejen (ejen_ref, 30 hari). Klik paling baru menang: aff_ref lebih baru = affiliate. */
+  const UID = (function(){ const p = new URLSearchParams(location.search), c = v => String(v||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30); const q = c(p.get("id")); if(q || p.get("ref")) return q;
+    try{ const e = JSON.parse(localStorage.getItem("ejen_ref")||"null"), a = JSON.parse(localStorage.getItem("aff_ref")||"null"); if(e && e.e && Date.now() - e.t < 30*864e5 && !(a && a.r && a.t > e.t)) return c(e.e); }catch(x){} return ""; })();
   const Q = UID ? "id=" + UID : "";
   if (UID) document.querySelectorAll("[data-utama]").forEach(e => e.remove());
   document.querySelectorAll("a[data-keep]").forEach(a => { const u = a.getAttribute("href"); a.href = u + (Q ? (u.includes("?") ? "&" : "?") + Q : ""); });

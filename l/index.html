@@ -20,10 +20,24 @@
   var kod = (location.search.slice(1).split("&")[0] || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
   var pergi = function(u){ location.replace(u || "/"); };
   if (!kod) return pergi("/");
-  var tamat = setTimeout(function(){ pergi("/"); }, 8000);
+  var tamat = setTimeout(function(){ pergi("/"); }, 9000);
+  var ejen = function(){
+    /* bukan link affiliate: cuba link ejen (sama seperti langgancoway.store/KOD) */
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "qlGo", args: [kod] }) })
+      .then(function(r){ return r.json(); }).then(function(j){
+        clearTimeout(tamat);
+        var e = j && j.ok && j.data && j.data.ok ? j.data : null;
+        if (!e) return pergi("/");
+        var t = String(e.tujuan || "/");
+        if (!/^\/(?!\/)/.test(t)) t = "/";
+        if (e.id) { try { localStorage.setItem("ejen_ref", JSON.stringify({ e: e.id, k: e.kod || kod, t: Date.now() })); } catch (x) {} t += (t.indexOf("?") === -1 ? "?" : "&") + "id=" + encodeURIComponent(e.id); }
+        document.getElementById("alt").href = t;
+        pergi(t);
+      }).catch(function(){ clearTimeout(tamat); pergi("/"); });
+  };
   fetch(API + "?action=go&k=" + encodeURIComponent(kod)).then(function(r){ return r.json(); }).then(function(d){
+    if (!d || !d.ok) return ejen();
     clearTimeout(tamat);
-    if (!d || !d.ok) return pergi("/");
     // simpan rujukan affiliate 30 hari (dibaca oleh semua halaman), supaya alamat tujuan bersih tanpa ?ref=
     if (d.ref) { try { localStorage.setItem("aff_ref", JSON.stringify({ r: d.ref, t: Date.now() })); } catch (e) {} }
     var t = String(d.tujuan || "/");
@@ -33,7 +47,7 @@
     if (d.ref && !ok) t += (t.indexOf("?") === -1 ? "?" : "&") + "ref=" + encodeURIComponent(d.ref);
     document.getElementById("alt").href = t;
     pergi(t);
-  }).catch(function(){ clearTimeout(tamat); pergi("/"); });
+  }).catch(function(){ ejen(); });
 })();
 </script>
 </body>

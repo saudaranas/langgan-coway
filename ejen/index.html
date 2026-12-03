@@ -125,6 +125,28 @@ table.st small{color:var(--muted)}
 .tut-b .ctl{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:10px}
 .tut-b .ctl button{width:auto;margin:0;padding:10px 16px}
 .tut-b .ctl .sk{margin-right:auto;background:none;color:var(--muted);font-weight:600;padding:8px 4px}
+.tut-b .ctl .snd{background:none;color:var(--navy);border:1px solid var(--line);padding:8px 10px;font-size:16px;line-height:1}
+/* link & umpan */
+.lk-kod{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.lk-kod span{background:var(--panel);padding:11px 8px 11px 12px;font-size:14px;color:var(--muted);white-space:nowrap}
+.lk-kod input{border:0;border-radius:0;padding-left:4px;min-width:0}
+.lk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.lk-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lk-t b{word-break:break-all;font-size:15.5px}
+.lk-t span{font-size:13px;white-space:nowrap;background:#e8f6ee;color:#13723a;border-radius:99px;padding:2px 8px}
+.lk small{display:block;color:var(--muted);font-size:13px}
+.lk .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lk .row button,.lk .row a{width:auto;margin:0;padding:8px 12px;font-size:14px;border-radius:10px;font-weight:700;text-decoration:none}
+a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
+.tips{margin:6px 0 0;padding-left:18px;font-size:14.5px}.tips li{margin:4px 0}
+/* statistik */
+.bars{display:flex;align-items:flex-end;gap:3px;height:130px;margin-top:10px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bars i{display:block;width:100%;max-width:22px;background:#b9d3e8;border-radius:3px 3px 0 0;min-height:2px}
+.bars div.now i{background:var(--navy)}
+.bars em{font-style:normal;font-size:10.5px;color:var(--muted);margin-bottom:2px}
+.bl{display:flex;gap:3px;margin-top:4px}.bl span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap}
+.rk .bil small{display:block;font-weight:400;font-size:12px;color:var(--muted);text-align:right}
 @media (prefers-reduced-motion:reduce){#tutBtn.nyala{animation:none}.tut-spot{transition:none}button.busy::before{animation-duration:2s}}
 @media (max-width:420px){.gj-big b{font-size:32px}.stat b{font-size:24px}table.st th:nth-child(3),table.st td:nth-child(3){display:none}}
 </style>
@@ -149,6 +171,8 @@ table.st small{color:var(--muted)}
   <nav class="tabs" id="tabsBar" aria-label="Menu ejen" role="tablist">
     <button role="tab" data-t="utama" id="tUtama">Utama</button>
     <button role="tab" data-t="lead" id="tLead">Qualified Lead</button>
+    <button role="tab" data-t="link" id="tLink">Link &amp; Umpan</button>
+    <button role="tab" data-t="stat" id="tStat">Statistik</button>
     <button role="tab" data-t="gaji" id="tGaji">Gaji</button>
     <button role="tab" data-t="pv" id="tPv">Senarai PV</button>
     <button role="tab" data-t="top" id="tTop">Top 10</button>
@@ -172,8 +196,10 @@ table.st small{color:var(--muted)}
     <div class="stats" id="uStats">
       <div class="stat"><span>Qualified lead bulan ini</span><b id="uLead">–</b><small id="uLeadS">&nbsp;</small></div>
       <div class="stat"><span>Kedudukan Top 10</span><b id="uRank">–</b><small id="uRankS">&nbsp;</small></div>
+      <div class="stat"><span>Klik link bulan ini</span><b id="uKlik">–</b><small id="uKlikS">&nbsp;</small></div>
+      <div class="stat"><span>Lead dari link</span><b id="uLL">–</b><small id="uLLS">&nbsp;</small></div>
     </div>
-    <div class="quick"><button data-go="lead:add">+ Simpan Lead</button><button class="ghost" data-go="top">Lihat Top 10</button></div>
+    <div class="quick"><button data-go="lead:add">+ Simpan Lead</button><button class="ghost" data-go="link">Cipta link</button><button class="ghost" data-go="stat">Statistik</button><button class="ghost" data-go="top">Lihat Top 10</button></div>
   </section>
 
   <!-- QUALIFIED LEAD -->
@@ -199,6 +225,57 @@ table.st small{color:var(--muted)}
       <input id="cari" class="search" placeholder="Cari nama, telefon, produk">
       <div id="count" class="meta"></div>
       <div id="rows"></div>
+    </div>
+  </section>
+
+  <!-- LINK & UMPAN -->
+  <section id="t-link" class="hide">
+    <div class="card" id="lkBox">
+      <h2>Cipta link pendek</h2>
+      <p class="hint" style="margin:0 0 4px">Link kemas untuk status, bio dan group. Pelanggan yang buka link ini nampak nama dan WhatsApp awak, dan setiap klik dikira.</p>
+      <div id="lkForm">
+        <label for="lkKod">Kod link</label>
+        <div class="lk-kod"><span>langgancoway.store/</span><input id="lkKod" maxlength="30" placeholder="airbersih-siti" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <p class="hint" style="margin:4px 0 0">Huruf kecil a–z, nombor 0–9 dan tanda -. Maksimum 30 aksara.</p>
+        <label for="lkTuj">Bawa pelanggan ke</label>
+        <select id="lkTuj"></select>
+        <button type="button" id="lkGo">Cipta link</button>
+        <div id="lkMsg" class="msg"></div>
+      </div>
+      <div id="lkAdmin" class="empty hide">Link &amp; Umpan untuk ejen. Log masuk sebagai ejen untuk cipta link sendiri.</div>
+    </div>
+    <div class="card" id="lkList">
+      <div class="monthnav" style="margin:0"><h2 style="margin:0">Link saya</h2><span class="hint" id="lkCount"></span></div>
+      <div id="lkRows"><div class="meta">Memuatkan…</div></div>
+    </div>
+    <div class="card" id="lkTip">
+      <h2>Apa jadi bila pelanggan buka link awak</h2>
+      <ul class="tips">
+        <li><b>Laman utama, pakej &amp; artikel:</b> gambar, nama dan butang WhatsApp tukar kepada awak.</li>
+        <li><b>Chatbot:</b> pelanggan isi pakej, lokasi dan masa, kemudian hantar ringkasan ke WhatsApp awak. Lead terus masuk ke Qualified Lead awak.</li>
+        <li><b>Checklist (app Sweet &amp; Sour):</b> borang masuk ke Qualified Lead awak, kemudian pelanggan WhatsApp awak untuk minta link app. Hantar link ini: <b>langgancoway.store/checklist/app/</b></li>
+        <li><b>Roda Impian:</b> roda hadiah untuk diraikan bersama. Tiada borang atau butang WhatsApp.</li>
+      </ul>
+      <p class="hint" style="margin:8px 0 0">Lead dari borang ditanda "Umpan" dan diisi sendiri oleh pelanggan, jadi sahkan dulu sebelum follow up. Pelawat yang datang semula dalam 30 hari tetap kekal dengan awak.</p>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section id="t-stat" class="hide">
+    <div class="stats" id="stStats">
+      <div class="stat"><span>Klik link</span><b id="sKlik">–</b><small id="sKlikS">bulan ini</small></div>
+      <div class="stat"><span>Pelawat laman</span><b id="sPel">–</b><small id="sPelS">bulan ini</small></div>
+      <div class="stat"><span>Pembaca artikel</span><b id="sBaca">–</b><small>bulan ini</small></div>
+      <div class="stat"><span>Lead dari link</span><b id="sLead">–</b><small id="sLeadS">bulan ini</small></div>
+    </div>
+    <div class="card" id="stChart">
+      <div class="monthnav" style="margin:0"><h2 style="margin:0">Klik setiap hari <span id="stBulan"></span></h2><button class="ghost sm" id="stRef">Muat semula</button></div>
+      <div id="stBars"></div>
+    </div>
+    <div class="card" id="stLinks">
+      <h2>Klik ikut link</h2>
+      <div class="tablewrap"><table class="st" id="stTable"></table></div>
+      <p class="hint" style="margin-top:8px">Pelawat laman dan pembaca artikel dikira sekali sehari bagi setiap telefon, termasuk yang datang semula tanpa klik link.</p>
     </div>
   </section>
 
@@ -268,7 +345,7 @@ table.st small{color:var(--muted)}
   <section id="t-top" class="hide">
     <div class="card" id="topBox">
       <div class="monthnav" style="margin:0"><h2 style="margin:0">Top 10 <span id="topBulan"></span></h2><button class="ghost sm" id="topRef">Muat semula</button></div>
-      <div class="meta" style="margin-bottom:8px">Ranking ikut bilangan qualified lead bulan ini. Kalau sama banyak, yang capai dulu di atas.</div>
+      <div class="meta" style="margin-bottom:8px">Ranking ikut bilangan qualified lead bulan ini. Kalau sama banyak, yang lebih banyak klik link di atas.</div>
       <div id="topRows"><div class="meta">Memuatkan…</div></div>
       <div id="topSaya" class="saya hide"></div>
     </div>
@@ -296,7 +373,7 @@ table.st small{color:var(--muted)}
 <div class="tut" id="tut" hidden role="dialog" aria-label="Tutorial"><div class="tut-spot" id="tutSpot"></div>
   <div class="tut-b"><div class="av" id="tutAv"><img src="/affiliate/a/nasrol.jpg" alt="Nasrol" onerror="this.remove();document.getElementById('tutAv').textContent='N'"></div>
   <div class="nm">Nasrol <small id="tutN"></small></div><p id="tutP"></p>
-  <div class="ctl"><button type="button" class="sk" id="tutSk">Langkau</button><button type="button" class="ghost" id="tutBk">‹</button><button type="button" id="tutNx">Seterusnya</button></div></div></div>
+  <div class="ctl"><button type="button" class="sk" id="tutSk">Langkau</button><button type="button" class="snd" id="tutSnd" aria-label="Bisukan suara">🔊</button><button type="button" class="ghost" id="tutBk">‹</button><button type="button" id="tutNx">Seterusnya</button></div></div></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec';
 let TOKEN=sessionStorage.getItem('ql_token')||'',DATA=[],ADMIN=false,ROLE='',NAMA='';
@@ -331,8 +408,8 @@ $('adminT').onclick=e=>{e.preventDefault();ADMIN=!ADMIN;$('waBox').classList.tog
 $('tOut').onclick=keluar;
 
 /* ---------- tab ---------- */
-const TABS=['utama','lead','gaji','pv','top','ejen','pin'];
-const SEC={utama:'t-utama',lead:'t-lead',gaji:'t-gaji',pv:'t-pv',top:'t-top',ejen:'ejen',pin:'fPin'};
+const TABS=['utama','lead','link','stat','gaji','pv','top','ejen','pin'];
+const SEC={utama:'t-utama',lead:'t-lead',link:'t-link',stat:'t-stat',gaji:'t-gaji',pv:'t-pv',top:'t-top',ejen:'ejen',pin:'fPin'};
 let TAB='utama',SUB='list';
 function tab(t,sub){
   if(t&&t.indexOf(':')>0){[t,sub]=t.split(':');}
@@ -344,6 +421,8 @@ function tab(t,sub){
   const tb=document.querySelector('#tabsBar [data-t="'+t+'"]');if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:'nearest',inline:'center'});
   if(t==='lead'){SUB=sub||SUB;$('fAdd').classList.toggle('hide',SUB!=='add');$('list').classList.toggle('hide',SUB!=='list');$('sList').className=SUB==='list'?'':'ghost';$('sAdd').className=SUB==='add'?'':'ghost';if(SUB==='list')render();}
   if(t==='utama')renderUtama();
+  if(t==='link')renderLink();
+  if(t==='stat')renderStat();
   if(t==='gaji')renderGaji();
   if(t==='pv')renderPv();
   if(t==='top')renderTop();
@@ -358,9 +437,9 @@ $('sList').onclick=()=>{tab('lead','list');load();};$('sAdd').onclick=()=>tab('l
 async function muatSemua(){
   renderUtama();
   let t0='utama';try{t0=sessionStorage.getItem('ejTab')||'utama';}catch(e){}
-  const pL=load(),pJ=loadJualan(),pT=loadTop();
+  const pL=load(),pJ=loadJualan(),pT=loadTop(),pK=loadLink(),pS=loadStat();
   await pL;tab(t0);tutSedia();
-  await Promise.all([pJ,pT]);renderUtama();
+  await Promise.all([pJ,pT,pK,pS]);renderUtama();
   loadPv();
 }
 
@@ -383,7 +462,7 @@ function render(){
   $('count').textContent=f.length+' lead';
   $('rows').innerHTML=f.map(x=>`<div class="lead"><b>${esc(x.nama)}${x.panggilan?' · '+esc(x.panggilan):''}</b>
   <div>${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank" rel="noopener">${esc(x.telefon)}</a></div>
-  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
+  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.kod?' · link '+esc(x.kod):''}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
 async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
   try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;NAMA=r.nama||NAMA;
@@ -571,7 +650,7 @@ function renderTop(){
   if(!TOP){$('topRows').innerHTML='<div class="meta'+(TOP_ERR?' err':'')+'">'+esc(TOP_ERR||'Memuatkan…')+'</div>';return;}
   $('topBulan').textContent=namaBulan(TOP.bulan);
   const med=['🥇','🥈','🥉'];
-  $('topRows').innerHTML=TOP.top.length?TOP.top.map(x=>`<div class="rk${x.saya?' me':''}"><div class="no">${med[x.rank-1]||x.rank}</div><div><b>${esc(x.nama)}</b>${x.saya?' <span class="pill">Awak</span>':''}</div><div class="bil">${x.bil} lead</div></div>`).join('')
+  $('topRows').innerHTML=TOP.top.length?TOP.top.map(x=>`<div class="rk${x.saya?' me':''}"><div class="no">${med[x.rank-1]||x.rank}</div><div><b>${esc(x.nama)}</b>${x.saya?' <span class="pill">Awak</span>':''}</div><div class="bil">${x.bil} lead<small>${x.klik||0} klik</small></div></div>`).join('')
     :'<div class="empty">Belum ada qualified lead bulan ini. Jadi yang pertama!</div>';
   const s=TOP.saya,sy=$('topSaya');
   if(s&&s.rank>10){sy.classList.remove('hide');sy.innerHTML=`Kedudukan awak: <b>#${s.rank}</b> daripada ${TOP.jumlah} ejen (${s.bil} lead). Kejar lagi ${Math.max(1,TOP.top[9].bil-s.bil+1)} lead untuk masuk Top 10!`;}
@@ -600,28 +679,121 @@ function renderUtama(){
   else if(ROLE==='admin'){$('uRank').textContent='–';$('uRankS').textContent='admin tidak dikira';}
   else if(!TOP.saya.rank){$('uRank').textContent='–';$('uRankS').textContent='simpan lead untuk masuk';}
   else{$('uRank').textContent='#'+TOP.saya.rank;$('uRankS').textContent=TOP.saya.rank<=10?'dalam Top 10 🎉':'daripada '+TOP.jumlah+' ejen';}
+  if(!ST){$('uKlik').textContent='–';$('uKlikS').textContent=ST_ERR?'tak dapat muat':'memuatkan…';$('uLL').textContent='–';$('uLLS').innerHTML='&nbsp;';}
+  else{$('uKlik').textContent=ST.klikBulan;$('uKlikS').textContent=LK?LK.links.length+' link aktif':'\u00a0';
+    $('uLL').textContent=ST.leadLink;$('uLLS').textContent=ST.klikBulan?pct(ST.leadLink,ST.klikBulan)+' daripada klik':'kongsi link dulu';}
 }
 
+/* ---------- Link & Umpan (link pendek ejen: langgancoway.store/KOD) ---------- */
+const ART_TTL={"solusi-air-minum-rumah":"Air minum tanpa galon, tanpa jerang","solusi-air-seluruh-rumah":"Air paip bersih untuk seluruh rumah","air-paip-keruh-selepas-gangguan":"Air paip keruh lepas gangguan bekalan","bilik-tak-sejuk-walaupun-18":"Aircond 18°C tapi bilik tak sejuk","aircond-bising-menitis":"Aircond bising dan menitis air","solusi-aircond-rumah":"Aircond jimat elektrik","anak-bersin-setiap-pagi":"Anak bersin setiap pagi","baju-berbau-lepas-basuh":"Baju masih berbau lepas basuh","baju-putih-jadi-kuning":"Baju putih jadi kuning","solusi-baju-wangi":"Baju wangi lepas basuh","bau-asap-masakan-dalam-rumah":"Bau masakan melekat dalam rumah","bil-elektrik-naik-aircond-lama":"Bil elektrik naik, aircond lama","tangki-air-rumah":"Bila kali terakhir tangki air dicuci","bila-perlu-tukar-tilam":"Bila perlu tukar tilam","habuk-dalam-rumah":"Habuk datang balik walaupun dah lap","hujung-minggu-habis-membasuh":"Hujung minggu habis membasuh","kesan-perang-tandas-sinki":"Kesan perang di tandas dan sinki","kos-air-botol-sebulan":"Kos air botol sebulan","kos-tisu-tandas-sebulan":"Kos tisu tandas sebulan","kos-urut-luar-sebulan":"Kos urut di luar sebulan","lantai-tandas-basah":"Lantai tandas basah dan licin","lenguh-badan-tiada-masa-urut":"Lenguh badan, tiada masa urut","ibu-bapa-selalu-sengal":"Mak ayah selalu sengal badan","makanan-cepat-rosak-peti-ais":"Makanan cepat rosak dalam peti ais","solusi-makanan-tahan-lama":"Makanan tahan lebih lama","hujan-baju-tak-kering":"Musim hujan, baju tak kering","peti-ais-berbau":"Peti ais berbau walaupun dicuci","peti-ais-tak-muat":"Peti ais tak muat barang seminggu","tak-sempat-jerang-air":"Tak sempat jerang air","solusi-tandas-kering":"Tandas kering dan selamat","tandas-licin-warga-emas":"Tandas licin, risau mak ayah","tidur-terganggu-pasangan-bergerak":"Terjaga bila pasangan berpusing","bangun-pagi-masih-penat":"Tidur 8 jam tapi bangun masih penat","solusi-tidur-lena":"Tidur lena, tilam tak mendap","tunai-atau-bulanan":"Tunai atau bulanan: bandingkan kos","solusi-udara-rumah":"Udara rumah bersih, kurang habuk","solusi-badan-lenguh":"Urut di rumah bila tak sempat keluar"};
+const CAT_N={air:'Penapis air',udara:'Penapis udara',tilam:'Tilam',urut:'Kerusi urut',bidet:'Bidet',outdoor:'Outdoor filter',aircond:'Aircond',basuh:'Mesin basuh',peti:'Peti ais'};
+const TUJ=[['Utama',[['/','Laman utama & pakej'],['/?mode=chat','Chatbot (pelanggan sedia ambil)'],['/checklist/','Checklist: app Sweet & Sour Rumah Tangga'],['/roda-impian/','Roda Impian'],['/artikel/','Senarai semua artikel']]],
+  ['Produk',Object.keys(CAT_N).map(k=>['/?cat='+k,'Pakej '+CAT_N[k]])],
+  ['Artikel',Object.keys(ART_TTL).map(a=>['/artikel/'+a+'.html',ART_TTL[a]])]];
+const RESV=['admin','affiliate','artikel','chat','checklist','daftar','ejen','img','l','nota-pd','qualified-lead','qulified-lead','roda-impian','tools','tujuhkeris','index','404','robots','sitemap','cname','readme','utama','coway','api','www','go','link','links','e','a','assets','static','favicon','login','test'];
+function namaTuj(v){for(const [,o] of TUJ)for(const [k,t] of o)if(k===v)return t;return v;}
+function ayatTuj(v){if(v==='/?mode=chat')return 'Nak cari pakej Coway yang sesuai untuk rumah? Jawab beberapa soalan, siap dalam 2 minit 👇';
+  if(v==='/checklist/')return 'Baru kahwin atau pindah rumah? Dapatkan app Sweet & Sour Rumah Tangga percuma 👇';
+  if(v==='/roda-impian/')return 'Jom pusing Roda Impian 🎡';
+  if(v.indexOf('/?cat=')===0)return 'Pakej '+(CAT_N[v.slice(6)]||'Coway')+' terkini, ada promo bulanan 👇';
+  if(v.indexOf('/artikel/')===0&&v.length>9)return (ART_TTL[v.slice(9,-5)]||'Artikel menarik')+' 👇';
+  if(v==='/artikel/')return 'Koleksi artikel tips rumah 👇';
+  return 'Nak tengok pakej Coway terkini? Promo bulanan ada di sini 👇';}
+let LK=null,LK_ERR='';
+const pct=(a,b)=>b?Math.round(a/b*1000)/10+'%':'0%';
+$('lkTuj').innerHTML=TUJ.map(([g,o])=>`<optgroup label="${esc(g)}">${o.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</optgroup>`).join('');
+$('lkKod').oninput=e=>{const v=e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,30);if(v!==e.target.value)e.target.value=v;};
+async function loadLink(){try{LK=await call('qlLinkSenarai',[TOKEN]);LK_ERR='';}catch(e){LK_ERR=e.message;}if(TAB==='link')renderLink();}
+function lkMsg(t,c){$('lkMsg').textContent=t;$('lkMsg').className='msg '+(c||'');}
+function renderLink(){
+  const admin=ROLE==='admin'||(LK&&LK.role==='admin');
+  $('lkForm').classList.toggle('hide',admin);$('lkAdmin').classList.toggle('hide',!admin);
+  if(!LK){$('lkRows').innerHTML='<div class="meta'+(LK_ERR?' err':'')+'">'+esc(LK_ERR||'Memuatkan…')+'</div>';$('lkCount').textContent='';return;}
+  const L=LK.links||[];
+  $('lkCount').textContent=admin?'':L.length+' / '+LK.max;
+  const per={};((ST&&ST.perLink)||[]).forEach(x=>per[x.kod]=x);
+  $('lkRows').innerHTML=L.length?L.map(x=>{const p=per[x.kod];const wa='https://wa.me/?text='+encodeURIComponent(ayatTuj(x.tujuan)+'\n'+x.link);
+    return `<div class="lk"><div class="lk-t"><b>${esc(x.link.replace(/^https?:\/\//,''))}</b><span>${x.klik} klik</span></div>
+    <small>Ke: ${esc(namaTuj(x.tujuan))}${p?' · bulan ini '+p.klikBulan+' klik, '+p.lead+' lead':''}</small>
+    <div class="row"><button type="button" class="ghost" data-lkc="${esc(x.link)}">Salin link</button><a class="wab" href="${esc(wa)}" target="_blank" rel="noopener">Kongsi di WhatsApp</a><button type="button" class="del" data-lkd="${esc(x.kod)}">Buang</button></div></div>`;}).join('')
+    :`<div class="empty">${admin?'Tiada link untuk admin.':'Belum ada link. Cipta link pertama di atas, contohnya untuk status WhatsApp.'}</div>`;
+}
+$('lkGo').onclick=async()=>{
+  const kod=$('lkKod').value.trim(),tuj=$('lkTuj').value;lkMsg('');
+  if(!/^[a-z0-9-]{3,30}$/.test(kod)){lkMsg('Kod mesti 3 hingga 30 aksara: a–z, 0–9 atau -.','err');$('lkKod').focus();return;}
+  if(/^-|-$/.test(kod)){lkMsg('Kod tidak boleh bermula atau berakhir dengan tanda -.','err');return;}
+  if(RESV.includes(kod)){lkMsg('Kod ini tidak boleh digunakan. Cuba kod lain.','err');return;}
+  const ada=LK&&LK.links.find(x=>x.kod===kod);
+  if(ada&&!confirm('Link '+kod+' sudah ada. Tukar tujuan kepada "'+namaTuj(tuj)+'"?'))return;
+  const b=$('lkGo');busy(b,true,'Mencipta…');
+  try{LK=await call('qlLinkSimpan',[TOKEN,{kod:kod,tujuan:tuj}]);$('lkKod').value='';
+    lkMsg((ada?'Tujuan dikemas kini ✓ ':'Link dicipta ✓ ')+'langgancoway.store/'+kod,'ok');renderLink();renderUtama();}
+  catch(e){lkMsg(e.message,'err');}
+  busy(b,false);
+};
+$('lkKod').addEventListener('keydown',e=>{if(e.key==='Enter')$('lkGo').click();});
+function salin(t,m){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(m||'Disalin.'),()=>prompt('Salin:',t));else prompt('Salin:',t);}
+$('lkRows').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-lkc]'),d=e.target.closest('[data-lkd]');
+  if(c)salin(c.dataset.lkc,'Link disalin.');
+  if(d){const k=d.dataset.lkd;if(!confirm('Buang link '+k+'? Orang yang buka link ini selepas ini akan dibawa ke laman utama.'))return;
+    busy(d,true,'Membuang…');try{LK=await call('qlLinkPadam',[TOKEN,k]);toast('Link dibuang.');renderLink();renderUtama();}catch(er){toast(er.message,4000);busy(d,false);}}
+});
+
+/* ---------- Statistik ---------- */
+let ST=null,ST_ERR='';
+async function loadStat(){try{ST=await call('qlStatistik',[TOKEN]);ST_ERR='';}catch(e){ST_ERR=e.message;}if(TAB==='stat')renderStat();if(TAB==='link')renderLink();}
+function renderStat(){
+  if(!ST){['sKlik','sPel','sBaca','sLead'].forEach(k=>$(k).textContent='–');$('stBars').innerHTML='<div class="meta'+(ST_ERR?' err':'')+'">'+esc(ST_ERR||'Memuatkan…')+'</div>';$('stTable').innerHTML='';return;}
+  $('stBulan').textContent=namaBulan(ST.bulan);
+  $('sKlik').textContent=ST.klikBulan;$('sKlikS').textContent='bulan ini · '+((LK&&LK.links.length)||0)+' link';
+  $('sPel').textContent=ST.pelawat;$('sPelS').textContent=ST.paparan?ST.paparan+' paparan':'bulan ini';
+  $('sBaca').textContent=ST.pembaca;
+  $('sLead').textContent=ST.leadLink;$('sLeadS').textContent=ST.klikBulan?pct(ST.leadLink,ST.klikBulan)+' daripada klik':(ST.leadUmpan?ST.leadUmpan+' lead umpan':'bulan ini');
+  const H=ST.hari||[],mx=Math.max(1,...H),kosong=!H.some(v=>v>0);
+  $('stBars').innerHTML=kosong?`<div class="empty" style="margin-top:10px">Belum ada klik bulan ini.${ROLE==='ejen'?'<br>Cipta dan kongsi link pertama awak di tab Link &amp; Umpan.<br><button type="button" class="sm" style="margin-top:10px" data-go="link">Cipta link</button>':''}</div>`
+    :`<div class="bars">${H.map((v,i)=>`<div class="${i===H.length-1?'now':''}" title="${i+1} hb: ${v} klik"><em>${v||''}</em><i style="height:${v/mx*85}%"></i></div>`).join('')}</div>
+      <div class="bl">${H.map((v,i)=>`<span>${i===0||(i+1)%5===0||i===H.length-1?i+1:''}</span>`).join('')}</div>`;
+  const P=ST.perLink||[];
+  $('stTable').innerHTML=P.length?`<thead><tr><th>Link</th><th>Bulan ini</th><th>Semua</th><th>Lead</th></tr></thead><tbody>${P.map(x=>`<tr><td><b>${esc(x.kod)}</b><br><small>${esc(namaTuj(x.tujuan))}</small></td><td>${x.klikBulan}</td><td>${x.klik}</td><td>${x.lead}</td></tr>`).join('')}</tbody>`
+    :`<tbody><tr><td><div class="meta">Belum ada link.</div></td></tr></tbody>`;
+}
+$('stRef').onclick=async()=>{const b=$('stRef');busy(b,true);await Promise.all([loadStat(),loadLink()]);busy(b,false);renderStat();renderUtama();};
+
 /* ---------- tutorial (dipandu Nasrol, enjin sama seperti Lead Qualified) ---------- */
+/* [tab, sasaran, teks, peranan (pilihan), nombor audio /ejen/a/tut/tN.mp3, teks sebutan (pilihan)] */
 const TUT=[
- ['utama','#tabsBar','Assalamualaikum! Saya Nasrol. Ini Dashboard Ejen awak: lead, gaji dan ranking dalam satu tempat. Jom saya tunjuk, sekejap je.'],
- ['utama','#uGajiBox','Ini anggaran gaji bulan ini. Bar hijau tunjuk berapa dekat awak dengan basic dan bonus seterusnya, dan tip di bawah bagitahu berapa unit atau PV lagi.'],
- ['utama','#uStats','Sini nampak berapa qualified lead awak bulan ini, dan kedudukan awak dalam Top 10.'],
- ['lead:list','#list','Tab Qualified Lead. Semua lead yang awak simpan ada di sini, yang terbaru di atas. Tekan nombor telefon untuk terus WhatsApp pelanggan. Setiap orang hanya nampak lead sendiri.'],
- ['lead:add','#fAdd','Jumpa pelanggan yang berminat? Tekan + Simpan Lead. Nama penuh dan nombor telefon wajib. Tulis catatan supaya senang follow up.'],
- ['lead:add','#btnSave','Tekan Simpan Qualified Lead dan tunggu tanda Tersimpan. Setiap lead dikira untuk Top 10.'],
- ['gaji','#gAddBox','Dah closing? Masuk tab Gaji, pilih kategori, produk dan pakej, kemudian tekan Tambah jualan. PV diambil terus dari senarai PV.'],
- ['gaji','#gSumBox','Gaji dikira automatik: basic ikut unit, komisyen 70% bulan pertama, bonus ikut PV, dan ansuran 30% dari jualan lepas. Tekan ‹ › untuk tengok bulan lain.'],
- ['gaji','#gSetBox','Kalau dapat Weekly Sales Bonus, isi di sini. Kalau basic bulan ni tak layak, matikan suis. Semua disimpan dalam sistem.'],
- ['pv','#pvBox','Senarai PV untuk semak harga dan PV setiap pakej. Ingat, ini dalaman sahaja. Jangan screenshot atau kongsi di media sosial.'],
- ['top','#topBox','Top 10 ejen ikut bilangan qualified lead bulan ini. Kalau sama banyak, yang capai dulu di atas. Jom kejar tempat pertama!'],
- ['pin','#fPin','Untuk keselamatan, tukar PIN yang saya bagi kepada PIN awak sendiri di sini. Jangan kongsi PIN dengan sesiapa.','ejen'],
- ['ejen','#ejen','Tab Ejen untuk admin. Tekan Jana PIN, kemudian Hantar WhatsApp. PIN setiap ejen sentiasa nampak di sini.','admin'],
- ['utama','#tOut','Siap! Tekan Keluar bila guna telefon orang lain. Tekan ? Tutorial di atas kalau nak tengok semula. Selamat closing, semoga murah rezeki!']
+ ['utama','#tabsBar','Assalamualaikum! Saya Nasrol. Ini Dashboard Ejen awak: lead, link, gaji dan ranking dalam satu tempat. Jom saya tunjuk, sekejap je.','',1],
+ ['utama','#uGajiBox','Ini anggaran gaji bulan ini. Bar hijau tunjuk berapa dekat awak dengan basic dan bonus seterusnya, dan tip di bawah bagitahu berapa unit atau PV lagi.','',2],
+ ['utama','#uStats','Sini nampak qualified lead awak bulan ini, kedudukan Top 10, berapa kali link awak diklik, dan berapa lead datang dari link.','',3],
+ ['lead:list','#list','Tab Qualified Lead. Semua lead awak ada di sini, yang terbaru di atas. Tekan nombor telefon untuk terus WhatsApp pelanggan. Lead yang ditanda Umpan diisi sendiri oleh pelanggan melalui link awak, jadi sahkan dulu.','',4],
+ ['lead:add','#fAdd','Jumpa pelanggan yang berminat? Tekan + Simpan Lead. Nama penuh dan nombor telefon wajib. Tulis catatan supaya senang follow up.','',5,'Jumpa pelanggan yang berminat? Tekan butang Simpan Lead. Nama penuh dan nombor telefon wajib. Tulis catatan supaya senang follow up.'],
+ ['lead:add','#btnSave','Tekan Simpan Qualified Lead dan tunggu tanda Tersimpan. Setiap lead dikira untuk Top 10.','',6],
+ ['link','#lkBox','Tab Link dan Umpan. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak jadi langgancoway.store/kod tu.','ejen',7,'Ni tab Link dan Umpan. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak akan jadi langgan coway dot store, slash, kod tu.'],
+ ['link','#lkList','Semua link awak ada di sini dengan bilangan klik. Tekan Salin link, atau Kongsi di WhatsApp untuk hantar terus ke status atau group.','ejen',8],
+ ['link','#lkTip','Bila pelanggan buka link awak, gambar, nama dan WhatsApp awak yang keluar, bukan saya. Borang chatbot dan checklist terus masuk ke Qualified Lead awak.','ejen',9],
+ ['stat','#stStats','Tab Statistik. Ini klik link, pelawat laman, pembaca artikel dan lead dari link untuk bulan ini.','',10],
+ ['stat','#stChart','Carta ni tunjuk klik setiap hari. Hari yang tinggi tu, ingat apa yang awak kongsi, dan ulang lagi.','',11],
+ ['stat','#stLinks','Sini nampak link mana paling banyak klik dan paling banyak bawa lead. Fokus pada link yang menjadi.','',12],
+ ['gaji','#gAddBox','Dah closing? Masuk tab Gaji, pilih kategori, produk dan pakej, kemudian tekan Tambah jualan. PV diambil terus dari senarai PV.','',13],
+ ['gaji','#gSumBox','Gaji dikira automatik: basic ikut unit, komisyen 70% bulan pertama, bonus ikut PV, dan ansuran 30% dari jualan lepas. Tekan ‹ › untuk tengok bulan lain.','',14,'Gaji dikira automatik: basic ikut unit, komisyen tujuh puluh peratus bulan pertama, bonus ikut PV, dan ansuran tiga puluh peratus dari jualan lepas. Tekan anak panah untuk tengok bulan lain.'],
+ ['gaji','#gSetBox','Kalau dapat Weekly Sales Bonus, isi di sini. Kalau basic bulan ni tak layak, matikan suis. Semua disimpan dalam sistem.','',15],
+ ['pv','#pvBox','Senarai PV untuk semak harga dan PV setiap pakej. Ingat, ini dalaman sahaja. Jangan screenshot atau kongsi di media sosial.','',16],
+ ['top','#topBox','Top 10 ejen ikut bilangan qualified lead bulan ini. Kalau sama banyak, yang lebih banyak klik link di atas. Jom kejar tempat pertama!','',17],
+ ['pin','#fPin','Untuk keselamatan, tukar PIN yang saya bagi kepada PIN awak sendiri di sini. Jangan kongsi PIN dengan sesiapa.','ejen',18],
+ ['ejen','#ejen','Tab Ejen untuk admin. Tekan Jana PIN, kemudian Hantar WhatsApp. PIN setiap ejen sentiasa nampak di sini.','admin',19],
+ ['utama','#tOut','Siap! Tekan Keluar bila guna telefon orang lain. Tekan ? Tutorial di atas kalau nak tengok semula. Selamat closing, semoga murah rezeki!','',20,'Siap! Tekan Keluar bila guna telefon orang lain. Tekan butang Tutorial di atas kalau nak tengok semula. Selamat closing, semoga murah rezeki!']
 ];
 let TS=[],tutI=0;
 function tutBox(sel){const el=document.querySelector(sel);if(!el||!el.getClientRects().length)return null;return el;}
-function tutTunjuk(){const [t,sel,txt]=TS[tutI];tab(t);const kad=document.querySelector('.tut-b'),sp=$('tutSpot');
+/* audio pilihan /ejen/a/tut/tN.mp3 (suara Nasrol). Fail tiada atau disekat pelayar: senyap sahaja. */
+const tutAu=new Audio();tutAu.preload='none';tutAu.onerror=()=>{};
+let tutBisu=false;try{tutBisu=localStorage.getItem('ejTutBisu')==='1';}catch(e){}
+function tutSndUI(){$('tutSnd').textContent=tutBisu?'🔇':'🔊';$('tutSnd').setAttribute('aria-label',tutBisu?'Hidupkan suara':'Bisukan suara');}
+function tutMain(n){try{tutAu.pause();}catch(e){}if(tutBisu||!n)return;try{tutAu.src='/ejen/a/tut/t'+n+'.mp3?1';const p=tutAu.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+$('tutSnd').onclick=()=>{tutBisu=!tutBisu;try{localStorage.setItem('ejTutBisu',tutBisu?'1':'0');}catch(e){}tutSndUI();if(tutBisu){try{tutAu.pause();}catch(e){}}else if(!$('tut').hidden)tutMain(TS[tutI][4]);};
+tutSndUI();
+function tutTunjuk(){const [t,sel,txt,,n]=TS[tutI];tab(t);tutMain(n);const kad=document.querySelector('.tut-b'),sp=$('tutSpot');
   $('tutN').textContent=(tutI+1)+' / '+TS.length;$('tutP').textContent=txt;$('tutBk').hidden=tutI===0;$('tutNx').textContent=tutI===TS.length-1?'Mula sekarang':'Seterusnya';
   kad.classList.remove('atas');const el=tutBox(sel);if(!el){sp.classList.add('none');scrollTo(0,0);return;}
   sp.classList.remove('none');const r0=el.getBoundingClientRect();scrollTo(0,scrollY+r0.top-80);
@@ -633,7 +805,7 @@ function tutTunjuk(){const [t,sel,txt]=TS[tutI];tab(t);const kad=document.queryS
 function tutMula(){TS=TUT.filter(x=>!x[3]||x[3]===ROLE);tutI=0;$('tut').hidden=false;tutTunjuk();}
 function tutSiap(){try{return !!localStorage.getItem('ejTutSiap');}catch(e){return false;}}
 function tutBan(){const s=tutSiap();$('tutBan').hidden=s;$('tutBtn').classList.toggle('nyala',!s);}
-function tutTamat(habis){$('tut').hidden=true;try{localStorage.setItem('ejTutSiap','1');}catch(e){}tutBan();tab(habis===true&&ROLE!=='admin'?'lead:add':'utama');scrollTo(0,0);}
+function tutTamat(habis){$('tut').hidden=true;try{tutAu.pause();}catch(e){}try{localStorage.setItem('ejTutSiap','1');}catch(e){}tutBan();tab(habis===true&&ROLE!=='admin'?'lead:add':'utama');scrollTo(0,0);}
 $('tutNx').onclick=()=>{if(++tutI>=TS.length)tutTamat(true);else tutTunjuk();};
 $('tutBk').onclick=()=>{if(tutI>0){tutI--;tutTunjuk();}};
 $('tutSk').onclick=()=>tutTamat(false);$('tutBtn').onclick=tutMula;$('tutBanGo').onclick=tutMula;
