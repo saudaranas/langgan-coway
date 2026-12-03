@@ -41,16 +41,15 @@ button:disabled{opacity:.6}
 <main class="wrap">
 
 <section id="lock" class="card">
-  <h2 id="lockTitle" style="margin:0 0 4px;font-size:20px">Log masuk</h2>
-  <div id="lockSub" class="meta">Sistem simpan lead qualified Coway.</div>
-  <label for="user">Nama pengguna</label>
-  <input id="user" autocomplete="username" autocapitalize="none">
-  <label for="pass">Kata laluan</label>
-  <input id="pass" type="password" autocomplete="current-password">
-  <label for="pass2" id="pass2L" class="hide">Ulang kata laluan</label>
-  <input id="pass2" type="password" class="hide" autocomplete="new-password">
+  <h2 style="margin:0 0 4px;font-size:20px">Log masuk</h2>
+  <div class="meta">Guna nombor WhatsApp dan PIN akaun affiliate Langgan Coway.</div>
+  <div id="waBox"><label for="user">No WhatsApp</label>
+  <input id="user" inputmode="tel" autocomplete="username" placeholder="0123456789"></div>
+  <label for="pass">PIN</label>
+  <input id="pass" type="password" inputmode="numeric" autocomplete="current-password">
   <button id="btnPin">Log masuk</button>
   <div id="pinMsg" class="msg"></div>
+  <div class="meta" style="margin-top:12px"><a href="#" id="adminT">Log masuk admin</a> · <a href="/affiliate/">Belum ada akaun? Daftar affiliate</a></div>
 </section>
 
 <section id="app" class="hide">
@@ -80,48 +79,37 @@ button:disabled{opacity:.6}
   </section>
 </main>
 <script>
-const API='https://script.google.com/macros/s/AKfycby30FbrrNMUUi_24WzomoPbgNqycp0Xgt3NcH2tyRqWFUCoD1VVN8tVatJtjZHjZ5eh-Q/exec';
-let AUTH=JSON.parse(sessionStorage.getItem('lq_auth')||'null'),DATA=[],SETUP=false;
+const API='https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec';
+let TOKEN=sessionStorage.getItem('ql_token')||'',DATA=[],ADMIN=false,ROLE='';
 const $=id=>document.getElementById(id);
-async function call(body){
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},AUTH,body))});
-  return r.json();
+async function call(action,args){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,args:args})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'Ralat');return j.data;
 }
 function msg(t,c){$('pinMsg').textContent=t;$('pinMsg').className='msg '+(c||'');}
-async function init(){
-  try{const r=await (await fetch(API)).json();SETUP=r.setup;}catch(e){}
-  if(SETUP){$('lockTitle').textContent='Cipta akaun';$('lockSub').textContent='Kali pertama: pilih nama pengguna dan kata laluan untuk sistem ini.';$('pass2').classList.remove('hide');$('pass2L').classList.remove('hide');$('btnPin').textContent='Cipta akaun';$('pass').autocomplete='new-password';}
-  if(AUTH)login(true);
-}
-async function login(silent){
-  $('btnPin').disabled=true;if(!silent)msg('Menyemak…');
-  try{
-    if(SETUP){
-      if($('pass').value!==$('pass2').value){msg('Kata laluan tak sama','err');$('btnPin').disabled=false;return;}
-      const s=await call({action:'setup'});if(!s.ok){msg(s.error,'err');$('btnPin').disabled=false;return;}
-      SETUP=false;
-    }
-    const r=await call({action:'login'});
-    if(r.ok){sessionStorage.setItem('lq_auth',JSON.stringify(AUTH));$('lock').classList.add('hide');$('app').classList.remove('hide');load();}
-    else{AUTH=null;sessionStorage.removeItem('lq_auth');if(!silent)msg(r.error||'Log masuk gagal','err');}
-  }catch(e){msg('Tak dapat sambung. Cuba lagi.','err');}
+function masuk(){$('lock').classList.add('hide');$('app').classList.remove('hide');load();}
+async function go(){
+  $('btnPin').disabled=true;msg('Menyemak…');
+  try{const d=await call('qlLogin',[ADMIN?'':$('user').value.trim(),$('pass').value]);
+    TOKEN=d.token;ROLE=d.role;sessionStorage.setItem('ql_token',TOKEN);msg('');masuk();}
+  catch(e){msg(e.message==='Failed to fetch'?'Tak dapat sambung. Cuba lagi.':e.message,'err');}
   $('btnPin').disabled=false;
 }
-function go(){AUTH={user:$('user').value.trim(),pass:$('pass').value};login(false);}
 $('btnPin').onclick=go;
-$('pass').addEventListener('keydown',e=>{if(e.key==='Enter'&&!SETUP)go();});
-$('tOut').onclick=()=>{sessionStorage.removeItem('lq_auth');location.reload();};
-init();
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+$('adminT').onclick=e=>{e.preventDefault();ADMIN=!ADMIN;$('waBox').classList.toggle('hide',ADMIN);$('adminT').textContent=ADMIN?'Log masuk affiliate':'Log masuk admin';};
+$('tOut').onclick=()=>{sessionStorage.removeItem('ql_token');location.reload();};
+if(TOKEN)masuk();
 function tab(add){$('fAdd').classList.toggle('hide',!add);$('list').classList.toggle('hide',add);$('tAdd').className=add?'':'ghost';$('tList').className=add?'ghost':'';if(!add)load();}
 $('tAdd').onclick=()=>tab(true);$('tList').onclick=()=>tab(false);
 $('fAdd').onsubmit=async e=>{
   e.preventDefault();const b=$('btnSave');b.disabled=true;b.textContent='Menyimpan…';$('saveMsg').textContent='';
-  const d={action:'add'};['nama','panggilan','ic','telefon','produk','sumber','catatan'].forEach(k=>d[k]=$(k).value.trim());
+  const d={};['nama','panggilan','ic','telefon','produk','sumber','catatan'].forEach(k=>d[k]=$(k).value.trim());
   d.ic=d.ic.replace(/\D/g,'');
-  try{const r=await call(d);
-    if(r.ok){$('saveMsg').textContent='Tersimpan ✓ '+d.nama+' ('+r.tarikh+')';$('saveMsg').className='msg ok';['nama','panggilan','ic','telefon','produk','catatan'].forEach(k=>$(k).value='');$('nama').focus();}
-    else{$('saveMsg').textContent=r.error;$('saveMsg').className='msg err';}
-  }catch(err){$('saveMsg').textContent='Gagal simpan. Semak internet dan cuba lagi.';$('saveMsg').className='msg err';}
+  try{const r=await call('qlSimpan',[TOKEN,d]);
+    $('saveMsg').textContent='Tersimpan ✓ '+d.nama+' ('+r.tarikh+')';$('saveMsg').className='msg ok';['nama','panggilan','ic','telefon','produk','catatan'].forEach(k=>$(k).value='');
+  }catch(err){if(/Sesi tamat/.test(err.message)){sessionStorage.removeItem('ql_token');location.reload();return;}
+    $('saveMsg').textContent=err.message==='Failed to fetch'?'Gagal simpan. Semak internet dan cuba lagi.':err.message;$('saveMsg').className='msg err';}
   b.disabled=false;b.textContent='Simpan Qualified Lead';
 };
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -132,9 +120,11 @@ function render(){
   $('count').textContent=f.length+' lead';
   $('rows').innerHTML=f.map(x=>`<div class="lead"><b>${esc(x.nama)}${x.panggilan?' · '+esc(x.panggilan):''}</b>
   <div>${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank">${esc(x.telefon)}</a></div>
-  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
+  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${ROLE==='admin'&&x.pemilik?' · oleh '+esc(x.pemilik):''}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
-async function load(){$('rows').innerHTML='<div class="meta">Memuatkan…</div>';try{const r=await call({action:'list'});DATA=r.rows||[];render();}catch(e){$('rows').innerHTML='<div class="meta err">Gagal muat senarai.</div>';}}
+async function load(){$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
+  try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;DATA=r.rows||[];render();}
+  catch(e){if(/Sesi tamat/.test(e.message)){sessionStorage.removeItem('ql_token');location.reload();return;}$('rows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
 $('cari').oninput=render;
 </script>
 </body>
