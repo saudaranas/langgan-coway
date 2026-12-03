@@ -69,7 +69,7 @@ button:disabled{opacity:.6}
     <label for="sumber">Sumber lead</label>
     <select id="sumber"><option>Blast Murpati</option><option>Follow-up WhatsApp</option><option>Panggilan</option><option>Referral</option><option>Senarai admin</option><option>Lain-lain</option></select>
     <label for="catatan">Catatan</label><textarea id="catatan" placeholder="cth Masa sesuai call petang, nak untuk mak"></textarea>
-    <button type="submit" id="btnSave">Simpan ke Google Sheet</button>
+    <button type="submit" id="btnSave">Simpan Qualified Lead</button>
     <div id="saveMsg" class="msg"></div>
   </form>
 
@@ -122,7 +122,7 @@ $('fAdd').onsubmit=async e=>{
     if(r.ok){$('saveMsg').textContent='Tersimpan ✓ '+d.nama+' ('+r.tarikh+')';$('saveMsg').className='msg ok';['nama','panggilan','ic','telefon','produk','catatan'].forEach(k=>$(k).value='');$('nama').focus();}
     else{$('saveMsg').textContent=r.error;$('saveMsg').className='msg err';}
   }catch(err){$('saveMsg').textContent='Gagal simpan. Semak internet dan cuba lagi.';$('saveMsg').className='msg err';}
-  b.disabled=false;b.textContent='Simpan ke Google Sheet';
+  b.disabled=false;b.textContent='Simpan Qualified Lead';
 };
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function wa(t){t=String(t).replace(/\D/g,'');if(t.startsWith('0'))t='6'+t;return 'https://wa.me/'+t;}
