@@ -66,6 +66,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 30p
    ============================================================ */
 const NOTA = [
   {
+    tajuk: "Skrip & Mesej Voucher Coway 20 Tahun",
+    kategori: "Skrip Jualan",
+    tarikh: "2026-12-03",
+    sumber: "Team PD · Promosi Anniversary Coway ke-20",
+    ringkasan: "4 mesej WhatsApp (blast, balas YA, follow up senyap, penutup) dengan butang salin, skrip call tilam Prime Lite 12 langkah, jawab bantahan, post sale, dan PDF skrip.",
+    topik: ["Voucher", "WhatsApp", "Blast", "Follow up", "Skrip Call", "Tilam Prime Lite", "Closing", "Bantahan", "Post Sale", "Murpati"],
+    web: "skrip-voucher/",
+    pdf: "skrip-voucher/koleksi-skrip-closing-coway.pdf",
+    gambar: "skrip-voucher/cover.jpg"
+  },
+  {
     tajuk: "Nota Ulang Kaji Rookie Orientation 2026",
     kategori: "Coway University",
     tarikh: "2026-12-03",
@@ -117,14 +128,14 @@ function render(){
   document.getElementById("count").textContent = rows.length + " nota";
   document.getElementById("list").innerHTML = rows.length ? rows.map((n,i) => `
     <div class="card">
-      <a href="${esc(n.pdf)}" target="_blank" rel="noopener" class="cover" style="background-color:${n.warna || WARNA[NOTA.indexOf(n) % WARNA.length]}${n.gambar ? `;background-image:url('${esc(n.gambar)}');background-size:cover;background-position:center` : ''}">
+      <a href="${esc(n.web || n.pdf)}"${n.web ? "" : ' target="_blank" rel="noopener"'} class="cover" style="background-color:${n.warna || WARNA[NOTA.indexOf(n) % WARNA.length]}${n.gambar ? `;background-image:url('${esc(n.gambar)}');background-size:cover;background-position:center` : ''}">
         ${isNew(n.tarikh) ? '<span class="new">BARU</span>' : ''}
-        <span class="pdf">PDF</span>
+        <span class="pdf">${n.web ? "BACA" : "PDF"}</span>
         ${n.gambar ? `<span class="sr">${esc(n.tajuk)}</span>` : `<div><div class="k">${esc(n.kategori)}</div><div class="t">${esc(n.tajuk)}</div></div>`}
       </a>
       <div class="info">
         <div class="meta">${fmt(n.tarikh)}${n.mukaSurat ? ' · ' + n.mukaSurat + ' m/s' : ''}</div>
-        <a class="dl" href="${esc(n.pdf)}" download>⬇ Muat turun</a>
+        ${n.web ? `<a class="dl" href="${esc(n.web)}" style="background:#eef5fb;color:#163a5c;border-color:#c9dcef">Buka nota</a>` : ""}<a class="dl" href="${esc(n.pdf)}" download>⬇ Muat turun</a>
       </div>
     </div>`).join("") : '<div class="empty">Tiada nota dijumpai.</div>';
 }
