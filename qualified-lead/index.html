@@ -25,7 +25,7 @@ button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
 button:disabled{opacity:.6}
 .msg{font-size:14px;margin-top:10px;min-height:20px}
 .ok{color:var(--green)}.err{color:var(--red)}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tabs button{margin:0}
 .lead{border-top:1px solid var(--line);padding:10px 0}
 .lead:first-child{border-top:0}
@@ -58,7 +58,7 @@ button:disabled{opacity:.6}
 </section>
 
 <section id="app" class="hide">
-  <div class="tabs"><button id="tList">Senarai Lead</button><button id="tAdd" class="ghost">+ Simpan Lead</button><button id="tEjen" class="ghost hide">Ejen</button><button id="tOut" class="ghost" style="width:auto">Keluar</button></div>
+  <div class="tabs"><button id="tList">Senarai Lead</button><button id="tAdd" class="ghost">+ Simpan Lead</button><button id="tEjen" class="ghost hide">Ejen</button><button id="tPin" class="ghost hide">Tukar PIN</button><button id="tOut" class="ghost" style="width:auto">Keluar</button></div>
 
   <form id="fAdd" class="card hide" autocomplete="off">
     <label for="nama">Nama penuh *</label><input id="nama" required>
@@ -75,6 +75,16 @@ button:disabled{opacity:.6}
     <label for="catatan">Catatan</label><textarea id="catatan" placeholder="cth Masa sesuai call petang, nak untuk mak"></textarea>
     <button type="submit" id="btnSave">Simpan Qualified Lead</button>
     <div id="saveMsg" class="msg"></div>
+  </form>
+
+  <form id="fPin" class="card hide" autocomplete="off">
+    <h2 style="margin:0 0 4px;font-size:20px">Tukar PIN</h2>
+    <div class="meta">PIN baru mesti 6 digit nombor.</div>
+    <label for="pinLama">PIN lama</label><input id="pinLama" type="password" inputmode="numeric" required>
+    <label for="pinBaru">PIN baru</label><input id="pinBaru" type="password" inputmode="numeric" maxlength="6" required>
+    <label for="pinSah">Sahkan PIN baru</label><input id="pinSah" type="password" inputmode="numeric" maxlength="6" required>
+    <button type="submit" id="btnPinBaru">Simpan PIN baru</button>
+    <div id="pinBaruMsg" class="msg"></div>
   </form>
 
   <section id="ejen" class="card hide">
@@ -110,10 +120,18 @@ $('pass').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
 $('adminT').onclick=e=>{e.preventDefault();ADMIN=!ADMIN;$('waBox').classList.toggle('hide',ADMIN);$('adminT').textContent=ADMIN?'Log masuk ejen':'Log masuk admin';};
 $('tOut').onclick=()=>{sessionStorage.removeItem('ql_token');location.reload();};
 if(TOKEN)masuk();
-function tab(t){$('fAdd').classList.toggle('hide',t!=='add');$('list').classList.toggle('hide',t!=='list');$('ejen').classList.toggle('hide',t!=='ejen');
+function tab(t){$('fAdd').classList.toggle('hide',t!=='add');$('fPin').classList.toggle('hide',t!=='pin');$('tPin').className=(t==='pin'?'':'ghost')+(ROLE==='ejen'?'':' hide');$('list').classList.toggle('hide',t!=='list');$('ejen').classList.toggle('hide',t!=='ejen');
   $('tAdd').className=t==='add'?'':'ghost';$('tList').className=t==='list'?'':'ghost';$('tEjen').className=(t==='ejen'?'':'ghost')+(ROLE==='admin'?'':' hide');
   if(t==='list')load();if(t==='ejen')loadEjen();}
-$('tAdd').onclick=()=>tab('add');$('tList').onclick=()=>tab('list');$('tEjen').onclick=()=>tab('ejen');
+$('tAdd').onclick=()=>tab('add');$('tList').onclick=()=>tab('list');$('tEjen').onclick=()=>tab('ejen');$('tPin').onclick=()=>tab('pin');
+$('fPin').onsubmit=async e=>{e.preventDefault();const m=$('pinBaruMsg'),b=$('btnPinBaru');
+  const lama=$('pinLama').value.trim(),baru=$('pinBaru').value.trim();
+  if(!/^\d{6}$/.test(baru)){m.textContent='PIN baru mesti 6 digit nombor.';m.className='msg err';return;}
+  if(baru!==$('pinSah').value.trim()){m.textContent='PIN baru tak sama.';m.className='msg err';return;}
+  b.disabled=true;m.textContent='Menyimpan…';m.className='msg';
+  try{await call('qlTukarPin',[TOKEN,lama,baru]);m.textContent='PIN berjaya ditukar ✓ Guna PIN baru masa log masuk akan datang.';m.className='msg ok';['pinLama','pinBaru','pinSah'].forEach(k=>$(k).value='');}
+  catch(err){if(/Sesi tamat/.test(err.message)){sessionStorage.removeItem('ql_token');location.reload();return;}m.textContent=err.message;m.className='msg err';}
+  b.disabled=false;};
 let EJEN=[];
 async function loadEjen(){$('ejenRows').innerHTML='<div class="meta">Memuatkan…</div>';
   try{EJEN=await call('qlEjen',[TOKEN]);renderEjen();}
@@ -148,7 +166,7 @@ function render(){
   <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${ROLE==='admin'&&x.pemilik?' · oleh '+esc(x.pemilik):''}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
 async function load(){$('tEjen').classList.toggle('hide',ROLE!=='admin');$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
-  try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;$('tEjen').classList.toggle('hide',ROLE!=='admin');DATA=r.rows||[];render();}
+  try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;$('tEjen').classList.toggle('hide',ROLE!=='admin');$('tPin').classList.toggle('hide',ROLE!=='ejen');DATA=r.rows||[];render();}
   catch(e){if(/Sesi tamat/.test(e.message)){sessionStorage.removeItem('ql_token');location.reload();return;}$('rows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
 $('cari').oninput=render;
 </script>
