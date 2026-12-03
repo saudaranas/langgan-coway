@@ -34,6 +34,11 @@ button:disabled{opacity:.6}
 .pill{display:inline-block;font-size:12px;font-weight:600;background:#e8f2fa;color:var(--blue);border-radius:999px;padding:2px 10px;margin-right:6px}
 .hide{display:none}
 .search{margin-bottom:8px}
+.ej{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ej:first-child{border-top:0}
+.ej button{width:auto;margin:0;padding:8px 12px;font-size:14px}
+.pinbox{background:#eaf6ee;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
+.pinbox a{font-weight:700;color:var(--green)}
 </style>
 </head>
 <body>
@@ -42,18 +47,18 @@ button:disabled{opacity:.6}
 
 <section id="lock" class="card">
   <h2 style="margin:0 0 4px;font-size:20px">Log masuk</h2>
-  <div class="meta">Guna nombor WhatsApp dan PIN akaun affiliate Langgan Coway.</div>
+  <div class="meta">Untuk ejen sahaja. Guna nombor WhatsApp dan PIN yang diberi oleh Nasrol.</div>
   <div id="waBox"><label for="user">No WhatsApp</label>
   <input id="user" inputmode="tel" autocomplete="username" placeholder="0123456789"></div>
   <label for="pass">PIN</label>
   <input id="pass" type="password" inputmode="numeric" autocomplete="current-password">
   <button id="btnPin">Log masuk</button>
   <div id="pinMsg" class="msg"></div>
-  <div class="meta" style="margin-top:12px"><a href="#" id="adminT">Log masuk admin</a> · <a href="/affiliate/">Belum ada akaun? Daftar affiliate</a></div>
+  <div class="meta" style="margin-top:12px"><a href="#" id="adminT">Log masuk admin</a> · Belum ada PIN? Minta daripada Nasrol.</div>
 </section>
 
 <section id="app" class="hide">
-  <div class="tabs"><button id="tList">Senarai Lead</button><button id="tAdd" class="ghost">+ Simpan Lead</button><button id="tOut" class="ghost" style="width:auto">Keluar</button></div>
+  <div class="tabs"><button id="tList">Senarai Lead</button><button id="tAdd" class="ghost">+ Simpan Lead</button><button id="tEjen" class="ghost hide">Ejen</button><button id="tOut" class="ghost" style="width:auto">Keluar</button></div>
 
   <form id="fAdd" class="card hide" autocomplete="off">
     <label for="nama">Nama penuh *</label><input id="nama" required>
@@ -71,6 +76,11 @@ button:disabled{opacity:.6}
     <button type="submit" id="btnSave">Simpan Qualified Lead</button>
     <div id="saveMsg" class="msg"></div>
   </form>
+
+  <section id="ejen" class="card hide">
+    <div class="meta">Tekan Jana PIN, kemudian Hantar WhatsApp untuk beri PIN kepada ejen. Jana semula akan batalkan PIN lama.</div>
+    <div id="ejenRows"></div>
+  </section>
 
   <section id="list" class="card">
     <input id="cari" class="search" placeholder="Cari nama, telefon, produk">
@@ -97,11 +107,26 @@ async function go(){
 }
 $('btnPin').onclick=go;
 $('pass').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
-$('adminT').onclick=e=>{e.preventDefault();ADMIN=!ADMIN;$('waBox').classList.toggle('hide',ADMIN);$('adminT').textContent=ADMIN?'Log masuk affiliate':'Log masuk admin';};
+$('adminT').onclick=e=>{e.preventDefault();ADMIN=!ADMIN;$('waBox').classList.toggle('hide',ADMIN);$('adminT').textContent=ADMIN?'Log masuk ejen':'Log masuk admin';};
 $('tOut').onclick=()=>{sessionStorage.removeItem('ql_token');location.reload();};
 if(TOKEN)masuk();
-function tab(add){$('fAdd').classList.toggle('hide',!add);$('list').classList.toggle('hide',add);$('tAdd').className=add?'':'ghost';$('tList').className=add?'ghost':'';if(!add)load();}
-$('tAdd').onclick=()=>tab(true);$('tList').onclick=()=>tab(false);
+function tab(t){$('fAdd').classList.toggle('hide',t!=='add');$('list').classList.toggle('hide',t!=='list');$('ejen').classList.toggle('hide',t!=='ejen');
+  $('tAdd').className=t==='add'?'':'ghost';$('tList').className=t==='list'?'':'ghost';$('tEjen').className=(t==='ejen'?'':'ghost')+(ROLE==='admin'?'':' hide');
+  if(t==='list')load();if(t==='ejen')loadEjen();}
+$('tAdd').onclick=()=>tab('add');$('tList').onclick=()=>tab('list');$('tEjen').onclick=()=>tab('ejen');
+let EJEN=[];
+async function loadEjen(){$('ejenRows').innerHTML='<div class="meta">Memuatkan…</div>';
+  try{EJEN=await call('qlEjen',[TOKEN]);renderEjen();}
+  catch(e){if(/Sesi tamat/.test(e.message)){sessionStorage.removeItem('ql_token');location.reload();return;}$('ejenRows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
+function renderEjen(){$('ejenRows').innerHTML=EJEN.map((x,i)=>`<div class="ej"><div><b>${esc(x.nama)}</b><div class="meta">${esc(x.wa)} · ${esc(x.status)} · ${x.pin?'PIN aktif ('+esc(x.tarikhPin)+')':'Belum ada PIN'}</div><div id="pb${i}"></div></div>
+  <button data-i="${i}" class="${x.pin?'ghost':''}">${x.pin?'Jana semula':'Jana PIN'}</button></div>`).join('')||'<div class="meta">Tiada ejen.</div>';
+  $('ejenRows').querySelectorAll('button').forEach(b=>b.onclick=()=>jana(+b.dataset.i,b));}
+async function jana(i,b){const x=EJEN[i];if(x.pin&&!confirm('Jana PIN baru untuk '+x.nama+'? PIN lama tak boleh guna lagi.'))return;
+  b.disabled=true;b.textContent='Menjana…';
+  try{const r=await call('qlJanaPin',[TOKEN,x.id]);x.pin=true;x.tarikhPin=r.tarikh;
+    const t='Salam '+r.nama+', ini akses sistem Lead Qualified Coway.\nLink: https://langgancoway.store/qualified-lead/\nNo WhatsApp: '+r.wa+'\nPIN: '+r.pin+'\nSimpan lead yang berminat di sini. Jangan kongsi PIN ini.';
+    renderEjen();$('pb'+i).innerHTML='<div class="pinbox">PIN: <b>'+r.pin+'</b> · <a href="https://wa.me/'+r.wa+'?text='+encodeURIComponent(t)+'" target="_blank">Hantar WhatsApp</a></div>';}
+  catch(e){alert(e.message);b.disabled=false;b.textContent='Jana PIN';}}
 $('fAdd').onsubmit=async e=>{
   e.preventDefault();const b=$('btnSave');b.disabled=true;b.textContent='Menyimpan…';$('saveMsg').textContent='';
   const d={};['nama','panggilan','ic','telefon','produk','sumber','catatan'].forEach(k=>d[k]=$(k).value.trim());
@@ -122,8 +147,8 @@ function render(){
   <div>${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank">${esc(x.telefon)}</a></div>
   <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${ROLE==='admin'&&x.pemilik?' · oleh '+esc(x.pemilik):''}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
-async function load(){$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
-  try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;DATA=r.rows||[];render();}
+async function load(){$('tEjen').classList.toggle('hide',ROLE!=='admin');$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
+  try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;$('tEjen').classList.toggle('hide',ROLE!=='admin');DATA=r.rows||[];render();}
   catch(e){if(/Sesi tamat/.test(e.message)){sessionStorage.removeItem('ql_token');location.reload();return;}$('rows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
 $('cari').oninput=render;
 </script>
