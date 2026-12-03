@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#163a5c">
+<title>Dashboard Ejen · Coway</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#163a5c;--ink:#14212b;--muted:#55636e;--line:#dbe2e7;--panel:#f3f6f8;--blue:#1c7ab8;--green:#1f8a4c;--red:#c0392b;--wa:#1da851;--gold:#e2b34a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--panel)}
+.hero{background:var(--navy);color:#fff;padding:20px 16px 16px}
+.wrap{max-width:680px;margin:0 auto}
+.tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9fd0f3}
+.hero h1{font-size:23px;margin:4px 0 0;line-height:1.25}
+.hero small{display:block;color:#c3d3e2;font-size:14px;margin-top:2px}
+main{padding:14px 14px 56px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:18px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:70px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+button.sm{width:auto;margin:0;padding:8px 12px;font-size:14px}
+button.del{background:#fff;color:#b42318;border:1px solid #f1c3bd}
+button:disabled{opacity:.6;cursor:default}
+button.busy::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pusing .7s linear infinite}
+@keyframes pusing{to{transform:rotate(360deg)}}
+.msg{font-size:14px;margin-top:10px;min-height:20px}
+.ok{color:var(--green)}.err{color:var(--red)}
+.meta,.hint{font-size:13.5px;color:var(--muted)}
+.hide{display:none!important}
+/* tab bar (boleh skrol di telefon) */
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);margin:-14px -14px 14px;padding:0 6px;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;width:auto;margin:0;border-radius:0;background:none;color:var(--muted);padding:13px 12px;font-size:15px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+.tabs #tOut{margin-left:auto;color:var(--red)}
+.seg{display:flex;gap:8px;margin-bottom:14px}
+.seg button{margin:0;padding:11px 10px;font-size:15px}
+/* utama */
+.gj-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0}
+.gj-big b{font-size:38px;line-height:1.1;color:var(--navy)}
+.gj-big span{color:var(--muted);font-size:14.5px}
+.kbar{height:10px;background:var(--panel);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.kbar i{display:block;height:100%;background:var(--wa);transition:width .4s}
+.klbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.stat b{font-size:28px;color:var(--navy);line-height:1.2}
+.stat small{display:block;font-size:12.5px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick button{margin:0}
+/* lead */
+.lead{border-top:1px solid var(--line);padding:10px 0}
+.lead:first-child{border-top:0}
+.lead b{display:block}
+.pill{display:inline-block;font-size:12px;font-weight:600;background:#e8f2fa;color:var(--blue);border-radius:999px;padding:2px 10px;margin-right:6px}
+.search{margin-bottom:8px}
+/* gaji */
+.monthnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.monthnav b{flex:1;text-align:center;font-size:17px}
+table.gj{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+table.gj td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+table.gj td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+table.gj td small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+table.gj td.note{text-align:left;white-space:normal;font-weight:400;padding-left:0}
+table.gj tr.tot td{border-top:2px solid var(--ink);font-size:17px}
+.sale{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sale:first-child{border-top:0}
+.sale b{display:block;font-size:15px}
+.sale small{color:var(--muted);font-size:13px}
+.sale .pv{font-weight:700;color:var(--navy);white-space:nowrap}
+.sale button{grid-column:1/-1;justify-self:start}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted)}
+label.switch{display:flex;gap:10px;align-items:center;font-weight:600;margin:14px 0 4px;cursor:pointer}
+label.switch input{width:22px;height:22px;margin:0;flex:none}
+.tiers{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+/* pv */
+.warn{background:#fff4dc;border:1px solid #f3d9a4;color:#7a4f00;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
+.filter{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.filter #pvQ{grid-column:1/-1}
+.tablewrap{overflow-x:auto}
+table.st{width:100%;border-collapse:collapse;font-size:14px}
+table.st th,table.st td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+table.st th:first-child,table.st td:first-child{text-align:left}
+table.st th{background:var(--panel);font-weight:600;color:var(--muted);font-size:13px}
+table.st small{color:var(--muted)}
+/* top 10 */
+.rk{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:11px 8px;border-top:1px solid var(--line)}
+.rk:first-child{border-top:0}
+.rk .no{font-weight:800;font-size:18px;text-align:center;color:var(--navy)}
+.rk .bil{font-weight:700;color:var(--navy);white-space:nowrap}
+.rk.me{border-radius:10px;background:#eaf6ee;border-top-color:transparent}
+.rk.me + .rk{border-top-color:transparent}
+.saya{background:#e8f2fa;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14.5px}
+/* ejen (admin) */
+.ej{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ej:first-child{border-top:0}
+.ej button{width:auto;margin:0;padding:8px 12px;font-size:14px;flex:none}
+.pinbox{background:#eaf6ee;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
+.pinbox a{font-weight:700;color:var(--green)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:90;max-width:90vw;text-align:center}
+/* tutorial (sama seperti Lead Qualified) */
+.tban{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff8e6;border:2px solid var(--gold);border-radius:16px;padding:12px 14px;margin:0 0 14px}.tban[hidden]{display:none}
+.tban img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}.tban div{flex:1 1 200px;min-width:0}.tban b{display:block;font-size:15px;color:var(--navy)}.tban span{display:block;font-size:13.5px;color:#5b4a2a}
+.tban button{width:auto;margin:0;background:var(--gold);color:#1d2a3a;font-weight:800}
+.hero .wrap{position:relative}
+#tutBtn{position:absolute;right:0;top:0;width:auto;margin:0;padding:7px 12px;font-size:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
+#tutBtn.nyala{background:var(--gold);color:#1d2a3a;border-color:var(--gold);animation:tdenyut 1.8s ease-in-out infinite}
+@keyframes tdenyut{50%{box-shadow:0 0 0 6px rgba(226,179,74,.35)}}
+.tut{position:fixed;inset:0;z-index:80}.tut[hidden]{display:none}
+.tut-spot{position:absolute;z-index:1;border-radius:14px;box-shadow:0 0 0 3px var(--gold),0 0 0 8px rgba(226,179,74,.35),0 0 0 9999px rgba(8,20,36,.66);transition:all .35s ease;pointer-events:none}
+.tut-spot.none{left:50%!important;top:40%!important;width:0!important;height:0!important}
+.tut-b{position:fixed;z-index:2;left:12px;right:12px;bottom:14px;max-width:520px;margin:0 auto;background:#fff;border-radius:18px;padding:14px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:grid;grid-template-columns:52px 1fr;gap:4px 12px}
+.tut-b.atas{top:14px;bottom:auto}
+.tut-b .av{grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;overflow:hidden}.tut-b .av img{width:100%;height:100%;object-fit:cover}
+.tut-b .nm{font-weight:800;font-size:14px;color:var(--navy)}.tut-b .nm small{font-weight:600;color:var(--muted);margin-left:6px}
+.tut-b p{margin:0;font-size:15.5px;line-height:1.5}
+.tut-b .ctl{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:10px}
+.tut-b .ctl button{width:auto;margin:0;padding:10px 16px}
+.tut-b .ctl .sk{margin-right:auto;background:none;color:var(--muted);font-weight:600;padding:8px 4px}
+@media (prefers-reduced-motion:reduce){#tutBtn.nyala{animation:none}.tut-spot{transition:none}button.busy::before{animation-duration:2s}}
+@media (max-width:420px){.gj-big b{font-size:32px}.stat b{font-size:24px}table.st th:nth-child(3),table.st td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><button id="tutBtn" type="button" class="hide" aria-label="Tutorial">? Tutorial</button><div class="tag">Coway · Nasrol</div><h1>Dashboard Ejen</h1><small id="hSub">Lead, gaji dan kedudukan awak, semua di sini.</small></div></header>
+<main class="wrap">
+
+<section id="lock" class="card">
+  <h2 style="font-size:20px">Log masuk</h2>
+  <div class="meta">Untuk ejen sahaja. Guna nombor WhatsApp dan PIN yang diberi oleh Nasrol.</div>
+  <div id="waBox"><label for="user">No WhatsApp</label>
+  <input id="user" inputmode="tel" autocomplete="username" placeholder="0123456789"></div>
+  <label for="pass">PIN</label>
+  <input id="pass" type="password" inputmode="numeric" autocomplete="current-password">
+  <button id="btnPin">Log masuk</button>
+  <div id="pinMsg" class="msg"></div>
+  <div class="meta" style="margin-top:12px"><a href="#" id="adminT">Log masuk admin</a> · Belum ada PIN? Minta daripada Nasrol.</div>
+</section>
+
+<section id="app" class="hide">
+  <nav class="tabs" id="tabsBar" aria-label="Menu ejen" role="tablist">
+    <button role="tab" data-t="utama" id="tUtama">Utama</button>
+    <button role="tab" data-t="lead" id="tLead">Qualified Lead</button>
+    <button role="tab" data-t="gaji" id="tGaji">Gaji</button>
+    <button role="tab" data-t="pv" id="tPv">Senarai PV</button>
+    <button role="tab" data-t="top" id="tTop">Top 10</button>
+    <button role="tab" data-t="ejen" id="tEjen" class="hide">Ejen</button>
+    <button role="tab" data-t="pin" id="tPin" class="hide">Tukar PIN</button>
+    <button type="button" id="tOut">Keluar</button>
+  </nav>
+  <div class="tban" id="tutBan" hidden><img src="/affiliate/a/nasrol.jpg" alt="Nasrol"><div><b>Baru di sini? Tonton tutorial dulu</b><span>Saya tunjuk cara guna dashboard ni. Lebih kurang 2 minit.</span></div><button type="button" id="tutBanGo">▶ Mula tutorial</button></div>
+
+  <!-- UTAMA -->
+  <section id="t-utama">
+    <div class="card" id="uGajiBox">
+      <div class="meta" id="uBulan">Anggaran gaji bulan ini</div>
+      <div class="gj-big"><b id="uTotal">RM0</b></div>
+      <div class="meta" id="uLine">Memuatkan…</div>
+      <div class="kbar"><i id="uBarU" style="width:0"></i></div><div class="klbl"><span id="uBarUL">Unit</span><span id="uBarUR"></span></div>
+      <div class="kbar"><i id="uBarP" style="width:0"></i></div><div class="klbl"><span id="uBarPL">PV</span><span id="uBarPR"></span></div>
+      <p class="hint" id="uTip" style="margin:8px 0 0"></p>
+      <button class="ghost" data-go="gaji">Buka kalkulator gaji</button>
+    </div>
+    <div class="stats" id="uStats">
+      <div class="stat"><span>Qualified lead bulan ini</span><b id="uLead">–</b><small id="uLeadS">&nbsp;</small></div>
+      <div class="stat"><span>Kedudukan Top 10</span><b id="uRank">–</b><small id="uRankS">&nbsp;</small></div>
+    </div>
+    <div class="quick"><button data-go="lead:add">+ Simpan Lead</button><button class="ghost" data-go="top">Lihat Top 10</button></div>
+  </section>
+
+  <!-- QUALIFIED LEAD -->
+  <section id="t-lead" class="hide">
+    <div class="seg" id="leadSeg"><button id="sList">Senarai Lead</button><button id="sAdd" class="ghost">+ Simpan Lead</button></div>
+    <form id="fAdd" class="card hide" autocomplete="off">
+      <label for="nama">Nama penuh *</label><input id="nama" required>
+      <label for="panggilan">Nama panggilan</label><input id="panggilan" placeholder="cth Kak Siti">
+      <div class="row2">
+        <div><label for="ic">No IC</label><input id="ic" inputmode="numeric" placeholder="880405015555"></div>
+        <div><label for="telefon">No telefon *</label><input id="telefon" inputmode="tel" required placeholder="0123456789"></div>
+      </div>
+      <label for="produk">Produk diminati</label>
+      <input id="produk" list="produkList" placeholder="Pilih atau taip">
+      <datalist id="produkList"><option>Penapis air</option><option>Penulen udara</option><option>Tilam Prime Lite Queen</option><option>Bidet</option><option>Kerusi urut</option><option>Penapis air + Tilam</option></datalist>
+      <label for="sumber">Sumber lead</label>
+      <select id="sumber"><option>Blast Murpati</option><option>Follow-up WhatsApp</option><option>Panggilan</option><option>Referral</option><option>Senarai admin</option><option>Lain-lain</option></select>
+      <label for="catatan">Catatan</label><textarea id="catatan" placeholder="cth Masa sesuai call petang, nak untuk mak"></textarea>
+      <button type="submit" id="btnSave">Simpan Qualified Lead</button>
+      <div id="saveMsg" class="msg"></div>
+    </form>
+    <div id="list" class="card">
+      <input id="cari" class="search" placeholder="Cari nama, telefon, produk">
+      <div id="count" class="meta"></div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <!-- GAJI -->
+  <section id="t-gaji" class="hide">
+    <div class="card" id="gSumBox">
+      <div class="monthnav"><button class="ghost sm" id="gPrev" aria-label="Bulan sebelum">‹</button><b id="gMonth"></b><button class="ghost sm" id="gNext" aria-label="Bulan seterusnya">›</button></div>
+      <div class="gj-big"><b id="gTotal">RM0</b><span>anggaran diterima</span></div>
+      <div class="kbar"><i id="gBar"></i></div>
+      <p class="hint" id="gNext2"></p>
+      <table class="gj" id="gTable"></table>
+    </div>
+    <div class="card" id="gAddBox">
+      <h2>Tambah jualan</h2>
+      <div class="meta">Masukkan setiap jualan net (dipasang dan bayaran pertama berjaya).</div>
+      <label for="aKat">Kategori</label><select id="aKat"></select>
+      <label for="aProd">Produk</label><select id="aProd"></select>
+      <label for="aReg">Kawasan</label><select id="aReg"><option value="WM">Semenanjung (WM)</option><option value="EM">Sabah / Sarawak (EM)</option></select>
+      <label for="aPakej">Pakej / promosi</label><select id="aPakej"></select>
+      <div class="row2">
+        <div><label for="aNama">Pelanggan (pilihan)</label><input id="aNama" maxlength="60" placeholder="Nama pelanggan"></div>
+        <div><label for="aTarikh">Tarikh key-in</label><input id="aTarikh" type="date"></div>
+      </div>
+      <p class="hint" id="aPrev" style="margin:10px 0 0"></p>
+      <button id="aAdd">+ Tambah jualan</button>
+    </div>
+    <div class="card">
+      <div class="monthnav" style="margin:0"><h2 style="margin:0">Jualan <span id="gMonth2"></span></h2><span class="hint" id="gCount"></span></div>
+      <div id="gList"></div>
+    </div>
+    <div class="card" id="gSetBox">
+      <h2>Tetapan bulan ini</h2>
+      <label for="gWsb">Weekly Sales Bonus (RM)</label>
+      <input id="gWsb" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+      <p class="hint">Isi jika layak WSB (contoh: 3 unit setiap minggu, minimum 10 unit net sebulan). Sahkan jumlah dengan HM.</p>
+      <label class="switch"><input type="checkbox" id="gBasic" checked> Kira gaji basic ikut bilangan unit</label>
+      <p class="hint">Matikan jika basic bulan ini tidak layak.</p>
+      <div id="gSetMsg" class="msg"></div>
+    </div>
+    <div class="card">
+      <h2>Struktur gaji yang digunakan</h2>
+      <div class="tiers">
+        <div><b>Basic ikut unit</b><table class="gj" id="gBasicTbl"></table></div>
+        <div><b>Bonus komisyen ikut jumlah PV</b><table class="gj" id="gBonusTbl"></table></div>
+      </div>
+      <p class="hint" style="margin-top:10px">Komisyen jualan = PV × 15%. Bulan pertama dibayar 70%, baki 30% dibayar sama rata selama 24 bulan. Ini anggaran sahaja; jumlah sebenar ikut penyata Coway. Data jualan disimpan dalam sistem, jadi boleh buka dari mana-mana telefon.</p>
+    </div>
+  </section>
+
+  <!-- SENARAI PV -->
+  <section id="t-pv" class="hide">
+    <div class="warn"><b>Dalaman sahaja.</b> Memo Coway melarang perkongsian senarai harga dan PV di laman awam atau media sosial. Jangan screenshot atau forward.</div>
+    <div class="card" id="pvBox">
+      <div class="meta" id="pvInfo" style="margin-bottom:8px"></div>
+      <div class="filter">
+        <input id="pvQ" placeholder="Cari produk, contoh: neo plus">
+        <select id="pvKat"></select>
+        <select id="pvPromo"></select>
+        <select id="pvReg" style="grid-column:1/-1"><option value="WM">Semenanjung (WM)</option><option value="EM">Sabah / Sarawak (EM)</option></select>
+      </div>
+      <div class="tablewrap"><table class="st" id="pvTable"></table></div>
+      <p class="hint" style="margin-top:8px">Komisyen = PV × 15% (70% bulan pertama). 2M / 4M = servis setiap 2 / 4 bulan. SS = Self-Service. Trade X ialah harga tukar produk lama (PV lebih rendah).</p>
+    </div>
+  </section>
+
+  <!-- TOP 10 -->
+  <section id="t-top" class="hide">
+    <div class="card" id="topBox">
+      <div class="monthnav" style="margin:0"><h2 style="margin:0">Top 10 <span id="topBulan"></span></h2><button class="ghost sm" id="topRef">Muat semula</button></div>
+      <div class="meta" style="margin-bottom:8px">Ranking ikut bilangan qualified lead bulan ini. Kalau sama banyak, yang capai dulu di atas.</div>
+      <div id="topRows"><div class="meta">Memuatkan…</div></div>
+      <div id="topSaya" class="saya hide"></div>
+    </div>
+  </section>
+
+  <!-- TUKAR PIN -->
+  <form id="fPin" class="card hide" autocomplete="off">
+    <h2 style="font-size:20px">Tukar PIN</h2>
+    <div class="meta">PIN baru mesti 6 digit nombor.</div>
+    <label for="pinLama">PIN lama</label><input id="pinLama" type="password" inputmode="numeric" required>
+    <label for="pinBaru">PIN baru</label><input id="pinBaru" type="password" inputmode="numeric" maxlength="6" required>
+    <label for="pinSah">Sahkan PIN baru</label><input id="pinSah" type="password" inputmode="numeric" maxlength="6" required>
+    <button type="submit" id="btnPinBaru">Simpan PIN baru</button>
+    <div id="pinBaruMsg" class="msg"></div>
+  </form>
+
+  <!-- EJEN (admin) -->
+  <section id="ejen" class="card hide">
+    <div class="meta">Tekan Jana PIN, kemudian Hantar WhatsApp untuk beri PIN kepada ejen. Jana semula akan batalkan PIN lama.</div>
+    <div id="ejenRows"></div>
+  </section>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="tut" id="tut" hidden role="dialog" aria-label="Tutorial"><div class="tut-spot" id="tutSpot"></div>
+  <div class="tut-b"><div class="av" id="tutAv"><img src="/affiliate/a/nasrol.jpg" alt="Nasrol" onerror="this.remove();document.getElementById('tutAv').textContent='N'"></div>
+  <div class="nm">Nasrol <small id="tutN"></small></div><p id="tutP"></p>
+  <div class="ctl"><button type="button" class="sk" id="tutSk">Langkau</button><button type="button" class="ghost" id="tutBk">‹</button><button type="button" id="tutNx">Seterusnya</button></div></div></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec';
+let TOKEN=sessionStorage.getItem('ql_token')||'',DATA=[],ADMIN=false,ROLE='',NAMA='';
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const toast=(m,ms)=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms||3000);};
+function keluar(){sessionStorage.removeItem('ql_token');location.reload();}
+async function call(action,args){
+  let r;
+  try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,args:args})});}
+  catch(e){throw new Error('Tak dapat sambung. Semak internet dan cuba lagi.');}
+  const j=await r.json().catch(()=>({ok:false,error:'Ralat pelayan. Cuba lagi.'}));
+  if(!j.ok){const m=String(j.error||'Ralat');if(/Sesi tamat/.test(m)&&action!=='qlLogin'){toast('Sesi tamat. Sila log masuk semula.');setTimeout(keluar,1200);}throw new Error(m);}
+  return j.data;
+}
+/* butang dengan spinner semasa panggil API */
+function busy(b,on,txt){if(!b)return;if(on){b._t=b.textContent;b.disabled=true;b.classList.add('busy');if(txt)b.textContent=txt;}else{b.disabled=false;b.classList.remove('busy');if(b._t!=null)b.textContent=b._t;}}
+
+/* ---------- log masuk (sama seperti Lead Qualified) ---------- */
+function msg(t,c){$('pinMsg').textContent=t;$('pinMsg').className='msg '+(c||'');}
+function masuk(){$('lock').classList.add('hide');$('app').classList.remove('hide');muatSemua();}
+async function go(){
+  busy($('btnPin'),true,'Menyemak…');msg('');
+  try{const d=await call('qlLogin',[ADMIN?'':$('user').value.trim(),$('pass').value]);
+    TOKEN=d.token;ROLE=d.role;NAMA=d.nama;sessionStorage.setItem('ql_token',TOKEN);masuk();}
+  catch(e){msg(e.message,'err');}
+  busy($('btnPin'),false);
+}
+$('btnPin').onclick=go;
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+$('adminT').onclick=e=>{e.preventDefault();ADMIN=!ADMIN;$('waBox').classList.toggle('hide',ADMIN);$('adminT').textContent=ADMIN?'Log masuk ejen':'Log masuk admin';};
+$('tOut').onclick=keluar;
+
+/* ---------- tab ---------- */
+const TABS=['utama','lead','gaji','pv','top','ejen','pin'];
+const SEC={utama:'t-utama',lead:'t-lead',gaji:'t-gaji',pv:'t-pv',top:'t-top',ejen:'ejen',pin:'fPin'};
+let TAB='utama',SUB='list';
+function tab(t,sub){
+  if(t&&t.indexOf(':')>0){[t,sub]=t.split(':');}
+  if(!TABS.includes(t))t='utama';
+  if((t==='ejen'&&ROLE!=='admin')||(t==='pin'&&ROLE!=='ejen'))t='utama';
+  TAB=t;
+  TABS.forEach(x=>$(SEC[x]).classList.toggle('hide',x!==t));
+  document.querySelectorAll('#tabsBar [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  const tb=document.querySelector('#tabsBar [data-t="'+t+'"]');if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:'nearest',inline:'center'});
+  if(t==='lead'){SUB=sub||SUB;$('fAdd').classList.toggle('hide',SUB!=='add');$('list').classList.toggle('hide',SUB!=='list');$('sList').className=SUB==='list'?'':'ghost';$('sAdd').className=SUB==='add'?'':'ghost';if(SUB==='list')render();}
+  if(t==='utama')renderUtama();
+  if(t==='gaji')renderGaji();
+  if(t==='pv')renderPv();
+  if(t==='top')renderTop();
+  if(t==='ejen')loadEjen();
+  try{sessionStorage.setItem('ejTab',t);}catch(e){}
+}
+document.querySelectorAll('#tabsBar [data-t]').forEach(b=>b.onclick=()=>{tab(b.dataset.t);scrollTo(0,0);});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){tab(g.dataset.go);scrollTo(0,0);}});
+$('sList').onclick=()=>{tab('lead','list');load();};$('sAdd').onclick=()=>tab('lead','add');
+
+/* ---------- muat data ---------- */
+async function muatSemua(){
+  renderUtama();
+  let t0='utama';try{t0=sessionStorage.getItem('ejTab')||'utama';}catch(e){}
+  const pL=load(),pJ=loadJualan(),pT=loadTop();
+  await pL;tab(t0);tutSedia();
+  await Promise.all([pJ,pT]);renderUtama();
+  loadPv();
+}
+
+/* ---------- Qualified Lead (dipindah dari /qualified-lead) ---------- */
+$('fAdd').onsubmit=async e=>{
+  e.preventDefault();const b=$('btnSave');busy(b,true,'Menyimpan…');$('saveMsg').textContent='';
+  const d={};['nama','panggilan','ic','telefon','produk','sumber','catatan'].forEach(k=>d[k]=$(k).value.trim());
+  d.ic=d.ic.replace(/\D/g,'');
+  try{const r=await call('qlSimpan',[TOKEN,d]);
+    $('saveMsg').textContent='Tersimpan ✓ '+d.nama+' ('+r.tarikh+')';$('saveMsg').className='msg ok';['nama','panggilan','ic','telefon','produk','catatan'].forEach(k=>$(k).value='');
+    DATA.unshift({tarikh:r.tarikh,nama:d.nama,panggilan:d.panggilan,ic:d.ic,telefon:d.telefon,produk:d.produk,sumber:d.sumber,catatan:d.catatan});
+    loadTop().then(renderUtama);
+  }catch(err){$('saveMsg').textContent=err.message;$('saveMsg').className='msg err';}
+  busy(b,false);
+};
+function wa(t){t=String(t).replace(/\D/g,'');if(t.startsWith('0'))t='6'+t;return 'https://wa.me/'+t;}
+function render(){
+  const q=$('cari').value.toLowerCase();
+  const f=DATA.filter(x=>[x.nama,x.panggilan,x.telefon,x.produk,x.catatan].join(' ').toLowerCase().includes(q));
+  $('count').textContent=f.length+' lead';
+  $('rows').innerHTML=f.map(x=>`<div class="lead"><b>${esc(x.nama)}${x.panggilan?' · '+esc(x.panggilan):''}</b>
+  <div>${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank" rel="noopener">${esc(x.telefon)}</a></div>
+  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
+}
+async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
+  try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;NAMA=r.nama||NAMA;
+    $('tEjen').classList.toggle('hide',ROLE!=='admin');$('tPin').classList.toggle('hide',ROLE!=='ejen');
+    $('hSub').textContent='Hai, '+(NAMA||'ejen')+(ROLE==='admin'?' (admin)':'')+'!';
+    DATA=r.rows||[];render();renderUtama();}
+  catch(e){$('rows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
+$('cari').oninput=render;
+
+/* ---------- Tukar PIN ---------- */
+$('fPin').onsubmit=async e=>{e.preventDefault();const m=$('pinBaruMsg'),b=$('btnPinBaru');
+  const lama=$('pinLama').value.trim(),baru=$('pinBaru').value.trim();
+  if(!/^\d{6}$/.test(baru)){m.textContent='PIN baru mesti 6 digit nombor.';m.className='msg err';return;}
+  if(baru!==$('pinSah').value.trim()){m.textContent='PIN baru tak sama.';m.className='msg err';return;}
+  busy(b,true,'Menyimpan…');m.textContent='';m.className='msg';
+  try{await call('qlTukarPin',[TOKEN,lama,baru]);m.textContent='PIN berjaya ditukar ✓ Guna PIN baru masa log masuk akan datang.';m.className='msg ok';['pinLama','pinBaru','pinSah'].forEach(k=>$(k).value='');}
+  catch(err){m.textContent=err.message;m.className='msg err';}
+  busy(b,false);};
+
+/* ---------- Ejen (admin) ---------- */
+let EJEN=[];
+async function loadEjen(){$('ejenRows').innerHTML='<div class="meta">Memuatkan…</div>';
+  try{EJEN=await call('qlEjen',[TOKEN]);renderEjen();}
+  catch(e){$('ejenRows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
+function pinWa(x){const t='Salam '+x.nama+', ini akses Dashboard Ejen Coway (simpan lead, kira gaji, Top 10).\nLink: https://langgancoway.store/ejen/\nNo WhatsApp: '+x.wa+'\nPIN: '+x.pinNo+'\nJangan kongsi PIN ini.';return 'https://wa.me/'+x.wa+'?text='+encodeURIComponent(t);}
+function pinBox(x){if(!x.pin)return '';if(!x.pinNo)return '<div class="pinbox">PIN lama tidak disimpan. Tekan Jana semula untuk lihat PIN.</div>';
+  return '<div class="pinbox">PIN: <b>'+esc(x.pinNo)+'</b>'+(/ditukar/.test(x.tarikhPin)?' (ditukar ejen)':'')+' · <a href="'+pinWa(x)+'" target="_blank" rel="noopener">Hantar WhatsApp</a></div>';}
+function renderEjen(){$('ejenRows').innerHTML=EJEN.map((x,i)=>`<div class="ej"><div><b>${esc(x.nama)}</b><div class="meta">${esc(x.wa)} · ${esc(x.status)} · ${x.pin?'PIN aktif ('+esc(x.tarikhPin)+')':'Belum ada PIN'}</div><div>${pinBox(x)}</div></div>
+  <button data-i="${i}" class="${x.pin?'ghost':''}">${x.pin?'Jana semula':'Jana PIN'}</button></div>`).join('')||'<div class="meta">Tiada ejen.</div>';
+  $('ejenRows').querySelectorAll('button').forEach(b=>b.onclick=()=>jana(+b.dataset.i,b));}
+async function jana(i,b){const x=EJEN[i];if(x.pin&&!confirm('Jana PIN baru untuk '+x.nama+'? PIN lama tak boleh guna lagi.'))return;
+  busy(b,true,'Menjana…');
+  try{const r=await call('qlJanaPin',[TOKEN,x.id]);x.pin=true;x.tarikhPin=r.tarikh;x.pinNo=r.pin;renderEjen();}
+  catch(e){alert(e.message);busy(b,false);}}
+
+/* ---------- Senarai PV (sama seperti admin; data dari qlPv) ---------- */
+const KAT={"WP":"Penapis Air","AP":"Penapis Udara","DE":"Dehumidifier","BA":"Bidet","POE":"Outdoor Filter","LC":"Washer / Dryer","REF":"Peti Ais","MAT":"Tilam","MC":"Kerusi Urut","AC":"Aircond"};
+let PVD=[],PV_INFO={},PV_ERR='',PV_LOADING=false;
+const RM=n=>'RM'+(Math.round(n*100)/100).toLocaleString('en-MY',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+async function loadPv(){
+  PV_ERR='';PV_LOADING=true;
+  try{
+    const d=await call('qlPv',[TOKEN]);
+    PV_INFO=d.info||{};
+    PVD=(d.rows||[]).map((r,i)=>({i,kat:String(r[0]).trim(),prod:String(r[1]).trim(),model:String(r[2]||''),varian:String(r[3]||''),promo:String(r[4]||''),ob:String(r[5]||''),harga:Number(r[6])||0,pv:Number(String(r[7]).replace(/,/g,''))||0,reg:String(r[8]||'ALL').trim(),memo:String(r[9]||'')}))
+      .filter(r=>r.prod&&r.pv);
+    if(!PVD.length)PV_ERR='tiada data dalam tab PV';
+  }catch(e){PV_ERR=e.message;PVD=[];}
+  PV_LOADING=false;
+  $('pvKat').innerHTML='';$('aKat').innerHTML='';
+  if(TAB==='pv')renderPv();
+  if(TAB==='gaji')renderGaji();
+}
+function pvOpts(sel,list,all){sel.innerHTML=(all?`<option value="">${all}</option>`:'')+list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');}
+function pvKosong(){return PV_ERR?'Senarai PV tidak dapat dimuat: '+esc(PV_ERR):'Memuatkan senarai PV…';}
+function renderPv(){
+  if(!PVD.length){$('pvInfo').textContent='';$('pvTable').innerHTML=`<tbody><tr><td>${pvKosong()}</td></tr></tbody>`;if(PV_ERR&&!PV_LOADING)loadPv();return;}
+  if(!$('pvKat').options.length){
+    $('pvInfo').textContent=`${PVD.length} baris${PV_INFO.kemaskini?' · dikemas kini '+PV_INFO.kemaskini:''}${PV_INFO.sahHingga?' · sah hingga '+PV_INFO.sahHingga:''}`;
+    pvOpts($('pvKat'),Object.entries(KAT),'Semua kategori');
+    pvOpts($('pvPromo'),[...new Set(PVD.map(r=>r.promo))].map(p=>[p,p]),'Semua promosi');
+    if(PVD.some(r=>r.promo==='WOW 7'))$('pvPromo').value='WOW 7';
+  }
+  const q=$('pvQ').value.trim().toLowerCase(),k=$('pvKat').value,p=$('pvPromo').value,reg=$('pvReg').value;
+  const rows=PVD.filter(r=>(r.reg==='ALL'||r.reg===reg)&&(!k||r.kat===k)&&(!p||r.promo===p)&&
+    (!q||(r.prod+' '+r.model+' '+r.varian).toLowerCase().includes(q)));
+  $('pvTable').innerHTML=`<thead><tr><th>Produk / pakej</th><th>Bulanan</th><th>Promosi</th><th>PV</th><th>Komisyen 70%</th></tr></thead><tbody>`+
+    (rows.length?rows.map(r=>`<tr><td><b>${esc(r.prod)}</b><br><small>${esc(KAT[r.kat]||r.kat)} · ${esc(r.varian)}${r.model?' · '+esc(r.model):''}</small></td><td>RM${r.harga.toLocaleString('en-MY')}</td><td>${esc(r.promo)}<br><small>${esc(r.ob)}</small></td><td><b>${r.pv.toLocaleString('en-MY')}</b></td><td>${RM(r.pv*.15*.7)}</td></tr>`).join('')
+      :`<tr><td colspan="5">Tiada padanan.</td></tr>`)+`</tbody>`;
+}
+['pvQ','pvKat','pvPromo','pvReg'].forEach(id=>$(id).addEventListener(id==='pvQ'?'input':'change',renderPv));
+
+/* ---------- Gaji (logik sama seperti admin; simpanan dalam Sheet tab Jualan Ejen) ---------- */
+const BASIC=[[15,4100],[10,3300],[7,2300],[6,2100],[5,1900],[4,1600],[3,1300],[2,800]];
+const BONUS=[[35001,11],[22001,10],[12001,9],[5001,8],[0,5]];
+const KOM=.15,BAYAR1=.7,ANSUR=24;
+let S={jualan:[],bulan:{}},S_OK=false,S_ERR='',GMON='';
+function simpanan(){return S;}
+async function loadJualan(){try{const d=await call('qlJualan',[TOKEN]);S={jualan:d.jualan||[],bulan:d.bulan||{}};S_OK=true;S_ERR='';}catch(e){S_ERR=e.message;}
+  if(TAB==='gaji')renderGaji();}
+function bulanKini(){const n=new Date(Date.now()+8*3600e3);return n.toISOString().slice(0,7);}
+function tambahBulan(m,d){const [y,mo]=m.split('-').map(Number),t=new Date(Date.UTC(y,mo-1+d,1));return t.toISOString().slice(0,7);}
+function namaBulan(m){const [y,mo]=m.split('-').map(Number);return ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'][mo-1]+' '+y;}
+const basicOf=u=>(BASIC.find(([n])=>u>=n)||[0,0])[1];
+const bonusOf=pv=>(BONUS.find(([n])=>pv>=n)||[0,5])[1];
+function kiraGaji(m){
+  const S=simpanan(),J=S.jualan.filter(j=>j.bulan===m),set=S.bulan[m]||{};
+  const pv=J.reduce((a,j)=>a+j.pv,0),unit=J.length,kadar=bonusOf(pv);
+  const kom=pv*KOM,kom1=kom*BAYAR1,bonus=pv*kadar/100;
+  const basic=set.basic===false?0:basicOf(unit),wsb=Number(set.wsb)||0;
+  /* baki 30% dari jualan bulan-bulan lepas: dibayar sama rata selama 24 bulan selepas bulan jualan */
+  let ansur=0;
+  S.jualan.forEach(j=>{const beza=(+m.slice(0,4)- +j.bulan.slice(0,4))*12+(+m.slice(5)- +j.bulan.slice(5));if(beza>=1&&beza<=ANSUR)ansur+=j.pv*KOM*(1-BAYAR1)/ANSUR;});
+  return {J,pv,unit,kadar,kom,kom1,bonus,basic,wsb,ansur,terima:basic+kom1+bonus+wsb+ansur,set};
+}
+function nextTip(G){
+  const tips=[];
+  const nb=BASIC.slice().reverse().find(([n])=>n>G.unit);
+  if(nb)tips.push(`${nb[0]-G.unit} unit lagi untuk basic ${RM(nb[1])}`);
+  const nt=BONUS.slice().reverse().find(([n])=>n>G.pv);
+  if(nt)tips.push(`${(nt[0]-G.pv).toLocaleString('en-MY')} PV lagi untuk bonus ${nt[1]}%`);
+  return tips.length?'🎯 '+tips.join(' · '):'🔥 Tier tertinggi dicapai.';
+}
+function renderGaji(){
+  if(!GMON)GMON=bulanKini();
+  if(!$('aKat').options.length&&PVD.length)initTambah();
+  $('aAdd').disabled=!PVD.length||!S_OK;
+  if(!PVD.length)$('aPrev').innerHTML=pvKosong();
+  const G=kiraGaji(GMON);
+  $('gMonth').textContent=namaBulan(GMON);$('gMonth2').textContent=namaBulan(GMON);
+  $('gTotal').textContent=RM(G.terima);
+  const nb=BASIC.slice().reverse().find(([n])=>n>G.unit);
+  $('gBar').style.width=(nb?Math.min(100,G.unit/nb[0]*100):100)+'%';
+  $('gNext2').textContent=nextTip(G);
+  $('gTable').innerHTML=`
+    <tr><td>Gaji basic<small>${G.unit} unit${G.set.basic===false?' · dimatikan':''}</small></td><td>${RM(G.basic)}</td></tr>
+    <tr><td>Komisyen jualan (70%)<small>${G.pv.toLocaleString('en-MY')} PV × 15% = ${RM(G.kom)}, bulan pertama 70%</small></td><td>${RM(G.kom1)}</td></tr>
+    <tr><td>Bonus komisyen<small>${G.pv.toLocaleString('en-MY')} PV × ${G.kadar}%</small></td><td>${RM(G.bonus)}</td></tr>
+    ${G.ansur?`<tr><td>Ansuran 30% bulan lepas<small>baki komisyen jualan terdahulu, 1/24 sebulan</small></td><td>${RM(G.ansur)}</td></tr>`:''}
+    ${G.wsb?`<tr><td>Weekly Sales Bonus</td><td>${RM(G.wsb)}</td></tr>`:''}
+    <tr class="tot"><td>Anggaran diterima</td><td>${RM(G.terima)}</td></tr>
+    <tr><td colspan="2" class="note"><small>Baki 30% jualan bulan ini: ${RM(G.kom*.3)}, dibayar ${RM(G.kom*.3/ANSUR)} sebulan selama 24 bulan. Hanya jualan net (dipasang &amp; bayaran pertama berjaya) dibayar.</small></td></tr>`;
+  $('gCount').textContent=`${G.unit} unit · ${G.pv.toLocaleString('en-MY')} PV`;
+  $('gList').innerHTML=S_ERR&&!S_OK?`<div class="empty err">${esc(S_ERR)}</div>`:!S_OK?`<div class="empty">Memuatkan jualan…</div>`:G.J.length?G.J.map(j=>`
+    <div class="sale">
+      <div><b>${esc(j.prod)}</b><small>${esc(j.varian)} · ${esc(j.promo)} · RM${j.harga}/bulan${j.reg==='EM'?' · Sabah/Sarawak':''}${j.nama?' · '+esc(j.nama):''}${j.tarikh?' · '+esc(j.tarikh.split('-').reverse().join('/')):''}</small></div>
+      <span class="pv">${j.pv.toLocaleString('en-MY')} PV</span>
+      <button class="del sm" data-del="${esc(j.id)}">Buang</button>
+    </div>`).join(''):`<div class="empty">Belum ada jualan untuk ${namaBulan(GMON)}.</div>`;
+  $('gWsb').value=G.set.wsb||'';$('gBasic').checked=G.set.basic!==false;
+  $('gBasicTbl').innerHTML=BASIC.slice().reverse().map(([n,rm],i,a)=>`<tr><td>${n}${a[i+1]?(a[i+1][0]-1>n?'–'+(a[i+1][0]-1):''):'+'} unit</td><td>${RM(rm)}</td></tr>`).join('');
+  $('gBonusTbl').innerHTML=BONUS.slice().reverse().map(([n,k],i,a)=>`<tr><td>${a[i+1]?(n?n.toLocaleString('en-MY'):'0')+' – '+(a[i+1][0]-1).toLocaleString('en-MY'):n.toLocaleString('en-MY')+' ke atas'} PV</td><td>${k}%</td></tr>`).join('');
+}
+function initTambah(){
+  pvOpts($('aKat'),Object.entries(KAT).filter(([k])=>PVD.some(r=>r.kat===k)));
+  $('aTarikh').value=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+  $('aKat').onchange=()=>{pvOpts($('aProd'),[...new Set(PVD.filter(r=>r.kat===$('aKat').value).map(r=>r.prod))].map(p=>[p,p]));$('aProd').onchange();};
+  $('aProd').onchange=()=>{
+    const reg=$('aReg').value;
+    const rows=PVD.filter(r=>r.kat===$('aKat').value&&r.prod===$('aProd').value&&(r.reg==='ALL'||r.reg===reg));
+    pvOpts($('aPakej'),rows.map(r=>[r.i,`${r.promo} · ${r.varian} · RM${r.harga} · ${r.pv.toLocaleString('en-MY')} PV`]));
+    const w7=rows.find(r=>r.promo==='WOW 7');if(w7)$('aPakej').value=w7.i;
+    $('aPakej').onchange();
+  };
+  $('aReg').onchange=()=>$('aProd').onchange();
+  $('aPakej').onchange=()=>{const r=PVD[+$('aPakej').value];$('aPrev').textContent=r?`${r.pv.toLocaleString('en-MY')} PV → komisyen ${RM(r.pv*KOM)} (bulan pertama ${RM(r.pv*KOM*BAYAR1)}).`:'Tiada pakej untuk kawasan ini.';};
+  if(PVD.some(r=>r.kat==='WP'))$('aKat').value='WP';
+  $('aKat').onchange();
+}
+$('aAdd').onclick=async()=>{
+  const r=PVD[+$('aPakej').value];if(!r||$('aPakej').value===''){toast('Pilih produk dan pakej.');return;}
+  const t=$('aTarikh').value||new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+  const b=$('aAdd');busy(b,true,'Menyimpan…');
+  try{
+    const j=await call('qlJualanSimpan',[TOKEN,{tarikh:t,nama:$('aNama').value.trim(),kat:r.kat,prod:r.prod,varian:r.varian,promo:r.promo,reg:$('aReg').value,harga:r.harga,pv:r.pv}]);
+    S.jualan.push(j);GMON=j.bulan;$('aNama').value='';
+    toast(r.prod+' ditambah ('+r.pv.toLocaleString('en-MY')+' PV).');
+  }catch(e){toast(e.message,4000);}
+  busy(b,false);renderGaji();
+};
+$('gList').onclick=async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  const j=S.jualan.find(x=>x.id===b.dataset.del);if(!j||!confirm('Buang jualan '+j.prod+'?'))return;
+  busy(b,true,'Membuang…');
+  try{await call('qlJualanPadam',[TOKEN,j.id]);S.jualan=S.jualan.filter(x=>x.id!==j.id);toast('Jualan dibuang.');renderGaji();}
+  catch(err){toast(err.message,4000);busy(b,false);}
+};
+async function setBulan(k,v){
+  const lama=Object.assign({},S.bulan[GMON]),bln=GMON;
+  S.bulan[bln]=Object.assign({},S.bulan[bln],{[k]:v});renderGaji();
+  const m=$('gSetMsg');m.innerHTML='<span class="hint">Menyimpan…</span>';
+  try{const r=await call('qlGajiTetapan',[TOKEN,bln,{[k]:v}]);S.bulan[bln]={basic:r.basic,wsb:r.wsb};m.innerHTML='<span class="ok">Tersimpan ✓</span>';setTimeout(()=>m.textContent='',2000);}
+  catch(e){S.bulan[bln]=lama;m.innerHTML='<span class="err">'+esc(e.message)+'</span>';}
+  renderGaji();
+}
+$('gWsb').onchange=()=>setBulan('wsb',Math.max(0,Number($('gWsb').value)||0));
+$('gBasic').onchange=()=>setBulan('basic',$('gBasic').checked);
+$('gPrev').onclick=()=>{GMON=tambahBulan(GMON,-1);renderGaji();};
+$('gNext').onclick=()=>{GMON=tambahBulan(GMON,1);renderGaji();};
+
+/* ---------- Top 10 ---------- */
+let TOP=null,TOP_ERR='';
+async function loadTop(){try{TOP=await call('qlTop',[TOKEN]);TOP_ERR='';}catch(e){TOP_ERR=e.message;}if(TAB==='top')renderTop();}
+function renderTop(){
+  if(!TOP){$('topRows').innerHTML='<div class="meta'+(TOP_ERR?' err':'')+'">'+esc(TOP_ERR||'Memuatkan…')+'</div>';return;}
+  $('topBulan').textContent=namaBulan(TOP.bulan);
+  const med=['🥇','🥈','🥉'];
+  $('topRows').innerHTML=TOP.top.length?TOP.top.map(x=>`<div class="rk${x.saya?' me':''}"><div class="no">${med[x.rank-1]||x.rank}</div><div><b>${esc(x.nama)}</b>${x.saya?' <span class="pill">Awak</span>':''}</div><div class="bil">${x.bil} lead</div></div>`).join('')
+    :'<div class="empty">Belum ada qualified lead bulan ini. Jadi yang pertama!</div>';
+  const s=TOP.saya,sy=$('topSaya');
+  if(s&&s.rank>10){sy.classList.remove('hide');sy.innerHTML=`Kedudukan awak: <b>#${s.rank}</b> daripada ${TOP.jumlah} ejen (${s.bil} lead). Kejar lagi ${Math.max(1,TOP.top[9].bil-s.bil+1)} lead untuk masuk Top 10!`;}
+  else if(s&&!s.rank&&ROLE==='ejen'){sy.classList.remove('hide');sy.innerHTML='Awak belum ada qualified lead bulan ini. Simpan lead pertama untuk masuk ranking!';}
+  else if(ROLE==='admin'){sy.classList.remove('hide');sy.innerHTML=`Admin tidak dikira dalam ranking. Lead admin bulan ini: <b>${s?s.bil:0}</b>.`;}
+  else sy.classList.add('hide');
+}
+$('topRef').onclick=async()=>{const b=$('topRef');busy(b,true);await loadTop();busy(b,false);renderTop();renderUtama();};
+
+/* ---------- Utama ---------- */
+function leadBulanIni(){const m=bulanKini();return DATA.filter(x=>{const t=String(x.tarikh).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return t&&(t[3]+'-'+t[2].padStart(2,'0'))===m;}).length;}
+function renderUtama(){
+  const m=bulanKini(),G=kiraGaji(m);
+  $('uBulan').textContent='Anggaran gaji '+namaBulan(m);
+  $('uTotal').textContent=S_OK?RM(G.terima):'…';
+  $('uLine').textContent=S_OK?`${G.unit} unit · ${G.pv.toLocaleString('en-MY')} PV · bonus ${G.kadar}%`:(S_ERR||'Memuatkan…');
+  const nb=BASIC.slice().reverse().find(([n])=>n>G.unit),nt=BONUS.slice().reverse().find(([n])=>n>G.pv);
+  $('uBarU').style.width=(nb?Math.min(100,G.unit/nb[0]*100):100)+'%';
+  $('uBarUL').textContent=`Unit: ${G.unit}`;$('uBarUR').textContent=nb?`basic ${RM(nb[1])} @ ${nb[0]} unit`:'basic tertinggi';
+  $('uBarP').style.width=(nt?Math.min(100,G.pv/nt[0]*100):100)+'%';
+  $('uBarPL').textContent=`PV: ${G.pv.toLocaleString('en-MY')}`;$('uBarPR').textContent=nt?`bonus ${nt[1]}% @ ${nt[0].toLocaleString('en-MY')} PV`:'bonus tertinggi';
+  $('uTip').textContent=S_OK?(G.unit?nextTip(G):'Belum ada jualan bulan ini. Tambah jualan di tab Gaji.'):'';
+  const bil=TOP&&TOP.saya?TOP.saya.bil:leadBulanIni();
+  $('uLead').textContent=bil;$('uLeadS').textContent=DATA.length+' lead semua';
+  if(!TOP){$('uRank').textContent='–';$('uRankS').textContent=TOP_ERR?'tak dapat muat':'memuatkan…';}
+  else if(ROLE==='admin'){$('uRank').textContent='–';$('uRankS').textContent='admin tidak dikira';}
+  else if(!TOP.saya.rank){$('uRank').textContent='–';$('uRankS').textContent='simpan lead untuk masuk';}
+  else{$('uRank').textContent='#'+TOP.saya.rank;$('uRankS').textContent=TOP.saya.rank<=10?'dalam Top 10 🎉':'daripada '+TOP.jumlah+' ejen';}
+}
+
+/* ---------- tutorial (dipandu Nasrol, enjin sama seperti Lead Qualified) ---------- */
+const TUT=[
+ ['utama','#tabsBar','Assalamualaikum! Saya Nasrol. Ini Dashboard Ejen awak: lead, gaji dan ranking dalam satu tempat. Jom saya tunjuk, sekejap je.'],
+ ['utama','#uGajiBox','Ini anggaran gaji bulan ini. Bar hijau tunjuk berapa dekat awak dengan basic dan bonus seterusnya, dan tip di bawah bagitahu berapa unit atau PV lagi.'],
+ ['utama','#uStats','Sini nampak berapa qualified lead awak bulan ini, dan kedudukan awak dalam Top 10.'],
+ ['lead:list','#list','Tab Qualified Lead. Semua lead yang awak simpan ada di sini, yang terbaru di atas. Tekan nombor telefon untuk terus WhatsApp pelanggan. Setiap orang hanya nampak lead sendiri.'],
+ ['lead:add','#fAdd','Jumpa pelanggan yang berminat? Tekan + Simpan Lead. Nama penuh dan nombor telefon wajib. Tulis catatan supaya senang follow up.'],
+ ['lead:add','#btnSave','Tekan Simpan Qualified Lead dan tunggu tanda Tersimpan. Setiap lead dikira untuk Top 10.'],
+ ['gaji','#gAddBox','Dah closing? Masuk tab Gaji, pilih kategori, produk dan pakej, kemudian tekan Tambah jualan. PV diambil terus dari senarai PV.'],
+ ['gaji','#gSumBox','Gaji dikira automatik: basic ikut unit, komisyen 70% bulan pertama, bonus ikut PV, dan ansuran 30% dari jualan lepas. Tekan ‹ › untuk tengok bulan lain.'],
+ ['gaji','#gSetBox','Kalau dapat Weekly Sales Bonus, isi di sini. Kalau basic bulan ni tak layak, matikan suis. Semua disimpan dalam sistem.'],
+ ['pv','#pvBox','Senarai PV untuk semak harga dan PV setiap pakej. Ingat, ini dalaman sahaja. Jangan screenshot atau kongsi di media sosial.'],
+ ['top','#topBox','Top 10 ejen ikut bilangan qualified lead bulan ini. Kalau sama banyak, yang capai dulu di atas. Jom kejar tempat pertama!'],
+ ['pin','#fPin','Untuk keselamatan, tukar PIN yang saya bagi kepada PIN awak sendiri di sini. Jangan kongsi PIN dengan sesiapa.','ejen'],
+ ['ejen','#ejen','Tab Ejen untuk admin. Tekan Jana PIN, kemudian Hantar WhatsApp. PIN setiap ejen sentiasa nampak di sini.','admin'],
+ ['utama','#tOut','Siap! Tekan Keluar bila guna telefon orang lain. Tekan ? Tutorial di atas kalau nak tengok semula. Selamat closing, semoga murah rezeki!']
+];
+let TS=[],tutI=0;
+function tutBox(sel){const el=document.querySelector(sel);if(!el||!el.getClientRects().length)return null;return el;}
+function tutTunjuk(){const [t,sel,txt]=TS[tutI];tab(t);const kad=document.querySelector('.tut-b'),sp=$('tutSpot');
+  $('tutN').textContent=(tutI+1)+' / '+TS.length;$('tutP').textContent=txt;$('tutBk').hidden=tutI===0;$('tutNx').textContent=tutI===TS.length-1?'Mula sekarang':'Seterusnya';
+  kad.classList.remove('atas');const el=tutBox(sel);if(!el){sp.classList.add('none');scrollTo(0,0);return;}
+  sp.classList.remove('none');const r0=el.getBoundingClientRect();scrollTo(0,scrollY+r0.top-80);
+  setTimeout(()=>{let r=el.getBoundingClientRect();const bh=kad.offsetHeight+24,H=innerHeight;
+    const atas=r.bottom>H-bh&&r.top+Math.min(r.height,H)/2>H/2;kad.classList.toggle('atas',atas);
+    if(atas&&r.top<bh+8){scrollTo(0,scrollY+r.top-bh-14);r=el.getBoundingClientRect();}
+    const maxH=atas?H-r.top-8:H-bh-r.top-8;
+    Object.assign(sp.style,{left:(r.left-6)+'px',top:(r.top-6)+'px',width:(r.width+12)+'px',height:Math.max(50,Math.min(r.height+12,maxH))+'px'});},120);}
+function tutMula(){TS=TUT.filter(x=>!x[3]||x[3]===ROLE);tutI=0;$('tut').hidden=false;tutTunjuk();}
+function tutSiap(){try{return !!localStorage.getItem('ejTutSiap');}catch(e){return false;}}
+function tutBan(){const s=tutSiap();$('tutBan').hidden=s;$('tutBtn').classList.toggle('nyala',!s);}
+function tutTamat(habis){$('tut').hidden=true;try{localStorage.setItem('ejTutSiap','1');}catch(e){}tutBan();tab(habis===true&&ROLE!=='admin'?'lead:add':'utama');scrollTo(0,0);}
+$('tutNx').onclick=()=>{if(++tutI>=TS.length)tutTamat(true);else tutTunjuk();};
+$('tutBk').onclick=()=>{if(tutI>0){tutI--;tutTunjuk();}};
+$('tutSk').onclick=()=>tutTamat(false);$('tutBtn').onclick=tutMula;$('tutBanGo').onclick=tutMula;
+addEventListener('resize',()=>{if(!$('tut').hidden)tutTunjuk();});
+let tutAuto=false;
+function tutSedia(){$('tutBtn').classList.remove('hide');tutBan();if(!tutAuto&&!tutSiap()){tutAuto=true;setTimeout(tutMula,700);}}
+
+if(TOKEN)masuk();
+</script>
+</body>
+</html>
