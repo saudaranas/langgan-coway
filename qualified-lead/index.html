@@ -162,14 +162,15 @@ let EJEN=[];
 async function loadEjen(){$('ejenRows').innerHTML='<div class="meta">Memuatkan…</div>';
   try{EJEN=await call('qlEjen',[TOKEN]);renderEjen();}
   catch(e){if(/Sesi tamat/.test(e.message)){sessionStorage.removeItem('ql_token');location.reload();return;}$('ejenRows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
-function renderEjen(){$('ejenRows').innerHTML=EJEN.map((x,i)=>`<div class="ej"><div><b>${esc(x.nama)}</b><div class="meta">${esc(x.wa)} · ${esc(x.status)} · ${x.pin?'PIN aktif ('+esc(x.tarikhPin)+')':'Belum ada PIN'}</div><div id="pb${i}"></div></div>
+function pinWa(x){const t='Salam '+x.nama+', ini akses sistem Lead Qualified Coway.\nLink: https://langgancoway.store/qualified-lead/\nNo WhatsApp: '+x.wa+'\nPIN: '+x.pinNo+'\nSimpan lead yang berminat di sini. Jangan kongsi PIN ini.';return 'https://wa.me/'+x.wa+'?text='+encodeURIComponent(t);}
+function pinBox(x){if(!x.pin)return '';if(!x.pinNo)return '<div class="pinbox">PIN lama tidak disimpan. Tekan Jana semula untuk lihat PIN.</div>';
+  return '<div class="pinbox">PIN: <b>'+esc(x.pinNo)+'</b>'+(/ditukar/.test(x.tarikhPin)?' (ditukar ejen)':'')+' · <a href="'+pinWa(x)+'" target="_blank">Hantar WhatsApp</a></div>';}
+function renderEjen(){$('ejenRows').innerHTML=EJEN.map((x,i)=>`<div class="ej"><div><b>${esc(x.nama)}</b><div class="meta">${esc(x.wa)} · ${esc(x.status)} · ${x.pin?'PIN aktif ('+esc(x.tarikhPin)+')':'Belum ada PIN'}</div><div id="pb${i}">${pinBox(x)}</div></div>
   <button data-i="${i}" class="${x.pin?'ghost':''}">${x.pin?'Jana semula':'Jana PIN'}</button></div>`).join('')||'<div class="meta">Tiada ejen.</div>';
   $('ejenRows').querySelectorAll('button').forEach(b=>b.onclick=()=>jana(+b.dataset.i,b));}
 async function jana(i,b){const x=EJEN[i];if(x.pin&&!confirm('Jana PIN baru untuk '+x.nama+'? PIN lama tak boleh guna lagi.'))return;
   b.disabled=true;b.textContent='Menjana…';
-  try{const r=await call('qlJanaPin',[TOKEN,x.id]);x.pin=true;x.tarikhPin=r.tarikh;
-    const t='Salam '+r.nama+', ini akses sistem Lead Qualified Coway.\nLink: https://langgancoway.store/qualified-lead/\nNo WhatsApp: '+r.wa+'\nPIN: '+r.pin+'\nSimpan lead yang berminat di sini. Jangan kongsi PIN ini.';
-    renderEjen();$('pb'+i).innerHTML='<div class="pinbox">PIN: <b>'+r.pin+'</b> · <a href="https://wa.me/'+r.wa+'?text='+encodeURIComponent(t)+'" target="_blank">Hantar WhatsApp</a></div>';}
+  try{const r=await call('qlJanaPin',[TOKEN,x.id]);x.pin=true;x.tarikhPin=r.tarikh;x.pinNo=r.pin;renderEjen();}
   catch(e){alert(e.message);b.disabled=false;b.textContent='Jana PIN';}}
 $('fAdd').onsubmit=async e=>{
   e.preventDefault();const b=$('btnSave');b.disabled=true;b.textContent='Menyimpan…';$('saveMsg').textContent='';
@@ -189,7 +190,7 @@ function render(){
   $('count').textContent=f.length+' lead';
   $('rows').innerHTML=f.map(x=>`<div class="lead"><b>${esc(x.nama)}${x.panggilan?' · '+esc(x.panggilan):''}</b>
   <div>${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank">${esc(x.telefon)}</a></div>
-  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${ROLE==='admin'&&x.pemilik?' · oleh '+esc(x.pemilik):''}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
+  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
 async function load(){$('tEjen').classList.toggle('hide',ROLE!=='admin');$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
   try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;$('tEjen').classList.toggle('hide',ROLE!=='admin');$('tPin').classList.toggle('hide',ROLE!=='ejen');DATA=r.rows||[];render();tutSedia();}
@@ -198,15 +199,14 @@ $('cari').oninput=render;
 /* ---------- tutorial (dipandu Nasrol) ---------- */
 const TUT=[
  ['list','#tabsBar','Assalamualaikum! Saya Nasrol. Jom saya tunjuk cara guna sistem Lead Qualified. Sekejap je, lebih kurang 1 minit.'],
- ['list','#list','Ini Senarai Lead. Semua lead yang awak simpan ada di sini, yang terbaru di atas. Setiap ejen hanya nampak lead sendiri.','ejen'],
- ['list','#list','Ini Senarai Lead. Sebagai admin, awak nampak lead semua ejen, siap dengan nama ejen yang simpan.','admin'],
+ ['list','#list','Ini Senarai Lead. Semua lead yang awak simpan ada di sini, yang terbaru di atas. Setiap orang hanya nampak lead sendiri.'],
  ['list','#cari','Cari lead ikut nama, telefon atau produk. Tekan nombor telefon untuk terus WhatsApp pelanggan.'],
  ['add','#fAdd','Jumpa pelanggan yang berminat? Tekan + Simpan Lead. Nama penuh dan nombor telefon wajib diisi.'],
  ['add','#produk','Pilih produk yang dia minat, dan dari mana lead datang. Kalau tak ada dalam senarai, taip sendiri.'],
  ['add','#catatan','Tulis catatan penting, contohnya masa sesuai untuk call atau produk untuk siapa. Ini bantu follow up nanti.'],
  ['add','#btnSave','Akhir sekali, tekan Simpan Qualified Lead. Tunggu tanda Tersimpan, dan lead terus masuk sistem.'],
  ['pin','#fPin','Untuk keselamatan, tukar PIN yang saya bagi kepada PIN awak sendiri di sini. Jangan kongsi PIN dengan sesiapa.','ejen'],
- ['ejen','#ejen','Tab Ejen untuk admin. Tekan Jana PIN, kemudian Hantar WhatsApp. PIN dan link terus sampai kepada ejen.','admin'],
+ ['ejen','#ejen','Tab Ejen untuk admin. Tekan Jana PIN, kemudian Hantar WhatsApp. PIN setiap ejen sentiasa nampak di sini, termasuk PIN baru kalau ejen tukar sendiri.','admin'],
  ['list','#tOut','Siap! Tekan Keluar bila guna telefon orang lain. Selamat closing, semoga murah rezeki!']
 ];
 let TS=[],tutI=0;
