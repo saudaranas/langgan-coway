@@ -325,7 +325,7 @@
       <p class="hint" style="margin:-4px 0 10px">Link cloaking nampak lebih kemas dan menyembunyikan ref ID anda (nama anda dalam link). Klik setiap link dikira di sini. Pelanggan tetap dikira sebagai lead anda.</p>
       <form class="pt-add" id="ptAdd">
         <label for="ptKod" class="f-lbl">Kod link</label>
-        <div class="pt-kod"><span>langgancoway.store/l/?</span><input id="ptKod" maxlength="30" placeholder="airbersih" required autocomplete="off"></div>
+        <div class="pt-kod"><span>langgancoway.store/</span><input id="ptKod" maxlength="30" placeholder="airbersih" required autocomplete="off"></div>
         <select id="ptTuj"></select>
         <input id="ptLbl" maxlength="40" placeholder="Nota (pilihan), contoh: Status WhatsApp">
         <button class="btn" type="submit" id="ptGo">Cipta link</button>
@@ -704,7 +704,11 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     ["Artikel", PT_ART.map(a => ["/artikel/" + a + ".html", TTL[a] || cantik(a)])]];
   $("ptTuj").innerHTML = PT_TUJ.map(([g, o]) => `<optgroup label="${g}">${o.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("")}</optgroup>`).join("");
   const namaTuj = v => { for(const [, o] of PT_TUJ) for(const [k, t] of o) if(k === v) return t; return v; };
+  /* link cloaking dipapar dalam bentuk terus: langgancoway.store/KOD (404.html hantar ke tujuan yang sama seperti /l/?KOD) */
+  const PT_RESERVED = ["admin","affiliate","artikel","chat","checklist","daftar","ejen","img","l","nota-pd","qualified-lead","qulified-lead","roda-impian","tools","tujuhkeris"];
+  const terus = u => String(u || "").replace("/l/?", "/");
   function ptRender(L){
+    L = L.map(x => Object.assign({}, x, { link: terus(x.link) }));
     $("ptList").innerHTML = L.length ? L.map(x => `<div class="pt"><div class="pt-t"><b>${esc(x.link.replace(/^https?:\/\//, ""))}</b><span>${x.klik} klik</span></div>
       <small>Ke: ${esc(namaTuj(x.tujuan))}${x.label ? " · " + esc(x.label) : ""}</small>
       <div class="row"><button class="btn ghost" type="button" data-ptc="${esc(x.link)}">Salin</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x.link)}">Kongsi</a><button class="btn ghost" type="button" data-ptd="${esc(x.kod)}">Buang</button></div></div>`).join("")
@@ -713,6 +717,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
   $("ptKod").oninput = e => e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "");
   $("ptAdd").onsubmit = async e => {
     e.preventDefault(); $("ptErr").textContent = ""; const b = $("ptGo"); b.disabled = true;
+    if(PT_RESERVED.includes($("ptKod").value)){ b.disabled = false; $("ptErr").textContent = "Kod ini sudah digunakan oleh laman. Pilih kod lain."; toast("Kod ini sudah digunakan oleh laman. Pilih kod lain."); return; }
     try{ ptRender(await call("pautanSimpan", TOKEN, { kod: $("ptKod").value, tujuan: $("ptTuj").value, label: $("ptLbl").value })); $("ptKod").value = ""; $("ptLbl").value = ""; toast("Link cloaking dicipta."); }
     catch(er){ $("ptErr").textContent = er; }
     b.disabled = false;
