@@ -60,6 +60,8 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 .lead{border-top:1px solid var(--line);padding:10px 0}
 .lead:first-child{border-top:0}
 .lead b{display:block}
+.pill.sah{background:#e3f6ea;color:#1a7f43}
+.btnB{font-size:12px;padding:4px 10px;margin-top:6px;background:#fff;color:var(--blue);border:1px dashed var(--blue);border-radius:999px;cursor:pointer}
 .pill{display:inline-block;font-size:12px;font-weight:600;background:#e8f2fa;color:var(--blue);border-radius:999px;padding:2px 10px;margin-right:6px}
 .search{margin-bottom:8px}
 /* gaji */
@@ -218,6 +220,9 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
       <label for="sumber">Sumber lead</label>
       <select id="sumber"><option>Blast Murpati</option><option>Follow-up WhatsApp</option><option>Panggilan</option><option>Referral</option><option>Senarai admin</option><option>Lain-lain</option></select>
       <label for="catatan">Catatan</label><textarea id="catatan" placeholder="cth Masa sesuai call petang, nak untuk mak"></textarea>
+      <label for="bukti">Bukti call (pilihan)</label>
+      <input id="bukti" type="file" accept="image/*">
+      <div class="meta">Screenshot butiran call log di phone. Lead dengan bukti dapat tanda hijau <b>Disahkan</b>.</div>
       <button type="submit" id="btnSave">Simpan Qualified Lead</button>
       <div id="saveMsg" class="msg"></div>
     </form>
@@ -448,9 +453,10 @@ $('fAdd').onsubmit=async e=>{
   e.preventDefault();const b=$('btnSave');busy(b,true,'Menyimpan…');$('saveMsg').textContent='';
   const d={};['nama','panggilan','ic','telefon','produk','sumber','catatan'].forEach(k=>d[k]=$(k).value.trim());
   d.ic=d.ic.replace(/\D/g,'');
-  try{const r=await call('qlSimpan',[TOKEN,d]);
-    $('saveMsg').textContent='Tersimpan ✓ '+d.nama+' ('+r.tarikh+')';$('saveMsg').className='msg ok';['nama','panggilan','ic','telefon','produk','catatan'].forEach(k=>$(k).value='');
-    DATA.unshift({tarikh:r.tarikh,nama:d.nama,panggilan:d.panggilan,ic:d.ic,telefon:d.telefon,produk:d.produk,sumber:d.sumber,catatan:d.catatan});
+  try{const fl=$('bukti').files[0];if(fl)d.bukti=await kecilGambar(fl);
+    const r=await call('qlSimpan',[TOKEN,d]);$('bukti').value='';
+    $('saveMsg').textContent='Tersimpan ✓ '+d.nama+' ('+r.tarikh+')'+(r.sah?' · Disahkan':'');$('saveMsg').className='msg ok';['nama','panggilan','ic','telefon','produk','catatan'].forEach(k=>$(k).value='');
+    DATA.unshift({row:r.row,sah:r.sah,tarikh:r.tarikh,nama:d.nama,panggilan:d.panggilan,ic:d.ic,telefon:d.telefon,produk:d.produk,sumber:d.sumber,catatan:d.catatan});
     loadTop().then(renderUtama);
   }catch(err){$('saveMsg').textContent=err.message;$('saveMsg').className='msg err';}
   busy(b,false);
@@ -461,8 +467,9 @@ function render(){
   const f=DATA.filter(x=>[x.nama,x.panggilan,x.telefon,x.produk,x.catatan].join(' ').toLowerCase().includes(q));
   $('count').textContent=f.length+' lead';
   $('rows').innerHTML=f.map(x=>`<div class="lead"><b>${esc(x.nama)}${x.panggilan?' · '+esc(x.panggilan):''}</b>
-  <div>${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank" rel="noopener">${esc(x.telefon)}</a></div>
-  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.kod?' · link '+esc(x.kod):''}${x.catatan?' · '+esc(x.catatan):''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
+  <div>${x.sah?'<span class="pill sah">✓ Disahkan</span>':''}${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank" rel="noopener">${esc(x.telefon)}</a></div>
+  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.kod?' · link '+esc(x.kod):''}${x.catatan?' · '+esc(x.catatan):''}</div>
+  ${x.sah?(x.bukti?'<a class="meta" href="'+esc(x.bukti)+'" target="_blank" rel="noopener">Lihat bukti call</a>':''):(x.row?'<button type="button" class="btnB" data-row="'+x.row+'" data-tel="'+esc(x.telefon)+'">+ Bukti call</button>':'')}</div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
 async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
   try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;NAMA=r.nama||NAMA;
@@ -471,6 +478,16 @@ async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Mem
     DATA=r.rows||[];render();renderUtama();}
   catch(e){$('rows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
 $('cari').oninput=render;
+// Kecilkan screenshot (max 1280px, JPEG) sebelum hantar.
+function kecilGambar(f){return new Promise((ok,no)=>{const rd=new FileReader();rd.onerror=()=>no(new Error('Gagal baca gambar.'));
+  rd.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('Fail bukan gambar.'));im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.75));};im.src=rd.result;};rd.readAsDataURL(f);});}
+const fB=document.createElement('input');fB.type='file';fB.accept='image/*';fB.style.display='none';document.body.appendChild(fB);let bRow=null;
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.btnB');if(!b)return;bRow=b;fB.value='';fB.click();});
+fB.onchange=async()=>{const f=fB.files[0],b=bRow;if(!f||!b)return;busy(b,true,'Memuat naik…');
+  try{const g=await kecilGambar(f);await call('qlBukti',[TOKEN,+b.dataset.row,b.dataset.tel,g]);
+    const x=DATA.find(y=>y.row===+b.dataset.row);if(x)x.sah=true;render();loadTop().then(renderUtama);}
+  catch(err){busy(b,false);alert(err.message);}};
 
 /* ---------- Tukar PIN ---------- */
 $('fPin').onsubmit=async e=>{e.preventDefault();const m=$('pinBaruMsg'),b=$('btnPinBaru');
@@ -650,7 +667,7 @@ function renderTop(){
   if(!TOP){$('topRows').innerHTML='<div class="meta'+(TOP_ERR?' err':'')+'">'+esc(TOP_ERR||'Memuatkan…')+'</div>';return;}
   $('topBulan').textContent=namaBulan(TOP.bulan);
   const med=['🥇','🥈','🥉'];
-  $('topRows').innerHTML=TOP.top.length?TOP.top.map(x=>`<div class="rk${x.saya?' me':''}"><div class="no">${med[x.rank-1]||x.rank}</div><div><b>${esc(x.nama)}</b>${x.saya?' <span class="pill">Awak</span>':''}</div><div class="bil">${x.bil} lead<small>${x.klik||0} klik</small></div></div>`).join('')
+  $('topRows').innerHTML=TOP.top.length?TOP.top.map(x=>`<div class="rk${x.saya?' me':''}"><div class="no">${med[x.rank-1]||x.rank}</div><div><b>${esc(x.nama)}</b>${x.saya?' <span class="pill">Awak</span>':''}</div><div class="bil">${x.bil} lead<small>${x.sah||0} disahkan · ${x.klik||0} klik</small></div></div>`).join('')
     :'<div class="empty">Belum ada qualified lead bulan ini. Jadi yang pertama!</div>';
   const s=TOP.saya,sy=$('topSaya');
   if(s&&s.rank>10){sy.classList.remove('hide');sy.innerHTML=`Kedudukan awak: <b>#${s.rank}</b> daripada ${TOP.jumlah} ejen (${s.bil} lead). Kejar lagi ${Math.max(1,TOP.top[9].bil-s.bil+1)} lead untuk masuk Top 10!`;}
