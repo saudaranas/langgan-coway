@@ -767,7 +767,7 @@
     }
     b.disabled = true;
     try{
-      if(act === "approve"){ await call("adminSetStatus", PIN, a.id, "Aktif"); toast(a.nama + " kini aktif."); }
+      if(act === "approve"){ await call("adminSetStatus", PIN, a.id, "Aktif"); toast(a.nama + " kini aktif."); await load(); const na = (DATA.agents || []).find(x => x.id === a.id); if(na) openOnboard(na); return; }
       if(act === "off"){ await call("adminSetStatus", PIN, a.id, "Tidak aktif"); toast(a.nama + " dinyahaktifkan."); }
       if(act === "tg"){ const r = await call("adminLinkTelegram", PIN, a.id); toast(r.msg, 6000); }
       if(act === "del"){ await call("adminDeleteAgent", PIN, a.id); toast(a.nama + " dipadam."); }
@@ -859,7 +859,20 @@ Sementara itu, sila buat 1 perkara penting ini supaya anda boleh terima lead:
 ${a.tg ? "Pastikan anda guna akaun Telegram @" + a.tg + "." : "Balas mesej ini dengan username Telegram anda (contoh: @nama) supaya saya boleh sambungkan notifikasi lead."} Bila akaun diluluskan, anda akan terima link website anda di Telegram.
 
 Ada soalan, WhatsApp saya terus ya 😊`;
+    const pin = obPins[a.id];
+    const pinTxt = pin === undefined ? "(sedang dijana…)" : (pin || "[PIN lama tersembunyi: tekan Jana semula di langgancoway.store/ejen, tab Ejen]");
     return `Tahniah ${nama}! 🎉 Akaun ejen Coway anda sudah AKTIF.
+
+📊 *Dashboard Ejen anda:*
+${(DATA.site || "https://langgancoway.store/") + "ejen/"}
+Log masuk dengan nombor WhatsApp ini (+${a.wa})
+PIN: *${pinTxt}*
+(Tukar PIN sendiri di tab Tukar PIN selepas log masuk)
+
+Dalam dashboard:
+✅ Tab *Link & Umpan*: cipta link pendek khas anda + umpan apps yang terus ke WhatsApp anda
+✅ Tab *Qualified*: rekod qualified lead anda
+✅ Tab *Tutorial*: panduan bersuara langkah demi langkah
 
 🔗 *Link website anda:*
 ${a.link}
@@ -905,11 +918,23 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
     if(obKind === "ejen" && obType === "aktif" && !a.chatId) w.push("⚠️ Telegram ejen belum disambung. Lead akan dihantar kepada anda sehingga disambung.");
     $("obWarn").textContent = w.join(" ");
   }
+  const obPins = {};
+  async function ejenPin(a){
+    if(obPins[a.id] !== undefined) return;
+    try{
+      const t = (await call("qlLogin", "", PIN)).token;
+      const e = (await call("qlEjen", t)).find(x => String(x.id).toLowerCase() === String(a.id).toLowerCase());
+      if(e && e.pin) obPins[a.id] = e.pinNo || "";
+      else obPins[a.id] = (await call("qlJanaPin", t, a.id)).pin;
+    }catch(err){ obPins[a.id] = ""; toast("PIN Dashboard Ejen tidak dapat dijana: " + err, 6000); }
+  }
   function openOnboard(a, kind){
     obKind = kind || "ejen";
     obAgent = a; obType = a.status === "Aktif" ? "aktif" : "daftar";
     $("obWho").textContent = a.nama + " · +" + a.wa;
     renderOb(); $("obOv").classList.add("open");
+    if(obKind === "ejen" && a.status === "Aktif" && obPins[a.id] === undefined)
+      ejenPin(a).then(() => { if(obAgent === a && obKind === "ejen") renderOb(); });
   }
   document.querySelectorAll("[data-ob]").forEach(b => b.onclick = () => { obType = b.dataset.ob; renderOb(); });
   $("obText").oninput = () => { $("obWa").href = "https://wa.me/" + obAgent.wa + "?text=" + encodeURIComponent($("obText").value); };
