@@ -162,6 +162,7 @@
 <footer>Sweet &amp; Sour Rumah Tangga · dikongsi oleh komuniti langgancoway.store</footer>
 
 <script>
+  const GRUP_UTAMA = "https://chat.whatsapp.com/G3klCpenWdK8DyosSSsS8m";
   const GAS_URL = "https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
   const SLUG = "checklist-optin";
   const $ = id => document.getElementById(id);
@@ -256,6 +257,7 @@
   function selesai(nama, d) {
     $("vForm").hidden = true; $("vDone").hidden = false;
     $("dTitle").textContent = "Terima kasih, " + nama + "!";
+    if (!d.grup) d.grup = GRUP_UTAMA;
     if (d.grup) {
       try { localStorage.setItem("ss_grup", d.grup); } catch (e) {}
       $("dText").textContent = "Satu langkah lagi. Masuk group WhatsApp" + (d.af ? " yang diurus oleh " + d.af : "") + " untuk dapatkan link aplikasi.";
