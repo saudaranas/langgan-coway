@@ -127,6 +127,10 @@
   .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
   .bars i{display:block;width:100%;max-width:34px;background:#b9d3e8;border-radius:4px 4px 0 0;min-height:2px}.bars div.now i{background:var(--navy)}
   .bars em{font-style:normal;font-size:11px;color:var(--muted);margin-bottom:2px}
+  .src{margin-top:14px}.src[hidden]{display:none!important}.src h3{font-size:14px;margin:0 0 8px;color:var(--navy)}
+  .src .sbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#eef2f6;margin-bottom:10px}.src .sbar i{display:block;height:100%}
+  .src .srow{display:flex;align-items:center;gap:8px;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}.src .srow:last-child{border-bottom:0}
+  .src .srow s{width:10px;height:10px;border-radius:3px;flex:none}.src .srow span{flex:1}.src .srow b{min-width:28px;text-align:right}.src .srow small{color:var(--muted);min-width:38px;text-align:right}
   .bl{display:flex;gap:4px;margin-top:4px}.bl span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap}
   .rm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:8px 0}
   .rm-row div{background:var(--panel);border-radius:10px;padding:10px 4px}.rm-row b{display:block;font-size:22px}.rm-row span{font-size:12.5px;color:var(--muted)}
@@ -369,7 +373,8 @@
       <div class="pl-big"><b id="plNow">0</b><span id="plLbl">pelawat hari ini</span><small id="plCmp"></small></div>
       <div class="bars" id="plBars"></div>
       <div class="pl-kosong" id="plKosong" hidden>Belum ada pelawat lagi. Kongsi link anda, data pertama biasanya muncul dalam 24 jam.</div>
-      <p class="hint" style="margin-top:8px">Pelawat dikira dari semua link anda: laman utama, chatbot, borang dan artikel. Seorang pelawat dikira sekali sehari.</p>
+      <div class="src" id="plSrc" hidden></div>
+      <p class="hint" style="margin-top:8px">Pelawat dikira dari semua link anda: laman utama, chatbot, borang dan artikel. Seorang pelawat dikira sekali sehari. Pecahan chatbot dan borang bermula 6 Dis 2026; sebelum itu pelawat chatbot termasuk dalam laman utama.</p>
     </div>
     <div class="box">
       <h2>Ramalan bulan ini</h2>
@@ -528,7 +533,7 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
       <tbody>${d.leads.map(l => `<tr data-sid="${esc(l.sid || "")}"><td>${esc(l.tarikh)}</td><td>${esc(l.nama)}${l.lengkap ? " ✅" : ""}${l.sid && l.status !== "Closed" ? `<button type="button" class="ujb" data-uj="${esc(l.sid)}">Tanda ujian</button>` : ""}</td><td>${esc(l.produk)}</td><td><span class="pill ${esc(l.status.split(" ")[0])}">${esc(l.status)}${l.bil > 1 ? " · " + l.bil + " produk" : ""}</span></td></tr>`).join("")}</tbody>
     </table>` : `<p class="empty">Belum ada lead. Kongsi link anda untuk mula 💪</p>`;
     if(d.ujian) $("leads").insertAdjacentHTML("beforeend", `<p class="hint">${d.ujian} lead ujian disembunyikan.</p>`);
-    DATA = d; pelawat(); ramalan(); ptRender(d.pautan || []); alRender(); kitRender(); gkRender(); lgRender(); try { const qt = new URLSearchParams(location.search).get("tab"); if (qt && !window.__qtab && document.querySelector(`.tabs [data-tab="${qt}"]`)) { window.__qtab = 1; setTimeout(() => tab(qt), 50); } } catch (e) {}
+    DATA = d; SUMBER = null; pelawat(); call("afSumber", TOKEN).then(x => { SUMBER = x || []; pelawat(); }).catch(() => {}); ramalan(); ptRender(d.pautan || []); alRender(); kitRender(); gkRender(); lgRender(); try { const qt = new URLSearchParams(location.search).get("tab"); if (qt && !window.__qtab && document.querySelector(`.tabs [data-tab="${qt}"]`)) { window.__qtab = 1; setTimeout(() => tab(qt), 50); } } catch (e) {}
     try { if ($("tut").hidden && !window.__tutAuto && !localStorage.getItem("afTut") && !new URLSearchParams(location.search).get("dari")) { window.__tutAuto = 1; setTimeout(tutMula, 700); } } catch (e) {}
     show("vDash");
     PROF = p; top10(); kawanMuat();
@@ -633,7 +638,19 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
   try{ let t = sessionStorage.getItem("afTab"); t = { link:"kongsi", bahan:"kongsi", lead:"hasil" }[t] || t; if(t && document.querySelector(`[data-panel="${t}"]`)) tab(t); }catch(e){}
 
   /* ---------- pelawat harian / mingguan / bulanan ---------- */
-  let DATA = null, MOD = "h";
+  let DATA = null, MOD = "h", SUMBER = null;
+  const SRC = [["chatbot", "Chatbot", "#1f6feb"], ["utama", "Laman utama", "#8cb4dc"], ["artikel", "Artikel", "#f0a030"], ["borang", "Borang Sweet & Sour", "#2fa36b"]];
+  function sumberRender(a, b, lbl){
+    const el = $("plSrc");
+    if(!SUMBER){ el.hidden = true; return; }
+    const t = { chatbot: 0, utama: 0, artikel: 0, borang: 0 };
+    SUMBER.forEach(x => { if(x.d >= a && x.d <= b) SRC.forEach(([k]) => t[k] += x[k] || 0); });
+    const jum = SRC.reduce((n, [k]) => n + t[k], 0);
+    if(!jum){ el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = `<h3>Dari mana pelawat ${lbl}</h3><div class="sbar">${SRC.map(([k, , c]) => t[k] ? `<i style="width:${t[k] / jum * 100}%;background:${c}"></i>` : "").join("")}</div>` +
+      SRC.map(([k, n, c]) => `<div class="srow"><s style="background:${c}"></s><span>${n}</span><b>${t[k]}</b><small>${Math.round(t[k] / jum * 100)}%</small></div>`).join("");
+  }
   const hariKini = () => { const n = new Date(Date.now() + 8 * 3600e3); return n.toISOString().slice(0, 10); };
   const tambahHari = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
   const BLN = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
@@ -646,18 +663,18 @@ try{ if(new URLSearchParams(location.search).get("dari")=="game") sessionStorage
     let col = [], now = 0, lbl = "", cmp = "", prev = 0;
     if(MOD === "h"){
       for(let i = 13; i >= 0; i--){ const d = tambahHari(kini, -i); col.push({ l: i === 0 ? "Kini" : String(+d.slice(8)), v: m[d] || 0 }); }
-      now = m[kini] || 0; prev = m[tambahHari(kini, -1)] || 0; lbl = "pelawat hari ini"; cmp = "Semalam";
+      now = m[kini] || 0; prev = m[tambahHari(kini, -1)] || 0; lbl = "pelawat hari ini"; cmp = "Semalam"; sumberRender(kini, kini, "hari ini");
     } else if(MOD === "m"){
       const w0 = isnin(kini);
       for(let i = 7; i >= 0; i--){ const a = tambahHari(w0, -7 * i); col.push({ l: i === 0 ? "Minggu ini" : +a.slice(8) + "/" + +a.slice(5, 7), v: julat(m, a, i === 0 ? kini : tambahHari(a, 6)) }); }
-      now = col[7].v; prev = col[6].v; lbl = "pelawat minggu ini"; cmp = "Minggu lepas";
+      now = col[7].v; prev = col[6].v; lbl = "pelawat minggu ini"; cmp = "Minggu lepas"; sumberRender(w0, kini, "minggu ini");
     } else {
       let y = +kini.slice(0, 4), mo = +kini.slice(5, 7);
       const bl = [];
       for(let i = 0; i < 4; i++){ bl.unshift([y, mo]); mo--; if(mo < 1){ mo = 12; y--; } }
       bl.forEach(([yy, mm], i) => { const a = `${yy}-${String(mm).padStart(2, "0")}-01`; const akhir = i === 3 ? kini : tambahHari(`${mm === 12 ? yy + 1 : yy}-${String(mm === 12 ? 1 : mm + 1).padStart(2, "0")}-01`, -1);
         col.push({ l: BLN[mm - 1], v: julat(m, a, akhir) }); });
-      now = col[3].v; prev = col[2].v; lbl = "pelawat bulan ini"; cmp = "Bulan lepas";
+      now = col[3].v; prev = col[2].v; lbl = "pelawat bulan ini"; cmp = "Bulan lepas"; sumberRender(kini.slice(0, 8) + "01", kini, "bulan ini");
     }
     $("plNow").textContent = now.toLocaleString("en-MY"); $("plLbl").textContent = lbl;
     const bz = now - prev;
