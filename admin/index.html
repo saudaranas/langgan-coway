@@ -425,7 +425,7 @@
     if(!TABS.includes(t)) t = "utama";
     document.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-selected", x.dataset.t === t));
     TABS.forEach(x => $("t-" + x).hidden = x !== t);
-    if(t === "stat" && !STATS && PIN) loadStats();
+    if((t === "stat" || t === "aff") && !STATS && PIN) loadStats();
     if(t === "gaji") renderGaji();
     if(t === "pv") renderPv();
     try{ sessionStorage.setItem("adTab", t); }catch(e){}
@@ -437,7 +437,7 @@
     renderUtama();
     try{ DATA = await call("adminData", PIN); }catch(e){ toast(e); return; }
     renderAgents(); renderLeadFilters(); renderLeads(); renderSettings(); renderAffs(); renderUtama();
-    if(!$("t-stat").hidden && !STATS) loadStats();
+    if((!$("t-stat").hidden || !$("t-aff").hidden) && !STATS) loadStats();
     if(!PVD.length) loadPv();
   }
 
@@ -614,6 +614,14 @@
 
   /* affiliate */
   function affLeads(id){ return DATA.leads.filter(l => l["Affiliate"] === id); }
+  function afUid(a){ return "af-" + String(a.id).toLowerCase(); }
+  function afStat(a){
+    if(!STATS) return null;
+    const u = afUid(a), o = { pelawat:0, paparan:0, chat:0, wa:0, pembaca:0, artWa:0, prod:0, hariIni:0 };
+    STATS.rows.forEach(r => { if(r.uid.toLowerCase() !== u) return; o.pelawat += r.visitor; o.paparan += r.view; o.chat += r.chat; o.wa += r.wa; if(r.d === STATS.today) o.hariIni += r.visitor; });
+    (STATS.arts || []).forEach(r => { if(r.uid.toLowerCase() !== u) return; o.pembaca += r.reader; o.artWa += r.wa; o.prod += r.prod; if(r.d === STATS.today) o.hariIni += r.reader; });
+    return o;
+  }
   function renderAffs(){
     const a = DATA.affiliates || [];
     const n = s => a.filter(x => x.status === s).length;
@@ -621,6 +629,8 @@
     $("afStats").innerHTML = `
       <div class="stat"><span>Jumlah affiliate</span><b>${a.length}</b></div>
       <div class="stat"><span>Menunggu kelulusan</span><b>${n("Menunggu")}</b></div>
+      <div class="stat"><span>Pelawat dari affiliate (30 hari)</span><b>${STATS ? a.reduce((t, x) => { const o = afStat(x); return t + o.pelawat + o.pembaca; }, 0) : "…"}</b><small>${STATS ? a.reduce((t, x) => { const o = afStat(x); return t + o.wa + o.artWa; }, 0) + " klik WhatsApp" : ""}</small></div>
+      <div class="stat"><span>Main game</span><b>${a.filter(x => x.game).length}</b><small>${a.filter(x => x.game && x.game.siap >= 9).length} tamat 9 bab</small></div>
       <div class="stat"><span>Lead dari affiliate</span><b>${allL.length}</b></div>
       <div class="stat"><span>Produk closed dari affiliate</span><b>${allL.filter(l => l["Status Follow-up"] === "Closed").reduce((a, l) => a + bilOf(l), 0)}</b></div>`;
     if(!a.length){ $("afList").innerHTML = `<div class="empty">Belum ada affiliate. Kongsi link daftar affiliate.</div>`; return; }
@@ -635,6 +645,7 @@
           <div class="meta">+${esc(x.wa)} · daftar ${esc(x.tarikh)}</div>
           <div class="meta">${L.length} lead · ${c} produk closed · jumlah komisyen RM${K.jumlah.toLocaleString("en-MY")}</div>
           <div class="meta">📅 Bulan ini: ${K.ini.produk} produk x RM${K.ini.kadar} = <b>RM${K.ini.komisen.toLocaleString("en-MY")}</b>${K.ini.produk >= 11 ? " 🔥" : ` (lagi ${11 - K.ini.produk} untuk RM200)`}</div>
+          <div class="meta">${(() => { const o = afStat(x); return o ? `📊 30 hari: <b>${o.pelawat + o.pembaca}</b> pelawat (${o.hariIni} hari ini) · ${o.chat} buka chat · <b>${o.wa + o.artWa}</b> klik WhatsApp · ${o.prod} klik produk` : "📊 Memuat statistik klik…"; })()}</div>
           <div class="meta">🗡️ Hikayat: ${x.game ? `Bab ${x.game.siap}/9 · ${esc(x.game.gelaran)} · watak ${esc(x.game.watak)}` : "belum mula"}</div>
           ${x.game && x.game.masalah ? `<div class="meta">💭 “${esc(x.game.masalah)}”</div>` : ""}
           <div class="link">${esc(x.link)}</div>
@@ -1059,9 +1070,10 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
     $("stToday").innerHTML = `<div class="stat"><span>Memuatkan…</span><b>–</b></div>`;
     try{ STATS = await call("adminStats", PIN, 30); }catch(e){ toast(e, 5000); return; }
     const opts = [`<option value="">Semua ejen</option>`, `<option value="utama">Utama (anda)</option>`]
-      .concat((DATA ? DATA.agents : []).map(a => `<option value="${esc(a.id)}">${esc(a.nama)}</option>`));
+      .concat((DATA ? DATA.agents : []).map(a => `<option value="${esc(a.id)}">${esc(a.nama)}</option>`))
+      .concat((DATA ? DATA.affiliates || [] : []).map(a => `<option value="${esc(afUid(a))}">🤝 ${esc(a.nama)}</option>`));
     const cur = $("sAg").value; $("sAg").innerHTML = opts.join(""); $("sAg").value = cur;
-    renderStats();
+    renderStats(); if(DATA) renderAffs();
   }
   $("sAg").onchange = renderStats; $("sDays").onchange = renderStats;
   $("sRefresh").onclick = loadStats;
