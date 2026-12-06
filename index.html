@@ -715,6 +715,14 @@
       try{ fetch(GAS_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({ev:ev,uid:REF ? "af-" + REF : CONS.id})}).catch(()=>{}); }catch(e){}
     });
   }
+  /* pelawat unik: link chatbot dikira berasingan (StatArtikel slug "chatbot", lajur Pembaca) supaya dashboard affiliate boleh pecahkan ikut sumber */
+  function kiraPelawat(){
+    if(!CHAT_ONLY) return track("visitor");
+    if(!GAS_URL) return;
+    consReady.then(()=>{
+      try{ fetch(GAS_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({ev:"art",a:"chatbot",k:"reader",uid:REF ? "af-" + REF : CONS.id})}).catch(()=>{}); }catch(e){}
+    });
+  }
   /* lead dari link/profil ejen: salin juga ke senarai Qualified Lead ejen itu (Dashboard Ejen). Lead asal tetap dalam sheet Leads. */
   function umpanEjen(){
     let kod = "";
@@ -1352,8 +1360,8 @@
   track("view");
   try{
     const k = "v_" + new Date().toLocaleDateString("en-CA", {timeZone:"Asia/Kuala_Lumpur"});
-    if(!localStorage.getItem(k)){ localStorage.setItem(k, "1"); track("visitor"); }
-  }catch(e){ track("visitor"); }
+    if(!localStorage.getItem(k)){ localStorage.setItem(k, "1"); kiraPelawat(); }
+  }catch(e){ kiraPelawat(); }
 
   render("all"); calc();
   /* ?cat=air dari page artikel: terus tapis kategori */

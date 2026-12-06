@@ -205,6 +205,8 @@
   })();
   const tr = k => { try { fetch(GAS_URL, { method:"POST", mode:"no-cors", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ ev:"art", a:SLUG, k:k, uid: UID || (REF ? "af-" + REF : "utama") }) }).catch(() => {}); } catch (e) {} };
   tr("view");
+  /* pelawat unik borang, sekali sehari setiap browser (dikira dalam Pelawat dashboard affiliate) */
+  try { const vk = "vb_" + new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kuala_Lumpur" }); if (!localStorage.getItem(vk)) { localStorage.setItem(vk, "1"); tr("reader"); } } catch (e) { tr("reader"); }
 
   const waOk = s => { let d = String(s).replace(/\D/g, ""); if (d[0] === "0") d = "6" + d; else if (d[0] === "1") d = "60" + d; return /^601\d{8,9}$/.test(d); };
 
