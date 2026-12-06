@@ -668,7 +668,11 @@ const st={g:"l",nama:""};
 const API="https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
 const call=(fn,...args)=>fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,args})}).then(r=>r.json(),()=>{throw"Tiada sambungan internet."}).then(r=>{if(!r.ok)throw r.error||"Ralat pelayan.";return r.data});
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-let TOKEN=LS.get("tk_t")||(()=>{try{return sessionStorage.getItem("aft")}catch(e){return null}})()||"";
+/* Mod ejen: dibuka dari Dashboard Ejen (/ejen) dengan sesi ejen. Progress ejen disimpan berasingan (qlGameState/qlGameAct). */
+const EJM=!!LS.get("tk_ej")&&(new URLSearchParams(location.search).has("ejen")||LS.get("tk_mod")==="ejen");
+const GS=EJM?"qlGameState":"gameState",GA=EJM?"qlGameAct":"gameAct";
+let TOKEN=EJM?LS.get("tk_ej"):(LS.get("tk_t")||(()=>{try{return sessionStorage.getItem("aft")}catch(e){return null}})()||"");
+if(EJM)document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="/affiliate/"]');if(a){e.preventDefault();location.href="/ejen/"}},true);
 let PEMAIN=null;if(new URLSearchParams(location.search).has("dev"))$("#steps").hidden=false;
 $("#steps").innerHTML=names.map((n,i)=>`<button data-go="${i}">${i}. ${n}</button>`).join("");
 const slotHTML=lit=>Array.from({length:7},(_,i)=>`<span class="${i<lit?"lit":""}">🗡</span>`).join("");
@@ -698,7 +702,7 @@ $("#nama").addEventListener("input",()=>$("#err").textContent="");
 $("#nameForm").addEventListener("submit",e=>{e.preventDefault();
   if(!$(".card.sel")){$("#err").textContent="Pilih watak dulu.";return}
   const n=$("#nama").value.trim();if(n.length<2){$("#err").textContent="Masukkan nama (sekurang-kurangnya 2 huruf).";return}
-  st.nama=n;LS.set("tk_nama",n);LS.del("tk_baru");LS.set("tk_g",st.g);if(TOKEN)call("gameAct",TOKEN,"kisah",{watak:st.g=="w"?"P":"L",nama:n,s:{}}).catch(()=>{});go(9)});
+  st.nama=n;LS.set("tk_nama",n);LS.del("tk_baru");LS.set("tk_g",st.g);if(TOKEN)call(GA,TOKEN,"kisah",{watak:st.g=="w"?"P":"L",nama:n,s:{}}).catch(()=>{});go(9)});
 // dialog
 const D=()=>[
  ["Tok Malik","Sang Kancil jarang tunjuk diri pada orang. Kalau ia bawa kamu ke sini, tentu ada sebabnya."],
@@ -754,7 +758,7 @@ function menu(){jIkonUI();
     const ada=!!LS.get("tk_nama");
     m.innerHTML=`<button class="pri" id="bSam">${ada?"Sambung":"Mula hikayat"}</button><button id="bOut">Log keluar</button>`;
     $("#bSam").onclick=()=>{if(ada){st.nama=LS.get("tk_nama");st.g=LS.get("tk_g")||"l";go(+(LS.get("tk_step")||3)||3)}else go(1)};
-    ulangBtn(m);$("#bOut").onclick=()=>{["tk_t","tk_nama","tk_g","tk_step"].forEach(LS.del);try{sessionStorage.removeItem("aft")}catch(e){}TOKEN="";PEMAIN=null;menu()};
+    ulangBtn(m);$("#bOut").onclick=()=>{if(EJM){["tk_ej","tk_mod"].forEach(LS.del);location.href="/ejen/";return}["tk_t","tk_nama","tk_g","tk_step"].forEach(LS.del);try{sessionStorage.removeItem("aft")}catch(e){}TOKEN="";PEMAIN=null;menu()};if(EJM)$("#bOut").textContent="Kembali ke Dashboard Ejen";
   }else{
     const ada=!!LS.get("tk_nama");
     m.innerHTML=(ada?`<button class="pri" id="bSam">Sambung</button>`:`<button class="pri" id="bBaru">Mula hikayat</button>`)+`<button id="bIn">Affiliate? Log masuk</button>`;h1Btn();ulangBtn(m);
@@ -767,11 +771,11 @@ $("#lBatal").onclick=()=>$("#login").hidden=true;
 $("#login").addEventListener("submit",async e=>{e.preventDefault();$("#lErr").textContent="";const b=$("#lGo");b.disabled=true;b.textContent="Menyemak…";
   try{const d=await call("affLogin",$("#lWa").value,$("#lPin").value);TOKEN=d.token;LS.set("tk_t",TOKEN);await muat();$("#login").hidden=true}
   catch(err){$("#lErr").textContent=String(err)}b.disabled=false;b.textContent="Masuk"});
-async function muat(){PEMAIN=await call("gameState",TOKEN);if(LS.get("tk_baru")){menu();return}
+async function muat(){PEMAIN=await call(GS,TOKEN);if(LS.get("tk_baru")){menu();return}
   try{const ik=PEMAIN.g&&PEMAIN.g.data&&PEMAIN.g.data.ikrar;if(ik&&ik.siapa&&!LS.get("tk_why"))LS.set("tk_why",JSON.stringify(Object.assign({nama:PEMAIN.g.namaWatak},ik)))}catch(e){}
   if(PEMAIN.g&&PEMAIN.g.namaWatak&&!LS.get("tk_nama")&&!/^(Hafiz|Aisyah)$/.test(PEMAIN.g.namaWatak)){LS.set("tk_nama",PEMAIN.g.namaWatak);LS.set("tk_g",PEMAIN.g.watak=="P"?"w":"l")}
   menu()}
-menu();if(TOKEN)muat().catch(()=>{LS.del("tk_t");TOKEN="";menu()});
+menu();if(TOKEN)muat().catch(()=>{if(EJM){["tk_ej","tk_mod"].forEach(LS.del);alert("Sesi Dashboard Ejen tamat. Log masuk semula di langgancoway.store/ejen, kemudian tekan Main Tujuh Keris.")}else LS.del("tk_t");TOKEN="";menu()});
 $("#tvid").addEventListener("ended",()=>go(10));$("#tSkip").onclick=()=>go(10);
 $("#vid").addEventListener("ended",()=>go(3));
 // bunyi kesan
@@ -825,7 +829,7 @@ $("#whyGo").onclick=()=>{const a=whyNilai();if(!a.length)return;bunyi("klik");WA
 async function ikrar(){$("#why").hidden=true;$("#ikrar").hidden=false;$("#ikGo").hidden=true;
   const o={siapa:gabung(WA.siapa),ubah:gabung(WA.ubah),jika:gabung(WA.jika),nama:st.nama||"Perantau",t:Date.now()};
   $("#ikT").textContent="Ikrar "+o.nama;await taip($("#ikP"),ikrarTeks(o),26);
-  LS.set("tk_why",JSON.stringify(o));if(TOKEN)call("gameAct",TOKEN,"ikrar",{watak:st.g=="w"?"P":"L",siapa:o.siapa,ubah:o.ubah,jika:o.jika}).catch(()=>{});vo("w4");await tunggu(900);$("#ikGo").hidden=false}
+  LS.set("tk_why",JSON.stringify(o));if(TOKEN)call(GA,TOKEN,"ikrar",{watak:st.g=="w"?"P":"L",siapa:o.siapa,ubah:o.ubah,jika:o.jika}).catch(()=>{});vo("w4");await tunggu(900);$("#ikGo").hidden=false}
 function ikrarTeks(o){return `Aku berjuang untuk ${o.siapa}. Dalam 12 bulan, aku mahu ${o.ubah}. Kerana kalau tiada apa yang berubah, ${o.jika}.`}
 function ikrarAmbil(){try{return JSON.parse(LS.get("tk_why")||"null")}catch(e){return null}}
 $("#ikGo").onclick=()=>{bunyi("ganjaran");go(4)};
