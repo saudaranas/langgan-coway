@@ -391,6 +391,23 @@
       </div>
       <div class="row2"><span class="hint" id="setMsg" style="margin-right:auto;align-self:center"></span><button class="btn" id="setSave">Simpan tetapan</button></div>
       <p class="hint">Perubahan muncul di website dalam masa beberapa saat hingga 10 minit.</p>
+      <div class="setcard" id="grfCard" style="margin-top:16px">
+        <h2>Team grafik &amp; Media / Poster</h2>
+        <p class="hint">Team grafik log masuk di <b>langgancoway.store/grafik</b> dengan PIN masing-masing untuk muat naik poster. Poster aktif keluar di Dashboard Ejen, menu Media / Poster. Admin boleh urus semua poster di /grafik (log masuk dengan PIN admin).</p>
+        <div id="grfList" style="margin:10px 0"><p class="hint">Memuatkan…</p></div>
+        <div class="addgrid">
+          <div><label for="grfNama">Nama ahli grafik</label><input id="grfNama" maxlength="60" placeholder="cth Aina"></div>
+          <div><label for="grfPin">PIN (pilihan, 4–8 digit)</label><input id="grfPin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Kosong = jana automatik"></div>
+          <div><button class="btn" type="button" id="grfTambah" style="width:100%;justify-content:center">Tambah ahli</button></div>
+        </div>
+        <div class="warn" id="grfBaru" style="display:none;margin:12px 0 0"></div>
+        <label for="grfKat" style="margin-top:16px">Kategori poster (satu setiap baris)</label>
+        <textarea id="grfKat" rows="5"></textarea>
+        <div class="row2 wrapbtn" style="justify-content:flex-start;margin-top:10px">
+          <button class="btn ghost" type="button" id="grfKatSimpan">Simpan kategori</button>
+          <a class="btn ghost" href="/grafik/" target="_blank" rel="noopener">Buka /grafik</a>
+        </div>
+      </div>
     </section>
     <div style="height:40px"></div>
   </main>
@@ -1340,6 +1357,50 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
       rows.map(([k, x]) => `<tr><td><a href="/artikel/${esc(k)}" target="_blank" rel="noopener">${esc(ART_TITLES[k] || k)}</a></td><td>${x.view}</td><td>${x.reader}</td><td>${x.done} <small>(${pct(x.done, x.reader)})</small></td><td>${x.prod}</td><td>${x.wa}</td></tr>`).join("") +
       `<tr><td><b>Jumlah</b></td><td><b>${tot.view}</b></td><td><b>${tot.reader}</b></td><td><b>${tot.done}</b></td><td><b>${tot.prod}</b></td><td><b>${tot.wa}</b></td></tr></tbody>`;
   }
+
+  /* team grafik (PIN disimpan hash di server; PIN baru ditunjuk sekali sahaja) */
+  let GRF = null;
+  async function grfMuat(){
+    try{ GRF = await call("grfAhli", PIN); }catch(e){ $("grfList").innerHTML = `<p class="hint">${esc(e)}</p>`; return; }
+    $("grfList").innerHTML = GRF.length ? GRF.map(g => `<div class="todo" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="flex:1"><b>${esc(g.nama)}</b><br><small class="hint">Ditambah ${esc(g.tarikh)}</small></span><button class="btn del sm" type="button" data-grfbuang="${esc(g.id)}" data-nama="${esc(g.nama)}">Buang</button></div>`).join("")
+      : `<p class="hint">Belum ada ahli team grafik.</p>`;
+    if(!$("grfKat").value){
+      try{ const r = await call("psSenarai", await qlTokAdmin_()); $("grfKat").value = (r.kategori || []).join("\n"); }catch(e){}
+    }
+  }
+  async function qlTokAdmin_(){
+    let t = ""; try{ t = sessionStorage.getItem("ql_token") || ""; }catch(e){}
+    if(t) return t;
+    const r = await call("qlLogin", "", PIN); try{ sessionStorage.setItem("ql_token", r.token); }catch(e){} return r.token;
+  }
+  $("grfTambah").onclick = async () => {
+    const nama = $("grfNama").value.trim(), pin = $("grfPin").value.trim();
+    if(!nama){ toast("Isi nama ahli grafik."); return; }
+    if(pin && !/^\d{4,8}$/.test(pin)){ toast("PIN mesti 4 hingga 8 digit nombor."); return; }
+    const b = $("grfTambah"); b.disabled = true;
+    try{
+      const r = await call("grfTambah", PIN, nama, pin);
+      $("grfNama").value = ""; $("grfPin").value = "";
+      const w = $("grfBaru"); w.style.display = "block";
+      w.innerHTML = `PIN untuk <b>${esc(r.nama)}</b>: <b style="font-size:18px;letter-spacing:1px" id="grfPinBaru">${esc(r.pin)}</b> <button class="btn ghost sm" type="button" id="grfSalin">Salin</button><br>PIN ini dipaparkan <b>sekali sahaja</b>. Hantar secara peribadi bersama link langgancoway.store/grafik. Jika hilang, buang ahli dan tambah semula.`;
+      $("grfSalin").onclick = () => copy("Link: https://langgancoway.store/grafik/\nPIN: " + r.pin, "PIN dan link disalin.");
+      grfMuat();
+    }catch(e){ toast(e, 5000); }
+    b.disabled = false;
+  };
+  $("grfList").onclick = async e => {
+    const b = e.target.closest("[data-grfbuang]"); if(!b) return;
+    if(!confirm(`Buang ${b.dataset.nama} daripada team grafik? PIN beliau tidak lagi boleh digunakan. Poster yang sudah dimuat naik kekal.`)) return;
+    b.disabled = true;
+    try{ await call("grfBuang", PIN, b.dataset.grfbuang); $("grfBaru").style.display = "none"; toast("Ahli grafik dibuang."); grfMuat(); }catch(err){ toast(err, 5000); b.disabled = false; }
+  };
+  $("grfKatSimpan").onclick = async () => {
+    const b = $("grfKatSimpan"); b.disabled = true;
+    try{ const k = await call("psKategoriSimpan", PIN, $("grfKat").value.split("\n")); $("grfKat").value = k.join("\n"); toast("Kategori disimpan."); }catch(e){ toast(e, 5000); }
+    b.disabled = false;
+  };
+  document.querySelector('[data-t="set"]').addEventListener("click", () => { if(PIN) grfMuat(); });
+  (function grfTunggu(){ const iv = setInterval(() => { if(PIN){ clearInterval(iv); if(!$("t-set").hidden) grfMuat(); } }, 400); })();
 
   /* resize gambar sebelum upload */
   function resize(file, max){
