@@ -18,7 +18,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A1D3B">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="a/apple-touch-icon.png">
+<link rel="icon" href="a/km-favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="a/km-favicon-32.png">
+<link rel="apple-touch-icon" href="a/km-apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sweet &amp; Sour">
 <meta name="mobile-web-app-capable" content="yes">
@@ -443,7 +445,7 @@
       const st = JSON.parse(localStorage.getItem("ckp_v1") || "{}"); if (!st.ref) { st.ref = REF; localStorage.setItem("ckp_v1", JSON.stringify(st)); }
       const u = new URL(location.href); if (u.searchParams.get("ref") !== REF) { u.searchParams.set("ref", REF); history.replaceState(null, "", u); }
       const o = location.origin, m = { name:"Sweet & Sour Rumah Tangga", short_name:"Sweet & Sour", start_url:o + "/checklist/app/?src=pwa&ref=" + encodeURIComponent(REF), scope:o + "/checklist/app/", display:"standalone", background_color:"#FFFBF8", theme_color:"#3A1D3B", lang:"ms",
-        icons:[["any",192],["any",512],["mask",192],["mask",512]].map(([p, n]) => ({ src:o + "/checklist/app/a/icon-" + p + "-" + n + ".png?2", sizes:n + "x" + n, type:"image/png", purpose:p === "any" ? "any" : "maskable" })) };
+        icons:[["any",192],["any",512],["mask",192],["mask",512]].map(([p, n]) => ({ src:o + "/checklist/app/a/km-icon-" + p + "-" + n + ".png?2", sizes:n + "x" + n, type:"image/png", purpose:p === "any" ? "any" : "maskable" })) };
       document.querySelector('link[rel="manifest"]').href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
     }
   } catch (e) {}
