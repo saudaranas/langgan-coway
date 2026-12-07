@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#163a5c">
+<title>Paparan HM · Qualified Lead Ejen</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#163a5c;--ink:#14212b;--muted:#55636e;--line:#dbe2e7;--panel:#f3f6f8;--blue:#1c7ab8;--green:#1f8a4c;--red:#c0392b;--amber:#9a5b00}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--panel)}
+.hero{background:var(--navy);color:#fff;padding:18px 16px 16px}
+.wrap{max-width:760px;margin:0 auto}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9fd0f3}
+.hero h1{font-size:22px;margin:2px 0 0;line-height:1.25}
+.hero small{display:block;color:#c3d3e2;font-size:14px;margin-top:2px}
+.hero button{width:auto;margin:0;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 12px;font-weight:600}
+main{padding:14px 14px 56px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:17px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
+button{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+button.sm{width:auto;margin:0;padding:8px 12px;font-size:14px}
+button:disabled{opacity:.6;cursor:default}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:20px}
+.hint{font-size:13.5px;color:var(--muted)}
+.hide{display:none!important}
+.login{max-width:380px;margin:10vh auto 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.stat b{font-size:28px;color:var(--navy);line-height:1.2}
+.stat small{display:block;font-size:12.5px;color:var(--muted)}
+.stat.fu b{color:var(--red)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bar h2{margin:0}
+.trend{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:18px}
+.trend div{flex:1;min-width:2px;background:var(--blue);border-radius:3px 3px 0 0;position:relative}
+.trend div.z{background:var(--line)}
+.trend div em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--muted)}
+.tlbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.range{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.range label{margin:0 0 4px}
+.range>div{min-width:0}
+.range input{min-width:0;-webkit-appearance:none;appearance:none;min-height:46px}
+.range .acts{display:flex;gap:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{width:auto;margin:0;padding:6px 12px;font-size:13.5px;font-weight:600;background:var(--panel);color:var(--navy);border:1px solid var(--line);border-radius:99px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.list{display:grid;gap:10px}
+.ej{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:12px 14px}
+.ej.am{border-left-color:#e2b34a}
+.ej.rd{border-left-color:var(--red);background:#fffafa}
+.ej .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ej h3{margin:0;font-size:15.5px;line-height:1.3}
+.ej h3 small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.ej .rk{color:var(--muted);font-weight:600;margin-right:6px}
+.badge{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.badge.am{background:#fff4dc;color:var(--amber)}
+.badge.rd{background:#fde8e6;color:var(--red)}
+.badge.ok{background:#e3f6ea;color:#17703a}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.nums.j5{grid-template-columns:repeat(5,1fr)}
+.nums div{background:var(--panel);border-radius:8px;padding:6px 4px;text-align:center}
+.nums b{display:block;font-size:19px;color:var(--navy);line-height:1.2}
+.nums span{display:block;font-size:11.5px;color:var(--muted)}
+.nums .jl{background:#e8f2fa}
+.akhir{font-size:13px;color:var(--muted);margin-top:8px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:24px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:20;max-width:90vw}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
+  .range{grid-template-columns:1fr 1fr}
+  .range .acts{grid-column:1 / -1}
+  .range .acts button{flex:1}
+  .nums b{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="wrap login" style="padding:0 16px">
+  <div class="card">
+    <h1 style="font-size:20px;margin:0 0 4px">Paparan HM</h1>
+    <p class="hint" style="margin:0">Statistik qualified lead setiap ejen. Masukkan PIN HM yang diberi oleh admin.</p>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
+    <button id="loginBtn">Masuk</button>
+    <p class="err" id="loginErr"></p>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <div class="hero"><div class="wrap">
+    <div><div class="tag">Paparan HM</div><h1>Qualified lead ejen</h1><small id="sub">Memuatkan…</small></div>
+    <button id="logout">Keluar</button>
+  </div></div>
+  <main class="wrap">
+    <div class="stats" id="stats"></div>
+
+    <div class="card">
+      <div class="bar"><h2 id="trTitle">Trend 14 hari (pasukan)</h2><button class="ghost sm" id="refresh">Muat semula</button></div>
+      <div class="trend" id="trend"></div>
+      <div class="tlbl"><span id="trA"></span><span id="trB"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>Tapis ikut tarikh (pilihan)</h2>
+      <div class="range">
+        <div><label for="dari">Dari</label><input type="date" id="dari"></div>
+        <div><label for="hingga">Hingga</label><input type="date" id="hingga"></div>
+        <div class="acts"><button class="sm" id="tapis">Tapis</button><button class="ghost sm hide" id="reset">Set semula</button></div>
+      </div>
+      <p class="hint" style="margin:8px 0 0" id="rangeInfo">Tanpa tapisan: trend 14 hari terakhir.</p>
+    </div>
+
+    <div class="bar" style="margin:4px 2px 8px"><h2 style="font-size:17px">Setiap ejen</h2><span class="hint" id="cnt"></span></div>
+    <div class="chips" id="chips" style="margin:0 0 10px">
+      <button data-f="semua" class="on">Semua</button>
+      <button data-f="fu">Perlu follow-up</button>
+      <button data-f="ada">Ada lead hari ini</button>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="hint" style="margin-top:14px">Hanya bilangan lead dipaparkan. Nama, nombor telefon dan No IC pelanggan tidak ditunjukkan (PDPA). Minggu dikira Isnin hingga Ahad, waktu Malaysia. <b>Perlu follow-up</b>: tiada lead hari ini (kuning) atau tiada lead 3 hari atau lebih (merah).</p>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const API = "https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const toast = (m, ms) => { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", ms || 3000); };
+  const call = (fn, ...args) => fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: fn, args: args }) })
+    .then(r => r.json(), () => { throw "Tiada sambungan internet. Cuba lagi."; })
+    .then(r => { if(!r.ok) throw r.error || "Ralat pelayan."; return r.data; });
+  const BLN = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+  const tgl = s => { if(!s) return "-"; const p = s.split("-"); return +p[2] + " " + BLN[+p[1] - 1]; };
+  const tglY = s => s ? tgl(s) + " " + s.slice(0, 4) : "-";
+
+  let TOKEN = "", D = null, F = "semua", JULAT = null;
+  try{ TOKEN = sessionStorage.getItem("hm_token") || ""; }catch(e){}
+
+  function showApp(){ $("loginView").classList.add("hide"); $("app").classList.remove("hide"); }
+  function showLogin(msg){
+    TOKEN = ""; try{ sessionStorage.removeItem("hm_token"); }catch(e){}
+    $("app").classList.add("hide"); $("loginView").classList.remove("hide");
+    $("loginErr").textContent = msg || "";
+  }
+  async function login(pin, senyap){
+    $("loginErr").textContent = "";
+    const b = $("loginBtn"); b.disabled = true; b.textContent = "Menyemak…";
+    try{
+      const r = await call("hmLogin", pin);
+      TOKEN = r.token; try{ sessionStorage.setItem("hm_token", TOKEN); }catch(e){}
+      $("pin").value = ""; showApp(); await load();
+    }catch(e){ if(!senyap) $("loginErr").textContent = e; }
+    b.disabled = false; b.textContent = "Masuk";
+  }
+  $("loginBtn").onclick = () => login($("pin").value.trim());
+  $("pin").onkeydown = e => { if(e.key === "Enter") login($("pin").value.trim()); };
+  $("logout").onclick = () => showLogin("");
+
+  async function load(){
+    $("refresh").disabled = true;
+    try{
+      D = await call("hmData", TOKEN, JULAT ? JULAT.dari : "", JULAT ? JULAT.hingga : "");
+      render();
+    }catch(e){
+      if(/Sesi tamat/.test(String(e))) showLogin(String(e)); else toast(e, 5000);
+    }
+    $("refresh").disabled = false;
+  }
+  $("refresh").onclick = load;
+
+  function render(){
+    const p = D.pasukan, j = D.julat;
+    $("sub").textContent = "Dikemas kini " + D.kini + (D.peranan === "admin" ? " · log masuk sebagai admin" : "");
+    $("stats").innerHTML = `
+      <div class="stat"><span>Hari ini</span><b>${p.hari}</b><small>${p.adaHariIni} daripada ${p.ejen} ejen ada lead</small></div>
+      <div class="stat"><span>Minggu ini</span><b>${p.minggu}</b><small>${tgl(D.mingguDari)} – ${tgl(D.mingguHingga)}</small></div>
+      <div class="stat"><span>Bulan ini</span><b>${p.bulan}</b><small>Sejak ${tgl(D.bulanDari)}</small></div>
+      ${j ? `<div class="stat"><span>Julat dipilih</span><b>${p.julat}</b><small>${tgl(j.dari)} – ${tglY(j.hingga)}</small></div>`
+          : `<div class="stat fu"><span>Perlu follow-up</span><b>${p.perluFollowUp}</b><small>${p.lama} tiada lead 3+ hari · jumlah semua ${p.jumlah}</small></div>`}`;
+    const tr = D.trend || [], mx = Math.max(1, ...tr.map(x => x.n));
+    const lbl = tr.length <= 31;
+    $("trTitle").textContent = j ? "Trend harian (pasukan)" : "Trend 14 hari (pasukan)";
+    $("trend").innerHTML = tr.map(x => `<div class="${x.n ? "" : "z"}" style="height:${x.n ? Math.max(6, x.n / mx * 100) : 3}%" title="${tgl(x.t)}: ${x.n} lead">${lbl && x.n ? `<em>${x.n}</em>` : ""}</div>`).join("");
+    $("trA").textContent = tr.length ? tgl(tr[0].t) : ""; $("trB").textContent = tr.length ? tgl(tr[tr.length - 1].t) : "";
+    $("rangeInfo").textContent = j ? `Julat ${tglY(j.dari)} hingga ${tglY(j.hingga)}. Ejen disusun ikut lead dalam julat.` : "Tanpa tapisan: trend 14 hari terakhir. Ejen disusun ikut lead bulan ini.";
+    $("reset").classList.toggle("hide", !j);
+    renderList();
+  }
+
+  function renderList(){
+    const j = D.julat;
+    let a = D.ejen.slice();
+    if(j) a.sort((x, y) => y.julat - x.julat || y.bulan - x.bulan || y.jumlah - x.jumlah || String(x.nama).localeCompare(String(y.nama)));
+    const rank = new Map(a.map((x, i) => [x, i + 1]));
+    if(F === "fu") a = a.filter(x => x.followUp);
+    if(F === "ada") a = a.filter(x => x.hari > 0);
+    $("cnt").textContent = a.length + " ejen";
+    if(!a.length){ $("list").innerHTML = `<div class="empty">Tiada ejen untuk paparan ini.</div>`; return; }
+    $("list").innerHTML = a.map(x => {
+      const cls = x.lama ? "rd" : (x.hari === 0 ? "am" : "");
+      const badge = x.lama ? `<span class="badge rd">${x.hariSejak === null ? "Belum ada lead" : "Tiada lead " + x.hariSejak + " hari"}</span>`
+        : x.hari === 0 ? `<span class="badge am">Tiada lead hari ini</span>` : `<span class="badge ok">${x.hari} hari ini</span>`;
+      const st = x.status && x.status !== "Aktif" ? " · " + esc(x.status) : "";
+      return `<div class="ej ${cls}">
+        <div class="top"><h3><span class="rk">${rank.get(x)}.</span>${esc(x.nama)}<small>${esc(x.id || "tanpa ID")}${st}</small></h3>${badge}</div>
+        <div class="nums${j ? " j5" : ""}">
+          <div><b>${x.hari}</b><span>Hari ini</span></div>
+          <div><b>${x.minggu}</b><span>Minggu</span></div>
+          <div><b>${x.bulan}</b><span>Bulan</span></div>
+          <div><b>${x.jumlah}</b><span>Jumlah</span></div>
+          ${j ? `<div class="jl"><b>${x.julat}</b><span>Julat</span></div>` : ""}
+        </div>
+        <div class="akhir">Lead terakhir: ${x.akhir ? tglY(x.akhir) + (x.hariSejak === 0 ? " (hari ini)" : x.hariSejak === 1 ? " (semalam)" : " (" + x.hariSejak + " hari lepas)") : "belum ada"}</div>
+      </div>`;
+    }).join("");
+  }
+  document.querySelectorAll("#chips button").forEach(b => b.onclick = () => {
+    F = b.dataset.f; document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x === b));
+    if(D) renderList();
+  });
+  $("tapis").onclick = () => {
+    const a = $("dari").value, b = $("hingga").value;
+    if(!a && !b){ toast("Pilih tarikh dari atau hingga."); return; }
+    JULAT = { dari: a || b, hingga: b || a }; load();
+  };
+  $("reset").onclick = () => { JULAT = null; $("dari").value = ""; $("hingga").value = ""; load(); };
+
+  (async () => {
+    if(TOKEN){ showApp(); await load(); return; }
+    let adminPin = ""; try{ adminPin = sessionStorage.getItem("pin") || ""; }catch(e){}
+    if(adminPin) await login(adminPin, true);
+  })();
+</script>
+</body>
+</html>

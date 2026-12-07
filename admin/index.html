@@ -376,6 +376,19 @@
           <div class="tbprev" id="setTbPrev"><span></span><em>Claim</em></div>
         </div>
       </div>
+      <div class="setcard" id="hmCard" style="margin-top:16px">
+        <h2>Akses HM (Paparan HM)</h2>
+        <p class="hint">HM log masuk di <b>langgancoway.store/hm</b> dengan PIN HM untuk lihat statistik qualified lead setiap ejen (bilangan sahaja, tanpa nama, telefon atau IC pelanggan). PIN admin juga boleh buka /hm.</p>
+        <p style="margin:12px 0 4px;font-weight:600" id="hmStatus">Status PIN HM: memuatkan…</p>
+        <label for="hmPinBaru">PIN HM baru (4 hingga 8 digit)</label>
+        <input id="hmPinBaru" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="Contoh: 6 digit">
+        <p class="hint" style="margin:4px 0 0">PIN disimpan dalam bentuk hash di server dan tidak boleh dilihat semula. Jika HM lupa, tetapkan PIN baru. Tukar atau buang PIN akan log keluar HM yang sedang guna.</p>
+        <div class="row2 wrapbtn" style="justify-content:flex-start">
+          <button class="btn" type="button" id="hmSimpan">Simpan PIN HM</button>
+          <button class="btn del" type="button" id="hmBuang" style="display:none">Buang PIN HM</button>
+          <a class="btn ghost" href="/hm/" target="_blank" rel="noopener">Buka /hm</a>
+        </div>
+      </div>
       <div class="row2"><span class="hint" id="setMsg" style="margin-right:auto;align-self:center"></span><button class="btn" id="setSave">Simpan tetapan</button></div>
       <p class="hint">Perubahan muncul di website dalam masa beberapa saat hingga 10 minit.</p>
     </section>
@@ -463,12 +476,14 @@
     if((t === "stat" || t === "aff") && !STATS && PIN) loadStats();
     if(t === "gaji") renderGaji();
     if(t === "pv") renderPv();
+    if(t === "set" && PIN) hmMuat();
     try{ sessionStorage.setItem("adTab", t); }catch(e){}
   }
   document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { goTab(b.dataset.t); window.scrollTo(0, 0); });
   document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ goTab(g.dataset.go); window.scrollTo(0, 0); } });
 
   async function load(){
+    if(!$("t-set").hidden) hmMuat();
     renderUtama();
     try{ DATA = await call("adminData", PIN); }catch(e){ toast(e); return; }
     renderAgents(); renderLeadFilters(); renderLeads(); renderSettings(); renderAffs(); renderUtama();
@@ -754,6 +769,32 @@
       DATA.settings = await call("adminSaveSettings", PIN, { nama: $("setNama").value, wa: $("setWa").value, topbar: $("setTb").value, topbarOn: $("setTbOn").checked, foto: setFoto });
       renderSettings(); $("setMsg").textContent = ""; toast("Tetapan disimpan.");
     }catch(err){ $("setMsg").textContent = ""; toast(err, 5000); }
+    b.disabled = false;
+  };
+
+  /* akses HM: PIN HM disimpan (hash) di server; admin tetapkan dengan PIN admin */
+  let HMST = null;
+  function hmRender(){
+    $("hmStatus").textContent = !HMST ? "Status PIN HM: tidak dapat dimuatkan." : HMST.ada ? "Status PIN HM: sudah ditetapkan" + (HMST.dikemaskini ? " (dikemas kini " + HMST.dikemaskini + ")" : "") + "." : "Status PIN HM: belum ditetapkan. HM belum boleh log masuk.";
+    $("hmBuang").style.display = HMST && HMST.ada ? "" : "none";
+    $("hmSimpan").textContent = HMST && HMST.ada ? "Tukar PIN HM" : "Simpan PIN HM";
+  }
+  async function hmMuat(){
+    try{ HMST = await call("hmPinStatus", PIN); }catch(e){ HMST = null; }
+    hmRender();
+  }
+  $("hmSimpan").onclick = async () => {
+    const v = $("hmPinBaru").value.trim();
+    if(!/^\d{4,8}$/.test(v)){ toast("PIN HM mesti 4 hingga 8 digit nombor."); return; }
+    const b = $("hmSimpan"); b.disabled = true;
+    try{ HMST = await call("hmTetapPin", PIN, v); $("hmPinBaru").value = ""; hmRender(); toast("PIN HM disimpan. Beri PIN ini kepada HM secara peribadi."); }
+    catch(e){ toast(e, 5000); }
+    b.disabled = false;
+  };
+  $("hmBuang").onclick = async () => {
+    if(!confirm("Buang PIN HM? HM tidak boleh log masuk sehingga PIN baru ditetapkan.")) return;
+    const b = $("hmBuang"); b.disabled = true;
+    try{ HMST = await call("hmPadamPin", PIN); hmRender(); toast("PIN HM dibuang."); }catch(e){ toast(e, 5000); }
     b.disabled = false;
   };
 
