@@ -425,32 +425,40 @@
   const SLUG = "checklist-pengantin";
   const $ = id => document.getElementById(id);
 
-  /* ID affiliate: ?ref= disimpan 30 hari (sama seperti seluruh laman) */
-  const REF = (() => {
-    const c = s => String(s || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
-    const q = c(new URLSearchParams(location.search).get("ref"));
+  /* Rujukan: affiliate (?ref=, aff_ref) atau ejen (?id=, ejen_ref dari link pendek ejen), sama seperti /checklist dan artikel.
+     Dalam alamat menang dahulu; jika tiada, klik paling baru (aff_ref vs ejen_ref, 30 hari); jika tiada, rujukan pertama yang disimpan kekal dalam app (ckp_v1.ref / ckp_v1.ej). */
+  const cId = s => String(s || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+  const [REF, EJ] = (() => {
+    const p = new URLSearchParams(location.search), qr = cId(p.get("ref")), qe = cId(p.get("id"));
     try {
-      if (q) { localStorage.setItem("aff_ref", JSON.stringify({ r: q, t: Date.now() })); return q; }
-      const o = JSON.parse(localStorage.getItem("aff_ref") || "null");
-      if (o && o.r && Date.now() - o.t < 30 * 864e5) return c(o.r);
-      /* app ini: affiliate pertama yang membawa pasangan ini disimpan kekal dalam telefon */
-      const k = JSON.parse(localStorage.getItem("ckp_v1") || "{}").ref;
-      if (k) return c(k);
+      if (qr) { localStorage.setItem("aff_ref", JSON.stringify({ r: qr, t: Date.now() })); return [qr, ""]; }
+      if (qe) return ["", qe];
+      const a = JSON.parse(localStorage.getItem("aff_ref") || "null"), e = JSON.parse(localStorage.getItem("ejen_ref") || "null");
+      const aOk = a && a.r && Date.now() - a.t < 30 * 864e5, eOk = e && e.e && Date.now() - e.t < 30 * 864e5;
+      if (eOk && !(aOk && a.t > e.t)) return ["", cId(e.e)];
+      if (aOk) return [cId(a.r), ""];
+      /* app ini: rujukan pertama yang membawa pasangan ini disimpan kekal dalam telefon */
+      const st = JSON.parse(localStorage.getItem("ckp_v1") || "{}");
+      if (st.ej) return ["", cId(st.ej)];
+      if (st.ref) return [cId(st.ref), ""];
     } catch (e) {}
-    return q;
+    return [qr, qe];
   })();
-  /* simpan ref kekal + pastikan app yang dipasang (skrin utama) membawa ref yang sama */
+  /* simpan rujukan kekal + pastikan app yang dipasang (skrin utama) membawa rujukan yang sama */
   try {
-    if (REF) {
-      const st = JSON.parse(localStorage.getItem("ckp_v1") || "{}"); if (!st.ref) { st.ref = REF; localStorage.setItem("ckp_v1", JSON.stringify(st)); }
-      const u = new URL(location.href); if (u.searchParams.get("ref") !== REF) { u.searchParams.set("ref", REF); history.replaceState(null, "", u); }
-      const o = location.origin, m = { name:"Sweet & Sour Rumah Tangga", short_name:"Sweet & Sour", start_url:o + "/checklist/app/?src=pwa&ref=" + encodeURIComponent(REF), scope:o + "/checklist/app/", display:"standalone", background_color:"#FFFBF8", theme_color:"#3A1D3B", lang:"ms",
+    if (REF || EJ) {
+      const k = EJ ? "id" : "ref", v = EJ || REF;
+      const st = JSON.parse(localStorage.getItem("ckp_v1") || "{}"); if (!st.ref && !st.ej) { if (EJ) st.ej = EJ; else st.ref = REF; localStorage.setItem("ckp_v1", JSON.stringify(st)); }
+      const u = new URL(location.href); if (u.searchParams.get(k) !== v) { u.searchParams.delete(EJ ? "ref" : "id"); u.searchParams.set(k, v); history.replaceState(null, "", u); }
+      const o = location.origin, m = { name:"Sweet & Sour Rumah Tangga", short_name:"Sweet & Sour", start_url:o + "/checklist/app/?src=pwa&" + k + "=" + encodeURIComponent(v), scope:o + "/checklist/app/", display:"standalone", background_color:"#FFFBF8", theme_color:"#3A1D3B", lang:"ms",
         icons:[["any",192],["any",512],["mask",192],["mask",512]].map(([p, n]) => ({ src:o + "/checklist/app/a/km-icon-" + p + "-" + n + ".png?2", sizes:n + "x" + n, type:"image/png", purpose:p === "any" ? "any" : "maskable" })) };
       document.querySelector('link[rel="manifest"]').href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
     }
   } catch (e) {}
-  const tr = k => { try { fetch(GAS_URL, { method:"POST", mode:"no-cors", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ ev:"art", a:SLUG, k:k, uid: REF ? "af-" + REF : "utama" }) }).catch(() => {}); } catch (e) {} };
-  const art = slug => "/artikel/" + slug + (REF ? "?ref=" + REF : "");
+  /* parameter rujukan untuk link keluar (borang, artikel, sambung pasangan) */
+  const RQ = EJ ? "id=" + encodeURIComponent(EJ) : REF ? "ref=" + encodeURIComponent(REF) : "";
+  const tr = k => { try { fetch(GAS_URL, { method:"POST", mode:"no-cors", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ ev:"art", a:SLUG, k:k, uid: EJ || (REF ? "af-" + REF : "utama") }) }).catch(() => {}); } catch (e) {} };
+  const art = slug => "/artikel/" + slug + (RQ ? "?" + RQ : "");
 
   /* Senarai barang. a = artikel berkaitan (tip dipaparkan bila barang belum ada) */
   const BILIK = [
@@ -548,7 +556,7 @@
     $("list").querySelectorAll(".tip a").forEach(a => a.addEventListener("click", () => tr("prod")));
     $("add").onsubmit = e => { e.preventDefault(); const v = $("addIn").value.trim().slice(0, 40); if (!v) return;
       S.extra[b.id] = S.extra[b.id] || []; if (!all(b).includes(v)) S.extra[b.id].push(v); save(); render(); };
-    $("reset").onclick = () => { if (!confirm("Padam semua tanda, harga dan barang tambahan?" + (pgSambung() ? " Senarai pada telefon pasangan pun akan dipadam sama." : ""))) return; S = { n1:S.n1, n2:S.n2, ada:{}, skip:{}, rm:{}, extra:{}, tab:S.tab }; save(); render(); };
+    $("reset").onclick = () => { if (!confirm("Padam semua tanda, harga dan barang tambahan?" + (pgSambung() ? " Senarai pada telefon pasangan pun akan dipadam sama." : ""))) return; S = { n1:S.n1, n2:S.n2, ada:{}, skip:{}, rm:{}, extra:{}, tab:S.tab, ref:S.ref, ej:S.ej }; save(); render(); };
   }
   function judul(){
     const a = S.n1.trim(), b = S.n2.trim();
@@ -886,7 +894,7 @@
     document.querySelectorAll(".pgNota").forEach(x => x.textContent = pgNotaTx());
     if (!$("pgS").hidden && $("pgBox").dataset.v === "on") pgLukis();
   }
-  const pgLink = () => location.origin + "/checklist/app/?sambung=" + PG.kod + (REF ? "&ref=" + encodeURIComponent(REF) : "");
+  const pgLink = () => location.origin + "/checklist/app/?sambung=" + PG.kod + (RQ ? "&" + RQ : "");
   function pgWa(){
     const msg = "Jom urus rumah sama-sama 🏡\n\nSaya dah sambungkan app Sweet & Sour Rumah Tangga kita. Tekan link ni, senarai barang, bil dan rekod belanja kita akan sama dalam dua-dua telefon:\n" + pgLink() + "\n\nAtau buka app, tekan Sambung pasangan dan masukkan kod: " + PG.kod;
     const w = window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank"); if (!w) location.href = "https://wa.me/?text=" + encodeURIComponent(msg);
@@ -1009,10 +1017,30 @@
     ["Pasangan", "Mesyuarat rumah 15 minit", "Sebulan sekali, duduk berdua. Semak komitmen, barang yang perlu dibeli, dan rancangan bulan depan."],
     ["Urusan rumah", "Senarai nombor penting", "Simpan nombor tuan rumah, kedai gas, tukang paip dan klinik terdekat dalam satu tempat."]];
   $("tList").innerHTML = TIPS.map(t => `<div class="tcard"><small>${t[0]}</small><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join("") + `<p class="note" style="margin:10px 18px 0">Tips baru dikongsi setiap minggu dalam group.</p>`;
+  /* Butang group: group yang disertai semasa daftar (ss_grup). Jika app dibuka melalui link ejen: group ejen (egAwam),
+     atau WhatsApp ejen jika ejen belum setup group. Nama ejen dipaparkan supaya pengguna tahu siapa consultant mereka. */
   (function(){ let g = ""; try { g = localStorage.getItem("ss_grup") || ""; } catch (e) {}
-    if (/^https:\/\/chat\.whatsapp\.com\//.test(g)) $("grpLink").href = g;
-    else { $("grpLink").href = "https://wa.me/"; $("grpLink").textContent = "Buka WhatsApp";
-      $("grpLink").insertAdjacentHTML("afterend", `<p style="margin:10px 0 0;font-size:13.5px">Cari group yang anda sertai semasa daftar. Belum masuk group? <a href="/checklist/${REF ? "?ref=" + REF : ""}" style="display:inline;background:none;color:#fff;padding:0;text-decoration:underline;font-weight:700">Daftar di sini</a></p>`); } })();
+    const ok = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{16,32}$/;
+    const daftar = () => { $("grpLink").href = "https://wa.me/"; $("grpLink").textContent = "Buka WhatsApp";
+      $("grpLink").insertAdjacentHTML("afterend", `<p style="margin:10px 0 0;font-size:13.5px">Cari group yang anda sertai semasa daftar. Belum masuk group? <a href="/checklist/${RQ ? "?" + RQ : ""}" style="display:inline;background:none;color:#fff;padding:0;text-decoration:underline;font-weight:700">Daftar di sini</a></p>`); };
+    if (ok.test(g) && !EJ) { $("grpLink").href = g; return; }
+    if (!EJ) return daftar();
+    const post = (action, args) => fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action, args }) }).then(r => r.json());
+    const tamat = new Promise(res => setTimeout(() => res(null), 8000));
+    Promise.race([Promise.all([
+      fetch(GAS_URL + "?action=config&id=" + encodeURIComponent(EJ)).then(r => r.json()).then(r => r && r.ok && r.user && r.user.id !== "utama" && r.user.wa ? r.user : null, () => null),
+      post("egAwam", [EJ]).then(r => r && r.ok && r.data && ok.test(r.data.grup || "") ? r.data.grup : "", () => "")
+    ]), tamat]).then(x => {
+      const u = x && x[0], eg = x && x[1];
+      if (!u) { if (ok.test(g)) $("grpLink").href = g; else daftar(); return; }
+      const n1 = String(u.nama || "consultant").split(" ")[0];
+      const gp = eg || (ok.test(g) ? g : "");
+      $("grpLink").insertAdjacentHTML("beforebegin", `<p id="ejNama" style="margin:-4px 0 12px;font-size:14px">Consultant anda: <b></b></p>`);
+      $("ejNama").querySelector("b").textContent = u.nama || n1;
+      if (gp) { $("grpLink").href = gp; $("grpLink").textContent = "Buka group WhatsApp"; }
+      else { $("grpLink").href = "https://wa.me/" + u.wa + "?text=" + encodeURIComponent("Assalamualaikum " + n1 + ", saya guna app Sweet & Sour Rumah Tangga. Nak tanya sikit 😊"); $("grpLink").textContent = "💬 WhatsApp " + n1; }
+    }).catch(() => { if (ok.test(g)) $("grpLink").href = g; else daftar(); });
+  })();
   $("grpLink").addEventListener("click", () => { bunyi("pilih"); tr("wa"); });
 
   /* ---------- Tanya Kak Manis ---------- */
@@ -1124,7 +1152,7 @@
   const ajLihat = () => { try { localStorage.setItem("ss_ajlihat", "1"); } catch (e) {} const d = $("ajDot"); if (d) d.remove(); };
   document.querySelector('#bnav [data-n="tips"]')?.addEventListener("click", ajLihat);
   $("ajBan").onclick = () => { bunyi("klik"); ajLihat(); menu("tips"); setTimeout(() => $("ajak").scrollIntoView({ behavior: "smooth", block: "start" }), 120); };
-  const ajLink = () => location.origin + "/checklist/?" + [REF ? "ref=" + REF : "", AJ.kod ? "ajak=" + AJ.kod : ""].filter(Boolean).join("&");
+  const ajLink = () => location.origin + "/checklist/?" + [RQ, AJ.kod ? "ajak=" + AJ.kod : ""].filter(Boolean).join("&");
   async function ajSemak(q){
     const r = await (await fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"ajakStatus", args:[Object.assign({ keperluan: AJ.kep }, q)] }) })).json();
     if (!r.ok) throw r.error || "Ralat pelayan.";

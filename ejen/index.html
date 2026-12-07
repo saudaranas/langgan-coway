@@ -352,7 +352,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
       <ul class="tips">
         <li><b>Laman utama, pakej &amp; artikel:</b> gambar, nama dan butang WhatsApp tukar kepada awak.</li>
         <li><b>Chatbot:</b> pelanggan isi pakej, lokasi dan masa, kemudian hantar ringkasan ke WhatsApp awak. Lead terus masuk ke Qualified Lead awak.</li>
-        <li><b>Checklist (app Sweet &amp; Sour):</b> borang masuk ke Qualified Lead awak, kemudian pelanggan masuk <b>group WhatsApp awak</b> untuk dapatkan link app (setup group di tab Utama). Kalau group belum disimpan, pelanggan WhatsApp awak terus. Link app: <b>langgancoway.store/checklist/app/</b></li>
+        <li><b>Checklist (app Sweet &amp; Sour):</b> borang masuk ke Qualified Lead awak, kemudian pelanggan masuk <b>group WhatsApp awak</b> untuk dapatkan link app (setup group di tab Utama). Kalau group belum disimpan, pelanggan WhatsApp awak terus. Link app (untuk pinned post dalam group): <b>langgancoway.store/checklist/app/?id=<span class="ejIdTxt">ID-awak</span></b>. Link ini membawa ID awak, jadi app tahu awak consultant mereka. Salin dari mesej alu-aluan di Utama, atau dari senarai Link penuh di bawah.</li>
         <li><b>Roda Impian:</b> roda hadiah untuk diraikan bersama. Tiada borang atau butang WhatsApp.</li>
       </ul>
       <p class="hint" style="margin:8px 0 0">Lead dari borang ditanda "Umpan" dan diisi sendiri oleh pelanggan, jadi sahkan dulu sebelum follow up. Pelawat yang datang semula dalam 30 hari tetap kekal dengan awak.</p>
@@ -1015,8 +1015,10 @@ $('stRef').onclick=async()=>{const b=$('stRef');busy(b,true);await Promise.all([
 let EG=null,EG_ERR='',EG_LIHAT=false,EG_UBAH=false;
 const EG_NAMA='Sweet & Sour Rumah Tangga 🏡';
 const EG_DESC='🏡 Sweet & Sour Rumah Tangga\n\nGroup untuk pasangan yang baru berkahwin, bakal berkahwin dan yang baru pindah rumah. Di sini kami kongsi tips rumah tangga yang bermanfaat, setiap minggu.\n\nAntaranya:\n💳 Tips urus duit rumah tangga\n🧹 Tips rumah kemas & selesa\n🤍 Tips hubungan suami isteri\n📱 Panduan guna aplikasi Sweet & Sour\n\n📌 Hanya admin yang boleh hantar mesej dalam group ni, supaya tips tak tenggelam.\n💬 Ada soalan? WhatsApp admin terus secara peribadi.\n\nAplikasi percuma: lihat mesej yang di-pin.';
+/* Link app dalam mesej pin membawa ID ejen (?id=), supaya app tahu consultant pengguna (butang group/WhatsApp, link kongsi ke borang ejen). */
+function egAppLink(){const id=String((EG&&EG.id)||ejenId()||'').toLowerCase().replace(/[^a-z0-9-]/g,'');return 'https://langgancoway.store/checklist/app/'+(id?'?id='+encodeURIComponent(id):'');}
 function egPin(){const nm=String(NAMA||'').trim().split(/\s+/)[0]||'admin';
-  return 'Assalamualaikum & selamat datang ke Sweet & Sour Rumah Tangga 🏡\n\nTerima kasih sebab join! Saya '+nm+', admin group ni.\n\nSaya akan kongsi tips rumah tangga yang bermanfaat: urus duit, rumah kemas & selesa, hubungan suami isteri, dan banyak lagi. Insya-Allah setiap minggu 🤍\n\n📱 *Aplikasi Sweet & Sour Rumah Tangga (percuma)*\nhttps://langgancoway.store/checklist/app/\n\nCara mula:\n1️⃣ Buka link di atas, tekan *Tambah ke skrin utama*\n2️⃣ Tanda barang rumah yang dah ada, aplikasi kira bajet barang yang belum ada\n3️⃣ Isi bil bulanan & tarikh penting di *Komitmen*\n\n📌 Hanya admin hantar mesej dalam group. Ada soalan? WhatsApp saya terus secara peribadi.\nBoleh keluar group bila-bila masa, tiada paksaan.';}
+  return 'Assalamualaikum & selamat datang ke Sweet & Sour Rumah Tangga 🏡\n\nTerima kasih sebab join! Saya '+nm+', admin group ni.\n\nSaya akan kongsi tips rumah tangga yang bermanfaat: urus duit, rumah kemas & selesa, hubungan suami isteri, dan banyak lagi. Insya-Allah setiap minggu 🤍\n\n📱 *Aplikasi Sweet & Sour Rumah Tangga (percuma)*\n'+egAppLink()+'\n\nCara mula:\n1️⃣ Buka link di atas, tekan *Tambah ke skrin utama*\n2️⃣ Tanda barang rumah yang dah ada, aplikasi kira bajet barang yang belum ada\n3️⃣ Isi bil bulanan & tarikh penting di *Komitmen*\n\n📌 Hanya admin hantar mesej dalam group. Ada soalan? WhatsApp saya terus secara peribadi.\nBoleh keluar group bila-bila masa, tiada paksaan.';}
 const egK=k=>'ejGrp:'+String((EG&&EG.id)||'').toLowerCase()+':'+k;
 const egLS={get:k=>{try{return localStorage.getItem(egK(k));}catch(e){return null;}},set:(k,v)=>{try{v==null?localStorage.removeItem(egK(k)):localStorage.setItem(egK(k),v);}catch(e){}}};
 const egUji=()=>!!(EG&&EG.grup&&egLS.get('uji')===EG.grup);
@@ -1042,7 +1044,7 @@ function egLangkah(){const g=!!(EG&&EG.grup);
       bd:g?`<div class="act"><a class="wab" href="${esc(EG.grup)}" target="_blank" rel="noopener" data-eguji="1">Uji link</a></div>`:`<div class="meta">Simpan link dahulu.</div>`}
   ];}
 function egRender(){
-  const box=$('egBox');
+  const box=$('egBox');if(EG&&EG.id)document.querySelectorAll('.ejIdTxt').forEach(x=>x.textContent=String(EG.id).toLowerCase());
   if(ROLE==='admin'||(ROLE!=='ejen'&&!EG)){box.classList.add('hide');return;}
   box.classList.remove('hide');
   if(!EG){box.innerHTML=`<h2>Setup group WhatsApp</h2><div class="meta${EG_ERR?' err':''}">${esc(EG_ERR||'Memuatkan…')}</div>`;return;}
@@ -1090,7 +1092,8 @@ function renderAsal(admin){
   if(admin||ROLE==='admin'){$('laInfo').textContent='Link penuh untuk ejen. Log masuk sebagai ejen untuk lihat link sendiri.';$('laList').innerHTML='';return;}
   if(!id){$('laInfo').textContent=LK_ERR||'Memuatkan…';$('laList').innerHTML='';return;}
   $('laInfo').innerHTML='Setiap link di bawah membawa ID awak (<b>?id='+esc(id)+'</b>), jadi pelanggan nampak nama dan WhatsApp awak. Boleh guna terus, tapi klik tidak dikira dalam statistik. Untuk kongsi dan cetak, lebih baik guna link cloaking di atas.';
-  const G=TUJ;
+  const G=TUJ.map(([g,o],i)=>i?[g,o]:[g,o.concat([['/checklist/app/','App Sweet & Sour (link untuk pinned post group)']])]);
+  document.querySelectorAll('.ejIdTxt').forEach(x=>x.textContent=id);
   $('laList').innerHTML=G.map(([g,o],gi)=>`<details class="la-g"${gi===0?' open':''}><summary>${esc(g)} <span class="meta">(${o.length})</span></summary>${o.map(([v,t])=>{const u=linkPenuh(v,id);
     return `<div class="la-r"><div class="t"><b>${esc(t)}</b><code>${esc(u)}</code></div><button type="button" class="ib" data-cp="${esc(u)}" aria-label="Salin link ${esc(t)}" title="Salin">${IK_SALIN}</button><button type="button" class="ib" data-qr="${esc(u)}" data-qrn="${esc(t)}" aria-label="QR ${esc(t)}" title="QR">${IK_QR}</button></div>`;}).join('')}</details>`).join('');
 }
