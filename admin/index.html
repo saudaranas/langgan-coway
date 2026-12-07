@@ -381,6 +381,20 @@
           <div class="tbprev" id="setTbPrev"><span></span><em>Claim</em></div>
         </div>
       </div>
+      <div class="setcard" id="sgCard" style="margin-top:16px">
+        <h2>Group WhatsApp Sweet &amp; Sour (checklist)</h2>
+        <p class="hint">Prospek yang isi borang <b>langgancoway.store/checklist</b> tanpa link ejen akan nampak butang <b>Masuk group WhatsApp Sweet &amp; Sour</b> di langkah 2. Pastikan link aplikasi (https://langgancoway.store/checklist/app/) di-pin dalam group.</p>
+        <p style="margin:12px 0 4px;font-weight:600" id="sgStatus">Memuatkan…</p>
+        <label for="sgIn">Link jemputan group</label>
+        <input id="sgIn" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://chat.whatsapp.com/...">
+        <p class="hint" style="margin:4px 0 0">Dalam group: Group info → Invite via link → Copy link. Link bermula dengan https://chat.whatsapp.com/. Tanpa link, prospek nampak group WhatsApp utama seperti sebelum ini.</p>
+        <p class="hint err" id="sgMsg" style="margin:4px 0 0"></p>
+        <div class="row2 wrapbtn" style="justify-content:flex-start">
+          <button class="btn" type="button" id="sgSimpan">Simpan link group</button>
+          <button class="btn del" type="button" id="sgBuang" style="display:none">Buang link</button>
+          <a class="btn ghost" id="sgUji" href="#" target="_blank" rel="noopener" style="display:none">Uji link</a>
+        </div>
+      </div>
       <div class="setcard" id="hmCard" style="margin-top:16px">
         <h2>Akses HM (Paparan HM)</h2>
         <p class="hint">HM log masuk di <b>langgancoway.store/hm</b> dengan PIN HM untuk lihat statistik qualified lead setiap ejen (bilangan sahaja, tanpa nama, telefon atau IC pelanggan). PIN admin juga boleh buka /hm.</p>
@@ -498,14 +512,14 @@
     if((t === "stat" || t === "aff") && !STATS && PIN) loadStats();
     if(t === "gaji") renderGaji();
     if(t === "pv") renderPv();
-    if(t === "set" && PIN) hmMuat();
+    if(t === "set" && PIN){ hmMuat(); sgMuat(); }
     try{ sessionStorage.setItem("adTab", t); }catch(e){}
   }
   document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { goTab(b.dataset.t); window.scrollTo(0, 0); });
   document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ goTab(g.dataset.go); window.scrollTo(0, 0); } });
 
   async function load(){
-    if(!$("t-set").hidden) hmMuat();
+    if(!$("t-set").hidden){ hmMuat(); sgMuat(); }
     renderUtama();
     try{ DATA = await call("adminData", PIN); }catch(e){ toast(e); return; }
     renderAgents(); renderLeadFilters(); renderLeads(); renderSettings(); renderAffs(); renderUtama();
@@ -1164,6 +1178,31 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
   $("prBukaEj").onclick = async () => {
     try{ sessionStorage.setItem("ql_token", await qlTok()); location.href = "/ejen/"; }catch(e){ toast(e, 5000); }
   };
+  /* ---------- Group WhatsApp Sweet & Sour utama untuk /checklist tanpa ejen (egUtamaAdmin, egUtamaTetap; EgUtama.gs) ---------- */
+  var SG = null, SG_ERR = "";
+  async function sgMuat(){
+    try{ SG = await qlCall("egUtamaAdmin"); SG_ERR = ""; }catch(e){ SG = null; SG_ERR = String(e); }
+    sgRender();
+  }
+  function sgRender(){
+    const g = SG && SG.grup;
+    $("sgStatus").textContent = !SG ? (SG_ERR ? "Tidak dapat dimuatkan: " + SG_ERR : "Memuatkan…") : g ? "Status: link group ditetapkan" + (SG.dikemaskini ? " (dikemas kini " + SG.dikemaskini + ")" : "") + "." : "Status: belum ditetapkan.";
+    if(SG) $("sgIn").value = g || "";
+    $("sgBuang").style.display = g ? "" : "none";
+    $("sgUji").style.display = g ? "" : "none"; if(g) $("sgUji").href = g;
+  }
+  async function sgTetap(link, b){
+    $("sgMsg").textContent = "";
+    if(link && !/^(https?:\/\/)?chat\.whatsapp\.com\/(invite\/)?[A-Za-z0-9]{16,32}\/?([?#].*)?$/i.test(link)){ $("sgMsg").textContent = "Link tak sah. Salin dari Group info → Invite via link → Copy link. Ia bermula dengan https://chat.whatsapp.com/"; return; }
+    const t = b.textContent; b.disabled = true; b.textContent = "Menyimpan…";
+    try{ const r = await qlCall("egUtamaTetap", link); SG = { grup: r.grup, dikemaskini: r.dikemaskini }; sgRender(); toast(r.grup ? "Link group Sweet & Sour disimpan. Tekan Uji link." : "Link group dibuang."); }
+    catch(e){ $("sgMsg").textContent = String(e).replace(/^Error:\s*/, ""); }
+    b.disabled = false; b.textContent = t;
+  }
+  $("sgSimpan").onclick = () => sgTetap($("sgIn").value.trim(), $("sgSimpan"));
+  $("sgBuang").onclick = () => { if(confirm("Buang link group Sweet & Sour? Prospek checklist akan nampak group WhatsApp utama seperti sebelum ini.")) sgTetap("", $("sgBuang")); };
+  $("sgIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); $("sgSimpan").click(); } });
+
   /* ---------- Group WhatsApp ejen (egSemua, egTetap; EjenGrup.gs) ---------- */
   let EGA = null, EGA_ERR = "", EGA_UBAH = "";
   async function egMuatAdm(){

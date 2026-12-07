@@ -201,6 +201,12 @@
       .then(r => r.json()).then(r => r && r.ok && r.data && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{16,32}$/.test(r.data.grup || "") ? r.data.grup : ""),
     new Promise(res => setTimeout(() => res(""), 6000))
   ]).catch(() => "");
+  /* Group WhatsApp Sweet & Sour utama (egUtama, EgUtama.gs): mod biasa tanpa ejen. Nasrol tetapkan di Admin, Tetapan. Tiada link: kekal seperti dulu. */
+  const utamaP = UID ? Promise.resolve("") : Promise.race([
+    fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"egUtama", args:[] }) })
+      .then(r => r.json()).then(r => r && r.ok && r.data && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{16,32}$/.test(r.data.grup || "") ? r.data.grup : ""),
+    new Promise(res => setTimeout(() => res(""), 6000))
+  ]).catch(() => "");
   /* Kod ajak (kawan yang kongsi app): disimpan 30 hari */
   const AJAK = (() => {
     const c = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
@@ -244,7 +250,7 @@
       if (!r.data || !r.data.ok) throw (r.data && r.data.error) || "Ralat pelayan. Cuba lagi.";
       tr("done");
       try { if (r.data.kod) localStorage.setItem("ss_kod", r.data.kod); localStorage.setItem("ss_kep", f.keperluan); } catch (e) {}
-      selesai(nama.split(" ")[0], r.data);
+      selesai(nama.split(" ")[0], r.data, r.data.grup ? "" : await utamaP);
     } catch (x) {
       err.textContent = typeof x === "string" ? x : "Ralat. Cuba lagi.";
       b.disabled = false; b.textContent = "Dapatkan aplikasi percuma";
@@ -257,12 +263,7 @@
     $("dTitle").textContent = "Terima kasih, " + n1 + "!";
     if (grup) {
       try { localStorage.setItem("ss_grup", grup); } catch (e) {}
-      $("dText").textContent = "Satu langkah lagi. Masuk group WhatsApp yang diurus oleh " + e1 + " untuk dapatkan link aplikasi.";
-      $("grp").textContent = "💬 Masuk group WhatsApp";
-      $("grp").href = grup;
-      $("grp").onclick = () => tr("wa");
-      $("why").textContent = "Dalam group nanti: link aplikasi Sweet & Sour Rumah Tangga, tips rumah tangga mingguan, dan " + e1 + " sedia jawab soalan anda secara peribadi.";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      grupSS(grup, e1);
       return;
     }
     $("dText").textContent = "Satu langkah lagi. WhatsApp " + e1 + " untuk dapatkan link aplikasi.";
@@ -273,9 +274,23 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function selesai(nama, d) {
+  /* Langkah 2: masuk group WhatsApp Sweet & Sour. Link aplikasi ada di pinned post dalam group. */
+  function grupSS(grup, siapa) {
+    try { localStorage.setItem("ss_grup", grup); } catch (e) {}
+    $("dText").textContent = "Satu langkah lagi. Masuk group WhatsApp Sweet & Sour untuk dapatkan aplikasi.";
+    $("grp").hidden = false;
+    $("grp").textContent = "💬 Masuk group WhatsApp Sweet & Sour";
+    $("grp").href = grup;
+    $("grp").onclick = () => tr("wa");
+    $("why").hidden = false;
+    $("why").textContent = "Link aplikasi Sweet & Sour Rumah Tangga ada di pinned post dalam group. " + siapa + " juga ada dalam group untuk bantu jawab soalan.";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function selesai(nama, d, grupUtama) {
     $("vForm").hidden = true; $("vDone").hidden = false;
     $("dTitle").textContent = "Terima kasih, " + nama + "!";
+    if (!d.grup && grupUtama) return grupSS(grupUtama, "Nasrol");
     if (!d.grup) d.grup = GRUP_UTAMA;
     if (d.grup) {
       try { localStorage.setItem("ss_grup", d.grup); } catch (e) {}
