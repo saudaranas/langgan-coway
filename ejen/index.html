@@ -176,6 +176,28 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 .sj span{display:block;font-size:13px;color:var(--muted)}.sj b{font-size:24px;color:var(--navy);line-height:1.2}.sj small{display:block;font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){#tutBtn.nyala{animation:none}.tut-spot{transition:none}button.busy::before{animation-duration:2s}}
 @media (max-width:420px){.segp button{padding:7px 10px;font-size:14px}.gj-big b{font-size:32px}.stat b{font-size:24px}table.st th:nth-child(3),table.st td:nth-child(3){display:none}}
+/* media / poster */
+.pchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}
+.pchips::-webkit-scrollbar{display:none}
+.pchips button{flex:0 0 auto;width:auto;margin:0;padding:7px 13px;font-size:14px;font-weight:600;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:99px}
+.pchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pkad{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;margin:0;width:100%;text-align:left;color:var(--ink);font-weight:400;display:flex;flex-direction:column}
+.pkad img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--panel)}
+.pkad span{display:block;padding:8px 10px;font-size:13.5px;font-weight:600;line-height:1.3}
+.pkad small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.pkad.off{opacity:.55}
+.pview{position:fixed;inset:0;z-index:70;background:rgba(10,18,26,.97);display:flex;flex-direction:column}
+.pview[hidden]{display:none}
+.pview .pv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;color:#fff}
+.pview .pv-top b{font-size:15px;line-height:1.3}
+.pview .pv-top small{display:block;color:#c3d3e2;font-size:12.5px;font-weight:400}
+.pview .pv-top button{width:auto;margin:0;background:transparent;border:1px solid rgba(255,255,255,.4);padding:7px 12px}
+.pview .pv-im{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.pview .pv-im img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.pview .pv-bb{display:flex;gap:8px;padding:12px;flex-wrap:wrap}
+.pview .pv-bb button{flex:1;margin:0;min-width:120px}
+@media(max-width:420px){.pgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -203,6 +225,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
     <button role="tab" data-t="gaji" id="tGaji">Gaji</button>
     <button role="tab" data-t="pv" id="tPv">Senarai PV</button>
     <button role="tab" data-t="top" id="tTop">Top 10</button>
+    <button role="tab" data-t="poster" id="tPoster">Media / Poster</button>
     <button role="tab" data-t="ejen" id="tEjen" class="hide">Ejen</button>
     <button role="tab" data-t="pin" id="tPin" class="hide">Tukar PIN</button>
     <button type="button" id="tOut">Keluar</button>
@@ -386,6 +409,13 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
     </div>
   </section>
 
+  <!-- MEDIA / POSTER -->
+  <section id="t-poster" class="hide">
+    <div class="card" style="padding:12px 16px"><h2 style="margin:0">Media / Poster</h2><div class="meta">Poster rasmi dari team grafik. Tekan poster untuk lihat besar, muat turun atau kongsi terus ke WhatsApp.</div><div class="meta hide" id="psAdm" style="margin-top:6px">Admin: poster tersembunyi juga dipaparkan (pudar). Urus semua poster di <a href="/grafik/">/grafik</a>.</div></div>
+    <div class="pchips" id="psChips"></div>
+    <div class="pgrid" id="psGrid"><div class="meta">Memuatkan…</div></div>
+  </section>
+
   <!-- TOP 10 -->
   <section id="t-top" class="hide">
     <div class="card" id="topBox">
@@ -416,6 +446,16 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 </section>
 </main>
 <div class="toast" id="toast"></div>
+<div class="pview" id="psView" hidden role="dialog" aria-modal="true" aria-labelledby="psvT">
+  <div class="pv-top"><div><b id="psvT"></b><small id="psvS"></small></div><button type="button" id="psvX">Tutup</button></div>
+  <div class="pv-im"><img id="psvImg" alt="" referrerpolicy="no-referrer"></div>
+  <div class="pv-bb">
+    <button type="button" id="psvDl" class="ghost">Muat turun</button>
+    <button type="button" id="psvShare">Kongsi</button>
+    <button type="button" id="psvHide" class="ghost hide">Sembunyi</button>
+    <button type="button" id="psvDel" class="del hide">Padam</button>
+  </div>
+</div>
 <div class="mdl" id="uMdl" hidden role="dialog" aria-modal="true" aria-labelledby="uTtl">
   <form id="fUbah" autocomplete="off">
     <h2 id="uTtl">Ubah lead</h2>
@@ -470,8 +510,8 @@ $('adminT').onclick=e=>{e.preventDefault();ADMIN=!ADMIN;$('waBox').classList.tog
 $('tOut').onclick=keluar;
 
 /* ---------- tab ---------- */
-const TABS=['utama','lead','link','stat','gaji','pv','top','ejen','pin'];
-const SEC={utama:'t-utama',lead:'t-lead',link:'t-link',stat:'t-stat',gaji:'t-gaji',pv:'t-pv',top:'t-top',ejen:'ejen',pin:'fPin'};
+const TABS=['utama','lead','link','stat','gaji','pv','top','poster','ejen','pin'];
+const SEC={utama:'t-utama',lead:'t-lead',link:'t-link',stat:'t-stat',gaji:'t-gaji',pv:'t-pv',top:'t-top',poster:'t-poster',ejen:'ejen',pin:'fPin'};
 let TAB='utama',SUB='list';
 function tab(t,sub){
   if(t&&t.indexOf(':')>0){[t,sub]=t.split(':');}
@@ -488,6 +528,7 @@ function tab(t,sub){
   if(t==='gaji')renderGaji();
   if(t==='pv')renderPv();
   if(t==='top')renderTop();
+  if(t==='poster')loadPoster();
   try{sessionStorage.setItem('ejTab',t);}catch(e){}
 }
 document.querySelectorAll('#tabsBar [data-t]').forEach(b=>b.onclick=()=>{tab(b.dataset.t);scrollTo(0,0);});
@@ -969,6 +1010,53 @@ function tutSedia(){$('tutBtn').classList.remove('hide');tutBan();if(!tutAuto&&!
 $('uGameGo').onclick=()=>{try{localStorage.setItem('tk_ej',TOKEN);localStorage.setItem('tk_mod','ejen');}catch(e){}location.href='/tujuhkeris/?ejen=1';};
 
 if(TOKEN)masuk();
+/* ---------- Media / Poster (psSenarai, psFail; admin: psUbah, psPadam) ---------- */
+let PS=null,PSK='Semua',PSV=null;
+async function loadPoster(paksa){
+  if(PS&&!paksa){renderPoster();return;}
+  if(!PS)$('psGrid').innerHTML='<div class="meta">Memuatkan…</div>';
+  try{PS=await call('psSenarai',[TOKEN]);renderPoster();}
+  catch(e){$('psGrid').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}
+}
+function renderPoster(){
+  const adm=PS.peranan==='admin';$('psAdm').classList.toggle('hide',!adm);
+  const ada=new Set(PS.poster.map(p=>p.kategori));
+  const kat=['Semua'].concat((PS.kategori||[]).filter(k=>ada.has(k)),[...ada].filter(k=>!(PS.kategori||[]).includes(k)));
+  if(!kat.includes(PSK))PSK='Semua';
+  $('psChips').innerHTML=kat.length>2||PSK!=='Semua'?kat.map(k=>`<button type="button" data-k="${esc(k)}" class="${k===PSK?'on':''}">${esc(k)}</button>`).join(''):'';
+  const a=PS.poster.filter(p=>PSK==='Semua'||p.kategori===PSK);
+  $('psGrid').innerHTML=a.length?a.map(p=>`<button type="button" class="pkad${p.aktif===false?' off':''}" data-ps="${esc(p.id)}"><img src="${esc(p.thumb)}" alt="${esc(p.tajuk)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(p.tajuk)}<small>${esc(p.kategori)}${p.produk?' · '+esc(p.produk):''}${p.aktif===false?' · tersembunyi':''}</small></span></button>`).join(''):'<div class="meta" style="grid-column:1/-1">Belum ada poster'+(PSK!=='Semua'?' dalam kategori ini':'')+'.</div>';
+}
+$('psChips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){PSK=b.dataset.k;renderPoster();}};
+$('psGrid').onclick=e=>{const b=e.target.closest('[data-ps]');if(!b)return;const p=PS.poster.find(x=>x.id===b.dataset.ps);if(p)bukaPoster(p);};
+function bukaPoster(p){
+  PSV=p;$('psvT').textContent=p.tajuk;$('psvS').textContent=p.kategori+(p.produk?' · '+p.produk:'')+' · '+p.tarikh;
+  $('psvImg').src=p.thumb;const big=new Image();big.referrerPolicy='no-referrer';big.onload=()=>{if(PSV===p)$('psvImg').src=p.besar;};big.src=p.besar;
+  const adm=PS.peranan==='admin';$('psvHide').classList.toggle('hide',!adm);$('psvDel').classList.toggle('hide',!adm);
+  $('psvHide').textContent=p.aktif===false?'Papar':'Sembunyi';$('psView').hidden=false;
+}
+$('psvX').onclick=()=>{$('psView').hidden=true;PSV=null;};
+async function failPoster(p){
+  if(p._f)return p._f;
+  const d=await call('psFail',[TOKEN,p.id]);const bin=atob(d.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const ext=(d.mime.split('/')[1]||'jpg').replace('jpeg','jpg');
+  const nm=(p.tajuk||'poster').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').slice(0,50)||'poster';
+  p._f=new File([u],nm+'.'+ext,{type:d.mime});return p._f;
+}
+function simpanFail(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+$('psvDl').onclick=async()=>{const p=PSV;if(!p)return;const b=$('psvDl');busy(b,true,'Memuat turun…');
+  try{simpanFail(await failPoster(p));toast('Poster dimuat turun.');}catch(e){toast(e.message||String(e),5000);}busy(b,false);};
+$('psvShare').onclick=async()=>{const p=PSV;if(!p)return;const b=$('psvShare');busy(b,true,'Menyediakan…');
+  try{const f=await failPoster(p);busy(b,false);
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:p.tajuk});}catch(e){if(e&&e.name!=='AbortError')toast('Tak dapat kongsi. Cuba Muat turun.');}}
+    else{simpanFail(f);toast('Peranti ini tak sokong kongsi gambar terus. Poster dimuat turun; kongsi dari galeri.',5000);}
+  }catch(e){busy(b,false);toast(e.message||String(e),5000);}};
+$('psvHide').onclick=async()=>{const p=PSV;if(!p)return;const b=$('psvHide');busy(b,true);
+  try{const n=await call('psUbah',[TOKEN,p.id,{aktif:p.aktif===false}]);Object.assign(p,n);$('psvHide').textContent=p.aktif===false?'Papar':'Sembunyi';renderPoster();toast(p.aktif===false?'Poster disembunyikan daripada ejen.':'Poster dipaparkan kepada ejen.');}
+  catch(e){toast(e.message,5000);}busy(b,false);$('psvHide').textContent=p.aktif===false?'Papar':'Sembunyi';};
+$('psvDel').onclick=async()=>{const p=PSV;if(!p||!confirm('Padam poster "'+p.tajuk+'"? Gambar dibuang dari Drive.'))return;const b=$('psvDel');busy(b,true);
+  try{await call('psPadam',[TOKEN,p.id]);PS.poster=PS.poster.filter(x=>x.id!==p.id);$('psView').hidden=true;PSV=null;renderPoster();toast('Poster dipadam.');}
+  catch(e){toast(e.message,5000);}busy(b,false);};
 </script>
 </body>
 </html>
