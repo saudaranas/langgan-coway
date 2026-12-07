@@ -278,6 +278,11 @@
         <p class="hint" style="margin-top:8px">Qualified lead, klik link dan pelawat dikira dari sistem. Unit, PV dan gaji dilapor sendiri oleh ejen dalam tab Gaji mereka. Top 10 ikut qualified lead bulan ini (seri: klik lebih banyak di atas). Gaji penuh hanya dikira bulanan; Harian/Mingguan tunjuk komisyen 70% dari PV tempoh itu.</p>
         <div class="row2 wrapbtn" style="justify-content:flex-start;margin-top:10px"><button class="btn ghost sm" id="prBukaEj">Buka Dashboard Ejen saya (tanpa log masuk)</button><a class="btn ghost sm" href="/tujuhkeris/" target="_blank" rel="noopener">Buka game Tujuh Keris</a></div>
       </div>
+      <div class="box" id="egAdm">
+        <div class="bar"><h2 style="margin:0">Group WhatsApp ejen</h2><button class="btn ghost sm" id="egRef">↻ Muat semula</button></div>
+        <p class="hint" style="margin:-4px 0 10px">Prospek yang isi borang checklist (app Sweet &amp; Sour) melalui link ejen masuk group ejen ini. Tiada link: prospek WhatsApp ejen terus. Ejen boleh isi sendiri di Dashboard Ejen (Utama → Setup group WhatsApp). Link mesti https://chat.whatsapp.com/...</p>
+        <div class="tablewrap"><table class="st prt" id="egTable"><tbody><tr><td><div class="hint">Memuatkan…</div></td></tr></tbody></table></div>
+      </div>
       <div class="bar">
         <h2>Senarai ejen</h2>
         <button class="btn ghost sm" id="copyDaftar">Salin link daftar ejen</button>
@@ -1065,6 +1070,7 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
   }
   function prMula(){ if(PR_MULA || !PIN) return; PR_MULA = true; prMuat(); }
   async function prMuat(){
+    egMuatAdm();
     $("prInfo").textContent = "Memuatkan…"; $("prInfoA").textContent = "Memuatkan…";
     const pE = qlCall("qlEjen").then(d => { EJP = d || []; }, e => { toast("PIN Dashboard Ejen tidak dapat dimuat: " + e, 5000); });
     const pP = qlCall("qlAdminProgress").then(d => { PROG = d; PROG_ERR = ""; }, e => { PROG_ERR = String(e); });
@@ -1158,6 +1164,43 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
   $("prBukaEj").onclick = async () => {
     try{ sessionStorage.setItem("ql_token", await qlTok()); location.href = "/ejen/"; }catch(e){ toast(e, 5000); }
   };
+  /* ---------- Group WhatsApp ejen (egSemua, egTetap; EjenGrup.gs) ---------- */
+  let EGA = null, EGA_ERR = "", EGA_UBAH = "";
+  async function egMuatAdm(){
+    try{ EGA = await qlCall("egSemua"); EGA_ERR = ""; }catch(e){ EGA_ERR = String(e); }
+    egRenderAdm();
+  }
+  function egRenderAdm(){
+    const t = $("egTable");
+    if(!EGA){ t.innerHTML = `<tbody><tr><td><div class="hint${EGA_ERR ? " err" : ""}">${esc(EGA_ERR || "Memuatkan…")}</div></td></tr></tbody>`; return; }
+    const n = EGA.filter(x => x.grup).length;
+    t.innerHTML = `<thead><tr><th>Ejen</th><th class="l">Link group (${n}/${EGA.length})</th><th class="l"></th></tr></thead><tbody>` + EGA.map(x => {
+      const id = esc(x.id), ub = EGA_UBAH === x.id;
+      const sel = ub ? `<input id="egAIn" value="${esc(x.grup)}" placeholder="https://chat.whatsapp.com/..." style="width:100%;min-width:220px;border:1px solid var(--line);border-radius:8px;padding:8px 10px" autocapitalize="none" spellcheck="false">`
+        : x.grup ? `<a href="${esc(x.grup)}" target="_blank" rel="noopener" style="word-break:break-all">${esc(x.grup.replace(/^https:\/\//, ""))}</a><small>${esc(x.dikemaskini)}${x.oleh ? " · oleh " + esc(x.oleh) : ""}</small>` : `<span class="hint">Belum ada. Prospek WhatsApp ejen terus.</span>`;
+      const bt = ub ? `<button class="btn sm" data-egs="${id}">Simpan</button> <button class="btn ghost sm" data-egb="1">Batal</button>`
+        : `<button class="btn ghost sm" data-ege="${id}">${x.grup ? "Ubah" : "Isi"}</button>${x.grup ? ` <button class="btn ghost sm" data-egd="${id}">Buang</button>` : ""}`;
+      return `<tr><td><b>${esc(x.nama)}</b><small>${id} · ${esc(x.status)}</small></td><td class="l">${sel}</td><td class="l" style="white-space:nowrap">${bt}</td></tr>`;
+    }).join("") + `</tbody>`;
+    if(EGA_UBAH && $("egAIn")) $("egAIn").focus();
+  }
+  async function egTetapAdm(id, link, b){
+    if(b){ b.disabled = true; b.textContent = "Menyimpan…"; }
+    try{ const r = await qlCall("egTetap", id, link); const x = EGA.find(y => y.id === id) || EGA.find(y => String(y.id).toLowerCase() === r.id);
+      if(x){ x.grup = r.grup; x.dikemaskini = r.dikemaskini; x.oleh = r.grup ? "admin" : ""; }
+      EGA_UBAH = ""; toast(r.grup ? "Link group disimpan." : "Link group dibuang."); }
+    catch(e){ toast(e, 5000); }
+    egRenderAdm();
+  }
+  $("egAdm").addEventListener("click", e => {
+    const ed = e.target.closest("[data-ege]"), sv = e.target.closest("[data-egs]"), dl = e.target.closest("[data-egd]"), bt = e.target.closest("[data-egb]");
+    if(ed){ EGA_UBAH = ed.dataset.ege; egRenderAdm(); }
+    if(bt){ EGA_UBAH = ""; egRenderAdm(); }
+    if(sv) egTetapAdm(sv.dataset.egs, $("egAIn").value.trim(), sv);
+    if(dl){ const x = EGA.find(y => y.id === dl.dataset.egd); if(x && confirm("Buang link group " + x.nama + "? Prospek checklist akan WhatsApp ejen terus.")) egTetapAdm(x.id, "", dl); }
+  });
+  $("egAdm").addEventListener("keydown", e => { if(e.target.id === "egAIn" && e.key === "Enter"){ const b = $("egAdm").querySelector("[data-egs]"); if(b) b.click(); } });
+  $("egRef").onclick = () => { EGA = null; egRenderAdm(); egMuatAdm(); };
   function prRenderA(){
     document.querySelectorAll("#prSegA button").forEach(b => b.classList.toggle("on", b.dataset.m === PRMA));
     if(!PROG){ $("prInfoA").innerHTML = PROG_ERR ? `<span class="err">Progress tidak dapat dimuat: ${esc(PROG_ERR)}</span>` : "Memuatkan…"; $("prTableA").innerHTML = ""; return; }

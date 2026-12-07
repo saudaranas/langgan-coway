@@ -155,6 +155,35 @@ table.st small{color:var(--muted)}
 .lk .row button,.lk .row a{width:auto;margin:0;padding:8px 12px;font-size:14px;border-radius:10px;font-weight:700;text-decoration:none}
 a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 .tips{margin:6px 0 0;padding-left:18px;font-size:14.5px}.tips li{margin:4px 0}
+/* setup group WhatsApp ejen */
+.eg-l{list-style:none;margin:10px 0 0;padding:0}
+.eg-l>li{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.eg-l>li:first-child{border-top:0}
+.eg-l .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.eg-l li.ok .n{background:var(--green);border-color:var(--green);color:#fff}
+.eg-l li.ini .n{background:var(--blue);border-color:var(--blue);color:#fff}
+.eg-l .t{flex:1;min-width:0}.eg-l .t>b{display:block;font-size:15.5px}.eg-l .t>small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.eg-l li.ok .t>b{color:var(--muted)}
+.eg-l .bd{margin-top:8px}
+.eg-l .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.eg-l .act button,.eg-l .act a{width:auto;margin:0;padding:8px 12px;font-size:14px;border-radius:10px;font-weight:700;text-decoration:none}
+.eg-pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13.5px/1.45 inherit;margin:6px 0 0;max-height:180px;overflow:auto}
+.eg-in{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.eg-in input{flex:1 1 220px}.eg-in button{width:auto;margin:0}
+.eg-ok{display:flex;gap:10px;align-items:flex-start}.eg-ok .ic{font-size:24px;line-height:1}.eg-ok code{display:block;word-break:break-all;font-size:13.5px;color:var(--navy);margin-top:4px}
+.eg-pill{display:inline-block;font-size:12px;font-weight:700;background:#fff4d6;color:#7a5a00;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+/* link penuh + QR */
+.la-g{border-top:1px solid var(--line);margin-top:8px}.la-g:first-of-type{border-top:0}
+.la-g>summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--navy);list-style-position:inside}
+.la-r{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+.la-r .t{flex:1;min-width:0}.la-r .t b{display:block;font-size:14.5px;line-height:1.3}
+.la-r .t code{display:block;font-size:12.5px;color:var(--muted);word-break:break-all;margin-top:2px}
+.ib{flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--navy);display:inline-flex;align-items:center;justify-content:center}
+.ib svg{width:20px;height:20px}
+.why2{background:#eef6fc;border-color:#cfe3f3}
+.why2 ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.why2 li{margin:5px 0}
+.qr-b{text-align:center}.qr-b canvas{width:240px;max-width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--line);border-radius:10px;margin:8px auto 0;display:block}
+.qr-b code{display:block;word-break:break-all;font-size:13px;color:var(--muted);margin-top:6px}
+.qr-tip{background:#fff8e6;border:1px solid #f1dfae;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px;text-align:left}
 /* statistik */
 .bars{display:flex;align-items:flex-end;gap:3px;height:130px;margin-top:10px;border-bottom:1px solid var(--line)}
 .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
@@ -201,7 +230,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><button id="tutBtn" type="button" class="hide" aria-label="Tutorial">? Tutorial</button><div class="tag">Coway · Nasrol</div><h1>Dashboard Ejen</h1><small id="hSub">Lead, gaji dan kedudukan awak, semua di sini.</small></div></header>
+<header class="hero"><div class="wrap"><button id="tutBtn" type="button" class="hide" aria-label="Tutorial">? Tutorial</button><div class="tag" id="hTag">Coway</div><h1>Dashboard Ejen</h1><small id="hSub">Lead, gaji dan kedudukan awak, semua di sini.</small></div></header>
 <main class="wrap">
 
 <section id="lock" class="card">
@@ -234,6 +263,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 
   <!-- UTAMA -->
   <section id="t-utama">
+    <div class="card hide" id="egBox"></div>
     <div class="card" id="uGajiBox">
       <div class="meta" id="uBulan">Anggaran gaji bulan ini</div>
       <div class="gj-big"><b id="uTotal">RM0</b></div>
@@ -285,8 +315,8 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
   <!-- LINK & UMPAN -->
   <section id="t-link" class="hide">
     <div class="card" id="lkBox">
-      <h2>Cipta link pendek</h2>
-      <p class="hint" style="margin:0 0 4px">Link kemas untuk status, bio dan group. Pelanggan yang buka link ini nampak nama dan WhatsApp awak, dan setiap klik dikira.</p>
+      <h2>Cipta link cloaking (link pendek)</h2>
+      <p class="hint" style="margin:0 0 4px">Link pendek yang menyembunyikan link penuh awak, contohnya langgancoway.store/siti. Sesuai untuk status, bio, group dan cetakan. Pelanggan yang buka link ini nampak nama dan WhatsApp awak, dan setiap klik dikira.</p>
       <div id="lkForm">
         <label for="lkKod">Kod link</label>
         <div class="lk-kod"><span>langgancoway.store/</span><input id="lkKod" maxlength="30" placeholder="airbersih-siti" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
@@ -299,15 +329,30 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
       <div id="lkAdmin" class="empty hide">Link &amp; Umpan untuk ejen. Log masuk sebagai ejen untuk cipta link sendiri.</div>
     </div>
     <div class="card" id="lkList">
-      <div class="monthnav" style="margin:0"><h2 style="margin:0">Link saya</h2><span class="hint" id="lkCount"></span></div>
+      <div class="monthnav" style="margin:0"><h2 style="margin:0">Link cloaking saya</h2><span class="hint" id="lkCount"></span></div>
       <div id="lkRows"><div class="meta">Memuatkan…</div></div>
+    </div>
+    <div class="card why2" id="lkWhy">
+      <h2>Kenapa guna link cloaking?</h2>
+      <ul>
+        <li>Ramai orang ragu nak tekan link panjang yang penuh kod seperti <b>?id=</b>. Link pendek <b>langgancoway.store/nama</b> nampak kemas dan lebih dipercayai.</li>
+        <li>Senang disebut dan ditaip, contohnya masa bercakap di telefon atau tulis di kad.</li>
+        <li>Setiap klik dikira, jadi awak tahu link mana yang menjadi. Link penuh tidak dikira sebagai klik.</li>
+        <li>Destinasi boleh ditukar bila-bila masa. Poster atau QR yang dah dicetak tak perlu dicetak semula.</li>
+      </ul>
+      <p class="hint" style="margin:8px 0 0">QR boleh dicetak pada kad nama, poster, flyer, banner atau sticker. Untuk cetakan, guna QR link cloaking.</p>
+    </div>
+    <div class="card" id="lkAsal">
+      <h2>Link penuh (asal) awak</h2>
+      <p class="hint" style="margin:0 0 4px" id="laInfo">Memuatkan…</p>
+      <div id="laList"></div>
     </div>
     <div class="card" id="lkTip">
       <h2>Apa jadi bila pelanggan buka link awak</h2>
       <ul class="tips">
         <li><b>Laman utama, pakej &amp; artikel:</b> gambar, nama dan butang WhatsApp tukar kepada awak.</li>
         <li><b>Chatbot:</b> pelanggan isi pakej, lokasi dan masa, kemudian hantar ringkasan ke WhatsApp awak. Lead terus masuk ke Qualified Lead awak.</li>
-        <li><b>Checklist (app Sweet &amp; Sour):</b> borang masuk ke Qualified Lead awak, kemudian pelanggan WhatsApp awak untuk minta link app. Hantar link ini: <b>langgancoway.store/checklist/app/</b></li>
+        <li><b>Checklist (app Sweet &amp; Sour):</b> borang masuk ke Qualified Lead awak, kemudian pelanggan masuk <b>group WhatsApp awak</b> untuk dapatkan link app (setup group di tab Utama). Kalau group belum disimpan, pelanggan WhatsApp awak terus. Link app: <b>langgancoway.store/checklist/app/</b></li>
         <li><b>Roda Impian:</b> roda hadiah untuk diraikan bersama. Tiada borang atau butang WhatsApp.</li>
       </ul>
       <p class="hint" style="margin:8px 0 0">Lead dari borang ditanda "Umpan" dan diisi sendiri oleh pelanggan, jadi sahkan dulu sebelum follow up. Pelawat yang datang semula dalam 30 hari tetap kekal dengan awak.</p>
@@ -472,10 +517,21 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
     <div class="bb"><button type="button" class="ghost" id="uBatal">Batal</button><button type="submit" id="uSimpan">Simpan</button></div>
   </form>
 </div>
+<div class="mdl" id="qrMdl" hidden role="dialog" aria-modal="true" aria-labelledby="qrT">
+  <form class="qr-b" onsubmit="return false">
+    <h2 id="qrT">QR</h2>
+    <div class="meta" id="qrS"></div>
+    <canvas id="qrC" width="10" height="10" aria-label="Kod QR"></canvas>
+    <code id="qrU"></code>
+    <div class="qr-tip" id="qrTip"></div>
+    <div class="bb" style="margin-top:4px"><button type="button" class="ghost" id="qrX">Tutup</button><button type="button" id="qrDl">Muat turun PNG</button></div>
+  </form>
+</div>
 <div class="tut" id="tut" hidden role="dialog" aria-label="Tutorial"><div class="tut-spot" id="tutSpot"></div>
   <div class="tut-b"><div class="av" id="tutAv"><img src="/affiliate/a/nasrol.jpg" alt="Nasrol" onerror="this.remove();document.getElementById('tutAv').textContent='N'"></div>
   <div class="nm">Nasrol <small id="tutN"></small></div><p id="tutP"></p>
   <div class="ctl"><button type="button" class="sk" id="tutSk">Langkau</button><button type="button" class="snd" id="tutSnd" aria-label="Bisukan suara">🔊</button><button type="button" class="ghost" id="tutBk">‹</button><button type="button" id="tutNx">Seterusnya</button></div></div></div>
+<script src="/ejen/a/qrcode.min.js?1"></script>
 <script>
 const API='https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec';
 let TOKEN=sessionStorage.getItem('ql_token')||'',DATA=[],ADMIN=false,ROLE='',NAMA='';
@@ -539,7 +595,7 @@ $('sList').onclick=()=>{tab('lead','list');load();};$('sAdd').onclick=()=>tab('l
 async function muatSemua(){
   renderUtama();
   let t0='utama';try{t0=sessionStorage.getItem('ejTab')||'utama';}catch(e){}
-  const pL=load(),pJ=loadJualan(),pT=loadTop(),pK=loadLink(),pS=loadStat();
+  const pL=load(),pJ=loadJualan(),pT=loadTop(),pK=loadLink(),pS=loadStat();egMuat();
   await pL;tab(t0);tutSedia();
   await Promise.all([pJ,pT,pK,pS]);renderUtama();if(TAB==='stat')renderStat();
   loadPv();
@@ -571,7 +627,7 @@ function render(){
 async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
   try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;NAMA=r.nama||NAMA;
     $('tEjen').classList.toggle('hide',ROLE!=='admin');$('tPin').classList.toggle('hide',ROLE!=='ejen');$('uGame').classList.toggle('hide',ROLE!=='ejen');
-    $('hSub').textContent='Hai, '+(NAMA||'ejen')+(ROLE==='admin'?' (admin)':'')+'!';
+    $('hSub').textContent='Hai, '+(NAMA||'ejen')+(ROLE==='admin'?' (admin)':'')+'!';$('hTag').textContent='Coway · '+(NAMA||(ROLE==='admin'?'Admin':'Ejen'));
     DATA=r.rows||[];render();renderUtama();}
   catch(e){$('rows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
 $('cari').oninput=render;
@@ -837,8 +893,9 @@ function renderLink(){
   $('lkRows').innerHTML=L.length?L.map(x=>{const p=per[x.kod];const wa='https://wa.me/?text='+encodeURIComponent(ayatTuj(x.tujuan)+'\n'+x.link);
     return `<div class="lk"><div class="lk-t"><b>${esc(x.link.replace(/^https?:\/\//,''))}</b><span>${x.klik} klik</span></div>
     <small>Ke: ${esc(namaTuj(x.tujuan))}${p?' · bulan ini '+p.klikBulan+' klik, '+p.lead+' lead':''}</small>
-    <div class="row"><button type="button" class="ghost" data-lkc="${esc(x.link)}">Salin link</button><a class="wab" href="${esc(wa)}" target="_blank" rel="noopener">Kongsi di WhatsApp</a><button type="button" class="del" data-lkd="${esc(x.kod)}">Buang</button></div></div>`;}).join('')
+    <div class="row"><button type="button" class="ghost" data-lkc="${esc(x.link)}">Salin link</button><button type="button" class="ghost" data-qr="${esc(x.link)}" data-qrn="${esc('Link cloaking · '+x.kod)}" data-qrc="1">QR</button><a class="wab" href="${esc(wa)}" target="_blank" rel="noopener">Kongsi di WhatsApp</a><button type="button" class="del" data-lkd="${esc(x.kod)}">Buang</button></div></div>`;}).join('')
     :`<div class="empty">${admin?'Tiada link untuk admin.':'Belum ada link. Cipta link pertama di atas, contohnya untuk status WhatsApp.'}</div>`;
+  renderAsal(admin);
 }
 $('lkGo').onclick=async()=>{
   const kod=$('lkKod').value.trim(),tuj=$('lkTuj').value;lkMsg('');
@@ -952,17 +1009,129 @@ document.querySelectorAll('#stMet button').forEach(b=>b.onclick=()=>{STK=b.datas
 try{STM=sessionStorage.getItem('ejStM')||'b';}catch(e){}
 $('stRef').onclick=async()=>{const b=$('stRef');busy(b,true);await Promise.all([loadStat(),loadLink(),loadJualan(),loadTop()]);busy(b,false);renderStat();renderUtama();};
 
+/* ---------- Setup group WhatsApp ejen (egSaya, egSimpan; EjenGrup.gs) ----------
+   Prospek checklist (app Sweet & Sour) masuk group ejen sendiri. Langkah manual ditanda dalam telefon (localStorage),
+   link group disimpan dalam sistem. Siap = link disimpan + link diuji. */
+let EG=null,EG_ERR='',EG_LIHAT=false,EG_UBAH=false;
+const EG_NAMA='Sweet & Sour Rumah Tangga 🏡';
+const EG_DESC='🏡 Sweet & Sour Rumah Tangga\n\nGroup untuk pasangan yang baru berkahwin, bakal berkahwin dan yang baru pindah rumah. Di sini kami kongsi tips rumah tangga yang bermanfaat, setiap minggu.\n\nAntaranya:\n💳 Tips urus duit rumah tangga\n🧹 Tips rumah kemas & selesa\n🤍 Tips hubungan suami isteri\n📱 Panduan guna aplikasi Sweet & Sour\n\n📌 Hanya admin yang boleh hantar mesej dalam group ni, supaya tips tak tenggelam.\n💬 Ada soalan? WhatsApp admin terus secara peribadi.\n\nAplikasi percuma: lihat mesej yang di-pin.';
+function egPin(){const nm=String(NAMA||'').trim().split(/\s+/)[0]||'admin';
+  return 'Assalamualaikum & selamat datang ke Sweet & Sour Rumah Tangga 🏡\n\nTerima kasih sebab join! Saya '+nm+', admin group ni.\n\nSaya akan kongsi tips rumah tangga yang bermanfaat: urus duit, rumah kemas & selesa, hubungan suami isteri, dan banyak lagi. Insya-Allah setiap minggu 🤍\n\n📱 *Aplikasi Sweet & Sour Rumah Tangga (percuma)*\nhttps://langgancoway.store/checklist/app/\n\nCara mula:\n1️⃣ Buka link di atas, tekan *Tambah ke skrin utama*\n2️⃣ Tanda barang rumah yang dah ada, aplikasi kira bajet barang yang belum ada\n3️⃣ Isi bil bulanan & tarikh penting di *Komitmen*\n\n📌 Hanya admin hantar mesej dalam group. Ada soalan? WhatsApp saya terus secara peribadi.\nBoleh keluar group bila-bila masa, tiada paksaan.';}
+const egK=k=>'ejGrp:'+String((EG&&EG.id)||'').toLowerCase()+':'+k;
+const egLS={get:k=>{try{return localStorage.getItem(egK(k));}catch(e){return null;}},set:(k,v)=>{try{v==null?localStorage.removeItem(egK(k)):localStorage.setItem(egK(k),v);}catch(e){}}};
+const egUji=()=>!!(EG&&EG.grup&&egLS.get('uji')===EG.grup);
+async function egMuat(){
+  if(ROLE&&ROLE!=='ejen'){$('egBox').classList.add('hide');return;}
+  try{EG=await call('egSaya',[TOKEN]);EG_ERR='';}catch(e){EG=null;EG_ERR=e.message;if(/ejen/i.test(EG_ERR)&&/Log masuk sebagai/.test(EG_ERR)){$('egBox').classList.add('hide');return;}}
+  egRender();if(TAB==='link')renderLink();
+}
+function egLangkah(){const g=!!(EG&&EG.grup);
+  return [
+    {k:'cipta',t:'Cipta group WhatsApp baru',d:'WhatsApp → ⋮ → New group (Kumpulan baharu). Ahli boleh ditambah kemudian.',ok:g||!!egLS.get('cipta'),
+      bd:`<div class="meta">Nama group dicadangkan: <b>${esc(EG_NAMA)}</b></div><div class="act"><button type="button" class="ghost" data-egc="nama">Salin nama</button><a class="wab ghost" style="background:#fff;color:var(--navy);border:1px solid var(--line)" href="/affiliate/a/ikon-wa-group.png?2" download="gambar-group-sweet-sour.png">Muat turun gambar group</a></div>`},
+    {k:'desc',t:'Tampal description group',d:'Group info → Description (Penerangan) → tampal. Pilihan: hantar mesej alu-aluan dan pin (tekan lama → Pin).',ok:g||!!egLS.get('desc'),
+      bd:`<pre class="eg-pre">${esc(EG_DESC)}</pre><div class="act"><button type="button" class="ghost" data-egc="desc">Salin description</button><button type="button" class="ghost" data-egc="pin">Salin mesej alu-aluan</button></div>`},
+    {k:'admin',t:'Hanya admin boleh hantar mesej',pil:1,d:'Group info → Group settings (Tetapan kumpulan) → Send messages (Hantar mesej) → Only admins (Admin sahaja). Tips tak tenggelam, dan ahli tanya awak secara peribadi.',ok:!!egLS.get('admin'),
+      bd:''},
+    {k:'salin',t:'Salin link jemputan group',d:'Group info → Invite via link (Jemput melalui pautan) → Copy link (Salin pautan).',ok:g||!!egLS.get('salin'),bd:''},
+    {k:'simpan',t:'Tampal dan simpan link',d:'Link bermula dengan https://chat.whatsapp.com/',ok:g,auto:1,
+      bd:`<div class="eg-in"><input id="egIn" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://chat.whatsapp.com/..." value="${esc((EG&&EG.grup)||'')}"><button type="button" id="egSave">Simpan</button></div><div class="msg" id="egMsg"></div>`},
+    {k:'uji',t:'Uji link',d:'Tekan Uji link. Pastikan group awak yang terbuka, kemudian kembali ke sini.',ok:egUji(),auto:1,
+      bd:g?`<div class="act"><a class="wab" href="${esc(EG.grup)}" target="_blank" rel="noopener" data-eguji="1">Uji link</a></div>`:`<div class="meta">Simpan link dahulu.</div>`}
+  ];}
+function egRender(){
+  const box=$('egBox');
+  if(ROLE==='admin'||(ROLE!=='ejen'&&!EG)){box.classList.add('hide');return;}
+  box.classList.remove('hide');
+  if(!EG){box.innerHTML=`<h2>Setup group WhatsApp</h2><div class="meta${EG_ERR?' err':''}">${esc(EG_ERR||'Memuatkan…')}</div>`;return;}
+  const L=egLangkah(),n=L.filter(x=>x.ok).length,siap=!!EG.grup&&egUji();
+  if(siap&&!EG_LIHAT){
+    box.innerHTML=`<div class="eg-ok"><span class="ic">✅</span><div style="flex:1;min-width:0"><h2 style="margin:0">Group WhatsApp awak</h2><div class="meta">Prospek yang isi borang app Sweet &amp; Sour melalui link awak akan masuk group ini.</div><code>${esc(EG.grup)}</code>
+      ${EG_UBAH?`<div class="eg-in"><input id="egIn" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(EG.grup)}"><button type="button" id="egSave">Simpan</button></div><div class="msg" id="egMsg"></div>`:''}
+      <div class="act" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><a class="wab" style="padding:8px 12px;border-radius:10px;font-weight:700;text-decoration:none" href="${esc(EG.grup)}" target="_blank" rel="noopener" data-eguji="1">Uji link</a><button type="button" class="ghost sm" data-egx="ubah">${EG_UBAH?'Batal':'Tukar link'}</button><button type="button" class="ghost sm" data-egx="lihat">Lihat langkah setup</button></div></div></div>`;
+    return;}
+  const ini=L.findIndex(x=>!x.ok&&!x.pil);
+  box.innerHTML=`<h2>Setup group WhatsApp${siap?'':' <span class="eg-pill">Belum siap</span>'}</h2>
+    <p class="hint" style="margin:0">Buat sekali sahaja, lebih kurang 5 minit. Bila siap, prospek yang isi borang app Sweet &amp; Sour melalui link awak masuk <b>group awak sendiri</b>.${EG.grup?'':' Sebelum siap, mereka WhatsApp awak terus.'}</p>
+    <div class="kbar"><i style="width:${Math.round(n/L.length*100)}%"></i></div><div class="klbl"><span>${n} / ${L.length} langkah siap</span><span>${siap?'Siap 🎉':''}</span></div>
+    <ol class="eg-l">${L.map((x,i)=>`<li class="${x.ok?'ok':i===ini?'ini':''}"><span class="n">${x.ok?'✓':i+1}</span><div class="t"><b>${esc(x.t)}${x.pil?' <span class="meta">(pilihan)</span>':''}</b><small>${esc(x.d)}</small>
+      ${x.ok&&!x.auto&&x.k!=='simpan'?'':`<div class="bd">${x.bd}${x.auto?'':`<div class="act">${x.ok?`<button type="button" class="ghost sm" data-egt="${x.k}">Batal tanda</button>`:`<button type="button" class="${i===ini?'':'ghost '}sm" data-egt="${x.k}">Tanda siap</button>`}</div>`}</div>`}</div></li>`).join('')}</ol>
+    ${siap?`<button type="button" class="ghost" data-egx="lihat">Tutup langkah setup</button>`:''}`;
+}
+async function egSimpan(){
+  const b=$('egSave'),v=$('egIn').value.trim(),m=$('egMsg');m.textContent='';
+  if(v&&!/^(https?:\/\/)?chat\.whatsapp\.com\/(invite\/)?[A-Za-z0-9]{16,32}\/?([?#].*)?$/i.test(v)){m.textContent='Link tak sah. Salin dari Group info → Invite via link → Copy link. Ia bermula dengan https://chat.whatsapp.com/';m.className='msg err';return;}
+  busy(b,true,'Menyimpan…');
+  try{const lama=EG.grup;const r=await call('egSimpan',[TOKEN,v]);EG.grup=r.grup;EG.dikemaskini=r.dikemaskini;if(r.grup!==lama)egLS.set('uji',null);EG_UBAH=false;
+    toast(r.grup?'Link group disimpan. Tekan Uji link.':'Link group dibuang.');egRender();if(TAB==='link')renderLink();}
+  catch(e){busy(b,false);m.textContent=e.message;m.className='msg err';}
+}
+$('egBox').addEventListener('click',e=>{
+  const c=e.target.closest('[data-egc]'),t=e.target.closest('[data-egt]'),x=e.target.closest('[data-egx]'),u=e.target.closest('[data-eguji]');
+  if(c){const k=c.dataset.egc;salin(k==='nama'?EG_NAMA:k==='desc'?EG_DESC:egPin(),k==='nama'?'Nama group disalin.':k==='desc'?'Description disalin. Tampal di Group info → Description.':'Mesej alu-aluan disalin. Hantar dalam group, kemudian pin.');}
+  if(t){const k=t.dataset.egt;egLS.set(k,egLS.get(k)?null:'1');egRender();}
+  if(x){if(x.dataset.egx==='lihat')EG_LIHAT=!EG_LIHAT;else EG_UBAH=!EG_UBAH;egRender();}
+  if(u&&EG&&EG.grup){egLS.set('uji',EG.grup);setTimeout(egRender,300);}
+  if(e.target.id==='egSave')egSimpan();
+});
+$('egBox').addEventListener('keydown',e=>{if(e.target.id==='egIn'&&e.key==='Enter'){e.preventDefault();egSimpan();}});
+
+/* ---------- Link penuh (asal) ejen + QR (qrcode-generator, dalam /ejen/a/qrcode.min.js) ---------- */
+const IK_SALIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+const IK_QR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>';
+function ejenId(){return String((LK&&LK.idEjen)||(EG&&EG.id)||'').toLowerCase();}
+const EJ_SITE='https://langgancoway.store';
+function linkPenuh(path,id){return EJ_SITE+path+(path.indexOf('?')>=0?'&':'?')+'id='+encodeURIComponent(id);}
+function renderAsal(admin){
+  const id=ejenId();
+  if(admin||ROLE==='admin'){$('laInfo').textContent='Link penuh untuk ejen. Log masuk sebagai ejen untuk lihat link sendiri.';$('laList').innerHTML='';return;}
+  if(!id){$('laInfo').textContent=LK_ERR||'Memuatkan…';$('laList').innerHTML='';return;}
+  $('laInfo').innerHTML='Setiap link di bawah membawa ID awak (<b>?id='+esc(id)+'</b>), jadi pelanggan nampak nama dan WhatsApp awak. Boleh guna terus, tapi klik tidak dikira dalam statistik. Untuk kongsi dan cetak, lebih baik guna link cloaking di atas.';
+  const G=TUJ;
+  $('laList').innerHTML=G.map(([g,o],gi)=>`<details class="la-g"${gi===0?' open':''}><summary>${esc(g)} <span class="meta">(${o.length})</span></summary>${o.map(([v,t])=>{const u=linkPenuh(v,id);
+    return `<div class="la-r"><div class="t"><b>${esc(t)}</b><code>${esc(u)}</code></div><button type="button" class="ib" data-cp="${esc(u)}" aria-label="Salin link ${esc(t)}" title="Salin">${IK_SALIN}</button><button type="button" class="ib" data-qr="${esc(u)}" data-qrn="${esc(t)}" aria-label="QR ${esc(t)}" title="QR">${IK_QR}</button></div>`;}).join('')}</details>`).join('');
+}
+let QRV=null;
+function lukisQr(url,label){
+  const q=qrcode(0,'M');q.addData(url);q.make();
+  const n=q.getModuleCount(),sk=10,m=4,w=(n+m*2)*sk,teksH=64,c=$('qrC');
+  c.width=w;c.height=w+teksH;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*sk,(r+m)*sk,sk,sk);
+  x.fillStyle='#14212b';x.textAlign='center';
+  let t=url.replace(/^https?:\/\//,'');x.font='bold 20px system-ui,Arial,sans-serif';
+  while(x.measureText(t).width>w-24&&t.length>10)t=t.slice(0,-2);if(t!==url.replace(/^https?:\/\//,''))t=t.slice(0,-1)+'…';
+  x.fillText(t,w/2,w+14);x.font='16px system-ui,Arial,sans-serif';x.fillStyle='#55636e';
+  let l=String(label||'');while(x.measureText(l).width>w-24&&l.length>10)l=l.slice(0,-2);x.fillText(l,w/2,w+42);
+}
+function bukaQr(url,label,cloak){
+  if(typeof qrcode!=='function'){toast('QR tidak dapat dimuat. Muat semula halaman.');return;}
+  QRV={url,label};$('qrT').textContent=cloak?'QR link cloaking':'QR link penuh';$('qrS').textContent=label||'';$('qrU').textContent=url;
+  $('qrTip').innerHTML='QR ini boleh dicetak pada kad nama, poster, flyer, banner atau sticker. '+(cloak?'✓ Ini QR link cloaking, sesuai untuk cetakan: destinasinya boleh ditukar kemudian tanpa cetak semula.':'<b>Tip:</b> untuk cetakan, guna QR link cloaking (tab ini, bahagian atas). Destinasinya boleh ditukar kemudian tanpa cetak semula, dan klik dikira.');
+  try{lukisQr(url,label);}catch(e){toast('Link terlalu panjang untuk QR.');return;}
+  $('qrMdl').hidden=false;
+}
+$('qrX').onclick=()=>{$('qrMdl').hidden=true;QRV=null;};
+$('qrMdl').addEventListener('click',e=>{if(e.target===$('qrMdl')){$('qrMdl').hidden=true;QRV=null;}});
+$('qrDl').onclick=()=>{if(!QRV)return;const nm='qr-'+QRV.url.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,60)+'.png';
+  $('qrC').toBlob(b=>{if(!b){toast('Tak dapat simpan gambar.');return;}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('QR dimuat turun.');},'image/png');};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cp]'),q=e.target.closest('[data-qr]');
+  if(c)salin(c.dataset.cp,'Link disalin.');
+  if(q)bukaQr(q.dataset.qr,q.dataset.qrn,q.dataset.qrc==='1');});
+
 /* ---------- tutorial (dipandu Nasrol, enjin sama seperti Lead Qualified) ---------- */
 /* [tab, sasaran, teks, peranan (pilihan), nombor audio /ejen/a/tut/tN.mp3, teks sebutan (pilihan)] */
 const TUT=[
  ['utama','#tabsBar','Assalamualaikum! Saya Nasrol. Ini Dashboard Ejen awak: lead, link, gaji dan ranking dalam satu tempat. Jom saya tunjuk, sekejap je.','',1],
+ ['utama','#egBox','Langkah pertama yang paling penting: setup group WhatsApp awak. Ikut langkah satu demi satu. Bila siap, orang yang isi borang app Sweet and Sour melalui link awak akan masuk group awak sendiri.','ejen',21],
  ['utama','#uGajiBox','Ini anggaran gaji bulan ini. Bar hijau tunjuk berapa dekat awak dengan basic dan bonus seterusnya, dan tip di bawah bagitahu berapa unit atau PV lagi.','',2],
  ['utama','#uStats','Sini nampak qualified lead awak bulan ini, kedudukan Top 10, berapa kali link awak diklik, dan berapa lead datang dari link.','',3],
  ['lead:list','#list','Tab Qualified Lead. Semua lead awak ada di sini, yang terbaru di atas. Tekan nombor telefon untuk terus WhatsApp pelanggan. Lead yang ditanda Umpan diisi sendiri oleh pelanggan melalui link awak, jadi sahkan dulu.','',4],
  ['lead:add','#fAdd','Jumpa pelanggan yang berminat? Tekan + Simpan Lead. Nama penuh dan nombor telefon wajib. Tulis catatan supaya senang follow up.','',5,'Jumpa pelanggan yang berminat? Tekan butang Simpan Lead. Nama penuh dan nombor telefon wajib. Tulis catatan supaya senang follow up.'],
  ['lead:add','#btnSave','Tekan Simpan Qualified Lead dan tunggu tanda Tersimpan. Setiap lead dikira untuk Top 10.','',6],
- ['link','#lkBox','Tab Link dan Umpan. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak jadi langgancoway.store/kod tu.','ejen',7,'Ni tab Link dan Umpan. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak akan jadi langgan coway dot store, slash, kod tu.'],
+ ['link','#lkBox','Tab Link dan Umpan. Ini link cloaking. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak jadi langgancoway.store/kod tu.','ejen',7,'Ni tab Link dan Umpan. Ini link cloaking. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak akan jadi langgan coway dot store, slash, kod tu.'],
  ['link','#lkList','Semua link awak ada di sini dengan bilangan klik. Tekan Salin link, atau Kongsi di WhatsApp untuk hantar terus ke status atau group.','ejen',8],
+ ['link','#lkAsal','Ini pula link penuh awak untuk setiap halaman, artikel dan app. Tekan ikon salin atau QR. Untuk kongsi dan cetak, guna link cloaking: nampak kemas, klik dikira, dan destinasi boleh ditukar tanpa cetak semula.','ejen',22],
  ['link','#lkTip','Bila pelanggan buka link awak, gambar, nama dan WhatsApp awak yang keluar, bukan saya. Borang chatbot dan checklist terus masuk ke Qualified Lead awak.','ejen',9],
  ['stat','#stStats','Tab Statistik. Ini qualified lead, klik link, pelawat laman dan lead dari link. Tekan Harian, Mingguan atau Bulanan di atas untuk tukar tempoh.','',10],
  ['stat','#stJual','Sini nampak unit, PV dan anggaran gaji untuk tempoh yang sama, dan kedudukan Top 10 awak bulan ini.','',0],
@@ -983,7 +1152,7 @@ function tutBox(sel){const el=document.querySelector(sel);if(!el||!el.getClientR
 const tutAu=new Audio();tutAu.preload='none';tutAu.onerror=()=>{};
 let tutBisu=false;try{tutBisu=localStorage.getItem('ejTutBisu')==='1';}catch(e){}
 function tutSndUI(){$('tutSnd').textContent=tutBisu?'🔇':'🔊';$('tutSnd').setAttribute('aria-label',tutBisu?'Hidupkan suara':'Bisukan suara');}
-function tutMain(n){try{tutAu.pause();}catch(e){}if(tutBisu||!n)return;try{tutAu.src='/ejen/a/tut/t'+n+'.mp3?1';const p=tutAu.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function tutMain(n){try{tutAu.pause();}catch(e){}if(tutBisu||!n)return;try{tutAu.src='/ejen/a/tut/t'+n+'.mp3?2';const p=tutAu.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 $('tutSnd').onclick=()=>{tutBisu=!tutBisu;try{localStorage.setItem('ejTutBisu',tutBisu?'1':'0');}catch(e){}tutSndUI();if(tutBisu){try{tutAu.pause();}catch(e){}}else if(!$('tut').hidden)tutMain(TS[tutI][4]);};
 tutSndUI();
 function tutTunjuk(){const [t,sel,txt,,n]=TS[tutI];tab(t);tutMain(n);const kad=document.querySelector('.tut-b'),sp=$('tutSpot');
