@@ -1129,7 +1129,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-cp]'),q=e.
 /* [tab, sasaran, teks, peranan (pilihan), nombor audio /ejen/a/tut/tN.mp3, teks sebutan (pilihan)] */
 const TUT=[
  ['utama','#tabsBar','Assalamualaikum! Saya Nasrol. Ini Dashboard Ejen awak: lead, link, gaji dan ranking dalam satu tempat. Jom saya tunjuk, sekejap je.','',1],
- ['utama','#egBox','Langkah pertama yang paling penting: setup group WhatsApp awak. Ikut langkah satu demi satu. Bila siap, orang yang isi borang app Sweet and Sour melalui link awak akan masuk group awak sendiri.','ejen',21],
+ ['utama','#egBox','Langkah pertama yang paling penting: setup group WhatsApp awak. Ikut langkah satu demi satu, dan jangan lupa pin mesej alu-aluan, sebab link app Sweet and Sour dengan ID awak ada dalam mesej tu. Bila siap, orang yang isi borang checklist melalui link awak akan masuk group awak sendiri.','ejen',21],
  ['utama','#uGajiBox','Ini anggaran gaji bulan ini. Bar hijau tunjuk berapa dekat awak dengan basic dan bonus seterusnya, dan tip di bawah bagitahu berapa unit atau PV lagi.','',2],
  ['utama','#uStats','Sini nampak qualified lead awak bulan ini, kedudukan Top 10, berapa kali link awak diklik, dan berapa lead datang dari link.','',3],
  ['lead:list','#list','Tab Qualified Lead. Semua lead awak ada di sini, yang terbaru di atas. Tekan nombor telefon untuk terus WhatsApp pelanggan. Lead yang ditanda Umpan diisi sendiri oleh pelanggan melalui link awak, jadi sahkan dulu.','',4],
@@ -1158,7 +1158,7 @@ function tutBox(sel){const el=document.querySelector(sel);if(!el||!el.getClientR
 const tutAu=new Audio();tutAu.preload='none';tutAu.onerror=()=>{};
 let tutBisu=false;try{tutBisu=localStorage.getItem('ejTutBisu')==='1';}catch(e){}
 function tutSndUI(){$('tutSnd').textContent=tutBisu?'🔇':'🔊';$('tutSnd').setAttribute('aria-label',tutBisu?'Hidupkan suara':'Bisukan suara');}
-function tutMain(n){try{tutAu.pause();}catch(e){}if(tutBisu||!n)return;try{tutAu.src='/ejen/a/tut/t'+n+'.mp3?2';const p=tutAu.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function tutMain(n){try{tutAu.pause();}catch(e){}if(tutBisu||!n)return;try{tutAu.src='/ejen/a/tut/t'+n+'.mp3?3';const p=tutAu.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 $('tutSnd').onclick=()=>{tutBisu=!tutBisu;try{localStorage.setItem('ejTutBisu',tutBisu?'1':'0');}catch(e){}tutSndUI();if(tutBisu){try{tutAu.pause();}catch(e){}}else if(!$('tut').hidden)tutMain(TS[tutI][4]);};
 tutSndUI();
 function tutTunjuk(){const [t,sel,txt,,n]=TS[tutI];tab(t);tutMain(n);const kad=document.querySelector('.tut-b'),sp=$('tutSpot');
