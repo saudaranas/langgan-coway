@@ -66,6 +66,16 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 .lead b{display:block}
 .pill.sah{background:#e3f6ea;color:#1a7f43}
 .btnB{font-size:12px;padding:4px 10px;margin-top:6px;background:#fff;color:var(--blue);border:1px dashed var(--blue);border-radius:999px;cursor:pointer}
+.lact{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.lact .btnB{margin-top:0}
+.btnL{font-size:12px;font-weight:600;padding:4px 12px;margin:0;width:auto;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.btnL.pd{color:#b42318;border-color:#f1c3bd}
+.mdl{position:fixed;inset:0;z-index:60;background:rgba(20,33,43,.45);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.mdl[hidden]{display:none}
+.mdl form{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
+.mdl h2{margin:0 0 4px;font-size:18px}
+.mdl .bb{display:flex;gap:8px}.mdl .bb button{flex:1}
+@media(min-width:600px){.mdl{align-items:center}}
 .pill{display:inline-block;font-size:12px;font-weight:600;background:#e8f2fa;color:var(--blue);border-radius:999px;padding:2px 10px;margin-right:6px}
 .search{margin-bottom:8px}
 /* gaji */
@@ -406,6 +416,22 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 </section>
 </main>
 <div class="toast" id="toast"></div>
+<div class="mdl" id="uMdl" hidden role="dialog" aria-modal="true" aria-labelledby="uTtl">
+  <form id="fUbah" autocomplete="off">
+    <h2 id="uTtl">Ubah lead</h2>
+    <div class="meta" id="uInfo"></div>
+    <label for="uNama">Nama penuh *</label><input id="uNama" required>
+    <label for="uPanggilan">Nama panggilan</label><input id="uPanggilan">
+    <div class="row2">
+      <div><label for="uIc">No IC</label><input id="uIc" inputmode="numeric"></div>
+      <div><label for="uTelefon">No telefon *</label><input id="uTelefon" inputmode="tel" required></div>
+    </div>
+    <label for="uProduk">Produk diminati</label><input id="uProduk" list="produkList">
+    <label for="uCatatan">Catatan</label><textarea id="uCatatan"></textarea>
+    <div id="uMsg" class="msg"></div>
+    <div class="bb"><button type="button" class="ghost" id="uBatal">Batal</button><button type="submit" id="uSimpan">Simpan</button></div>
+  </form>
+</div>
 <div class="tut" id="tut" hidden role="dialog" aria-label="Tutorial"><div class="tut-spot" id="tutSpot"></div>
   <div class="tut-b"><div class="av" id="tutAv"><img src="/affiliate/a/nasrol.jpg" alt="Nasrol" onerror="this.remove();document.getElementById('tutAv').textContent='N'"></div>
   <div class="nm">Nasrol <small id="tutN"></small></div><p id="tutP"></p>
@@ -499,7 +525,7 @@ function render(){
   $('rows').innerHTML=f.map(x=>`<div class="lead"><b>${esc(x.nama)}${x.panggilan?' · '+esc(x.panggilan):''}</b>
   <div>${x.sah?'<span class="pill sah">✓ Disahkan</span>':''}${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank" rel="noopener">${esc(x.telefon)}</a></div>
   <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.kod?' · link '+esc(x.kod):''}${x.catatan?' · '+esc(x.catatan):''}</div>
-  ${x.sah?(x.bukti?'<a class="meta" href="'+esc(x.bukti)+'" target="_blank" rel="noopener">Lihat bukti call</a>':''):(x.row?'<button type="button" class="btnB" data-row="'+x.row+'" data-tel="'+esc(x.telefon)+'">+ Bukti call</button>':'')}</div>`).join('')||'<div class="meta">Belum ada lead.</div>';
+  <div class="lact">${x.sah?(x.bukti?'<a class="meta" href="'+esc(x.bukti)+'" target="_blank" rel="noopener">Lihat bukti call</a>':''):(x.row?'<button type="button" class="btnB" data-row="'+x.row+'" data-tel="'+esc(x.telefon)+'">+ Bukti call</button>':'')}${x.row?'<button type="button" class="btnL ub" data-row="'+x.row+'">Ubah</button><button type="button" class="btnL pd" data-row="'+x.row+'">Padam</button>':''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
 async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
   try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;NAMA=r.nama||NAMA;
@@ -508,6 +534,30 @@ async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Mem
     DATA=r.rows||[];render();renderUtama();}
   catch(e){$('rows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
 $('cari').oninput=render;
+/* ---------- Ubah / Padam lead (qlUbah, qlPadam) ---------- */
+let uLead=null;
+function tutupUbah(){$('uMdl').hidden=true;uLead=null;}
+function bukaUbah(x){uLead=x;$('uTtl').textContent='Ubah lead';$('uInfo').textContent=x.tarikh+' · '+(x.sumber||'');
+  $('uNama').value=x.nama||'';$('uPanggilan').value=x.panggilan||'';$('uIc').value=x.ic||'';$('uTelefon').value=x.telefon||'';$('uProduk').value=x.produk||'';$('uCatatan').value=x.catatan||'';
+  $('uMsg').textContent='';$('uMsg').className='msg';$('uMdl').hidden=false;$('uNama').focus();}
+$('uBatal').onclick=tutupUbah;
+$('uMdl').addEventListener('click',e=>{if(e.target===$('uMdl')&&!$('uSimpan').disabled)tutupUbah();});
+$('fUbah').onsubmit=async e=>{e.preventDefault();const x=uLead,b=$('uSimpan'),m=$('uMsg');if(!x)return;
+  const d={nama:$('uNama').value.trim(),panggilan:$('uPanggilan').value.trim(),ic:$('uIc').value.replace(/\D/g,''),telefon:$('uTelefon').value.trim(),produk:$('uProduk').value.trim(),catatan:$('uCatatan').value.trim()};
+  if(!d.nama||!d.telefon){m.textContent='Nama dan telefon wajib.';m.className='msg err';return;}
+  busy(b,true,'Menyimpan…');$('uBatal').disabled=true;m.textContent='';
+  try{await call('qlUbah',[TOKEN,x.row,x.tarikh,x.telefon,d]);tutupUbah();toast('Lead dikemas kini: '+d.nama);await load();}
+  catch(err){m.textContent=err.message;m.className='msg err';}
+  busy(b,false);$('uBatal').disabled=false;};
+$('rows').addEventListener('click',async e=>{
+  const u=e.target.closest('.ub'),p=e.target.closest('.pd');if(!u&&!p)return;
+  const x=DATA.find(y=>y.row===+(u||p).dataset.row);if(!x)return;
+  if(u){bukaUbah(x);return;}
+  if(!confirm('Padam lead '+x.nama+'?'))return;
+  busy(p,true,'Memadam…');
+  try{await call('qlPadam',[TOKEN,x.row,x.tarikh,x.telefon]);toast('Lead dipadam: '+x.nama);await load();loadTop().then(renderUtama);}
+  catch(err){busy(p,false);alert(err.message);}
+});
 // Kecilkan screenshot (max 1280px, JPEG) sebelum hantar.
 function kecilGambar(f){return new Promise((ok,no)=>{const rd=new FileReader();rd.onerror=()=>no(new Error('Gagal baca gambar.'));
   rd.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('Fail bukan gambar.'));im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height));
