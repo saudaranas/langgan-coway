@@ -293,6 +293,9 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
         <div><label for="ic">No IC</label><input id="ic" inputmode="numeric" placeholder="880405015555"></div>
         <div><label for="telefon">No telefon *</label><input id="telefon" inputmode="tel" required placeholder="0123456789"></div>
       </div>
+      <label for="tempoh">Tempoh call (minit) *</label>
+      <input id="tempoh" type="number" inputmode="decimal" min="0.5" max="600" step="any" required placeholder="cth 5">
+      <div class="meta">Berapa lama awak bercakap dengan lead ni (lihat call log). HM guna untuk pantau kualiti call.</div>
       <label for="produk">Produk diminati</label>
       <input id="produk" list="produkList" placeholder="Pilih atau taip">
       <datalist id="produkList"><option>Penapis air</option><option>Penulen udara</option><option>Tilam Prime Lite Queen</option><option>Bidet</option><option>Kerusi urut</option><option>Penapis air + Tilam</option></datalist>
@@ -512,6 +515,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
       <div><label for="uIc">No IC</label><input id="uIc" inputmode="numeric"></div>
       <div><label for="uTelefon">No telefon *</label><input id="uTelefon" inputmode="tel" required></div>
     </div>
+    <label for="uTempoh">Tempoh call (minit)</label><input id="uTempoh" type="number" inputmode="decimal" min="0.5" max="600" step="any" placeholder="cth 5">
     <label for="uProduk">Produk diminati</label><input id="uProduk" list="produkList">
     <label for="uCatatan">Catatan</label><textarea id="uCatatan"></textarea>
     <div id="uMsg" class="msg"></div>
@@ -605,12 +609,13 @@ async function muatSemua(){
 /* ---------- Qualified Lead (dipindah dari /qualified-lead) ---------- */
 $('fAdd').onsubmit=async e=>{
   e.preventDefault();const b=$('btnSave');busy(b,true,'Menyimpan…');$('saveMsg').textContent='';
-  const d={};['nama','panggilan','ic','telefon','produk','sumber','catatan'].forEach(k=>d[k]=$(k).value.trim());
-  d.ic=d.ic.replace(/\D/g,'');
+  const d={};['nama','panggilan','ic','telefon','tempoh','produk','sumber','catatan'].forEach(k=>d[k]=$(k).value.trim());
+  d.ic=d.ic.replace(/\D/g,'');d.tempoh=d.tempoh.replace(',','.');
+  if(!(+d.tempoh>0&&+d.tempoh<=600)){$('saveMsg').textContent='Isi tempoh call dalam minit (cth 5).';$('saveMsg').className='msg err';busy(b,false);return;}
   try{const fl=$('bukti').files[0];if(fl)d.bukti=await kecilGambar(fl);
     const r=await call('qlSimpan',[TOKEN,d]);$('bukti').value='';
-    $('saveMsg').textContent='Tersimpan ✓ '+d.nama+' ('+r.tarikh+')'+(r.sah?' · Disahkan':'');$('saveMsg').className='msg ok';['nama','panggilan','ic','telefon','produk','catatan'].forEach(k=>$(k).value='');
-    DATA.unshift({row:r.row,sah:r.sah,tarikh:r.tarikh,nama:d.nama,panggilan:d.panggilan,ic:d.ic,telefon:d.telefon,produk:d.produk,sumber:d.sumber,catatan:d.catatan});
+    $('saveMsg').textContent='Tersimpan ✓ '+d.nama+' ('+r.tarikh+')'+(r.sah?' · Disahkan':'');$('saveMsg').className='msg ok';['nama','panggilan','ic','telefon','tempoh','produk','catatan'].forEach(k=>$(k).value='');
+    DATA.unshift({row:r.row,sah:r.sah,tarikh:r.tarikh,nama:d.nama,panggilan:d.panggilan,ic:d.ic,telefon:d.telefon,produk:d.produk,sumber:d.sumber,catatan:d.catatan,tempoh:r.tempoh!=null?String(r.tempoh):''});
     loadTop().then(renderUtama);
   }catch(err){$('saveMsg').textContent=err.message;$('saveMsg').className='msg err';}
   busy(b,false);
@@ -622,7 +627,7 @@ function render(){
   $('count').textContent=f.length+' lead';
   $('rows').innerHTML=f.map(x=>`<div class="lead"><b>${esc(x.nama)}${x.panggilan?' · '+esc(x.panggilan):''}</b>
   <div>${x.sah?'<span class="pill sah">✓ Disahkan</span>':''}${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank" rel="noopener">${esc(x.telefon)}</a></div>
-  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.kod?' · link '+esc(x.kod):''}${x.catatan?' · '+esc(x.catatan):''}</div>
+  <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.tempoh?' · call '+esc(x.tempoh)+' min':''}${x.kod?' · link '+esc(x.kod):''}${x.catatan?' · '+esc(x.catatan):''}</div>
   <div class="lact">${x.sah?(x.bukti?'<a class="meta" href="'+esc(x.bukti)+'" target="_blank" rel="noopener">Lihat bukti call</a>':''):(x.row?'<button type="button" class="btnB" data-row="'+x.row+'" data-tel="'+esc(x.telefon)+'">+ Bukti call</button>':'')}${x.row?'<button type="button" class="btnL ub" data-row="'+x.row+'">Ubah</button><button type="button" class="btnL pd" data-row="'+x.row+'">Padam</button>':''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
 async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
@@ -636,13 +641,14 @@ $('cari').oninput=render;
 let uLead=null;
 function tutupUbah(){$('uMdl').hidden=true;uLead=null;}
 function bukaUbah(x){uLead=x;$('uTtl').textContent='Ubah lead';$('uInfo').textContent=x.tarikh+' · '+(x.sumber||'');
-  $('uNama').value=x.nama||'';$('uPanggilan').value=x.panggilan||'';$('uIc').value=x.ic||'';$('uTelefon').value=x.telefon||'';$('uProduk').value=x.produk||'';$('uCatatan').value=x.catatan||'';
+  $('uNama').value=x.nama||'';$('uPanggilan').value=x.panggilan||'';$('uIc').value=x.ic||'';$('uTelefon').value=x.telefon||'';$('uProduk').value=x.produk||'';$('uTempoh').value=x.tempoh||'';$('uCatatan').value=x.catatan||'';
   $('uMsg').textContent='';$('uMsg').className='msg';$('uMdl').hidden=false;$('uNama').focus();}
 $('uBatal').onclick=tutupUbah;
 $('uMdl').addEventListener('click',e=>{if(e.target===$('uMdl')&&!$('uSimpan').disabled)tutupUbah();});
 $('fUbah').onsubmit=async e=>{e.preventDefault();const x=uLead,b=$('uSimpan'),m=$('uMsg');if(!x)return;
-  const d={nama:$('uNama').value.trim(),panggilan:$('uPanggilan').value.trim(),ic:$('uIc').value.replace(/\D/g,''),telefon:$('uTelefon').value.trim(),produk:$('uProduk').value.trim(),catatan:$('uCatatan').value.trim()};
+  const d={nama:$('uNama').value.trim(),panggilan:$('uPanggilan').value.trim(),ic:$('uIc').value.replace(/\D/g,''),telefon:$('uTelefon').value.trim(),produk:$('uProduk').value.trim(),catatan:$('uCatatan').value.trim(),tempoh:$('uTempoh').value.trim().replace(',','.')};
   if(!d.nama||!d.telefon){m.textContent='Nama dan telefon wajib.';m.className='msg err';return;}
+  if(d.tempoh&&!(+d.tempoh>0&&+d.tempoh<=600)){m.textContent='Tempoh call mesti nombor minit (cth 5).';m.className='msg err';return;}
   busy(b,true,'Menyimpan…');$('uBatal').disabled=true;m.textContent='';
   try{await call('qlUbah',[TOKEN,x.row,x.tarikh,x.telefon,d]);tutupUbah();toast('Lead dikemas kini: '+d.nama);await load();}
   catch(err){m.textContent=err.message;m.className='msg err';}
