@@ -387,18 +387,9 @@
           <div class="tbprev" id="setTbPrev"><span></span><em>Claim</em></div>
         </div>
       </div>
-      <div class="setcard" id="akCard" style="margin-top:16px">
-        <h2>Pendaftaran HM &amp; Team Grafik</h2>
-        <p class="hint">HM dan team grafik daftar sendiri di <b>langgancoway.store/hm</b> dan <b>langgancoway.store/grafik</b> (nama, No WhatsApp dan PIN sendiri). Anda dapat notifikasi Telegram setiap kali ada pendaftaran baru. Mereka hanya boleh log masuk (No WhatsApp + PIN) selepas anda tekan <b>Luluskan</b>. Tolak, Buang atau Reset PIN akan log keluar mereka serta-merta. Reset PIN bermaksud pengguna perlu daftar semula dengan No WhatsApp yang sama, kemudian anda luluskan semula. PIN mereka disimpan dalam bentuk hash dan tidak boleh dilihat.</p>
-        <div class="row2 wrapbtn" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost sm" type="button" id="akMuatBtn">Muat semula senarai</button></div>
-        <h3 style="margin:16px 0 2px;font-size:15.5px">HM (Paparan HM) <span class="hint" id="akCnt_hm"></span></h3>
-        <div id="akList_hm"><p class="hint">Memuatkan…</p></div>
-        <h3 style="margin:16px 0 2px;font-size:15.5px">Team Grafik <span class="hint" id="akCnt_grafik"></span></h3>
-        <div id="akList_grafik"><p class="hint">Memuatkan…</p></div>
-      </div>
       <div class="setcard" id="hmCard" style="margin-top:16px">
         <h2>Akses HM (Paparan HM)</h2>
-        <p class="hint">HM log masuk di <b>langgancoway.store/hm</b> dengan PIN HM untuk lihat statistik qualified lead setiap ejen (bilangan sahaja, tanpa nama, telefon atau IC pelanggan). PIN admin juga boleh buka /hm. <b>Cara utama sekarang:</b> HM daftar sendiri di /hm dan anda luluskan di kad Pendaftaran di atas. PIN HM tunggal di bawah ialah cara lama dan masih berfungsi (pilihan).</p>
+        <p class="hint">HM log masuk di <b>langgancoway.store/hm</b> dengan PIN HM untuk lihat statistik qualified lead setiap ejen (bilangan sahaja, tanpa nama, telefon atau IC pelanggan). PIN admin juga boleh buka /hm. <b>Cara utama sekarang:</b> HM daftar sendiri di /hm dan anda luluskan di kad Pendaftaran HM &amp; Team Grafik di bawah. PIN HM tunggal di bawah ialah cara lama dan masih berfungsi (pilihan).</p>
         <p style="margin:12px 0 4px;font-weight:600" id="hmStatus">Status PIN HM: memuatkan…</p>
         <label for="hmPinBaru">PIN HM baru (4 hingga 8 digit)</label>
         <input id="hmPinBaru" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="Contoh: 6 digit">
@@ -408,6 +399,15 @@
           <button class="btn del" type="button" id="hmBuang" style="display:none">Buang PIN HM</button>
           <a class="btn ghost" href="/hm/" target="_blank" rel="noopener">Buka /hm</a>
         </div>
+      </div>
+      <div class="setcard" id="akCard" style="margin-top:16px">
+        <h2>Pendaftaran HM &amp; Team Grafik</h2>
+        <p class="hint">HM dan team grafik daftar sendiri di <b>langgancoway.store/hm</b> dan <b>langgancoway.store/grafik</b> (nama, No WhatsApp dan PIN sendiri). Anda dapat notifikasi Telegram setiap kali ada pendaftaran baru. Mereka hanya boleh log masuk (No WhatsApp + PIN) selepas anda tekan <b>Luluskan</b>. Tolak, Buang atau Reset PIN akan log keluar mereka serta-merta. Reset PIN bermaksud pengguna perlu daftar semula dengan No WhatsApp yang sama, kemudian anda luluskan semula. PIN mereka disimpan dalam bentuk hash dan tidak boleh dilihat.</p>
+        <div class="row2 wrapbtn" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost sm" type="button" id="akMuatBtn">Muat semula senarai</button></div>
+        <h3 style="margin:16px 0 2px;font-size:15.5px">HM (Paparan HM) <span class="hint" id="akCnt_hm"></span></h3>
+        <div id="akList_hm"><p class="hint">Memuatkan…</p></div>
+        <h3 style="margin:16px 0 2px;font-size:15.5px">Team Grafik <span class="hint" id="akCnt_grafik"></span></h3>
+        <div id="akList_grafik"><p class="hint">Memuatkan…</p></div>
       </div>
       <div class="row2"><span class="hint" id="setMsg" style="margin-right:auto;align-self:center"></span><button class="btn" id="setSave">Simpan tetapan</button></div>
       <p class="hint">Perubahan muncul di website dalam masa beberapa saat hingga 10 minit.</p>
