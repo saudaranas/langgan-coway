@@ -43,6 +43,8 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 .tabs button{flex:0 0 auto;width:auto;margin:0;border-radius:0;background:none;color:var(--muted);padding:13px 12px;font-size:15px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
 .tabs #tOut{margin-left:auto;color:var(--red)}
+.tabs a.tlink{flex:0 0 auto;display:flex;align-items:center;color:var(--muted);padding:13px 12px;font-size:15px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}
+.tabs a.tlink:hover{color:var(--navy)}
 .seg{display:flex;gap:8px;margin-bottom:14px}
 .seg button{margin:0;padding:11px 10px;font-size:15px}
 /* utama */
@@ -76,6 +78,19 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 .mdl h2{margin:0 0 4px;font-size:18px}
 .mdl .bb{display:flex;gap:8px}.mdl .bb button{flex:1}
 @media(min-width:600px){.mdl{align-items:center}}
+.ubk{display:flex;gap:12px;align-items:center;border:1px dashed #b9c6d0;border-radius:10px;padding:10px;background:#f6f8fa}
+.ubk.ada{border-style:solid;background:#fff}
+.ubk .th{flex:none;width:72px;height:96px;border-radius:8px;background:#e9eef2;display:flex;align-items:center;justify-content:center;font-size:11px;color:#6b7a86;overflow:hidden;border:0;padding:0;margin:0;cursor:zoom-in}
+.ubk .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ubk .th svg{width:30px;height:30px;opacity:.55}
+.ubk .tx{flex:1;min-width:0;font-size:13.5px}
+.ubk .tx b{display:block;font-size:14px}
+.ubk .tx .bb2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ubk .tx .bb2 button{width:auto;margin:0;padding:7px 12px;font-size:13.5px}
+.bklb{position:fixed;inset:0;z-index:80;background:rgba(10,20,30,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.bklb[hidden]{display:none}
+.bklb img{max-width:100%;max-height:calc(100vh - 90px);border-radius:8px;background:#fff}
+.bklb button{width:auto;margin:10px 0 0;padding:9px 18px}
 .pill{display:inline-block;font-size:12px;font-weight:600;background:#e8f2fa;color:var(--blue);border-radius:999px;padding:2px 10px;margin-right:6px}
 .search{margin-bottom:8px}
 /* gaji */
@@ -257,6 +272,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
     <button role="tab" data-t="poster" id="tPoster">Media / Poster</button>
     <button role="tab" data-t="ejen" id="tEjen" class="hide">Ejen</button>
     <button role="tab" data-t="pin" id="tPin" class="hide">Tukar PIN</button>
+    <a class="tlink" id="tNota" href="/nota-pd/" target="_blank" rel="noopener">Nota PD ↗</a>
     <button type="button" id="tOut">Keluar</button>
   </nav>
   <div class="tban" id="tutBan" hidden><img src="/affiliate/a/nasrol.jpg" alt="Nasrol"><div><b>Baru di sini? Tonton tutorial dulu</b><span>Saya tunjuk cara guna dashboard ni. Lebih kurang 2 minit.</span></div><button type="button" id="tutBanGo">▶ Mula tutorial</button></div>
@@ -518,10 +534,14 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
     <label for="uTempoh">Tempoh call (minit)</label><input id="uTempoh" type="number" inputmode="decimal" min="0.5" max="600" step="any" placeholder="cth 5">
     <label for="uProduk">Produk diminati</label><input id="uProduk" list="produkList">
     <label for="uCatatan">Catatan</label><textarea id="uCatatan"></textarea>
+    <label for="uBukti">Bukti call (screenshot call log)</label>
+    <div class="ubk" id="uBk"></div>
+    <input id="uBukti" type="file" accept="image/*" hidden>
     <div id="uMsg" class="msg"></div>
     <div class="bb"><button type="button" class="ghost" id="uBatal">Batal</button><button type="submit" id="uSimpan">Simpan</button></div>
   </form>
 </div>
+<div class="bklb" id="bkLb" hidden role="dialog" aria-modal="true" aria-label="Bukti call"><img id="bkLbImg" alt="Bukti call (screenshot call log)"><button type="button" class="ghost" id="bkLbTutup">Tutup</button></div>
 <div class="mdl" id="qrMdl" hidden role="dialog" aria-modal="true" aria-labelledby="qrT">
   <form class="qr-b" onsubmit="return false">
     <h2 id="qrT">QR</h2>
@@ -639,10 +659,36 @@ async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Mem
 $('cari').oninput=render;
 /* ---------- Ubah / Padam lead (qlUbah, qlPadam) ---------- */
 let uLead=null;
-function tutupUbah(){$('uMdl').hidden=true;uLead=null;}
+function tutupUbah(){$('uMdl').hidden=true;$('bkLb').hidden=true;uLead=null;uBaru=null;uThumb='';}
 function bukaUbah(x){uLead=x;$('uTtl').textContent='Ubah lead';$('uInfo').textContent=x.tarikh+' · '+(x.sumber||'');
   $('uNama').value=x.nama||'';$('uPanggilan').value=x.panggilan||'';$('uIc').value=x.ic||'';$('uTelefon').value=x.telefon||'';$('uProduk').value=x.produk||'';$('uTempoh').value=x.tempoh||'';$('uCatatan').value=x.catatan||'';
+  uBaru=null;$('uBukti').value='';lukisUBk();if(x.sah)muatUBk(x);
   $('uMsg').textContent='';$('uMsg').className='msg';$('uMdl').hidden=false;$('uNama').focus();}
+/* Bukti call dalam modal Ubah: papar bukti sedia ada (qlBuktiLihat), pilih/tukar screenshot (dihantar melalui qlBukti selepas Simpan) */
+let uBaru=null,uThumb='';const BKFULL=new Map();
+const BKIKON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="13" r="2"/><path d="m21 17-4.5-4.5L11 18"/></svg>';
+function lukisUBk(){const x=uLead||{},el=$('uBk');
+  if(uBaru){el.className='ubk ada';el.innerHTML=`<button type="button" class="th" data-lb="baru" aria-label="Lihat screenshot baru"><img alt="Screenshot baru" src="${uBaru}"></button><div class="tx"><b>Screenshot baru dipilih</b>Akan dimuat naik bila tekan Simpan.${x.sah?' Bukti lama akan diganti.':''}<div class="bb2"><button type="button" class="ghost" data-bk="pilih">Tukar</button><button type="button" class="ghost" data-bk="batal">Buang pilihan</button></div></div>`;return;}
+  if(x.sah){el.className='ubk ada';el.innerHTML=`<button type="button" class="th" data-lb="lama" aria-label="Lihat bukti call">${uThumb?`<img alt="Bukti call" src="${uThumb}">`:'Memuatkan…'}</button><div class="tx"><span class="pill sah">✓ Disahkan</span><b style="margin-top:6px">Bukti call sudah ada</b>Tekan gambar untuk besarkan.<div class="bb2"><button type="button" class="ghost" data-bk="pilih">Tukar screenshot</button></div></div>`;return;}
+  el.className='ubk';el.innerHTML=`<span class="th">${BKIKON}</span><div class="tx"><b>Belum ada bukti call</b>Screenshot butiran call log di phone. Lead dengan bukti dapat tanda hijau Disahkan.<div class="bb2"><button type="button" data-bk="pilih">+ Muat naik screenshot</button></div></div>`;}
+async function muatUBk(x){uThumb='';const k=x.row+'|'+x.telefon;
+  try{const g=await call('qlBuktiLihat',[TOKEN,x.row,x.telefon,'kecil']);if(uLead!==x)return;uThumb='data:'+g.mime+';base64,'+g.data;if(!g.kecil)BKFULL.set(k,uThumb);}
+  catch(e){if(uLead!==x)return;uThumb='';const t=$('uBk').querySelector('.th[data-lb="lama"]');if(t)t.textContent='Gagal dimuat';return;}
+  if(!uBaru)lukisUBk();}
+$('uBk').addEventListener('click',async e=>{const b=e.target.closest('[data-bk]'),l=e.target.closest('[data-lb]');
+  if(b&&b.dataset.bk==='pilih'){$('uBukti').value='';$('uBukti').click();return;}
+  if(b&&b.dataset.bk==='batal'){uBaru=null;lukisUBk();return;}
+  if(!l)return;const x=uLead;
+  if(l.dataset.lb==='baru'){bukaBkLb(uBaru);return;}
+  if(!x)return;const k=x.row+'|'+x.telefon;
+  bukaBkLb(uThumb);
+  try{if(!BKFULL.has(k)){const g=await call('qlBuktiLihat',[TOKEN,x.row,x.telefon,'besar']);BKFULL.set(k,'data:'+g.mime+';base64,'+g.data);}
+    if(!$('bkLb').hidden)$('bkLbImg').src=BKFULL.get(k);}catch(err){toast(err.message);}});
+$('uBukti').onchange=async()=>{const f=$('uBukti').files[0];if(!f)return;
+  try{uBaru=await kecilGambar(f);lukisUBk();}catch(err){$('uMsg').textContent=err.message;$('uMsg').className='msg err';}};
+function bukaBkLb(src){if(src)$('bkLbImg').src=src;else $('bkLbImg').removeAttribute('src');$('bkLb').hidden=false;}
+$('bkLbTutup').onclick=()=>{$('bkLb').hidden=true;};
+$('bkLb').addEventListener('click',e=>{if(e.target===$('bkLb'))$('bkLb').hidden=true;});
 $('uBatal').onclick=tutupUbah;
 $('uMdl').addEventListener('click',e=>{if(e.target===$('uMdl')&&!$('uSimpan').disabled)tutupUbah();});
 $('fUbah').onsubmit=async e=>{e.preventDefault();const x=uLead,b=$('uSimpan'),m=$('uMsg');if(!x)return;
@@ -650,8 +696,12 @@ $('fUbah').onsubmit=async e=>{e.preventDefault();const x=uLead,b=$('uSimpan'),m=
   if(!d.nama||!d.telefon){m.textContent='Nama dan telefon wajib.';m.className='msg err';return;}
   if(d.tempoh&&!(+d.tempoh>0&&+d.tempoh<=600)){m.textContent='Tempoh call mesti nombor minit (cth 5).';m.className='msg err';return;}
   busy(b,true,'Menyimpan…');$('uBatal').disabled=true;m.textContent='';
-  try{await call('qlUbah',[TOKEN,x.row,x.tarikh,x.telefon,d]);tutupUbah();toast('Lead dikemas kini: '+d.nama);await load();}
-  catch(err){m.textContent=err.message;m.className='msg err';}
+  let ubahOk=false;
+  try{const r=await call('qlUbah',[TOKEN,x.row,x.tarikh,x.telefon,d]);ubahOk=true;
+    if(uBaru){b.textContent='Memuat naik bukti…';await call('qlBukti',[TOKEN,(r&&r.row)||x.row,d.telefon,uBaru]);loadTop().then(renderUtama);}
+    tutupUbah();toast('Lead dikemas kini: '+d.nama+(uBaru?' · bukti call disimpan':''));await load();}
+  catch(err){if(ubahOk){tutupUbah();alert('Butiran lead tersimpan, tapi bukti call gagal dimuat naik: '+err.message+'\nCuba lagi melalui Ubah lead.');load();}
+    else{m.textContent=err.message;m.className='msg err';}}
   busy(b,false);$('uBatal').disabled=false;};
 $('rows').addEventListener('click',async e=>{
   const u=e.target.closest('.ub'),p=e.target.closest('.pd');if(!u&&!p)return;
