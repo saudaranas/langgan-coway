@@ -66,6 +66,11 @@ button:disabled{opacity:.6;cursor:default}
 @media(min-width:600px){.mdl{align-items:center}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:80;max-width:90vw}
 @media (max-width:420px){.grid{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;margin:14px 0 4px}
+.seg button{margin:0;padding:9px 10px;background:transparent;color:var(--navy);font-weight:600;border-radius:8px}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(20,33,43,.15)}
+.okbox{background:#e3f6ea;color:#17703a;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.lnk{background:none;border:0;padding:0;margin:0;width:auto;color:var(--blue);font-weight:600;font-size:13.5px;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -73,11 +78,38 @@ button:disabled{opacity:.6;cursor:default}
 <div id="loginView" class="login">
   <div class="card">
     <h1 style="font-size:20px;margin:0 0 4px">Team Grafik</h1>
-    <p class="hint" style="margin:0">Muat naik poster untuk ejen Coway. Masukkan PIN yang diberi oleh admin.</p>
-    <label for="pin">PIN</label>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
-    <button id="loginBtn">Masuk</button>
-    <p class="err" id="loginErr"></p>
+    <p class="hint" style="margin:0">Muat naik poster untuk ejen Coway. Log masuk dengan No WhatsApp dan PIN anda.</p>
+    <div class="seg" id="seg"><button type="button" data-v="masuk" class="on">Log masuk</button><button type="button" data-v="daftar">Daftar</button></div>
+    <div id="v_masuk">
+      <label for="wa">No WhatsApp</label>
+      <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" maxlength="20">
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8">
+      <button id="loginBtn">Masuk</button>
+      <div class="okbox hide" id="okMsg"></div>
+      <p class="err" id="loginErr"></p>
+      <p class="hint" style="margin:0">Belum ada akaun? Tekan <b>Daftar</b> di atas. Admin akan luluskan dahulu. <button type="button" class="lnk" id="keAdmin">Masuk dengan PIN admin</button></p>
+    </div>
+    <div id="v_admin" class="hide">
+      <label for="pinA">PIN admin</label>
+      <input id="pinA" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+      <button id="loginBtnA">Masuk</button>
+      <p class="err" id="loginErrA"></p>
+      <p class="hint" style="margin:0"><button type="button" class="lnk" id="keMasuk">Kembali ke log masuk No WhatsApp</button></p>
+    </div>
+    <div id="v_daftar" class="hide">
+      <label for="dfNama">Nama penuh</label>
+      <input id="dfNama" maxlength="60" autocomplete="name" placeholder="cth Nur Aina binti Ahmad">
+      <label for="dfWa">No WhatsApp</label>
+      <input id="dfWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" maxlength="20">
+      <label for="dfPin">Cipta PIN (4 hingga 8 digit)</label>
+      <input id="dfPin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8">
+      <label for="dfPin2">Ulang PIN</label>
+      <input id="dfPin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8">
+      <p class="hint" style="margin:6px 0 0">PIN ini rahsia anda. Ia disimpan dalam bentuk hash dan admin pun tidak boleh melihatnya. Elakkan PIN mudah seperti 1111 atau 1234.</p>
+      <button id="dfBtn">Hantar pendaftaran Team Grafik</button>
+      <p class="err" id="dfErr"></p>
+    </div>
   </div>
 </div>
 
@@ -135,19 +167,55 @@ button:disabled{opacity:.6;cursor:default}
   function showApp(){ $("loginView").classList.add("hide"); $("app").classList.remove("hide"); }
   function showLogin(msg){
     TOKEN = ""; try{ sessionStorage.removeItem("grf_token"); }catch(e){}
-    $("app").classList.add("hide"); $("loginView").classList.remove("hide"); $("loginErr").textContent = msg || "";
+    $("app").classList.add("hide"); $("loginView").classList.remove("hide"); mod("masuk"); $("loginErr").textContent = msg || "";
   }
-  async function login(pin, senyap){
-    $("loginErr").textContent = ""; const b = $("loginBtn"); b.disabled = true; b.textContent = "Menyemak…";
+  function mod(v){
+    ["masuk", "daftar", "admin"].forEach(k => $("v_" + k).classList.toggle("hide", k !== v));
+    document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.v === (v === "admin" ? "masuk" : v)));
+    $("loginErr").textContent = ""; $("loginErrA").textContent = ""; $("dfErr").textContent = "";
+  }
+  document.querySelectorAll("#seg button").forEach(b => b.onclick = () => { mod(b.dataset.v); $("okMsg").classList.add("hide"); });
+  $("keAdmin").onclick = () => { mod("admin"); $("pinA").focus(); };
+  $("keMasuk").onclick = () => mod("masuk");
+  try{ $("wa").value = localStorage.getItem("ak_wa_grafik") || ""; }catch(e){}
+  async function masuk(fn, args, btn, errEl, senyap){
+    errEl.textContent = ""; btn.disabled = true; btn.textContent = "Menyemak…";
     try{
-      const r = await call("grfLogin", pin);
+      const r = await call(fn, ...args);
       TOKEN = r.token; try{ sessionStorage.setItem("grf_token", TOKEN); }catch(e){}
-      $("pin").value = ""; showApp(); await load();
-    }catch(e){ if(!senyap) $("loginErr").textContent = e; }
-    b.disabled = false; b.textContent = "Masuk";
+      $("pin").value = ""; $("pinA").value = ""; $("okMsg").classList.add("hide"); showApp(); await load();
+    }catch(e){ if(!senyap) errEl.textContent = e; }
+    btn.disabled = false; btn.textContent = "Masuk";
   }
-  $("loginBtn").onclick = () => login($("pin").value.trim());
-  $("pin").onkeydown = e => { if(e.key === "Enter") login($("pin").value.trim()); };
+  function login(pin, senyap){ return masuk("grfLogin", [pin], $("loginBtnA"), $("loginErrA"), senyap); }
+  function loginWa(){
+    const wa = $("wa").value.trim(), pin = $("pin").value.trim();
+    if(!wa || !pin){ $("loginErr").textContent = "Isi No WhatsApp dan PIN."; return; }
+    try{ localStorage.setItem("ak_wa_grafik", wa); }catch(e){}
+    masuk("akLogin", ["grafik", wa, pin], $("loginBtn"), $("loginErr"));
+  }
+  $("loginBtn").onclick = loginWa;
+  $("pin").onkeydown = e => { if(e.key === "Enter") loginWa(); };
+  $("loginBtnA").onclick = () => login($("pinA").value.trim());
+  $("pinA").onkeydown = e => { if(e.key === "Enter") login($("pinA").value.trim()); };
+  $("dfBtn").onclick = async () => {
+    const nama = $("dfNama").value.trim(), wa = $("dfWa").value.trim(), p1 = $("dfPin").value.trim(), p2 = $("dfPin2").value.trim();
+    const e = $("dfErr"); e.textContent = "";
+    if(nama.length < 2){ e.textContent = "Sila isi nama penuh."; return; }
+    if(wa.replace(/\D/g, "").length < 9){ e.textContent = "Sila isi No WhatsApp yang betul."; return; }
+    if(!/^\d{4,8}$/.test(p1)){ e.textContent = "PIN mesti 4 hingga 8 digit nombor."; return; }
+    if(p1 !== p2){ e.textContent = "PIN dan ulang PIN tidak sama."; return; }
+    const b = $("dfBtn"), t = b.textContent; b.disabled = true; b.textContent = "Menghantar…";
+    try{
+      const r = await call("akDaftar", "grafik", nama, wa, p1, p2);
+      ["dfNama", "dfWa", "dfPin", "dfPin2"].forEach(k => $(k).value = "");
+      try{ localStorage.setItem("ak_wa_grafik", wa); }catch(x){}
+      mod("masuk"); $("wa").value = wa; $("pin").value = "";
+      const ok = $("okMsg"); ok.classList.remove("hide");
+      ok.textContent = "Terima kasih, " + r.nama + ". Pendaftaran dihantar dan sedang menunggu kelulusan admin. Selepas diluluskan, log masuk di sini dengan No WhatsApp dan PIN anda.";
+    }catch(x){ e.textContent = x; }
+    b.disabled = false; b.textContent = t;
+  };
   $("logout").onclick = () => showLogin("");
 
   function katOpts(sel, val){ sel.innerHTML = `<option value="">Pilih kategori</option>` + KAT.map(k => `<option${k === val ? " selected" : ""}>${esc(k)}</option>`).join(""); }
