@@ -109,6 +109,46 @@ button:disabled{opacity:.6;cursor:default}
 .ld .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13.5px;margin-top:6px}
 .ld .kv span{color:var(--muted)}
 .ld .kv div{min-width:0;overflow-wrap:anywhere}
+.ld{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px;align-items:start}
+.ld .isi{min-width:0}
+.ld .pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ld .sah{flex:none;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 9px;background:#e3f6ea;color:var(--green);white-space:nowrap}
+.bk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:170px;margin:0;padding:8px;border-radius:10px;border:1px dashed #b9c6d0;background:var(--panel);color:var(--muted);font-size:12.5px;font-weight:600;text-align:center;line-height:1.3}
+.bk svg{width:34px;height:34px;opacity:.55}
+button.bk{border:1px solid var(--line);background:#fff;color:var(--navy);cursor:zoom-in}
+.bk .th{width:100%;height:150px;border-radius:7px;background:var(--panel) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:500}
+.bk .th img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:7px;display:block}
+.bk .cap{font-size:12px}
+@media (max-width:560px){.ld{grid-template-columns:1fr}.bk{min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 10px}.bk svg{width:26px;height:26px}.bk .th{width:88px;height:110px;flex:none}}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(10,20,30,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.lb.hide{display:none}
+.lb img{max-width:100%;max-height:calc(100vh - 90px);border-radius:8px;background:#fff}
+.lb p{color:#fff;margin:10px 0 0;font-size:14px}
+.lb button{width:auto;margin:10px 0 0;padding:9px 18px}
+.hero .acts2{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+@media (max-width:560px){.hero .wrap{flex-wrap:wrap}.hero .acts2{width:100%;justify-content:flex-start}.hero .acts2 button,.hero .acts2 a.hbtn{padding:7px 11px;font-size:14px}}
+.hero a.hbtn{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 12px;font-weight:600;border-radius:10px;text-decoration:none;font-size:16px}
+#tutBtn.nyala{background:#e2b34a;color:#1d2a3a;border-color:#e2b34a}
+.tban{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff8e6;border:2px solid #e2b34a;border-radius:14px;padding:12px 14px;margin:0 0 14px}.tban[hidden]{display:none}
+.tban img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}.tban div{flex:1 1 200px;min-width:0}.tban b{display:block;font-size:15px;color:var(--navy)}.tban span{display:block;font-size:13.5px;color:#5b4a2a}
+.tban button{width:auto;margin:0;background:#e2b34a;color:#1d2a3a;font-weight:800}
+.npd{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.npd .ic{flex:none;width:42px;height:42px;border-radius:10px;background:#fff7ec;color:#9a5a0c;display:grid;place-items:center;font-size:20px}
+.npd b{display:block;color:var(--navy)}.npd span{display:block;font-size:13.5px;color:var(--muted)}
+.npd em{margin-left:auto;font-style:normal;font-weight:700;color:var(--blue);white-space:nowrap}
+.tut{position:fixed;inset:0;z-index:80}.tut[hidden]{display:none}
+.tut-spot{position:absolute;z-index:1;border-radius:14px;box-shadow:0 0 0 3px #e2b34a,0 0 0 8px rgba(226,179,74,.35),0 0 0 9999px rgba(8,20,36,.66);transition:all .35s ease;pointer-events:none}
+.tut-spot.none{left:50%!important;top:40%!important;width:0!important;height:0!important}
+.tut-b{position:fixed;z-index:2;left:12px;right:12px;bottom:14px;max-width:520px;margin:0 auto;background:#fff;border-radius:18px;padding:14px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:grid;grid-template-columns:52px 1fr;gap:4px 12px}
+.tut-b.atas{top:14px;bottom:auto}
+.tut-b .av{grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;overflow:hidden}.tut-b .av img{width:100%;height:100%;object-fit:cover}
+.tut-b .nm{font-weight:800;font-size:14px;color:var(--navy)}.tut-b .nm small{font-weight:600;color:var(--muted);margin-left:6px}
+.tut-b p{margin:0;font-size:15.5px;line-height:1.5}
+.tut-b .ctl{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:10px}
+.tut-b .ctl button{width:auto;margin:0;padding:10px 16px}
+.tut-b .ctl .sk{margin-right:auto;background:none;color:var(--muted);font-weight:600;padding:8px 4px}
+.tut-b .ctl .snd{background:none;color:var(--navy);border:1px solid var(--line);padding:8px 10px;font-size:16px;line-height:1}
+@media (prefers-reduced-motion:reduce){.tut-spot{transition:none}}
 .lnk{background:none;border:0;padding:0;margin:0;width:auto;color:var(--blue);font-weight:600;font-size:13.5px;text-decoration:underline;cursor:pointer}
 </style>
 </head>
@@ -155,9 +195,11 @@ button:disabled{opacity:.6;cursor:default}
 <div id="app" class="hide">
   <div class="hero"><div class="wrap">
     <div><div class="tag">Paparan HM</div><h1>Qualified lead ejen</h1><small id="sub">Memuatkan…</small></div>
-    <button id="logout">Keluar</button>
+    <div class="acts2"><button type="button" id="tutBtn" aria-label="Tutorial">? Tutorial</button><a class="hbtn" id="notaPdTop" href="/nota-pd/" target="_blank" rel="noopener">Nota PD</a><button id="logout">Keluar</button></div>
   </div></div>
   <main class="wrap">
+    <div class="tban" id="tutBan" hidden><img src="/affiliate/a/nasrol.jpg" alt="Nasrol"><div><b>Baru di sini? Dengar tutorial dulu</b><span>Saya tunjuk cara guna Paparan HM. Lebih kurang 1 minit 30 saat.</span></div><button type="button" id="tutBanGo">▶ Mula tutorial</button></div>
+    <a class="card npd" id="notaPd" href="/nota-pd/" target="_blank" rel="noopener"><span class="ic">📘</span><div><b>Nota PD</b><span>Nota belajar team PD: skrip voucher, sales framework, rookie orientation.</span></div><em>Buka ↗</em></a>
     <details class="pd" id="panduan">
       <summary>Panduan ringkas HM</summary>
       <div class="in">
@@ -177,6 +219,11 @@ button:disabled{opacity:.6;cursor:default}
         <p>Setiap batang = jumlah lead pasukan sehari. Batang kelabu = hari tiada lead langsung.</p>
         <h4>Butiran lead dan tempoh call</h4>
         <p>Tekan <b>Lihat lead</b> pada kad ejen, atau <b>Senarai lead</b> untuk semua ejen. Ikut julat tarikh yang ditapis (tanpa tapisan: bulan ini). <b>Tempoh call</b> ialah minit ejen bercakap dengan lead (ejen isi sendiri). Tanda "-" = lead lama sebelum ada ruangan ni.</p>
+        <p><b>Bukti call</b> di sebelah kanan setiap lead ialah screenshot call log yang ejen muat naik. Tekan gambar untuk besarkan. Lead dengan bukti ada tanda hijau <b>Disahkan</b>. Ejen muat naik bukti dari dashboard ejen (butang + Bukti call atau dalam Ubah lead).</p>
+        <h4>Nota PD</h4>
+        <p>Tekan <b>Nota PD</b> (di atas) untuk buka nota belajar team PD. Kongsi dengan ejen baru.</p>
+        <h4>Tutorial suara</h4>
+        <p>Tekan <b>? Tutorial</b> di atas untuk dengar semula panduan langkah demi langkah.</p>
         <h4>Data peribadi (PDPA)</h4>
         <p>No IC tidak dipaparkan. No telefon cuma 4 digit akhir. Jangan screenshot atau kongsi data lead di luar.</p>
         <h4>Sesi</h4>
@@ -201,6 +248,7 @@ button:disabled{opacity:.6;cursor:default}
       <p class="hint" style="margin:8px 0 0" id="rangeInfo">Tanpa tapisan: trend 14 hari terakhir.</p>
     </div>
 
+    <div class="lb hide" id="lb" role="dialog" aria-modal="true" aria-label="Bukti call"><img id="lbImg" alt="Bukti call (screenshot call log)"><p id="lbTxt"></p><button type="button" class="ghost" id="lbTutup">Tutup</button></div>
     <div class="card hide" id="lv">
       <div class="bar"><h2 id="lvT">Senarai lead</h2><button class="ghost sm" id="lvTutup">Tutup</button></div>
       <div class="lsel">
@@ -208,6 +256,7 @@ button:disabled{opacity:.6;cursor:default}
         <button class="ghost sm" id="lvMuat" style="min-height:46px">Muat semula</button>
       </div>
       <p class="hint" id="lvInfo" style="margin:8px 0"></p>
+      <div class="chips" id="lvF" style="margin:0 0 10px"><button type="button" data-b="semua" class="on">Semua</button><button type="button" data-b="ada">Ada bukti call</button><button type="button" data-b="tiada">Belum ada bukti</button></div>
       <div class="list" id="lvList"></div>
     </div>
 
@@ -223,6 +272,10 @@ button:disabled{opacity:.6;cursor:default}
 </div>
 <div class="toast" id="toast"></div>
 
+<div class="tut" id="tut" hidden role="dialog" aria-label="Tutorial"><div class="tut-spot" id="tutSpot"></div>
+  <div class="tut-b"><div class="av" id="tutAv"><img src="/affiliate/a/nasrol.jpg" alt="Nasrol" onerror="this.remove();document.getElementById('tutAv').textContent='N'"></div>
+  <div class="nm">Nasrol <small id="tutN"></small></div><p id="tutP"></p>
+  <div class="ctl"><button type="button" class="sk" id="tutSk">Langkau</button><button type="button" class="snd" id="tutSnd" aria-label="Bisukan suara">🔊</button><button type="button" class="ghost" id="tutBk">‹</button><button type="button" id="tutNx">Seterusnya</button></div></div></div>
 <script>
   const API = "https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
   const $ = id => document.getElementById(id);
@@ -258,7 +311,7 @@ button:disabled{opacity:.6;cursor:default}
     try{
       const r = await call(fn, ...args);
       TOKEN = r.token; try{ sessionStorage.setItem("hm_token", TOKEN); }catch(e){}
-      $("pin").value = ""; $("pinA").value = ""; $("okMsg").classList.add("hide"); showApp(); await load();
+      $("pin").value = ""; $("pinA").value = ""; $("okMsg").classList.add("hide"); showApp(); await load(); tutSedia();
     }catch(e){ if(!senyap) errEl.textContent = e; }
     btn.disabled = false; btn.textContent = "Masuk";
   }
@@ -383,10 +436,23 @@ button:disabled{opacity:.6;cursor:default}
       $("lvT").textContent = "Senarai lead · " + nm;
       $("lvInfo").textContent = `${tglY(r.dari)} hingga ${tglY(r.hingga)}${JULAT ? "" : " (bulan ini)"} · ${r.jumlah} lead` +
         (r.tempohPurata != null ? ` · purata call ${r.tempohPurata} min (${r.tempohAda} lead ada tempoh)` : " · belum ada tempoh call") +
+        ` · ${r.buktiAda || 0}/${r.jumlah} lead ada bukti call` +
         (r.dipapar < r.jumlah ? ` · ${r.dipapar} terbaru dipaparkan` : "") + (r.dipotong ? " · julat dihadkan 92 hari" : "");
-      $("lvList").innerHTML = r.leads.length ? r.leads.map(x => `<div class="ld">
+      LVD = r.leads; lukisLead();
+    }catch(e){
+      if(/Sesi tamat/.test(String(e))) showLogin(String(e)); else $("lvList").innerHTML = `<div class="empty">${esc(e)}</div>`;
+    }
+    $("lvMuat").disabled = false;
+  }
+  let LVD = [], LVB = "semua", LBID = "";
+  const IKON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="13" r="2"/><path d="m21 17-4.5-4.5L11 18"/></svg>`;
+  const THUMB = new Map(), FULL = new Map();
+  function lukisLead(){
+    const f = LVD.filter(x => LVB === "semua" || (LVB === "ada" ? x.bukti : !x.bukti));
+    $("lvList").innerHTML = f.length ? f.map(x => `<div class="ld">
+      <div class="isi">
         <div class="top"><div><b>${esc(x.panggilan || x.nama || "-")}</b>${x.panggilan && x.nama ? `<div class="m">${esc(x.nama)}</div>` : ""}</div>
-          <span class="tp${x.tempoh ? "" : " x"}">${x.tempoh ? "Call " + esc(x.tempoh) + " min" : "Call -"}</span></div>
+          <div class="pills">${x.bukti ? `<span class="sah">✓ Disahkan</span>` : ""}<span class="tp${x.tempoh ? "" : " x"}">${x.tempoh ? "Call " + esc(x.tempoh) + " min" : "Call -"}</span></div></div>
         <div class="kv">
           <span>Tarikh</span><div>${esc(x.tarikh)}</div>
           <span>Ejen</span><div>${esc(x.ejen)}</div>
@@ -395,20 +461,101 @@ button:disabled{opacity:.6;cursor:default}
           <span>No telefon</span><div>${esc(x.telefon || "-")}</div>
           <span>Tempoh call</span><div>${x.tempoh ? esc(x.tempoh) + " minit" : "-"}</div>
           ${x.catatan ? `<span>Catatan</span><div>${esc(x.catatan)}</div>` : ""}
-        </div></div>`).join("") : `<div class="empty">Tiada lead untuk julat ini.</div>`;
-    }catch(e){
-      if(/Sesi tamat/.test(String(e))) showLogin(String(e)); else $("lvList").innerHTML = `<div class="empty">${esc(e)}</div>`;
-    }
-    $("lvMuat").disabled = false;
+        </div>
+      </div>
+      ${x.bukti && x.bid
+        ? `<button type="button" class="bk" data-bid="${esc(x.bid)}" data-nm="${esc(x.panggilan || x.nama || "")}" aria-label="Lihat bukti call ${esc(x.panggilan || x.nama || "")}"><span class="th" data-th="${esc(x.bid)}">Memuatkan…</span><span class="cap">Bukti call · tekan untuk besarkan</span></button>`
+        : `<div class="bk">${IKON}<span>Belum ada bukti call</span></div>`}
+    </div>`).join("") : `<div class="empty">${LVD.length ? "Tiada lead untuk tapisan ini." : "Tiada lead untuk julat ini."}</div>`;
+    muatThumb();
   }
+  let thumbJalan = 0;
+  function letakThumb(bid, url){
+    document.querySelectorAll(`[data-th="${CSS.escape(bid)}"]`).forEach(el => { el.innerHTML = url ? `<img alt="Bukti call" src="${url}">` : "Gagal dimuat"; });
+  }
+  function muatThumb(){
+    const q = [...new Set([...document.querySelectorAll("[data-th]")].map(e => e.dataset.th))];
+    q.forEach(bid => { if(THUMB.has(bid)) letakThumb(bid, THUMB.get(bid)); });
+    const tunggu = q.filter(bid => !THUMB.has(bid));
+    const kerja = async () => {
+      while(tunggu.length){
+        const bid = tunggu.shift(); if(THUMB.has(bid)) { letakThumb(bid, THUMB.get(bid)); continue; }
+        try{ const g = await call("hmBukti", TOKEN, bid, "kecil"); THUMB.set(bid, `data:${g.mime};base64,${g.data}`); if(!g.kecil) FULL.set(bid, THUMB.get(bid)); }
+        catch(e){ if(/Sesi tamat/.test(String(e))) { showLogin(String(e)); return; } THUMB.set(bid, ""); }
+        letakThumb(bid, THUMB.get(bid));
+      }
+    };
+    for(let i = 0; i < 3 && thumbJalan < 3; i++){ thumbJalan++; kerja().finally(() => thumbJalan--); }
+  }
+  async function bukaBukti(bid, nm){
+    LBID = bid; $("lbTxt").textContent = "Memuatkan bukti call" + (nm ? " · " + nm : "") + "…";
+    $("lbImg").removeAttribute("src"); if(THUMB.get(bid)) $("lbImg").src = THUMB.get(bid);
+    $("lb").classList.remove("hide"); $("lbTutup").focus();
+    try{
+      if(!FULL.has(bid)){ const g = await call("hmBukti", TOKEN, bid, "besar"); FULL.set(bid, `data:${g.mime};base64,${g.data}`); }
+      if(LBID === bid){ $("lbImg").src = FULL.get(bid); $("lbTxt").textContent = "Bukti call" + (nm ? " · " + nm : "") + ". Jangan kongsi di luar."; }
+    }catch(e){ if(/Sesi tamat/.test(String(e))) { tutupLb(); showLogin(String(e)); return; } if(LBID === bid) $("lbTxt").textContent = String(e); }
+  }
+  function tutupLb(){ LBID = ""; $("lb").classList.add("hide"); $("lbImg").removeAttribute("src"); }
+  $("lbTutup").onclick = tutupLb;
+  $("lb").addEventListener("click", e => { if(e.target === $("lb")) tutupLb(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("lb").classList.contains("hide")) tutupLb(); });
+  $("lvList").addEventListener("click", e => { const b = e.target.closest("button.bk"); if(b) bukaBukti(b.dataset.bid, b.dataset.nm); });
+  $("lvF").addEventListener("click", e => { const b = e.target.closest("button[data-b]"); if(!b) return;
+    LVB = b.dataset.b; $("lvF").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); lukisLead(); });
   $("list").addEventListener("click", e => { const b = e.target.closest(".lbtn"); if(b) bukaLead(b.dataset.ej); });
   $("semuaLead").onclick = () => bukaLead("");
   $("lvEj").onchange = muatLead;
   $("lvMuat").onclick = muatLead;
   $("lvTutup").onclick = () => $("lv").classList.add("hide");
 
+  /* ---------- tutorial suara (enjin sama seperti /ejen; audio /hm/a/tut/tN.mp3, suara Nasrol) ---------- */
+  /* [sasaran, teks, nombor audio, perlu senarai lead dibuka] */
+  const TUT = [
+    ["#stats", "Assalamualaikum! Saya Nasrol. Ini Paparan HM untuk pantau lead team. Lain kali, log masuk dengan No WhatsApp dan PIN yang awak daftar. Kotak di atas tunjuk lead team hari ini, minggu ini dan bulan ini.", 1],
+    ["#list", "Ini kad setiap ejen. Kuning = belum ada lead hari ini. Merah = 3 hari atau lebih tiada lead. Tekan Perlu follow-up untuk tapis, kemudian tegur dengan baik dan bantu ejen.", 2],
+    ["#semuaLead", "Nak tengok lead satu-satu? Tekan Lihat lead pada kad ejen, atau Senarai lead untuk semua ejen. Dalam senarai, pilih nama ejen di kotak Ejen untuk tapis.", 3],
+    ["#lv", "Setiap kad lead tunjuk tarikh, ejen, produk, sumber dan catatan. No telefon cuma 4 digit akhir dan IC tidak dipaparkan. Jangan screenshot atau kongsi data lead di luar.", 4, 1],
+    ["#lvList .tp", "Tempoh call = berapa minit ejen bercakap dengan lead (ejen isi sendiri). Tanda \"-\" = lead lama sebelum ruangan ini wujud.", 5, 1],
+    ["#lvList .bk", "Sebelah kanan ialah Bukti call: screenshot call log dari phone ejen. Tekan gambar untuk besarkan. Lead dengan bukti dapat tanda hijau Disahkan. Kalau kosong, minta ejen muat naik dari dashboard ejen.", 6, 1],
+    ["#notaPd", "Ini Nota PD. Semua nota belajar team PD ada di sini: skrip voucher, sales framework dan nota rookie orientation. Kongsi dengan ejen baru.", 7],
+    ["#tutBtn", "Siap! Tekan ? Tutorial di atas kalau nak dengar semula. Terima kasih jaga team, jom sama-sama naikkan team!", 8]
+  ];
+  let tutI = 0, tutAuto = false, tutGen = 0;
+  const tutAu = new Audio(); tutAu.preload = "none"; tutAu.onerror = () => {};
+  let tutBisu = false; try{ tutBisu = localStorage.getItem("hmTutBisu") === "1"; }catch(e){}
+  function tutSndUI(){ $("tutSnd").textContent = tutBisu ? "🔇" : "🔊"; $("tutSnd").setAttribute("aria-label", tutBisu ? "Hidupkan suara" : "Bisukan suara"); }
+  function tutMain(n){ try{ tutAu.pause(); }catch(e){} if(tutBisu || !n) return; try{ tutAu.src = "/hm/a/tut/t" + n + ".mp3?1"; const p = tutAu.play(); if(p && p.catch) p.catch(() => {}); }catch(e){} }
+  function tutBox(sel){ const el = document.querySelector(sel); if(!el || !el.getClientRects().length) return null; return el; }
+  const tunggu = ms => new Promise(r => setTimeout(r, ms));
+  async function tutTunjuk(){
+    const g = ++tutGen, [sel, txt, n, perluLv] = TUT[tutI], kad = document.querySelector(".tut-b"), sp = $("tutSpot");
+    $("tutN").textContent = (tutI + 1) + " / " + TUT.length; $("tutP").textContent = txt; $("tutBk").hidden = tutI === 0;
+    $("tutNx").textContent = tutI === TUT.length - 1 ? "Selesai" : "Seterusnya"; tutMain(n);
+    if(perluLv && $("lv").classList.contains("hide")){ sp.classList.add("none"); bukaLead(""); for(let i = 0; i < 40 && g === tutGen && $("lvMuat").disabled; i++) await tunggu(150); await tunggu(400); }
+    if(g !== tutGen) return;
+    kad.classList.remove("atas"); const el = tutBox(sel); if(!el){ sp.classList.add("none"); return; }
+    sp.classList.remove("none"); const r0 = el.getBoundingClientRect(); scrollTo(0, scrollY + r0.top - 80);
+    setTimeout(() => { if(g !== tutGen) return; let r = el.getBoundingClientRect(); const bh = kad.offsetHeight + 24, H = innerHeight;
+      const atas = r.bottom > H - bh && r.top + Math.min(r.height, H) / 2 > H / 2; kad.classList.toggle("atas", atas);
+      if(atas && r.top < bh + 8){ scrollTo(0, scrollY + r.top - bh - 14); r = el.getBoundingClientRect(); }
+      const maxH = atas ? H - r.top - 8 : H - bh - r.top - 8;
+      Object.assign(sp.style, { left: (r.left - 6) + "px", top: (r.top - 6) + "px", width: (r.width + 12) + "px", height: Math.max(50, Math.min(r.height + 12, maxH)) + "px" }); }, 150);
+  }
+  function tutSiap(){ try{ return !!localStorage.getItem("hmTutSiap"); }catch(e){ return false; } }
+  function tutBan(){ const s = tutSiap(); $("tutBan").hidden = s; $("tutBtn").classList.toggle("nyala", !s); }
+  function tutMula(){ tutI = 0; $("tut").hidden = false; tutTunjuk(); }
+  function tutTamat(){ tutGen++; $("tut").hidden = true; try{ tutAu.pause(); }catch(e){} try{ localStorage.setItem("hmTutSiap", "1"); }catch(e){} tutBan(); scrollTo(0, 0); }
+  function tutSedia(){ tutBan(); if(!tutAuto && !tutSiap()){ tutAuto = true; setTimeout(tutMula, 700); } }
+  $("tutNx").onclick = () => { if(++tutI >= TUT.length) tutTamat(); else tutTunjuk(); };
+  $("tutBk").onclick = () => { if(tutI > 0){ tutI--; tutTunjuk(); } };
+  $("tutSk").onclick = tutTamat; $("tutBtn").onclick = tutMula; $("tutBanGo").onclick = tutMula;
+  $("tutSnd").onclick = () => { tutBisu = !tutBisu; try{ localStorage.setItem("hmTutBisu", tutBisu ? "1" : "0"); }catch(e){} tutSndUI(); if(tutBisu){ try{ tutAu.pause(); }catch(e){} } else if(!$("tut").hidden) tutMain(TUT[tutI][2]); };
+  tutSndUI();
+  addEventListener("resize", () => { if(!$("tut").hidden) tutTunjuk(); });
+
   (async () => {
-    if(TOKEN){ showApp(); await load(); return; }
+    if(TOKEN){ showApp(); await load(); tutSedia(); return; }
     let adminPin = ""; try{ adminPin = sessionStorage.getItem("pin") || ""; }catch(e){}
     if(adminPin) await login(adminPin, true);
   })();
