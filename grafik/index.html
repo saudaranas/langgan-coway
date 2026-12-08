@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#163a5c">
+<title>Team Grafik · Poster Ejen Coway</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#163a5c;--ink:#14212b;--muted:#55636e;--line:#dbe2e7;--panel:#f3f6f8;--blue:#1c7ab8;--green:#1f8a4c;--red:#c0392b;--amber:#9a5b00}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--panel)}
+.hero{background:var(--navy);color:#fff;padding:18px 16px 16px}
+.wrap{max-width:760px;margin:0 auto}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9fd0f3}
+.hero h1{font-size:22px;margin:2px 0 0;line-height:1.25}
+.hero small{display:block;color:#c3d3e2;font-size:14px;margin-top:2px}
+.hero button{width:auto;margin:0;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 12px;font-weight:600}
+main{padding:14px 14px 56px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:17px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2>div{min-width:0}
+button{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+button.sm{width:auto;margin:0;padding:7px 11px;font-size:13.5px}
+button.del{background:#fff;color:#b42318;border:1px solid #f1c3bd}
+button:disabled{opacity:.6;cursor:default}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:20px}
+.hint{font-size:13.5px;color:var(--muted)}
+.hide{display:none!important}
+.login{max-width:380px;margin:10vh auto 0;padding:0 16px}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;margin:0;font-weight:400;background:var(--panel)}
+.drop b{display:block;color:var(--navy);font-size:16px}
+.prevs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
+.prevs figure{margin:0;position:relative;background:var(--panel);border-radius:8px;overflow:hidden;aspect-ratio:3/4}
+.prevs img{width:100%;height:100%;object-fit:cover;display:block}
+.prevs figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(20,33,43,.72);color:#fff;font-size:11px;padding:3px 5px;line-height:1.3}
+.prevs figcaption.ok{background:rgba(31,138,76,.9)}.prevs figcaption.no{background:rgba(192,57,43,.9)}
+.prevs .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:rgba(0,0,0,.6);font-size:14px;line-height:24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 2px 10px}
+.bar h2{margin:0;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ps{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ps.off{opacity:.6}
+.ps .im{aspect-ratio:3/4;background:var(--panel);display:block;width:100%;object-fit:cover}
+.ps .bd{padding:8px 10px;flex:1;display:flex;flex-direction:column;gap:4px}
+.ps b{font-size:14px;line-height:1.3}
+.ps small{color:var(--muted);font-size:12px;line-height:1.35}
+.ps .acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;background:#e3f6ea;color:#17703a}
+.pill.off{background:#fde8e6;color:var(--red)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:24px;text-align:center;color:var(--muted)}
+.mdl{position:fixed;inset:0;z-index:60;background:rgba(20,33,43,.5);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.mdl[hidden]{display:none}
+.mdl form{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.mdl h2{margin:0 0 4px;font-size:18px}
+.mdl .bb{display:flex;gap:8px}.mdl .bb button{flex:1}
+@media(min-width:600px){.mdl{align-items:center}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:80;max-width:90vw}
+@media (max-width:420px){.grid{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login">
+  <div class="card">
+    <h1 style="font-size:20px;margin:0 0 4px">Team Grafik</h1>
+    <p class="hint" style="margin:0">Muat naik poster untuk ejen Coway. Masukkan PIN yang diberi oleh admin.</p>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
+    <button id="loginBtn">Masuk</button>
+    <p class="err" id="loginErr"></p>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <div class="hero"><div class="wrap">
+    <div><div class="tag">Team Grafik</div><h1>Poster ejen</h1><small id="sub">Memuatkan…</small></div>
+    <button id="logout">Keluar</button>
+  </div></div>
+  <main class="wrap">
+    <form class="card" id="fUp" autocomplete="off">
+      <h2>Muat naik poster</h2>
+      <label class="drop" for="files"><b>Pilih gambar</b>JPG, PNG atau WEBP. Boleh pilih banyak sekali gus. Gambar besar dikecilkan automatik (maks 2000px, ~2MB).</label>
+      <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <div class="prevs" id="prevs"></div>
+      <label for="tajuk">Tajuk *</label>
+      <input id="tajuk" maxlength="100" placeholder="cth Promosi Disember: voucher RM20 sebulan">
+      <div class="row2">
+        <div><label for="kategori">Kategori *</label><select id="kategori"></select></div>
+        <div><label for="produk">Produk (pilihan)</label><input id="produk" maxlength="80" placeholder="cth Tilam Prime Lite"></div>
+      </div>
+      <p class="hint" id="tajukHint" style="margin:6px 0 0">Jika lebih daripada satu gambar, tajuk diberi nombor (1), (2) dan seterusnya.</p>
+      <button type="submit" id="btnUp">Muat naik</button>
+      <p class="err" id="upMsg" style="color:var(--muted)"></p>
+    </form>
+
+    <div class="bar"><h2 id="listTitle">Poster saya</h2><span class="hint" id="cnt"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint" style="margin-top:14px">Poster aktif terus keluar di Dashboard Ejen (menu Media / Poster). Sembunyi untuk tarik balik sementara; Padam untuk buang terus.</p>
+  </main>
+</div>
+
+<div class="mdl" id="eMdl" hidden role="dialog" aria-modal="true" aria-labelledby="eTtl">
+  <form id="fEdit" autocomplete="off">
+    <h2 id="eTtl">Ubah poster</h2>
+    <label for="eTajuk">Tajuk *</label><input id="eTajuk" maxlength="100" required>
+    <label for="eKat">Kategori *</label><select id="eKat"></select>
+    <label for="eProduk">Produk (pilihan)</label><input id="eProduk" maxlength="80">
+    <div class="bb"><button type="button" class="ghost" id="eBatal">Batal</button><button type="submit" id="eSimpan">Simpan</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const API = "https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec";
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const toast = (m, ms) => { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", ms || 3000); };
+  const call = (fn, ...args) => fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: fn, args: args }) })
+    .then(r => r.json(), () => { throw "Tiada sambungan internet. Cuba lagi."; })
+    .then(r => { if(!r.ok){ if(/Sesi tamat/.test(r.error || "")) setTimeout(() => showLogin(r.error), 50); throw r.error || "Ralat pelayan."; } return r.data; });
+
+  let TOKEN = "", ROLE = "", KAT = [], LIST = [], FILES = [], EDIT = null;
+  try{ TOKEN = sessionStorage.getItem("grf_token") || ""; }catch(e){}
+
+  function showApp(){ $("loginView").classList.add("hide"); $("app").classList.remove("hide"); }
+  function showLogin(msg){
+    TOKEN = ""; try{ sessionStorage.removeItem("grf_token"); }catch(e){}
+    $("app").classList.add("hide"); $("loginView").classList.remove("hide"); $("loginErr").textContent = msg || "";
+  }
+  async function login(pin, senyap){
+    $("loginErr").textContent = ""; const b = $("loginBtn"); b.disabled = true; b.textContent = "Menyemak…";
+    try{
+      const r = await call("grfLogin", pin);
+      TOKEN = r.token; try{ sessionStorage.setItem("grf_token", TOKEN); }catch(e){}
+      $("pin").value = ""; showApp(); await load();
+    }catch(e){ if(!senyap) $("loginErr").textContent = e; }
+    b.disabled = false; b.textContent = "Masuk";
+  }
+  $("loginBtn").onclick = () => login($("pin").value.trim());
+  $("pin").onkeydown = e => { if(e.key === "Enter") login($("pin").value.trim()); };
+  $("logout").onclick = () => showLogin("");
+
+  function katOpts(sel, val){ sel.innerHTML = `<option value="">Pilih kategori</option>` + KAT.map(k => `<option${k === val ? " selected" : ""}>${esc(k)}</option>`).join(""); }
+
+  async function load(){
+    try{
+      const r = await call("psSaya", TOKEN);
+      ROLE = r.peranan; KAT = r.kategori || []; LIST = r.poster || [];
+      const v = $("kategori").value; katOpts($("kategori"), v);
+      $("sub").textContent = "Hai, " + r.nama + (ROLE === "admin" ? " (admin: semua poster)" : "");
+      $("listTitle").textContent = ROLE === "admin" ? "Semua poster" : "Poster saya";
+      render();
+    }catch(e){ if(!/Sesi tamat/.test(String(e))) toast(e, 5000); }
+  }
+
+  function render(){
+    $("cnt").textContent = LIST.length + " poster";
+    if(!LIST.length){ $("grid").innerHTML = `<div class="empty" style="grid-column:1/-1">Belum ada poster. Muat naik poster pertama di atas.</div>`; return; }
+    $("grid").innerHTML = LIST.map(p => `<div class="ps${p.aktif ? "" : " off"}">
+      <a href="${esc(p.url)}" target="_blank" rel="noopener"><img class="im" src="${esc(p.thumb)}" alt="${esc(p.tajuk)}" loading="lazy" referrerpolicy="no-referrer"></a>
+      <div class="bd"><b>${esc(p.tajuk)}</b>
+        <small>${esc(p.kategori)}${p.produk ? " · " + esc(p.produk) : ""}<br>${esc(p.tarikh)}${ROLE === "admin" ? " · " + esc(p.oleh) : ""}</small>
+        <span>${p.aktif ? `<span class="pill">Aktif</span>` : `<span class="pill off">Tersembunyi</span>`}</span>
+        <div class="acts">
+          <button type="button" class="ghost sm" data-ubah="${esc(p.id)}">Ubah</button>
+          <button type="button" class="ghost sm" data-aktif="${esc(p.id)}">${p.aktif ? "Sembunyi" : "Papar"}</button>
+          <button type="button" class="del sm" data-padam="${esc(p.id)}">Padam</button>
+        </div></div></div>`).join("");
+  }
+  $("grid").onclick = async e => {
+    const b = e.target.closest("button"); if(!b) return;
+    const id = b.dataset.ubah || b.dataset.aktif || b.dataset.padam; const p = LIST.find(x => x.id === id); if(!p) return;
+    if(b.dataset.ubah){ EDIT = p; $("eTajuk").value = p.tajuk; katOpts($("eKat"), p.kategori); $("eProduk").value = p.produk || ""; $("eMdl").hidden = false; return; }
+    if(b.dataset.padam && !confirm(`Padam poster "${p.tajuk}"? Gambar akan dibuang dari Drive dan ejen tidak lagi nampak.`)) return;
+    b.disabled = true;
+    try{
+      if(b.dataset.padam){ await call("psPadam", TOKEN, id); LIST = LIST.filter(x => x.id !== id); toast("Poster dipadam."); }
+      else { const n = await call("psUbah", TOKEN, id, { aktif: !p.aktif }); Object.assign(p, n); toast(n.aktif ? "Poster dipaparkan kepada ejen." : "Poster disembunyikan."); }
+      render();
+    }catch(err){ toast(err, 5000); b.disabled = false; }
+  };
+  $("eBatal").onclick = () => { $("eMdl").hidden = true; EDIT = null; };
+  $("fEdit").onsubmit = async e => {
+    e.preventDefault(); if(!EDIT) return;
+    if(!$("eKat").value){ toast("Pilih kategori."); return; }
+    const b = $("eSimpan"); b.disabled = true;
+    try{
+      const n = await call("psUbah", TOKEN, EDIT.id, { tajuk: $("eTajuk").value, kategori: $("eKat").value, produk: $("eProduk").value });
+      Object.assign(EDIT, n); render(); $("eMdl").hidden = true; EDIT = null; toast("Poster dikemas kini.");
+    }catch(err){ toast(err, 5000); }
+    b.disabled = false;
+  };
+
+  /* pilih & mampat gambar (maks 2000px sisi panjang, sasaran <= 2MB) */
+  const MAXPX = 2000, MAXB = 2 * 1024 * 1024, JENIS = ["image/jpeg", "image/png", "image/webp"];
+  const toBlob = (c, t, q) => new Promise(r => c.toBlob(r, t, q));
+  const keDataUrl = b => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = rej; f.readAsDataURL(b); });
+  function bacaImej(file){
+    return new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { URL.revokeObjectURL(u); res(img); }; img.onerror = () => { URL.revokeObjectURL(u); rej("Gambar tidak dapat dibaca."); }; img.src = u; });
+  }
+  async function mampat(file){
+    const img = await bacaImej(file);
+    const s = Math.min(1, MAXPX / Math.max(img.naturalWidth, img.naturalHeight));
+    if(s === 1 && file.size <= MAXB) return { blob: file, mime: file.type };
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    const x = c.getContext("2d");
+    if(file.type === "image/png"){
+      x.drawImage(img, 0, 0, c.width, c.height);
+      const p = await toBlob(c, "image/png"); if(p && p.size <= MAXB) return { blob: p, mime: "image/png" };
+    }
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    let q = .9, b = await toBlob(c, "image/jpeg", q);
+    while(b && b.size > MAXB && q > .5){ q -= .1; b = await toBlob(c, "image/jpeg", q); }
+    return { blob: b, mime: "image/jpeg" };
+  }
+  function renderPrev(){
+    $("prevs").innerHTML = FILES.map((f, i) => `<figure><img src="${f.url}" alt=""><button type="button" class="x" data-i="${i}" aria-label="Buang">×</button><figcaption class="${f.st || ""}">${esc(f.msg || (f.file.name.length > 18 ? f.file.name.slice(0, 16) + "…" : f.file.name))}</figcaption></figure>`).join("");
+    $("tajukHint").classList.toggle("hide", FILES.length < 2);
+  }
+  $("files").onchange = e => {
+    [...e.target.files].forEach(f => {
+      if(!JENIS.includes(f.type)){ toast(f.name + ": hanya JPG, PNG atau WEBP."); return; }
+      FILES.push({ file: f, url: URL.createObjectURL(f) });
+    });
+    e.target.value = ""; renderPrev();
+  };
+  $("prevs").onclick = e => { const b = e.target.closest("[data-i]"); if(!b) return; const f = FILES.splice(+b.dataset.i, 1)[0]; if(f) URL.revokeObjectURL(f.url); renderPrev(); };
+
+  $("fUp").onsubmit = async e => {
+    e.preventDefault();
+    const tajuk = $("tajuk").value.trim(), kat = $("kategori").value, produk = $("produk").value.trim();
+    if(!FILES.length){ toast("Pilih sekurang-kurangnya satu gambar."); return; }
+    if(!tajuk){ toast("Sila isi tajuk."); $("tajuk").focus(); return; }
+    if(!kat){ toast("Sila pilih kategori."); return; }
+    const b = $("btnUp"); b.disabled = true; let ok = 0;
+    const senarai = FILES.filter(f => f.st !== "ok");
+    for(let i = 0; i < senarai.length; i++){
+      const f = senarai[i]; f.st = ""; f.msg = "Memampat…"; renderPrev();
+      b.textContent = `Memuat naik ${i + 1} / ${senarai.length}…`;
+      try{
+        const m = await mampat(f.file);
+        f.msg = "Memuat naik " + Math.round(m.blob.size / 1024) + "KB…"; renderPrev();
+        const t = senarai.length > 1 ? `${tajuk} (${i + 1})` : tajuk;
+        const p = await call("psMuatNaik", TOKEN, { tajuk: t, kategori: kat, produk: produk }, { mime: m.mime, data: await keDataUrl(m.blob) });
+        LIST.unshift(p); f.st = "ok"; f.msg = "Siap ✓"; ok++;
+      }catch(err){ f.st = "no"; f.msg = String(err).slice(0, 60); }
+      renderPrev(); render();
+    }
+    b.disabled = false; b.textContent = "Muat naik";
+    const gagal = senarai.length - ok;
+    $("upMsg").textContent = ok ? `${ok} poster dimuat naik.` + (gagal ? ` ${gagal} gagal, cuba lagi.` : "") : "Tiada poster berjaya dimuat naik.";
+    if(!gagal){ FILES.forEach(f => URL.revokeObjectURL(f.url)); FILES = []; $("tajuk").value = ""; $("produk").value = ""; setTimeout(renderPrev, 1500); }
+  };
+
+  (async () => {
+    if(TOKEN){ showApp(); await load(); return; }
+    let adminPin = ""; try{ adminPin = sessionStorage.getItem("pin") || ""; }catch(e){}
+    if(adminPin) await login(adminPin, true);
+  })();
+</script>
+</body>
+</html>

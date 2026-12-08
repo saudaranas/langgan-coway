@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin Consultant Coway</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -135,6 +138,17 @@
   table.st th{background:var(--panel);font-weight:600;color:var(--muted)}
   .tablewrap{overflow-x:auto}
   .filter select{width:auto}
+  .segp{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px}
+  .segp button{border:0;background:none;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}.segp button.on{background:var(--navy);color:#fff}
+  table.prt td,table.prt th{white-space:nowrap;padding:8px 7px}table.prt td:first-child{white-space:normal;min-width:120px}
+  table.prt td.l,table.prt th.l{text-align:left;white-space:normal;min-width:150px}table.prt td.l small{white-space:normal}
+  table.prt td:first-child{position:sticky;left:0;background:#fff;z-index:1}table.prt th:first-child{position:sticky;left:0;z-index:1}
+  @media (max-width:640px){table.prt td:first-child{min-width:110px;max-width:130px}}
+  table.prt small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  table.prt .up{color:#1f8a4c}table.prt .dn{color:var(--red)}
+  .rk1{font-weight:700;color:var(--navy)}
+  .pinb{display:inline-block;background:#eaf6ee;border-radius:6px;padding:2px 6px;font-weight:700;color:#17703a}
+  .gbar{display:inline-block;width:70px;height:8px;background:var(--panel);border:1px solid var(--line);border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:6px}.gbar i{display:block;height:100%;background:#e2b34a}
   @media (max-width:640px){
     .stats{grid-template-columns:1fr 1fr}
     .gj-big b{font-size:32px}
@@ -254,6 +268,21 @@
     <section id="t-ejen" hidden>
       <div class="lhd"><b>Ejen team PD</b><span>Ejen dengan link sendiri. Lead dari link ejen dihantar ke Telegram ejen tersebut.</span></div>
       <div class="stats" id="agStats"></div>
+      <div class="box" id="prEjen">
+        <div class="bar"><h2 style="margin:0">Progress ejen (Dashboard Ejen)</h2>
+          <div class="segp" id="prSeg" role="tablist" aria-label="Tempoh"><button type="button" data-m="h">Harian</button><button type="button" data-m="m">Mingguan</button><button type="button" data-m="b" class="on">Bulanan</button></div>
+          <button class="btn ghost sm" id="prRef">↻ Muat semula</button></div>
+        <p class="hint" id="prInfo" style="margin:-4px 0 10px">Memuatkan…</p>
+        <div class="stats" id="prSum"></div>
+        <div class="tablewrap"><table class="st prt" id="prTable"></table></div>
+        <p class="hint" style="margin-top:8px">Qualified lead, klik link dan pelawat dikira dari sistem. Unit, PV dan gaji dilapor sendiri oleh ejen dalam tab Gaji mereka. Top 10 ikut qualified lead bulan ini (seri: klik lebih banyak di atas). Gaji penuh hanya dikira bulanan; Harian/Mingguan tunjuk komisyen 70% dari PV tempoh itu.</p>
+        <div class="row2 wrapbtn" style="justify-content:flex-start;margin-top:10px"><button class="btn ghost sm" id="prBukaEj">Buka Dashboard Ejen saya (tanpa log masuk)</button><a class="btn ghost sm" href="/tujuhkeris/" target="_blank" rel="noopener">Buka game Tujuh Keris</a></div>
+      </div>
+      <div class="box" id="egAdm">
+        <div class="bar"><h2 style="margin:0">Group WhatsApp ejen</h2><button class="btn ghost sm" id="egRef">↻ Muat semula</button></div>
+        <p class="hint" style="margin:-4px 0 10px">Prospek yang isi borang checklist (app Sweet &amp; Sour) melalui link ejen masuk group ejen ini. Tiada link: prospek WhatsApp ejen terus. Ejen boleh isi sendiri di Dashboard Ejen (Utama → Setup group WhatsApp). Link mesti https://chat.whatsapp.com/...</p>
+        <div class="tablewrap"><table class="st prt" id="egTable"><tbody><tr><td><div class="hint">Memuatkan…</div></td></tr></tbody></table></div>
+      </div>
       <div class="bar">
         <h2>Senarai ejen</h2>
         <button class="btn ghost sm" id="copyDaftar">Salin link daftar ejen</button>
@@ -277,6 +306,17 @@
     <section id="t-aff" hidden>
       <div class="lhd"><b>Affiliate</b><span>Komisyen RM100 setiap produk; 11 produk atau lebih sebulan jadi RM200 setiap produk.</span></div>
       <div class="stats" id="afStats"></div>
+      <div class="box" id="prAff">
+        <div class="bar"><h2 style="margin:0">Progress affiliate</h2>
+          <div class="segp" id="prSegA" role="tablist" aria-label="Tempoh"><button type="button" data-m="h">Harian</button><button type="button" data-m="m">Mingguan</button><button type="button" data-m="b" class="on">Bulanan</button></div></div>
+        <p class="hint" id="prInfoA" style="margin:-4px 0 10px">Memuatkan…</p>
+        <div class="tablewrap"><table class="st prt" id="prTableA"></table></div>
+      </div>
+      <div class="box" id="prGame">
+        <h2>⚔️ Progress game Tujuh Keris (ejen &amp; affiliate)</h2>
+        <p class="hint" style="margin:-4px 0 10px">Bab siap 0–9 ikut syarat game. Dunia = langkah cerita (Tujuh Keris) yang dah dibuka. Ejen main dari butang Main Tujuh Keris dalam Dashboard Ejen; progress ejen disimpan berasingan.</p>
+        <div class="tablewrap"><table class="st prt" id="prGameT"></table></div>
+      </div>
       <div class="bar">
         <h2>Senarai affiliate</h2>
         <button class="btn ghost sm" id="copyAffDaftar">Salin link daftar affiliate</button>
@@ -341,8 +381,38 @@
           <div class="tbprev" id="setTbPrev"><span></span><em>Claim</em></div>
         </div>
       </div>
+      <div class="setcard" id="hmCard" style="margin-top:16px">
+        <h2>Akses HM (Paparan HM)</h2>
+        <p class="hint">HM log masuk di <b>langgancoway.store/hm</b> dengan PIN HM untuk lihat statistik qualified lead setiap ejen (bilangan sahaja, tanpa nama, telefon atau IC pelanggan). PIN admin juga boleh buka /hm.</p>
+        <p style="margin:12px 0 4px;font-weight:600" id="hmStatus">Status PIN HM: memuatkan…</p>
+        <label for="hmPinBaru">PIN HM baru (4 hingga 8 digit)</label>
+        <input id="hmPinBaru" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="Contoh: 6 digit">
+        <p class="hint" style="margin:4px 0 0">PIN disimpan dalam bentuk hash di server dan tidak boleh dilihat semula. Jika HM lupa, tetapkan PIN baru. Tukar atau buang PIN akan log keluar HM yang sedang guna.</p>
+        <div class="row2 wrapbtn" style="justify-content:flex-start">
+          <button class="btn" type="button" id="hmSimpan">Simpan PIN HM</button>
+          <button class="btn del" type="button" id="hmBuang" style="display:none">Buang PIN HM</button>
+          <a class="btn ghost" href="/hm/" target="_blank" rel="noopener">Buka /hm</a>
+        </div>
+      </div>
       <div class="row2"><span class="hint" id="setMsg" style="margin-right:auto;align-self:center"></span><button class="btn" id="setSave">Simpan tetapan</button></div>
       <p class="hint">Perubahan muncul di website dalam masa beberapa saat hingga 10 minit.</p>
+      <div class="setcard" id="grfCard" style="margin-top:16px">
+        <h2>Team grafik &amp; Media / Poster</h2>
+        <p class="hint">Team grafik log masuk di <b>langgancoway.store/grafik</b> dengan PIN masing-masing untuk muat naik poster. Poster aktif keluar di Dashboard Ejen, menu Media / Poster. Admin boleh urus semua poster di /grafik (log masuk dengan PIN admin).</p>
+        <div id="grfList" style="margin:10px 0"><p class="hint">Memuatkan…</p></div>
+        <div class="addgrid">
+          <div><label for="grfNama">Nama ahli grafik</label><input id="grfNama" maxlength="60" placeholder="cth Aina"></div>
+          <div><label for="grfPin">PIN (pilihan, 4–8 digit)</label><input id="grfPin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Kosong = jana automatik"></div>
+          <div><button class="btn" type="button" id="grfTambah" style="width:100%;justify-content:center">Tambah ahli</button></div>
+        </div>
+        <div class="warn" id="grfBaru" style="display:none;margin:12px 0 0"></div>
+        <label for="grfKat" style="margin-top:16px">Kategori poster (satu setiap baris)</label>
+        <textarea id="grfKat" rows="5"></textarea>
+        <div class="row2 wrapbtn" style="justify-content:flex-start;margin-top:10px">
+          <button class="btn ghost" type="button" id="grfKatSimpan">Simpan kategori</button>
+          <a class="btn ghost" href="/grafik/" target="_blank" rel="noopener">Buka /grafik</a>
+        </div>
+      </div>
     </section>
     <div style="height:40px"></div>
   </main>
@@ -425,19 +495,21 @@
     if(!TABS.includes(t)) t = "utama";
     document.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-selected", x.dataset.t === t));
     TABS.forEach(x => $("t-" + x).hidden = x !== t);
-    if(t === "stat" && !STATS && PIN) loadStats();
+    if((t === "stat" || t === "aff") && !STATS && PIN) loadStats();
     if(t === "gaji") renderGaji();
     if(t === "pv") renderPv();
+    if(t === "set" && PIN) hmMuat();
     try{ sessionStorage.setItem("adTab", t); }catch(e){}
   }
   document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { goTab(b.dataset.t); window.scrollTo(0, 0); });
   document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ goTab(g.dataset.go); window.scrollTo(0, 0); } });
 
   async function load(){
+    if(!$("t-set").hidden) hmMuat();
     renderUtama();
     try{ DATA = await call("adminData", PIN); }catch(e){ toast(e); return; }
     renderAgents(); renderLeadFilters(); renderLeads(); renderSettings(); renderAffs(); renderUtama();
-    if(!$("t-stat").hidden && !STATS) loadStats();
+    if((!$("t-stat").hidden || !$("t-aff").hidden) && !STATS) loadStats();
     if(!PVD.length) loadPv();
   }
 
@@ -614,6 +686,14 @@
 
   /* affiliate */
   function affLeads(id){ return DATA.leads.filter(l => l["Affiliate"] === id); }
+  function afUid(a){ return "af-" + String(a.id).toLowerCase(); }
+  function afStat(a){
+    if(!STATS) return null;
+    const u = afUid(a), o = { pelawat:0, paparan:0, chat:0, wa:0, pembaca:0, artWa:0, prod:0, hariIni:0 };
+    STATS.rows.forEach(r => { if(r.uid.toLowerCase() !== u) return; o.pelawat += r.visitor; o.paparan += r.view; o.chat += r.chat; o.wa += r.wa; if(r.d === STATS.today) o.hariIni += r.visitor; });
+    (STATS.arts || []).forEach(r => { if(r.uid.toLowerCase() !== u) return; o.pembaca += r.reader; o.artWa += r.wa; o.prod += r.prod; if(r.d === STATS.today) o.hariIni += r.reader; });
+    return o;
+  }
   function renderAffs(){
     const a = DATA.affiliates || [];
     const n = s => a.filter(x => x.status === s).length;
@@ -621,6 +701,8 @@
     $("afStats").innerHTML = `
       <div class="stat"><span>Jumlah affiliate</span><b>${a.length}</b></div>
       <div class="stat"><span>Menunggu kelulusan</span><b>${n("Menunggu")}</b></div>
+      <div class="stat"><span>Pelawat dari affiliate (30 hari)</span><b>${STATS ? a.reduce((t, x) => { const o = afStat(x); return t + o.pelawat + o.pembaca; }, 0) : "…"}</b><small>${STATS ? a.reduce((t, x) => { const o = afStat(x); return t + o.wa + o.artWa; }, 0) + " klik WhatsApp" : ""}</small></div>
+      <div class="stat"><span>Main game</span><b>${a.filter(x => x.game).length}</b><small>${a.filter(x => x.game && x.game.siap >= 9).length} tamat 9 bab</small></div>
       <div class="stat"><span>Lead dari affiliate</span><b>${allL.length}</b></div>
       <div class="stat"><span>Produk closed dari affiliate</span><b>${allL.filter(l => l["Status Follow-up"] === "Closed").reduce((a, l) => a + bilOf(l), 0)}</b></div>`;
     if(!a.length){ $("afList").innerHTML = `<div class="empty">Belum ada affiliate. Kongsi link daftar affiliate.</div>`; return; }
@@ -635,7 +717,8 @@
           <div class="meta">+${esc(x.wa)} · daftar ${esc(x.tarikh)}</div>
           <div class="meta">${L.length} lead · ${c} produk closed · jumlah komisyen RM${K.jumlah.toLocaleString("en-MY")}</div>
           <div class="meta">📅 Bulan ini: ${K.ini.produk} produk x RM${K.ini.kadar} = <b>RM${K.ini.komisen.toLocaleString("en-MY")}</b>${K.ini.produk >= 11 ? " 🔥" : ` (lagi ${11 - K.ini.produk} untuk RM200)`}</div>
-          <div class="meta">🗡️ Hikayat: ${x.game ? `Bab ${x.game.siap}/9 · ${esc(x.game.gelaran)} · watak ${esc(x.game.watak)}` : "belum mula"}</div>
+          <div class="meta">${(() => { const o = afStat(x); return o ? `📊 30 hari: <b>${o.pelawat + o.pembaca}</b> pelawat (${o.hariIni} hari ini) · ${o.chat} buka chat · <b>${o.wa + o.artWa}</b> klik WhatsApp · ${o.prod} klik produk` : "📊 Memuat statistik klik…"; })()}</div>
+          <div class="meta">🗡️ Hikayat: ${x.game ? `Bab ${x.game.siap}/9 · ${esc(x.game.gelaran)} · watak ${esc(x.game.watak)}${prMainTerakhir(x.id)}` : "belum mula"}</div>
           ${x.game && x.game.masalah ? `<div class="meta">💭 “${esc(x.game.masalah)}”</div>` : ""}
           <div class="link">${esc(x.link)}</div>
         </div>
@@ -711,10 +794,37 @@
     b.disabled = false;
   };
 
+  /* akses HM: PIN HM disimpan (hash) di server; admin tetapkan dengan PIN admin */
+  let HMST = null;
+  function hmRender(){
+    $("hmStatus").textContent = !HMST ? "Status PIN HM: tidak dapat dimuatkan." : HMST.ada ? "Status PIN HM: sudah ditetapkan" + (HMST.dikemaskini ? " (dikemas kini " + HMST.dikemaskini + ")" : "") + "." : "Status PIN HM: belum ditetapkan. HM belum boleh log masuk.";
+    $("hmBuang").style.display = HMST && HMST.ada ? "" : "none";
+    $("hmSimpan").textContent = HMST && HMST.ada ? "Tukar PIN HM" : "Simpan PIN HM";
+  }
+  async function hmMuat(){
+    try{ HMST = await call("hmPinStatus", PIN); }catch(e){ HMST = null; }
+    hmRender();
+  }
+  $("hmSimpan").onclick = async () => {
+    const v = $("hmPinBaru").value.trim();
+    if(!/^\d{4,8}$/.test(v)){ toast("PIN HM mesti 4 hingga 8 digit nombor."); return; }
+    const b = $("hmSimpan"); b.disabled = true;
+    try{ HMST = await call("hmTetapPin", PIN, v); $("hmPinBaru").value = ""; hmRender(); toast("PIN HM disimpan. Beri PIN ini kepada HM secara peribadi."); }
+    catch(e){ toast(e, 5000); }
+    b.disabled = false;
+  };
+  $("hmBuang").onclick = async () => {
+    if(!confirm("Buang PIN HM? HM tidak boleh log masuk sehingga PIN baru ditetapkan.")) return;
+    const b = $("hmBuang"); b.disabled = true;
+    try{ HMST = await call("hmPadamPin", PIN); hmRender(); toast("PIN HM dibuang."); }catch(e){ toast(e, 5000); }
+    b.disabled = false;
+  };
+
   /* agents */
   function statusPill(s){ return `<span class="pill ${esc(s.split(" ")[0])}">${esc(s)}</span>`; }
   function leadCount(id){ return DATA.leads.filter(l => (l["Ejen"] || "utama") === id).length; }
   function renderAgents(){
+    prMula();
     const a = DATA.agents;
     const n = s => a.filter(x => x.status === s).length;
     $("agStats").innerHTML = `
@@ -946,6 +1056,174 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
     if(navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast("Mesej disalin."), fallback); else fallback();
   };
 
+  /* ---------- Progress ejen & affiliate + urusan PIN Dashboard Ejen (dari /ejen) ----------
+     Guna sesi admin yang sedia ada: PIN admin (sessionStorage) ditukar kepada token Dashboard Ejen melalui qlLogin.
+     Data: qlEjen (PIN), qlAdminProgress (progress harian ejen & affiliate + game Tujuh Keris, EjenPlus.gs). */
+  let QLT = "", PROG = null, PROG_ERR = "", EJP = [], PRM = "b", PRMA = "b", PR_MULA = false;
+  async function qlTok(baru){
+    if(QLT && !baru) return QLT;
+    QLT = (await call("qlLogin", "", PIN)).token; return QLT;
+  }
+  async function qlCall(fn, ...a){
+    try{ return await call(fn, await qlTok(), ...a); }
+    catch(e){ if(/Sesi tamat/.test(String(e))) return await call(fn, await qlTok(true), ...a); throw e; }
+  }
+  function prMula(){ if(PR_MULA || !PIN) return; PR_MULA = true; prMuat(); }
+  async function prMuat(){
+    egMuatAdm();
+    $("prInfo").textContent = "Memuatkan…"; $("prInfoA").textContent = "Memuatkan…";
+    const pE = qlCall("qlEjen").then(d => { EJP = d || []; }, e => { toast("PIN Dashboard Ejen tidak dapat dimuat: " + e, 5000); });
+    const pP = qlCall("qlAdminProgress").then(d => { PROG = d; PROG_ERR = ""; }, e => { PROG_ERR = String(e); });
+    await Promise.all([pE, pP]);
+    prRender(); prRenderA(); prRenderGame(); if(DATA) renderAffs();
+  }
+  const prHariKini = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const prTambah = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const prIsnin = d => { const x = new Date(d + "T00:00:00Z"); return prTambah(d, -((x.getUTCDay() + 6) % 7)); };
+  const prTgl = d => +d.slice(8) + " " + ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"][+d.slice(5, 7) - 1];
+  /* julat semasa & sebelum untuk mod h/m/b */
+  function prJulat(m){
+    const k = (PROG && PROG.hariIni) || prHariKini();
+    if(m === "h") return { a: k, b: k, pa: prTambah(k, -1), pb: prTambah(k, -1), nama: "hari ini", lalu: "semalam" };
+    if(m === "m"){ const w = prIsnin(k); return { a: w, b: k, pa: prTambah(w, -7), pb: prTambah(w, -1), nama: "minggu ini", lalu: "minggu lepas" }; }
+    const a = k.slice(0, 8) + "01", pb = prTambah(a, -1);
+    return { a, b: k, pa: pb.slice(0, 8) + "01", pb, nama: "bulan ini", lalu: "bulan lepas" };
+  }
+  function prSum(hari, a, b, keys){ const o = {}; keys.forEach(x => o[x] = 0);
+    Object.keys(hari || {}).forEach(d => { if(d >= a && d <= b) keys.forEach(x => o[x] += Number(hari[d][x]) || 0); }); return o; }
+  function prJual(J, a, b){ let unit = 0, pv = 0; (J || []).forEach(j => { const d = String(j.tarikh || "").slice(0, 10); if(d >= a && d <= b){ unit++; pv += Number(j.pv) || 0; } }); return { unit, pv }; }
+  function prGaji(e, m){
+    const J = e.jualan.filter(j => j.bulan === m), set = (e.tetapan || {})[m] || {};
+    const pv = J.reduce((t, j) => t + (Number(j.pv) || 0), 0), unit = J.length, kadar = bonusOf(pv);
+    const basic = set.basic === false ? 0 : basicOf(unit), wsb = Number(set.wsb) || 0;
+    let ansur = 0;
+    e.jualan.forEach(j => { const bz = (+m.slice(0, 4) - +String(j.bulan).slice(0, 4)) * 12 + (+m.slice(5) - +String(j.bulan).slice(5)); if(bz >= 1 && bz <= ANSUR) ansur += (Number(j.pv) || 0) * KOM * (1 - BAYAR1) / ANSUR; });
+    return basic + pv * KOM * BAYAR1 + pv * kadar / 100 + wsb + ansur;
+  }
+  const prBz = (n, p) => { const d = n - p; return d ? `<small class="${d > 0 ? "up" : "dn"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d).toLocaleString("en-MY")}</small>` : `<small>=</small>`; };
+  const prBila = ms => { if(!ms) return "–"; const h = Math.floor((Date.now() - ms) / 864e5); return h <= 0 ? "hari ini" : h === 1 ? "semalam" : h + " hari lepas"; };
+  function prGameSel(g){
+    if(!g) return `<span class="hint">belum main</span>`;
+    return `<span class="gbar"><i style="width:${Math.round(g.siap / 9 * 100)}%"></i></span>Bab ${g.siap}/9<small>${esc(g.gelaran)} · dunia ${g.kisah}/${g.kisahMax} · ${prBila(g.kemas)}</small>`;
+  }
+  /* Top 10 bulan ini: sama seperti qlTop (lead bulan ini, seri ikut klik) */
+  function prRank(){
+    const J = prJulat("b"), L = (PROG.ejen || []).map(e => { const s = prSum(e.hari, J.a, J.b, ["l", "k"]); return { id: e.id, l: s.l, k: s.k }; }).filter(x => x.l > 0)
+      .sort((x, y) => y.l - x.l || y.k - x.k);
+    const r = {}; L.forEach((x, i) => r[String(x.id).toLowerCase()] = i + 1); return { r, n: L.length };
+  }
+  function prRender(){
+    document.querySelectorAll("#prSeg button").forEach(b => b.classList.toggle("on", b.dataset.m === PRM));
+    if(!PROG){ $("prInfo").innerHTML = PROG_ERR ? `<span class="err">Progress tidak dapat dimuat: ${esc(PROG_ERR)}</span>` : "Memuatkan…"; $("prTable").innerHTML = ""; $("prSum").innerHTML = ""; prEjenPin(); return; }
+    const J = prJulat(PRM), R = prRank(), bln = J.a.slice(0, 7);
+    $("prInfo").textContent = `${J.nama[0].toUpperCase() + J.nama.slice(1)}: ${J.a === J.b ? prTgl(J.a) : prTgl(J.a) + " – " + prTgl(J.b)} · ▲▼ berbanding ${J.lalu}.`;
+    const rows = (PROG.ejen || []).map(e => {
+      const s = prSum(e.hari, J.a, J.b, ["l", "ll", "k", "p"]), sp = prSum(e.hari, J.pa, J.pb, ["l", "ll", "k", "p"]);
+      const j = prJual(e.jualan, J.a, J.b), jp = prJual(e.jualan, J.pa, J.pb);
+      const pin = EJP.find(x => String(x.id).toLowerCase() === String(e.id).toLowerCase());
+      return { e, s, sp, j, jp, pin, rank: R.r[String(e.id).toLowerCase()] || 0, gaji: PRM === "b" ? prGaji(e, bln) : j.pv * KOM * BAYAR1 };
+    }).sort((x, y) => (x.rank || 999) - (y.rank || 999) || y.s.l - x.s.l || y.s.k - x.s.k || String(x.e.nama).localeCompare(String(y.e.nama)));
+    const T = k => rows.reduce((t, r) => t + r.s[k], 0);
+    $("prSum").innerHTML = `
+      <div class="stat"><span>Qualified lead ${J.nama}</span><b>${T("l")}</b><small>${rows.filter(r => r.s.l).length} ejen aktif simpan lead</small></div>
+      <div class="stat"><span>Klik link ejen</span><b>${T("k").toLocaleString("en-MY")}</b><small>${T("ll")} lead dari link</small></div>
+      <div class="stat"><span>Pelawat link ejen</span><b>${T("p").toLocaleString("en-MY")}</b><small>termasuk pembaca artikel</small></div>
+      <div class="stat"><span>Unit dilapor</span><b>${rows.reduce((t, r) => t + r.j.unit, 0)}</b><small>${rows.reduce((t, r) => t + r.j.pv, 0).toLocaleString("en-MY")} PV</small></div>`;
+    $("prTable").innerHTML = rows.length ? `<thead><tr><th>Ejen</th><th>Qualified lead</th><th>Klik</th><th>Pelawat</th><th>Unit<small>PV</small></th><th>${PRM === "b" ? "Anggaran gaji" : "Komisyen 70%"}</th><th>Top 10<small>bulan ini</small></th><th class="l">Game</th><th class="l">PIN Dashboard Ejen</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td><b>${esc(r.e.nama)}</b><small>${esc(r.e.id)} · ${esc(r.e.status)} · ${r.e.link} link · ${r.e.leadSemua} lead semua</small></td>
+        <td><b>${r.s.l}</b>${prBz(r.s.l, r.sp.l)}<small>${r.s.ll} dari link</small></td><td>${r.s.k}${prBz(r.s.k, r.sp.k)}</td><td>${r.s.p}${prBz(r.s.p, r.sp.p)}</td>
+        <td>${r.j.unit}${prBz(r.j.unit, r.jp.unit)}<small>${r.j.pv.toLocaleString("en-MY")} PV</small></td><td>${RM(r.gaji)}</td>
+        <td>${r.rank ? `<span class="rk1">#${r.rank}</span>${r.rank <= 10 ? " 🏅" : ""}<small>daripada ${R.n}</small>` : `<span class="hint">–</span>`}</td>
+        <td class="l">${prGameSel(r.e.game)}</td><td class="l">${prPinSel(r.e, r.pin)}</td></tr>`).join("") + `</tbody>`
+      : `<tbody><tr><td><div class="hint">Tiada ejen dalam tab Ejen.</div></td></tr></tbody>`;
+  }
+  function prPinWa(x){ const t = "Salam " + x.nama + ", ini akses Dashboard Ejen Coway (simpan lead, kira gaji, Top 10).\nLink: https://langgancoway.store/ejen/\nNo WhatsApp: " + x.wa + "\nPIN: " + x.pinNo + "\nJangan kongsi PIN ini."; return "https://wa.me/" + x.wa + "?text=" + encodeURIComponent(t); }
+  function prPinSel(e, p){
+    if(!p) return `<span class="hint">${EJP.length ? "–" : "memuatkan…"}</span>`;
+    const id = esc(p.id);
+    if(!p.pin) return `<button class="btn sm" data-qpin="${id}">Jana PIN</button>`;
+    return (p.pinNo ? `<span class="pinb">${esc(p.pinNo)}</span>` : `<span class="hint">PIN lama tidak disimpan</span>`) + `<small>${esc(p.tarikhPin)}</small>` +
+      `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${p.pinNo ? `<a class="btn wa sm" href="${prPinWa(p)}" target="_blank" rel="noopener">Hantar WhatsApp</a>` : ""}<button class="btn ghost sm" data-qpin="${id}">Jana semula</button></div>`;
+  }
+  function prEjenPin(){ /* bila progress gagal, masih tunjuk senarai PIN */
+    if(!EJP.length) return;
+    $("prTable").innerHTML = `<thead><tr><th>Ejen</th><th>Status</th><th class="l">PIN Dashboard Ejen</th></tr></thead><tbody>` + EJP.map(p => `<tr><td><b>${esc(p.nama)}</b><small>${esc(p.id)}</small></td><td>${esc(p.status)}</td><td class="l">${prPinSel(p, p)}</td></tr>`).join("") + `</tbody>`;
+  }
+  $("prEjen").addEventListener("click", async e => {
+    const b = e.target.closest("[data-qpin]"); if(!b) return;
+    const p = EJP.find(x => String(x.id) === b.dataset.qpin); if(!p) return;
+    if(p.pin && !confirm("Jana PIN baru untuk " + p.nama + "? PIN lama tak boleh guna lagi.")) return;
+    b.disabled = true; b.textContent = "Menjana…";
+    try{ const r = await qlCall("qlJanaPin", p.id); p.pin = true; p.pinNo = r.pin; p.tarikhPin = r.tarikh; if(typeof obPins !== "undefined") obPins[p.id] = r.pin; toast("PIN baru untuk " + p.nama + ". Tekan Hantar WhatsApp."); }
+    catch(err){ toast(err, 5000); }
+    prRender();
+  });
+  document.querySelectorAll("#prSeg button").forEach(b => b.onclick = () => { PRM = b.dataset.m; prRender(); });
+  document.querySelectorAll("#prSegA button").forEach(b => b.onclick = () => { PRMA = b.dataset.m; prRenderA(); });
+  $("prRef").onclick = () => { PR_MULA = true; prMuat(); };
+  $("prBukaEj").onclick = async () => {
+    try{ sessionStorage.setItem("ql_token", await qlTok()); location.href = "/ejen/"; }catch(e){ toast(e, 5000); }
+  };
+  /* ---------- Group WhatsApp ejen (egSemua, egTetap; EjenGrup.gs) ---------- */
+  let EGA = null, EGA_ERR = "", EGA_UBAH = "";
+  async function egMuatAdm(){
+    try{ EGA = await qlCall("egSemua"); EGA_ERR = ""; }catch(e){ EGA_ERR = String(e); }
+    egRenderAdm();
+  }
+  function egRenderAdm(){
+    const t = $("egTable");
+    if(!EGA){ t.innerHTML = `<tbody><tr><td><div class="hint${EGA_ERR ? " err" : ""}">${esc(EGA_ERR || "Memuatkan…")}</div></td></tr></tbody>`; return; }
+    const n = EGA.filter(x => x.grup).length;
+    t.innerHTML = `<thead><tr><th>Ejen</th><th class="l">Link group (${n}/${EGA.length})</th><th class="l"></th></tr></thead><tbody>` + EGA.map(x => {
+      const id = esc(x.id), ub = EGA_UBAH === x.id;
+      const sel = ub ? `<input id="egAIn" value="${esc(x.grup)}" placeholder="https://chat.whatsapp.com/..." style="width:100%;min-width:220px;border:1px solid var(--line);border-radius:8px;padding:8px 10px" autocapitalize="none" spellcheck="false">`
+        : x.grup ? `<a href="${esc(x.grup)}" target="_blank" rel="noopener" style="word-break:break-all">${esc(x.grup.replace(/^https:\/\//, ""))}</a><small>${esc(x.dikemaskini)}${x.oleh ? " · oleh " + esc(x.oleh) : ""}</small>` : `<span class="hint">Belum ada. Prospek WhatsApp ejen terus.</span>`;
+      const bt = ub ? `<button class="btn sm" data-egs="${id}">Simpan</button> <button class="btn ghost sm" data-egb="1">Batal</button>`
+        : `<button class="btn ghost sm" data-ege="${id}">${x.grup ? "Ubah" : "Isi"}</button>${x.grup ? ` <button class="btn ghost sm" data-egd="${id}">Buang</button>` : ""}`;
+      return `<tr><td><b>${esc(x.nama)}</b><small>${id} · ${esc(x.status)}</small></td><td class="l">${sel}</td><td class="l" style="white-space:nowrap">${bt}</td></tr>`;
+    }).join("") + `</tbody>`;
+    if(EGA_UBAH && $("egAIn")) $("egAIn").focus();
+  }
+  async function egTetapAdm(id, link, b){
+    if(b){ b.disabled = true; b.textContent = "Menyimpan…"; }
+    try{ const r = await qlCall("egTetap", id, link); const x = EGA.find(y => y.id === id) || EGA.find(y => String(y.id).toLowerCase() === r.id);
+      if(x){ x.grup = r.grup; x.dikemaskini = r.dikemaskini; x.oleh = r.grup ? "admin" : ""; }
+      EGA_UBAH = ""; toast(r.grup ? "Link group disimpan." : "Link group dibuang."); }
+    catch(e){ toast(e, 5000); }
+    egRenderAdm();
+  }
+  $("egAdm").addEventListener("click", e => {
+    const ed = e.target.closest("[data-ege]"), sv = e.target.closest("[data-egs]"), dl = e.target.closest("[data-egd]"), bt = e.target.closest("[data-egb]");
+    if(ed){ EGA_UBAH = ed.dataset.ege; egRenderAdm(); }
+    if(bt){ EGA_UBAH = ""; egRenderAdm(); }
+    if(sv) egTetapAdm(sv.dataset.egs, $("egAIn").value.trim(), sv);
+    if(dl){ const x = EGA.find(y => y.id === dl.dataset.egd); if(x && confirm("Buang link group " + x.nama + "? Prospek checklist akan WhatsApp ejen terus.")) egTetapAdm(x.id, "", dl); }
+  });
+  $("egAdm").addEventListener("keydown", e => { if(e.target.id === "egAIn" && e.key === "Enter"){ const b = $("egAdm").querySelector("[data-egs]"); if(b) b.click(); } });
+  $("egRef").onclick = () => { EGA = null; egRenderAdm(); egMuatAdm(); };
+  function prRenderA(){
+    document.querySelectorAll("#prSegA button").forEach(b => b.classList.toggle("on", b.dataset.m === PRMA));
+    if(!PROG){ $("prInfoA").innerHTML = PROG_ERR ? `<span class="err">Progress tidak dapat dimuat: ${esc(PROG_ERR)}</span>` : "Memuatkan…"; $("prTableA").innerHTML = ""; return; }
+    const J = prJulat(PRMA);
+    $("prInfoA").textContent = `${J.nama[0].toUpperCase() + J.nama.slice(1)}: ${J.a === J.b ? prTgl(J.a) : prTgl(J.a) + " – " + prTgl(J.b)} · ▲▼ berbanding ${J.lalu}. Pelawat termasuk pembaca artikel; klik WA termasuk dari artikel.`;
+    const A = (PROG.affiliate || []).map(a => ({ a, s: prSum(a.hari, J.a, J.b, ["p", "w", "l"]), sp: prSum(a.hari, J.pa, J.pb, ["p", "w", "l"]) }))
+      .sort((x, y) => y.s.l - x.s.l || y.s.p - x.s.p || ((y.a.game || {}).siap || 0) - ((x.a.game || {}).siap || 0));
+    $("prTableA").innerHTML = A.length ? `<thead><tr><th>Affiliate</th><th>Pelawat</th><th>Klik WA</th><th>Lead</th><th class="l">Game Tujuh Keris</th></tr></thead><tbody>` +
+      A.map(r => `<tr><td><b>${esc(r.a.nama)}</b><small>${esc(r.a.id)} · ${esc(r.a.status)}</small></td><td>${r.s.p}${prBz(r.s.p, r.sp.p)}</td><td>${r.s.w}${prBz(r.s.w, r.sp.w)}</td><td><b>${r.s.l}</b>${prBz(r.s.l, r.sp.l)}</td><td class="l">${prGameSel(r.a.game)}</td></tr>`).join("") + `</tbody>`
+      : `<tbody><tr><td><div class="hint">Belum ada affiliate.</div></td></tr></tbody>`;
+  }
+  function prRenderGame(){
+    if(!PROG){ $("prGameT").innerHTML = `<tbody><tr><td><div class="hint">${PROG_ERR ? esc(PROG_ERR) : "Memuatkan…"}</div></td></tr></tbody>`; return; }
+    const G = [].concat((PROG.ejen || []).map(e => ({ n: e.nama, j: "Ejen", g: e.game })), (PROG.affiliate || []).map(a => ({ n: a.nama, j: "Affiliate", g: a.game })))
+      .filter(x => x.g).sort((x, y) => y.g.siap - x.g.siap || y.g.kisah - x.g.kisah || y.g.kemas - x.g.kemas);
+    const blm = (PROG.ejen || []).filter(e => !e.game).length + (PROG.affiliate || []).filter(a => !a.game).length;
+    $("prGameT").innerHTML = G.length ? `<thead><tr><th>Pemain</th><th>Bab siap</th><th>Gelaran</th><th>Dunia</th><th>Mula</th><th>Terakhir main</th></tr></thead><tbody>` +
+      G.map(x => `<tr><td><b>${esc(x.n)}</b><small>${x.j}${x.g.ikrar ? " · ikrar ✓" : ""}</small></td><td><span class="gbar"><i style="width:${Math.round(x.g.siap / 9 * 100)}%"></i></span>${x.g.siap}/9</td><td>${esc(x.g.gelaran)}</td><td>${x.g.kisah}/${x.g.kisahMax}${x.g.babak ? `<small>${esc(x.g.babak)}</small>` : ""}</td><td>${x.g.mula ? new Date(x.g.mula).toLocaleDateString("en-GB") : "–"}</td><td>${prBila(x.g.kemas)}</td></tr>`).join("") +
+      `</tbody><tfoot><tr><td colspan="6" class="hint" style="text-align:left">${blm} ejen/affiliate belum mula main.</td></tr></tfoot>`
+      : `<tbody><tr><td><div class="hint">Belum ada yang main.</div></td></tr></tbody>`;
+  }
+  function prMainTerakhir(id){ const a = PROG && (PROG.affiliate || []).find(x => String(x.id).toLowerCase() === String(id).toLowerCase()); return a && a.game && a.game.kemas ? " · main terakhir " + prBila(a.game.kemas) : ""; }
+
   /* form */
   function openForm(a){
     $("mTitle").textContent = a ? "Edit ejen" : "Tambah ejen";
@@ -1059,9 +1337,10 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
     $("stToday").innerHTML = `<div class="stat"><span>Memuatkan…</span><b>–</b></div>`;
     try{ STATS = await call("adminStats", PIN, 30); }catch(e){ toast(e, 5000); return; }
     const opts = [`<option value="">Semua ejen</option>`, `<option value="utama">Utama (anda)</option>`]
-      .concat((DATA ? DATA.agents : []).map(a => `<option value="${esc(a.id)}">${esc(a.nama)}</option>`));
+      .concat((DATA ? DATA.agents : []).map(a => `<option value="${esc(a.id)}">${esc(a.nama)}</option>`))
+      .concat((DATA ? DATA.affiliates || [] : []).map(a => `<option value="${esc(afUid(a))}">🤝 ${esc(a.nama)}</option>`));
     const cur = $("sAg").value; $("sAg").innerHTML = opts.join(""); $("sAg").value = cur;
-    renderStats();
+    renderStats(); if(DATA) renderAffs();
   }
   $("sAg").onchange = renderStats; $("sDays").onchange = renderStats;
   $("sRefresh").onclick = loadStats;
@@ -1104,7 +1383,7 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
   }
 
   /* statistik artikel */
-  const ART_TITLES = {"tangki-air-rumah": "Bila kali terakhir tangki air rumah anda dicuci?", "habuk-dalam-rumah": "Habuk yang anda lap pagi tadi, dari mana datangnya?", "bila-perlu-tukar-tilam": "Tilam anda dah berapa tahun?", "lenguh-badan-tiada-masa-urut": "Bila kali terakhir anda betul-betul rehat?", "lantai-tandas-basah": "Kenapa lantai tandas rumah anda selalu basah?", "baju-putih-jadi-kuning": "Kenapa baju putih anda makin kekuningan?", "bil-elektrik-naik-aircond-lama": "Kenapa bil elektrik naik walaupun guna aircond yang sama?", "baju-berbau-lepas-basuh": "Baju dah basuh, tapi kenapa masih berbau?", "makanan-cepat-rosak-peti-ais": "Berapa banyak makanan yang anda buang setiap bulan?", "kerjaya-consultant-coway": "Kerjaya: kerja sebagai consultant Coway"};
+  const ART_TITLES = {"checklist-pengantin": "Checklist pengantin baru (app percuma)", "tangki-air-rumah": "Bila kali terakhir tangki air rumah anda dicuci?", "habuk-dalam-rumah": "Habuk yang anda lap pagi tadi, dari mana datangnya?", "bila-perlu-tukar-tilam": "Tilam anda dah berapa tahun?", "lenguh-badan-tiada-masa-urut": "Bila kali terakhir anda betul-betul rehat?", "lantai-tandas-basah": "Kenapa lantai tandas rumah anda selalu basah?", "baju-putih-jadi-kuning": "Kenapa baju putih anda makin kekuningan?", "bil-elektrik-naik-aircond-lama": "Kenapa bil elektrik naik walaupun guna aircond yang sama?", "baju-berbau-lepas-basuh": "Baju dah basuh, tapi kenapa masih berbau?", "makanan-cepat-rosak-peti-ais": "Berapa banyak makanan yang anda buang setiap bulan?", "kerjaya-consultant-coway": "Kerjaya: kerja sebagai consultant Coway"};
   function renderArts(ag, days){
     const set = new Set(days), by = {};
     Object.keys(ART_TITLES).forEach(k => by[k] = { view:0, reader:0, done:0, prod:0, wa:0 });
@@ -1121,6 +1400,50 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
       rows.map(([k, x]) => `<tr><td><a href="/artikel/${esc(k)}" target="_blank" rel="noopener">${esc(ART_TITLES[k] || k)}</a></td><td>${x.view}</td><td>${x.reader}</td><td>${x.done} <small>(${pct(x.done, x.reader)})</small></td><td>${x.prod}</td><td>${x.wa}</td></tr>`).join("") +
       `<tr><td><b>Jumlah</b></td><td><b>${tot.view}</b></td><td><b>${tot.reader}</b></td><td><b>${tot.done}</b></td><td><b>${tot.prod}</b></td><td><b>${tot.wa}</b></td></tr></tbody>`;
   }
+
+  /* team grafik (PIN disimpan hash di server; PIN baru ditunjuk sekali sahaja) */
+  let GRF = null;
+  async function grfMuat(){
+    try{ GRF = await call("grfAhli", PIN); }catch(e){ $("grfList").innerHTML = `<p class="hint">${esc(e)}</p>`; return; }
+    $("grfList").innerHTML = GRF.length ? GRF.map(g => `<div class="todo" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span style="flex:1"><b>${esc(g.nama)}</b><br><small class="hint">Ditambah ${esc(g.tarikh)}</small></span><button class="btn del sm" type="button" data-grfbuang="${esc(g.id)}" data-nama="${esc(g.nama)}">Buang</button></div>`).join("")
+      : `<p class="hint">Belum ada ahli team grafik.</p>`;
+    if(!$("grfKat").value){
+      try{ const r = await call("psSenarai", await qlTokAdmin_()); $("grfKat").value = (r.kategori || []).join("\n"); }catch(e){}
+    }
+  }
+  async function qlTokAdmin_(){
+    let t = ""; try{ t = sessionStorage.getItem("ql_token") || ""; }catch(e){}
+    if(t) return t;
+    const r = await call("qlLogin", "", PIN); try{ sessionStorage.setItem("ql_token", r.token); }catch(e){} return r.token;
+  }
+  $("grfTambah").onclick = async () => {
+    const nama = $("grfNama").value.trim(), pin = $("grfPin").value.trim();
+    if(!nama){ toast("Isi nama ahli grafik."); return; }
+    if(pin && !/^\d{4,8}$/.test(pin)){ toast("PIN mesti 4 hingga 8 digit nombor."); return; }
+    const b = $("grfTambah"); b.disabled = true;
+    try{
+      const r = await call("grfTambah", PIN, nama, pin);
+      $("grfNama").value = ""; $("grfPin").value = "";
+      const w = $("grfBaru"); w.style.display = "block";
+      w.innerHTML = `PIN untuk <b>${esc(r.nama)}</b>: <b style="font-size:18px;letter-spacing:1px" id="grfPinBaru">${esc(r.pin)}</b> <button class="btn ghost sm" type="button" id="grfSalin">Salin</button><br>PIN ini dipaparkan <b>sekali sahaja</b>. Hantar secara peribadi bersama link langgancoway.store/grafik. Jika hilang, buang ahli dan tambah semula.`;
+      $("grfSalin").onclick = () => copy("Link: https://langgancoway.store/grafik/\nPIN: " + r.pin, "PIN dan link disalin.");
+      grfMuat();
+    }catch(e){ toast(e, 5000); }
+    b.disabled = false;
+  };
+  $("grfList").onclick = async e => {
+    const b = e.target.closest("[data-grfbuang]"); if(!b) return;
+    if(!confirm(`Buang ${b.dataset.nama} daripada team grafik? PIN beliau tidak lagi boleh digunakan. Poster yang sudah dimuat naik kekal.`)) return;
+    b.disabled = true;
+    try{ await call("grfBuang", PIN, b.dataset.grfbuang); $("grfBaru").style.display = "none"; toast("Ahli grafik dibuang."); grfMuat(); }catch(err){ toast(err, 5000); b.disabled = false; }
+  };
+  $("grfKatSimpan").onclick = async () => {
+    const b = $("grfKatSimpan"); b.disabled = true;
+    try{ const k = await call("psKategoriSimpan", PIN, $("grfKat").value.split("\n")); $("grfKat").value = k.join("\n"); toast("Kategori disimpan."); }catch(e){ toast(e, 5000); }
+    b.disabled = false;
+  };
+  document.querySelector('[data-t="set"]').addEventListener("click", () => { if(PIN) grfMuat(); });
+  (function grfTunggu(){ const iv = setInterval(() => { if(PIN){ clearInterval(iv); if(!$("t-set").hidden) grfMuat(); } }, 400); })();
 
   /* resize gambar sebelum upload */
   function resize(file, max){

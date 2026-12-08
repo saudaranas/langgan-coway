@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#163a5c">
 <title>Dashboard Ejen · Coway</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#163a5c;--ink:#14212b;--muted:#55636e;--line:#dbe2e7;--panel:#f3f6f8;--blue:#1c7ab8;--green:#1f8a4c;--red:#c0392b;--wa:#1da851;--gold:#e2b34a}
@@ -56,12 +59,23 @@ button.busy::before{content:"";display:inline-block;width:14px;height:14px;margi
 .stat small{display:block;font-size:12.5px;color:var(--muted)}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .quick button{margin:0}
+.card.game{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;background:#13283f;color:#fff;border-color:#13283f}.card.game div{flex:1 1 200px}.card.game b{display:block;font-size:16px}.card.game span{display:block;font-size:13.5px;color:#c3d3e2}.card.game button{width:auto;margin:0;background:var(--gold);color:#1d2a3a;font-weight:800}
 /* lead */
 .lead{border-top:1px solid var(--line);padding:10px 0}
 .lead:first-child{border-top:0}
 .lead b{display:block}
 .pill.sah{background:#e3f6ea;color:#1a7f43}
 .btnB{font-size:12px;padding:4px 10px;margin-top:6px;background:#fff;color:var(--blue);border:1px dashed var(--blue);border-radius:999px;cursor:pointer}
+.lact{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.lact .btnB{margin-top:0}
+.btnL{font-size:12px;font-weight:600;padding:4px 12px;margin:0;width:auto;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.btnL.pd{color:#b42318;border-color:#f1c3bd}
+.mdl{position:fixed;inset:0;z-index:60;background:rgba(20,33,43,.45);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.mdl[hidden]{display:none}
+.mdl form{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
+.mdl h2{margin:0 0 4px;font-size:18px}
+.mdl .bb{display:flex;gap:8px}.mdl .bb button{flex:1}
+@media(min-width:600px){.mdl{align-items:center}}
 .pill{display:inline-block;font-size:12px;font-weight:600;background:#e8f2fa;color:var(--blue);border-radius:999px;padding:2px 10px;margin-right:6px}
 .search{margin-bottom:8px}
 /* gaji */
@@ -141,6 +155,35 @@ table.st small{color:var(--muted)}
 .lk .row button,.lk .row a{width:auto;margin:0;padding:8px 12px;font-size:14px;border-radius:10px;font-weight:700;text-decoration:none}
 a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 .tips{margin:6px 0 0;padding-left:18px;font-size:14.5px}.tips li{margin:4px 0}
+/* setup group WhatsApp ejen */
+.eg-l{list-style:none;margin:10px 0 0;padding:0}
+.eg-l>li{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.eg-l>li:first-child{border-top:0}
+.eg-l .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.eg-l li.ok .n{background:var(--green);border-color:var(--green);color:#fff}
+.eg-l li.ini .n{background:var(--blue);border-color:var(--blue);color:#fff}
+.eg-l .t{flex:1;min-width:0}.eg-l .t>b{display:block;font-size:15.5px}.eg-l .t>small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.eg-l li.ok .t>b{color:var(--muted)}
+.eg-l .bd{margin-top:8px}
+.eg-l .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.eg-l .act button,.eg-l .act a{width:auto;margin:0;padding:8px 12px;font-size:14px;border-radius:10px;font-weight:700;text-decoration:none}
+.eg-pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13.5px/1.45 inherit;margin:6px 0 0;max-height:180px;overflow:auto}
+.eg-in{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.eg-in input{flex:1 1 220px}.eg-in button{width:auto;margin:0}
+.eg-ok{display:flex;gap:10px;align-items:flex-start}.eg-ok .ic{font-size:24px;line-height:1}.eg-ok code{display:block;word-break:break-all;font-size:13.5px;color:var(--navy);margin-top:4px}
+.eg-pill{display:inline-block;font-size:12px;font-weight:700;background:#fff4d6;color:#7a5a00;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+/* link penuh + QR */
+.la-g{border-top:1px solid var(--line);margin-top:8px}.la-g:first-of-type{border-top:0}
+.la-g>summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--navy);list-style-position:inside}
+.la-r{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+.la-r .t{flex:1;min-width:0}.la-r .t b{display:block;font-size:14.5px;line-height:1.3}
+.la-r .t code{display:block;font-size:12.5px;color:var(--muted);word-break:break-all;margin-top:2px}
+.ib{flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--navy);display:inline-flex;align-items:center;justify-content:center}
+.ib svg{width:20px;height:20px}
+.why2{background:#eef6fc;border-color:#cfe3f3}
+.why2 ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.why2 li{margin:5px 0}
+.qr-b{text-align:center}.qr-b canvas{width:240px;max-width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--line);border-radius:10px;margin:8px auto 0;display:block}
+.qr-b code{display:block;word-break:break-all;font-size:13px;color:var(--muted);margin-top:6px}
+.qr-tip{background:#fff8e6;border:1px solid #f1dfae;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px;text-align:left}
 /* statistik */
 .bars{display:flex;align-items:flex-end;gap:3px;height:130px;margin-top:10px;border-bottom:1px solid var(--line)}
 .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
@@ -149,12 +192,45 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 .bars em{font-style:normal;font-size:10.5px;color:var(--muted);margin-bottom:2px}
 .bl{display:flex;gap:3px;margin-top:4px}.bl span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap}
 .rk .bil small{display:block;font-weight:400;font-size:12px;color:var(--muted);text-align:right}
+.st-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.st-h #stRef{white-space:nowrap;padding:8px 10px}
+.segp{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.segp button{width:auto;margin:0;border:0;background:none;border-radius:99px;padding:7px 14px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.segp button.on{background:var(--navy);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.chips button{width:auto;margin:0;padding:6px 12px;font-size:13.5px;font-weight:600;border-radius:99px;background:#fff;color:var(--muted);border:1px solid var(--line)}
+.chips button.on{background:#e8f2fa;color:var(--navy);border-color:#b9d3e8}
+.pl-big{margin:12px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pl-big b{font-size:38px;line-height:1;color:var(--navy)}.pl-big span{font-size:14.5px;color:var(--muted)}.pl-big small{flex-basis:100%;font-size:13.5px;color:var(--muted)}
+.up{color:var(--green);font-weight:600}.dn{color:var(--red);font-weight:600}
+.sj{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:8px}
+.sj span{display:block;font-size:13px;color:var(--muted)}.sj b{font-size:24px;color:var(--navy);line-height:1.2}.sj small{display:block;font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){#tutBtn.nyala{animation:none}.tut-spot{transition:none}button.busy::before{animation-duration:2s}}
-@media (max-width:420px){.gj-big b{font-size:32px}.stat b{font-size:24px}table.st th:nth-child(3),table.st td:nth-child(3){display:none}}
+@media (max-width:420px){.segp button{padding:7px 10px;font-size:14px}.gj-big b{font-size:32px}.stat b{font-size:24px}table.st th:nth-child(3),table.st td:nth-child(3){display:none}}
+/* media / poster */
+.pchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}
+.pchips::-webkit-scrollbar{display:none}
+.pchips button{flex:0 0 auto;width:auto;margin:0;padding:7px 13px;font-size:14px;font-weight:600;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:99px}
+.pchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pkad{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;margin:0;width:100%;text-align:left;color:var(--ink);font-weight:400;display:flex;flex-direction:column}
+.pkad img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--panel)}
+.pkad span{display:block;padding:8px 10px;font-size:13.5px;font-weight:600;line-height:1.3}
+.pkad small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.pkad.off{opacity:.55}
+.pview{position:fixed;inset:0;z-index:70;background:rgba(10,18,26,.97);display:flex;flex-direction:column}
+.pview[hidden]{display:none}
+.pview .pv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;color:#fff}
+.pview .pv-top b{font-size:15px;line-height:1.3}
+.pview .pv-top small{display:block;color:#c3d3e2;font-size:12.5px;font-weight:400}
+.pview .pv-top button{width:auto;margin:0;background:transparent;border:1px solid rgba(255,255,255,.4);padding:7px 12px}
+.pview .pv-im{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.pview .pv-im img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.pview .pv-bb{display:flex;gap:8px;padding:12px;flex-wrap:wrap}
+.pview .pv-bb button{flex:1;margin:0;min-width:120px}
+@media(max-width:420px){.pgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><button id="tutBtn" type="button" class="hide" aria-label="Tutorial">? Tutorial</button><div class="tag">Coway · Nasrol</div><h1>Dashboard Ejen</h1><small id="hSub">Lead, gaji dan kedudukan awak, semua di sini.</small></div></header>
+<header class="hero"><div class="wrap"><button id="tutBtn" type="button" class="hide" aria-label="Tutorial">? Tutorial</button><div class="tag" id="hTag">Coway</div><h1>Dashboard Ejen</h1><small id="hSub">Lead, gaji dan kedudukan awak, semua di sini.</small></div></header>
 <main class="wrap">
 
 <section id="lock" class="card">
@@ -166,7 +242,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
   <input id="pass" type="password" inputmode="numeric" autocomplete="current-password">
   <button id="btnPin">Log masuk</button>
   <div id="pinMsg" class="msg"></div>
-  <div class="meta" style="margin-top:12px"><a href="#" id="adminT">Log masuk admin</a> · Belum ada PIN? Minta daripada Nasrol.</div>
+  <div class="meta" style="margin-top:12px"><a href="#" id="adminT">Log masuk admin</a> · Belum ada PIN? Minta daripada Nasrol.<br>Admin urus ejen &amp; PIN di <a href="/admin/">Dashboard Admin</a>.</div>
 </section>
 
 <section id="app" class="hide">
@@ -178,6 +254,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
     <button role="tab" data-t="gaji" id="tGaji">Gaji</button>
     <button role="tab" data-t="pv" id="tPv">Senarai PV</button>
     <button role="tab" data-t="top" id="tTop">Top 10</button>
+    <button role="tab" data-t="poster" id="tPoster">Media / Poster</button>
     <button role="tab" data-t="ejen" id="tEjen" class="hide">Ejen</button>
     <button role="tab" data-t="pin" id="tPin" class="hide">Tukar PIN</button>
     <button type="button" id="tOut">Keluar</button>
@@ -186,6 +263,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 
   <!-- UTAMA -->
   <section id="t-utama">
+    <div class="card hide" id="egBox"></div>
     <div class="card" id="uGajiBox">
       <div class="meta" id="uBulan">Anggaran gaji bulan ini</div>
       <div class="gj-big"><b id="uTotal">RM0</b></div>
@@ -202,6 +280,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
       <div class="stat"><span>Lead dari link</span><b id="uLL">–</b><small id="uLLS">&nbsp;</small></div>
     </div>
     <div class="quick"><button data-go="lead:add">+ Simpan Lead</button><button class="ghost" data-go="link">Cipta link</button><button class="ghost" data-go="stat">Statistik</button><button class="ghost" data-go="top">Lihat Top 10</button></div>
+    <div class="card game hide" id="uGame"><div><b>⚔️ Hikayat Tujuh Keris</b><span id="uGameS">Game latihan jualan. Main terus dengan akaun ejen awak, tak perlu log masuk lagi.</span></div><button type="button" id="uGameGo">Main Tujuh Keris</button></div>
   </section>
 
   <!-- QUALIFIED LEAD -->
@@ -236,8 +315,8 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
   <!-- LINK & UMPAN -->
   <section id="t-link" class="hide">
     <div class="card" id="lkBox">
-      <h2>Cipta link pendek</h2>
-      <p class="hint" style="margin:0 0 4px">Link kemas untuk status, bio dan group. Pelanggan yang buka link ini nampak nama dan WhatsApp awak, dan setiap klik dikira.</p>
+      <h2>Cipta link cloaking (link pendek)</h2>
+      <p class="hint" style="margin:0 0 4px">Link pendek yang menyembunyikan link penuh awak, contohnya langgancoway.store/siti. Sesuai untuk status, bio, group dan cetakan. Pelanggan yang buka link ini nampak nama dan WhatsApp awak, dan setiap klik dikira.</p>
       <div id="lkForm">
         <label for="lkKod">Kod link</label>
         <div class="lk-kod"><span>langgancoway.store/</span><input id="lkKod" maxlength="30" placeholder="airbersih-siti" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
@@ -250,15 +329,30 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
       <div id="lkAdmin" class="empty hide">Link &amp; Umpan untuk ejen. Log masuk sebagai ejen untuk cipta link sendiri.</div>
     </div>
     <div class="card" id="lkList">
-      <div class="monthnav" style="margin:0"><h2 style="margin:0">Link saya</h2><span class="hint" id="lkCount"></span></div>
+      <div class="monthnav" style="margin:0"><h2 style="margin:0">Link cloaking saya</h2><span class="hint" id="lkCount"></span></div>
       <div id="lkRows"><div class="meta">Memuatkan…</div></div>
+    </div>
+    <div class="card why2" id="lkWhy">
+      <h2>Kenapa guna link cloaking?</h2>
+      <ul>
+        <li>Ramai orang ragu nak tekan link panjang yang penuh kod seperti <b>?id=</b>. Link pendek <b>langgancoway.store/nama</b> nampak kemas dan lebih dipercayai.</li>
+        <li>Senang disebut dan ditaip, contohnya masa bercakap di telefon atau tulis di kad.</li>
+        <li>Setiap klik dikira, jadi awak tahu link mana yang menjadi. Link penuh tidak dikira sebagai klik.</li>
+        <li>Destinasi boleh ditukar bila-bila masa. Poster atau QR yang dah dicetak tak perlu dicetak semula.</li>
+      </ul>
+      <p class="hint" style="margin:8px 0 0">QR boleh dicetak pada kad nama, poster, flyer, banner atau sticker. Untuk cetakan, guna QR link cloaking.</p>
+    </div>
+    <div class="card" id="lkAsal">
+      <h2>Link penuh (asal) awak</h2>
+      <p class="hint" style="margin:0 0 4px" id="laInfo">Memuatkan…</p>
+      <div id="laList"></div>
     </div>
     <div class="card" id="lkTip">
       <h2>Apa jadi bila pelanggan buka link awak</h2>
       <ul class="tips">
         <li><b>Laman utama, pakej &amp; artikel:</b> gambar, nama dan butang WhatsApp tukar kepada awak.</li>
         <li><b>Chatbot:</b> pelanggan isi pakej, lokasi dan masa, kemudian hantar ringkasan ke WhatsApp awak. Lead terus masuk ke Qualified Lead awak.</li>
-        <li><b>Checklist (app Sweet &amp; Sour):</b> borang masuk ke Qualified Lead awak, kemudian pelanggan WhatsApp awak untuk minta link app. Hantar link ini: <b>langgancoway.store/checklist/app/</b></li>
+        <li><b>Checklist (app Sweet &amp; Sour):</b> borang masuk ke Qualified Lead awak, kemudian pelanggan masuk <b>group WhatsApp awak</b> untuk dapatkan link app (setup group di tab Utama). Kalau group belum disimpan, pelanggan WhatsApp awak terus. Link app: <b>langgancoway.store/checklist/app/</b></li>
         <li><b>Semakan Air Rumah 2 Minit:</b> kuiz 7 soalan, pelanggan isi nama &amp; WhatsApp untuk lihat skor air rumah. Lead masuk ke Qualified Lead awak (ditanda Umpan, catatan bermula "Semakan Air"), dan butang Claim voucher buka WhatsApp awak. Hantar link ini: <b id="lkSemak">langgancoway.store/semak-air/?id=ID-awak</b></li>
         <li><b>Roda Impian:</b> roda hadiah untuk diraikan bersama. Tiada borang atau butang WhatsApp.</li>
       </ul>
@@ -268,20 +362,34 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
 
   <!-- STATISTIK -->
   <section id="t-stat" class="hide">
+    <div class="st-h"><div class="segp" id="stSeg" role="tablist" aria-label="Tempoh"><button type="button" data-m="h">Harian</button><button type="button" data-m="m">Mingguan</button><button type="button" data-m="b" class="on">Bulanan</button></div><button class="ghost sm" id="stRef" aria-label="Muat semula">↻ Muat</button></div>
+    <div class="meta" id="stTempoh" style="margin:-6px 2px 10px"></div>
     <div class="stats" id="stStats">
-      <div class="stat"><span>Klik link</span><b id="sKlik">–</b><small id="sKlikS">bulan ini</small></div>
-      <div class="stat"><span>Pelawat laman</span><b id="sPel">–</b><small id="sPelS">bulan ini</small></div>
-      <div class="stat"><span>Pembaca artikel</span><b id="sBaca">–</b><small>bulan ini</small></div>
-      <div class="stat"><span>Lead dari link</span><b id="sLead">–</b><small id="sLeadS">bulan ini</small></div>
+      <div class="stat"><span>Qualified lead</span><b id="sLeadQ">–</b><small id="sLeadQS">&nbsp;</small></div>
+      <div class="stat"><span>Klik link</span><b id="sKlik">–</b><small id="sKlikS">&nbsp;</small></div>
+      <div class="stat"><span>Pelawat laman</span><b id="sPel">–</b><small id="sPelS">&nbsp;</small></div>
+      <div class="stat"><span>Lead dari link</span><b id="sLead">–</b><small id="sLeadS">&nbsp;</small></div>
+    </div>
+    <div class="card" id="stJual">
+      <div class="monthnav" style="margin:0 0 4px"><h2 style="margin:0">Jualan &amp; gaji</h2><span class="hint" id="sJualT"></span></div>
+      <div class="sj">
+        <div><span>Unit</span><b id="sUnit">–</b><small id="sUnitS">&nbsp;</small></div>
+        <div><span>PV</span><b id="sPv">–</b><small id="sPvS">&nbsp;</small></div>
+        <div><span id="sGajiL">Anggaran gaji</span><b id="sGaji">–</b><small id="sGajiS">&nbsp;</small></div>
+        <div><span>Top 10 bulan ini</span><b id="sRank">–</b><small id="sRankS">&nbsp;</small></div>
+      </div>
+      <p class="hint" id="sJualN" style="margin:8px 0 0"></p>
     </div>
     <div class="card" id="stChart">
-      <div class="monthnav" style="margin:0"><h2 style="margin:0">Klik setiap hari <span id="stBulan"></span></h2><button class="ghost sm" id="stRef">Muat semula</button></div>
+      <div class="monthnav" style="margin:0"><h2 style="margin:0" id="stCT">Carta</h2></div>
+      <div class="chips" id="stMet"><button type="button" data-k="lead" class="on">Qualified lead</button><button type="button" data-k="klik">Klik</button><button type="button" data-k="pel">Pelawat</button><button type="button" data-k="pv">PV</button></div>
+      <div class="pl-big"><b id="stNow">0</b><span id="stLbl"></span><small id="stCmp"></small></div>
       <div id="stBars"></div>
     </div>
     <div class="card" id="stLinks">
       <h2>Klik ikut link</h2>
       <div class="tablewrap"><table class="st" id="stTable"></table></div>
-      <p class="hint" style="margin-top:8px">Pelawat laman dan pembaca artikel dikira sekali sehari bagi setiap telefon, termasuk yang datang semula tanpa klik link.</p>
+      <p class="hint" style="margin-top:8px">Pelawat laman dan pembaca artikel dikira sekali sehari bagi setiap telefon, termasuk yang datang semula tanpa klik link. Qualified lead dikira ikut tarikh lead disimpan.</p>
     </div>
   </section>
 
@@ -347,6 +455,13 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
     </div>
   </section>
 
+  <!-- MEDIA / POSTER -->
+  <section id="t-poster" class="hide">
+    <div class="card" style="padding:12px 16px"><h2 style="margin:0">Media / Poster</h2><div class="meta">Poster rasmi dari team grafik. Tekan poster untuk lihat besar, muat turun atau kongsi terus ke WhatsApp.</div><div class="meta hide" id="psAdm" style="margin-top:6px">Admin: poster tersembunyi juga dipaparkan (pudar). Urus semua poster di <a href="/grafik/">/grafik</a>.</div></div>
+    <div class="pchips" id="psChips"></div>
+    <div class="pgrid" id="psGrid"><div class="meta">Memuatkan…</div></div>
+  </section>
+
   <!-- TOP 10 -->
   <section id="t-top" class="hide">
     <div class="card" id="topBox">
@@ -368,18 +483,56 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
     <div id="pinBaruMsg" class="msg"></div>
   </form>
 
-  <!-- EJEN (admin) -->
+  <!-- EJEN (admin): kini di /admin -->
   <section id="ejen" class="card hide">
-    <div class="meta">Tekan Jana PIN, kemudian Hantar WhatsApp untuk beri PIN kepada ejen. Jana semula akan batalkan PIN lama.</div>
-    <div id="ejenRows"></div>
+    <h2>Urus ejen di Dashboard Admin</h2>
+    <p class="hint" style="margin:0 0 4px">Senarai ejen, Jana PIN, Hantar WhatsApp PIN, progress setiap ejen dan affiliate (termasuk game Tujuh Keris) kini dalam Dashboard Admin, tab Ejen. Tak perlu log masuk di sini untuk urus ejen.</p>
+    <a class="wab" href="/admin/" style="display:inline-flex;justify-content:center;width:100%;margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--blue);font-weight:700;text-decoration:none">Buka Dashboard Admin</a>
   </section>
 </section>
 </main>
 <div class="toast" id="toast"></div>
+<div class="pview" id="psView" hidden role="dialog" aria-modal="true" aria-labelledby="psvT">
+  <div class="pv-top"><div><b id="psvT"></b><small id="psvS"></small></div><button type="button" id="psvX">Tutup</button></div>
+  <div class="pv-im"><img id="psvImg" alt="" referrerpolicy="no-referrer"></div>
+  <div class="pv-bb">
+    <button type="button" id="psvDl" class="ghost">Muat turun</button>
+    <button type="button" id="psvShare">Kongsi</button>
+    <button type="button" id="psvHide" class="ghost hide">Sembunyi</button>
+    <button type="button" id="psvDel" class="del hide">Padam</button>
+  </div>
+</div>
+<div class="mdl" id="uMdl" hidden role="dialog" aria-modal="true" aria-labelledby="uTtl">
+  <form id="fUbah" autocomplete="off">
+    <h2 id="uTtl">Ubah lead</h2>
+    <div class="meta" id="uInfo"></div>
+    <label for="uNama">Nama penuh *</label><input id="uNama" required>
+    <label for="uPanggilan">Nama panggilan</label><input id="uPanggilan">
+    <div class="row2">
+      <div><label for="uIc">No IC</label><input id="uIc" inputmode="numeric"></div>
+      <div><label for="uTelefon">No telefon *</label><input id="uTelefon" inputmode="tel" required></div>
+    </div>
+    <label for="uProduk">Produk diminati</label><input id="uProduk" list="produkList">
+    <label for="uCatatan">Catatan</label><textarea id="uCatatan"></textarea>
+    <div id="uMsg" class="msg"></div>
+    <div class="bb"><button type="button" class="ghost" id="uBatal">Batal</button><button type="submit" id="uSimpan">Simpan</button></div>
+  </form>
+</div>
+<div class="mdl" id="qrMdl" hidden role="dialog" aria-modal="true" aria-labelledby="qrT">
+  <form class="qr-b" onsubmit="return false">
+    <h2 id="qrT">QR</h2>
+    <div class="meta" id="qrS"></div>
+    <canvas id="qrC" width="10" height="10" aria-label="Kod QR"></canvas>
+    <code id="qrU"></code>
+    <div class="qr-tip" id="qrTip"></div>
+    <div class="bb" style="margin-top:4px"><button type="button" class="ghost" id="qrX">Tutup</button><button type="button" id="qrDl">Muat turun PNG</button></div>
+  </form>
+</div>
 <div class="tut" id="tut" hidden role="dialog" aria-label="Tutorial"><div class="tut-spot" id="tutSpot"></div>
   <div class="tut-b"><div class="av" id="tutAv"><img src="/affiliate/a/nasrol.jpg" alt="Nasrol" onerror="this.remove();document.getElementById('tutAv').textContent='N'"></div>
   <div class="nm">Nasrol <small id="tutN"></small></div><p id="tutP"></p>
   <div class="ctl"><button type="button" class="sk" id="tutSk">Langkau</button><button type="button" class="snd" id="tutSnd" aria-label="Bisukan suara">🔊</button><button type="button" class="ghost" id="tutBk">‹</button><button type="button" id="tutNx">Seterusnya</button></div></div></div>
+<script src="/ejen/a/qrcode.min.js?1"></script>
 <script>
 const API='https://script.google.com/macros/s/AKfycbzxiDAR0APLLQvlI-peaoL89dsabpLZd-PHxqAuEgeaGVqtiX3NngTdNbbnhCLyxX3kVw/exec';
 let TOKEN=sessionStorage.getItem('ql_token')||'',DATA=[],ADMIN=false,ROLE='',NAMA='';
@@ -414,8 +567,8 @@ $('adminT').onclick=e=>{e.preventDefault();ADMIN=!ADMIN;$('waBox').classList.tog
 $('tOut').onclick=keluar;
 
 /* ---------- tab ---------- */
-const TABS=['utama','lead','link','stat','gaji','pv','top','ejen','pin'];
-const SEC={utama:'t-utama',lead:'t-lead',link:'t-link',stat:'t-stat',gaji:'t-gaji',pv:'t-pv',top:'t-top',ejen:'ejen',pin:'fPin'};
+const TABS=['utama','lead','link','stat','gaji','pv','top','poster','ejen','pin'];
+const SEC={utama:'t-utama',lead:'t-lead',link:'t-link',stat:'t-stat',gaji:'t-gaji',pv:'t-pv',top:'t-top',poster:'t-poster',ejen:'ejen',pin:'fPin'};
 let TAB='utama',SUB='list';
 function tab(t,sub){
   if(t&&t.indexOf(':')>0){[t,sub]=t.split(':');}
@@ -432,7 +585,7 @@ function tab(t,sub){
   if(t==='gaji')renderGaji();
   if(t==='pv')renderPv();
   if(t==='top')renderTop();
-  if(t==='ejen')loadEjen();
+  if(t==='poster')loadPoster();
   try{sessionStorage.setItem('ejTab',t);}catch(e){}
 }
 document.querySelectorAll('#tabsBar [data-t]').forEach(b=>b.onclick=()=>{tab(b.dataset.t);scrollTo(0,0);});
@@ -443,9 +596,9 @@ $('sList').onclick=()=>{tab('lead','list');load();};$('sAdd').onclick=()=>tab('l
 async function muatSemua(){
   renderUtama();
   let t0='utama';try{t0=sessionStorage.getItem('ejTab')||'utama';}catch(e){}
-  const pL=load(),pJ=loadJualan(),pT=loadTop(),pK=loadLink(),pS=loadStat();
+  const pL=load(),pJ=loadJualan(),pT=loadTop(),pK=loadLink(),pS=loadStat();egMuat();
   await pL;tab(t0);tutSedia();
-  await Promise.all([pJ,pT,pK,pS]);renderUtama();
+  await Promise.all([pJ,pT,pK,pS]);renderUtama();if(TAB==='stat')renderStat();
   loadPv();
 }
 
@@ -470,15 +623,39 @@ function render(){
   $('rows').innerHTML=f.map(x=>`<div class="lead"><b>${esc(x.nama)}${x.panggilan?' · '+esc(x.panggilan):''}</b>
   <div>${x.sah?'<span class="pill sah">✓ Disahkan</span>':''}${x.produk?'<span class="pill">'+esc(x.produk)+'</span>':''}<a href="${wa(x.telefon)}" target="_blank" rel="noopener">${esc(x.telefon)}</a></div>
   <div class="meta">${esc(x.tarikh)} · ${esc(x.sumber)}${x.kod?' · link '+esc(x.kod):''}${x.catatan?' · '+esc(x.catatan):''}</div>
-  ${x.sah?(x.bukti?'<a class="meta" href="'+esc(x.bukti)+'" target="_blank" rel="noopener">Lihat bukti call</a>':''):(x.row?'<button type="button" class="btnB" data-row="'+x.row+'" data-tel="'+esc(x.telefon)+'">+ Bukti call</button>':'')}</div>`).join('')||'<div class="meta">Belum ada lead.</div>';
+  <div class="lact">${x.sah?(x.bukti?'<a class="meta" href="'+esc(x.bukti)+'" target="_blank" rel="noopener">Lihat bukti call</a>':''):(x.row?'<button type="button" class="btnB" data-row="'+x.row+'" data-tel="'+esc(x.telefon)+'">+ Bukti call</button>':'')}${x.row?'<button type="button" class="btnL ub" data-row="'+x.row+'">Ubah</button><button type="button" class="btnL pd" data-row="'+x.row+'">Padam</button>':''}</div></div>`).join('')||'<div class="meta">Belum ada lead.</div>';
 }
 async function load(){if(TAB==='lead')$('rows').innerHTML='<div class="meta">Memuatkan…</div>';
   try{const r=await call('qlSenarai',[TOKEN]);ROLE=r.role;NAMA=r.nama||NAMA;
-    $('tEjen').classList.toggle('hide',ROLE!=='admin');$('tPin').classList.toggle('hide',ROLE!=='ejen');
-    $('hSub').textContent='Hai, '+(NAMA||'ejen')+(ROLE==='admin'?' (admin)':'')+'!';
+    $('tEjen').classList.toggle('hide',ROLE!=='admin');$('tPin').classList.toggle('hide',ROLE!=='ejen');$('uGame').classList.toggle('hide',ROLE!=='ejen');
+    $('hSub').textContent='Hai, '+(NAMA||'ejen')+(ROLE==='admin'?' (admin)':'')+'!';$('hTag').textContent='Coway · '+(NAMA||(ROLE==='admin'?'Admin':'Ejen'));
     DATA=r.rows||[];render();renderUtama();}
   catch(e){$('rows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
 $('cari').oninput=render;
+/* ---------- Ubah / Padam lead (qlUbah, qlPadam) ---------- */
+let uLead=null;
+function tutupUbah(){$('uMdl').hidden=true;uLead=null;}
+function bukaUbah(x){uLead=x;$('uTtl').textContent='Ubah lead';$('uInfo').textContent=x.tarikh+' · '+(x.sumber||'');
+  $('uNama').value=x.nama||'';$('uPanggilan').value=x.panggilan||'';$('uIc').value=x.ic||'';$('uTelefon').value=x.telefon||'';$('uProduk').value=x.produk||'';$('uCatatan').value=x.catatan||'';
+  $('uMsg').textContent='';$('uMsg').className='msg';$('uMdl').hidden=false;$('uNama').focus();}
+$('uBatal').onclick=tutupUbah;
+$('uMdl').addEventListener('click',e=>{if(e.target===$('uMdl')&&!$('uSimpan').disabled)tutupUbah();});
+$('fUbah').onsubmit=async e=>{e.preventDefault();const x=uLead,b=$('uSimpan'),m=$('uMsg');if(!x)return;
+  const d={nama:$('uNama').value.trim(),panggilan:$('uPanggilan').value.trim(),ic:$('uIc').value.replace(/\D/g,''),telefon:$('uTelefon').value.trim(),produk:$('uProduk').value.trim(),catatan:$('uCatatan').value.trim()};
+  if(!d.nama||!d.telefon){m.textContent='Nama dan telefon wajib.';m.className='msg err';return;}
+  busy(b,true,'Menyimpan…');$('uBatal').disabled=true;m.textContent='';
+  try{await call('qlUbah',[TOKEN,x.row,x.tarikh,x.telefon,d]);tutupUbah();toast('Lead dikemas kini: '+d.nama);await load();}
+  catch(err){m.textContent=err.message;m.className='msg err';}
+  busy(b,false);$('uBatal').disabled=false;};
+$('rows').addEventListener('click',async e=>{
+  const u=e.target.closest('.ub'),p=e.target.closest('.pd');if(!u&&!p)return;
+  const x=DATA.find(y=>y.row===+(u||p).dataset.row);if(!x)return;
+  if(u){bukaUbah(x);return;}
+  if(!confirm('Padam lead '+x.nama+'?'))return;
+  busy(p,true,'Memadam…');
+  try{await call('qlPadam',[TOKEN,x.row,x.tarikh,x.telefon]);toast('Lead dipadam: '+x.nama);await load();loadTop().then(renderUtama);}
+  catch(err){busy(p,false);alert(err.message);}
+});
 // Kecilkan screenshot (max 1280px, JPEG) sebelum hantar.
 function kecilGambar(f){return new Promise((ok,no)=>{const rd=new FileReader();rd.onerror=()=>no(new Error('Gagal baca gambar.'));
   rd.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('Fail bukan gambar.'));im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height));
@@ -499,22 +676,6 @@ $('fPin').onsubmit=async e=>{e.preventDefault();const m=$('pinBaruMsg'),b=$('btn
   try{await call('qlTukarPin',[TOKEN,lama,baru]);m.textContent='PIN berjaya ditukar ✓ Guna PIN baru masa log masuk akan datang.';m.className='msg ok';['pinLama','pinBaru','pinSah'].forEach(k=>$(k).value='');}
   catch(err){m.textContent=err.message;m.className='msg err';}
   busy(b,false);};
-
-/* ---------- Ejen (admin) ---------- */
-let EJEN=[];
-async function loadEjen(){$('ejenRows').innerHTML='<div class="meta">Memuatkan…</div>';
-  try{EJEN=await call('qlEjen',[TOKEN]);renderEjen();}
-  catch(e){$('ejenRows').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}}
-function pinWa(x){const t='Salam '+x.nama+', ini akses Dashboard Ejen Coway (simpan lead, kira gaji, Top 10).\nLink: https://langgancoway.store/ejen/\nNo WhatsApp: '+x.wa+'\nPIN: '+x.pinNo+'\nJangan kongsi PIN ini.';return 'https://wa.me/'+x.wa+'?text='+encodeURIComponent(t);}
-function pinBox(x){if(!x.pin)return '';if(!x.pinNo)return '<div class="pinbox">PIN lama tidak disimpan. Tekan Jana semula untuk lihat PIN.</div>';
-  return '<div class="pinbox">PIN: <b>'+esc(x.pinNo)+'</b>'+(/ditukar/.test(x.tarikhPin)?' (ditukar ejen)':'')+' · <a href="'+pinWa(x)+'" target="_blank" rel="noopener">Hantar WhatsApp</a></div>';}
-function renderEjen(){$('ejenRows').innerHTML=EJEN.map((x,i)=>`<div class="ej"><div><b>${esc(x.nama)}</b><div class="meta">${esc(x.wa)} · ${esc(x.status)} · ${x.pin?'PIN aktif ('+esc(x.tarikhPin)+')':'Belum ada PIN'}</div><div>${pinBox(x)}</div></div>
-  <button data-i="${i}" class="${x.pin?'ghost':''}">${x.pin?'Jana semula':'Jana PIN'}</button></div>`).join('')||'<div class="meta">Tiada ejen.</div>';
-  $('ejenRows').querySelectorAll('button').forEach(b=>b.onclick=()=>jana(+b.dataset.i,b));}
-async function jana(i,b){const x=EJEN[i];if(x.pin&&!confirm('Jana PIN baru untuk '+x.nama+'? PIN lama tak boleh guna lagi.'))return;
-  busy(b,true,'Menjana…');
-  try{const r=await call('qlJanaPin',[TOKEN,x.id]);x.pin=true;x.tarikhPin=r.tarikh;x.pinNo=r.pin;renderEjen();}
-  catch(e){alert(e.message);busy(b,false);}}
 
 /* ---------- Senarai PV (sama seperti admin; data dari qlPv) ---------- */
 const KAT={"WP":"Penapis Air","AP":"Penapis Udara","DE":"Dehumidifier","BA":"Bidet","POE":"Outdoor Filter","LC":"Washer / Dryer","REF":"Peti Ais","MAT":"Tilam","MC":"Kerusi Urut","AC":"Aircond"};
@@ -703,7 +864,7 @@ function renderUtama(){
 }
 
 /* ---------- Link & Umpan (link pendek ejen: langgancoway.store/KOD) ---------- */
-const ART_TTL={"solusi-air-minum-rumah":"Air minum tanpa galon, tanpa jerang","solusi-air-seluruh-rumah":"Air paip bersih untuk seluruh rumah","air-paip-keruh-selepas-gangguan":"Air paip keruh lepas gangguan bekalan","bilik-tak-sejuk-walaupun-18":"Aircond 18°C tapi bilik tak sejuk","aircond-bising-menitis":"Aircond bising dan menitis air","solusi-aircond-rumah":"Aircond jimat elektrik","anak-bersin-setiap-pagi":"Anak bersin setiap pagi","baju-berbau-lepas-basuh":"Baju masih berbau lepas basuh","baju-putih-jadi-kuning":"Baju putih jadi kuning","solusi-baju-wangi":"Baju wangi lepas basuh","bau-asap-masakan-dalam-rumah":"Bau masakan melekat dalam rumah","bil-elektrik-naik-aircond-lama":"Bil elektrik naik, aircond lama","tangki-air-rumah":"Bila kali terakhir tangki air dicuci","bila-perlu-tukar-tilam":"Bila perlu tukar tilam","habuk-dalam-rumah":"Habuk datang balik walaupun dah lap","hujung-minggu-habis-membasuh":"Hujung minggu habis membasuh","kesan-perang-tandas-sinki":"Kesan perang di tandas dan sinki","kos-air-botol-sebulan":"Kos air botol sebulan","kos-tisu-tandas-sebulan":"Kos tisu tandas sebulan","kos-urut-luar-sebulan":"Kos urut di luar sebulan","lantai-tandas-basah":"Lantai tandas basah dan licin","lenguh-badan-tiada-masa-urut":"Lenguh badan, tiada masa urut","ibu-bapa-selalu-sengal":"Mak ayah selalu sengal badan","makanan-cepat-rosak-peti-ais":"Makanan cepat rosak dalam peti ais","solusi-makanan-tahan-lama":"Makanan tahan lebih lama","hujan-baju-tak-kering":"Musim hujan, baju tak kering","peti-ais-berbau":"Peti ais berbau walaupun dicuci","peti-ais-tak-muat":"Peti ais tak muat barang seminggu","tak-sempat-jerang-air":"Tak sempat jerang air","solusi-tandas-kering":"Tandas kering dan selamat","tandas-licin-warga-emas":"Tandas licin, risau mak ayah","tidur-terganggu-pasangan-bergerak":"Terjaga bila pasangan berpusing","bangun-pagi-masih-penat":"Tidur 8 jam tapi bangun masih penat","solusi-tidur-lena":"Tidur lena, tilam tak mendap","tunai-atau-bulanan":"Tunai atau bulanan: bandingkan kos","solusi-udara-rumah":"Udara rumah bersih, kurang habuk","solusi-badan-lenguh":"Urut di rumah bila tak sempat keluar"};
+const ART_TTL={"solusi-air-minum-rumah":"Air minum tanpa galon, tanpa jerang","solusi-air-seluruh-rumah":"Air paip bersih untuk seluruh rumah","air-paip-keruh-selepas-gangguan":"Air paip keruh lepas gangguan bekalan","bilik-tak-sejuk-walaupun-18":"Aircond 18°C tapi bilik tak sejuk","aircond-bising-menitis":"Aircond bising dan menitis air","solusi-aircond-rumah":"Aircond jimat elektrik","anak-bersin-setiap-pagi":"Anak bersin setiap pagi","baju-berbau-lepas-basuh":"Baju masih berbau lepas basuh","baju-putih-jadi-kuning":"Baju putih jadi kuning","solusi-baju-wangi":"Baju wangi lepas basuh","bau-asap-masakan-dalam-rumah":"Bau masakan melekat dalam rumah","bil-elektrik-naik-aircond-lama":"Bil elektrik naik, aircond lama","tangki-air-rumah":"Bila kali terakhir tangki air dicuci","bila-perlu-tukar-tilam":"Bila perlu tukar tilam","habuk-dalam-rumah":"Habuk datang balik walaupun dah lap","hujung-minggu-habis-membasuh":"Hujung minggu habis membasuh","kesan-perang-tandas-sinki":"Kesan perang di tandas dan sinki","kos-air-botol-sebulan":"Kos air botol sebulan","kos-tisu-tandas-sebulan":"Kos tisu tandas sebulan","kos-urut-luar-sebulan":"Kos urut di luar sebulan","lantai-tandas-basah":"Lantai tandas basah dan licin","lenguh-badan-tiada-masa-urut":"Lenguh badan, tiada masa urut","ibu-bapa-selalu-sengal":"Mak ayah selalu sengal badan","makanan-cepat-rosak-peti-ais":"Makanan cepat rosak dalam peti ais","solusi-makanan-tahan-lama":"Makanan tahan lebih lama","hujan-baju-tak-kering":"Musim hujan, baju tak kering","peti-ais-berbau":"Peti ais berbau walaupun dicuci","peti-ais-tak-muat":"Peti ais tak muat barang seminggu","tak-sempat-jerang-air":"Tak sempat jerang air","solusi-tandas-kering":"Tandas kering dan selamat","tandas-licin-warga-emas":"Tandas licin, risau mak ayah","tidur-terganggu-pasangan-bergerak":"Terjaga bila pasangan berpusing","bangun-pagi-masih-penat":"Tidur 8 jam tapi bangun masih penat","solusi-tidur-lena":"Tidur lena, tilam tak mendap","tunai-atau-bulanan":"Tunai atau bulanan: bandingkan kos","checklist-pengantin":"Checklist pengantin baru (app percuma)","solusi-udara-rumah":"Udara rumah bersih, kurang habuk","solusi-badan-lenguh":"Urut di rumah bila tak sempat keluar"};
 const CAT_N={air:'Penapis air',udara:'Penapis udara',tilam:'Tilam',urut:'Kerusi urut',bidet:'Bidet',outdoor:'Outdoor filter',aircond:'Aircond',basuh:'Mesin basuh',peti:'Peti ais'};
 const TUJ=[['Utama',[['/','Laman utama & pakej'],['/?mode=chat','Chatbot (pelanggan sedia ambil)'],['/checklist/','Checklist: app Sweet & Sour Rumah Tangga'],['/roda-impian/','Roda Impian'],['/artikel/','Senarai semua artikel']]],
   ['Produk',Object.keys(CAT_N).map(k=>['/?cat='+k,'Pakej '+CAT_N[k]])],
@@ -734,8 +895,9 @@ function renderLink(){
   $('lkRows').innerHTML=L.length?L.map(x=>{const p=per[x.kod];const wa='https://wa.me/?text='+encodeURIComponent(ayatTuj(x.tujuan)+'\n'+x.link);
     return `<div class="lk"><div class="lk-t"><b>${esc(x.link.replace(/^https?:\/\//,''))}</b><span>${x.klik} klik</span></div>
     <small>Ke: ${esc(namaTuj(x.tujuan))}${p?' · bulan ini '+p.klikBulan+' klik, '+p.lead+' lead':''}</small>
-    <div class="row"><button type="button" class="ghost" data-lkc="${esc(x.link)}">Salin link</button><a class="wab" href="${esc(wa)}" target="_blank" rel="noopener">Kongsi di WhatsApp</a><button type="button" class="del" data-lkd="${esc(x.kod)}">Buang</button></div></div>`;}).join('')
+    <div class="row"><button type="button" class="ghost" data-lkc="${esc(x.link)}">Salin link</button><button type="button" class="ghost" data-qr="${esc(x.link)}" data-qrn="${esc('Link cloaking · '+x.kod)}" data-qrc="1">QR</button><a class="wab" href="${esc(wa)}" target="_blank" rel="noopener">Kongsi di WhatsApp</a><button type="button" class="del" data-lkd="${esc(x.kod)}">Buang</button></div></div>`;}).join('')
     :`<div class="empty">${admin?'Tiada link untuk admin.':'Belum ada link. Cipta link pertama di atas, contohnya untuk status WhatsApp.'}</div>`;
+  renderAsal(admin);
 }
 $('lkGo').onclick=async()=>{
   const kod=$('lkKod').value.trim(),tuj=$('lkTuj').value;lkMsg('');
@@ -759,40 +921,223 @@ $('lkRows').addEventListener('click',async e=>{
     busy(d,true,'Membuang…');try{LK=await call('qlLinkPadam',[TOKEN,k]);toast('Link dibuang.');renderLink();renderUtama();}catch(er){toast(er.message,4000);busy(d,false);}}
 });
 
-/* ---------- Statistik ---------- */
-let ST=null,ST_ERR='';
-async function loadStat(){try{ST=await call('qlStatistik',[TOKEN]);ST_ERR='';}catch(e){ST_ERR=e.message;}if(TAB==='stat')renderStat();if(TAB==='link')renderLink();}
-function renderStat(){
-  if(!ST){['sKlik','sPel','sBaca','sLead'].forEach(k=>$(k).textContent='–');$('stBars').innerHTML='<div class="meta'+(ST_ERR?' err':'')+'">'+esc(ST_ERR||'Memuatkan…')+'</div>';$('stTable').innerHTML='';return;}
-  $('stBulan').textContent=namaBulan(ST.bulan);
-  $('sKlik').textContent=ST.klikBulan;$('sKlikS').textContent='bulan ini · '+((LK&&LK.links.length)||0)+' link';
-  $('sPel').textContent=ST.pelawat;$('sPelS').textContent=ST.paparan?ST.paparan+' paparan':'bulan ini';
-  $('sBaca').textContent=ST.pembaca;
-  $('sLead').textContent=ST.leadLink;$('sLeadS').textContent=ST.klikBulan?pct(ST.leadLink,ST.klikBulan)+' daripada klik':(ST.leadUmpan?ST.leadUmpan+' lead umpan':'bulan ini');
-  const H=ST.hari||[],mx=Math.max(1,...H),kosong=!H.some(v=>v>0);
-  $('stBars').innerHTML=kosong?`<div class="empty" style="margin-top:10px">Belum ada klik bulan ini.${ROLE==='ejen'?'<br>Cipta dan kongsi link pertama awak di tab Link &amp; Umpan.<br><button type="button" class="sm" style="margin-top:10px" data-go="link">Cipta link</button>':''}</div>`
-    :`<div class="bars">${H.map((v,i)=>`<div class="${i===H.length-1?'now':''}" title="${i+1} hb: ${v} klik"><em>${v||''}</em><i style="height:${v/mx*85}%"></i></div>`).join('')}</div>
-      <div class="bl">${H.map((v,i)=>`<span>${i===0||(i+1)%5===0||i===H.length-1?i+1:''}</span>`).join('')}</div>`;
-  const P=ST.perLink||[];
-  $('stTable').innerHTML=P.length?`<thead><tr><th>Link</th><th>Bulan ini</th><th>Semua</th><th>Lead</th></tr></thead><tbody>${P.map(x=>`<tr><td><b>${esc(x.kod)}</b><br><small>${esc(namaTuj(x.tujuan))}</small></td><td>${x.klikBulan}</td><td>${x.klik}</td><td>${x.lead}</td></tr>`).join('')}</tbody>`
-    :`<tbody><tr><td><div class="meta">Belum ada link.</div></td></tr></tbody>`;
+/* ---------- Statistik (Harian / Mingguan / Bulanan, gaya dashboard affiliate) ---------- */
+let ST=null,ST_ERR='',SH=null,SH_ERR='',STM='b',STK='lead';
+async function loadStat(){
+  const pS=call('qlStatistik',[TOKEN]).then(d=>{ST=d;ST_ERR='';},e=>{ST_ERR=e.message;});
+  const pH=call('qlStatHarian',[TOKEN]).then(d=>{SH=d;SH_ERR='';},e=>{SH_ERR=e.message;});
+  await Promise.all([pS,pH]);
+  if(TAB==='stat')renderStat();if(TAB==='link')renderLink();}
+const hariKini=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+const tambahHari=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);};
+const isnin=d=>{const x=new Date(d+'T00:00:00Z');return tambahHari(d,-((x.getUTCDay()+6)%7));};
+const BLN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const tglLead=t=>{const m=String(t||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):'';};
+const akhirBulan=(y,m)=>tambahHari(`${m===12?y+1:y}-${String(m===12?1:m+1).padStart(2,'0')}-01`,-1);
+/* peta harian: { 'yyyy-mm-dd': { lead, ll, klik, pel, baca, unit, pv, link:{kod:n} } } */
+function petaStat(){
+  const M={},g=d=>M[d]||(M[d]={lead:0,ll:0,klik:0,pel:0,baca:0,unit:0,pv:0,link:{}});
+  DATA.forEach(x=>{const d=tglLead(x.tarikh);if(!d)return;const o=g(d);o.lead++;if(x.kod)o.ll++;});
+  (S.jualan||[]).forEach(j=>{const d=String(j.tarikh||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const o=g(d);o.unit++;o.pv+=Number(j.pv)||0;});
+  if(SH&&SH.hari)Object.entries(SH.hari).forEach(([d,h])=>{const o=g(d);o.klik=h.klik||0;o.pel=h.pelawat||0;o.baca=h.pembaca||0;o.link=h.link||{};});
+  else if(ST&&ST.hari)ST.hari.forEach((v,i)=>{if(v)g(ST.bulan+'-'+String(i+1).padStart(2,'0')).klik=v;});
+  return M;
 }
-$('stRef').onclick=async()=>{const b=$('stRef');busy(b,true);await Promise.all([loadStat(),loadLink()]);busy(b,false);renderStat();renderUtama();};
+function jumlah(M,a,b){const o={lead:0,ll:0,klik:0,pel:0,baca:0,unit:0,pv:0,link:{}};
+  for(let d=a;d<=b;d=tambahHari(d,1)){const x=M[d];if(!x)continue;['lead','ll','klik','pel','baca','unit','pv'].forEach(k=>o[k]+=x[k]);Object.entries(x.link).forEach(([k,n])=>o.link[k]=(o.link[k]||0)+n);}
+  return o;}
+/* tempoh: senarai lajur carta [{l,a,b}], lajur terakhir = tempoh semasa */
+function tempoh(){
+  const kini=(SH&&SH.hariIni)||hariKini(),col=[];
+  if(STM==='h'){for(let i=13;i>=0;i--){const d=tambahHari(kini,-i);col.push({l:i===0?'Kini':String(+d.slice(8)),a:d,b:d});}
+    return {col,nama:'hari ini',lalu:'Semalam',tajuk:'setiap hari'};}
+  if(STM==='m'){const w0=isnin(kini);for(let i=7;i>=0;i--){const a=tambahHari(w0,-7*i);col.push({l:i===0?'Minggu ini':+a.slice(8)+'/'+ +a.slice(5,7),a,b:i===0?kini:tambahHari(a,6)});}
+    return {col,nama:'minggu ini',lalu:'Minggu lepas',tajuk:'setiap minggu'};}
+  let y=+kini.slice(0,4),mo=+kini.slice(5,7);const bl=[];
+  for(let i=0;i<4;i++){bl.unshift([y,mo]);mo--;if(mo<1){mo=12;y--;}}
+  bl.forEach(([yy,mm],i)=>col.push({l:BLN[mm-1],a:`${yy}-${String(mm).padStart(2,'0')}-01`,b:i===3?kini:akhirBulan(yy,mm),bulan:`${yy}-${String(mm).padStart(2,'0')}`}));
+  return {col,nama:'bulan ini',lalu:'Bulan lepas',tajuk:'setiap bulan'};
+}
+const tglPendek=d=>+d.slice(8)+' '+BLN[+d.slice(5,7)-1];
+function banding(now,prev,lalu,fmt){fmt=fmt||(n=>n.toLocaleString('en-MY'));const bz=now-prev;
+  return `${lalu}: ${fmt(prev)}`+(prev||now?` · <span class="${bz>=0?'up':'dn'}">${bz>=0?'▲':'▼'} ${fmt(Math.abs(bz))}</span>`:'');}
+function renderStat(){
+  document.querySelectorAll('#stSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===STM));
+  document.querySelectorAll('#stMet button').forEach(b=>b.classList.toggle('on',b.dataset.k===STK));
+  const M=petaStat(),T=tempoh(),C=T.col,cur=C[C.length-1],pre=C[C.length-2];
+  const J=jumlah(M,cur.a,cur.b),P=jumlah(M,pre.a,pre.b),adaH=!!(SH&&SH.hari);
+  $('stTempoh').textContent=(cur.a===cur.b?tglPendek(cur.a):tglPendek(cur.a)+' – '+tglPendek(cur.b))+(adaH||!SH_ERR?'':' · data harian klik/pelawat belum tersedia');
+  $('sLeadQ').textContent=J.lead;$('sLeadQS').innerHTML=banding(J.lead,P.lead,T.lalu);
+  const okKlik=adaH||(STM==='b'||cur.a.slice(0,7)===((ST&&ST.bulan)||''));
+  $('sKlik').textContent=(adaH||ST)?J.klik:'–';$('sKlikS').innerHTML=adaH?banding(J.klik,P.klik,T.lalu):((LK&&LK.links.length)||0)+' link';
+  $('sPel').textContent=adaH?J.pel:(STM==='b'&&ST?ST.pelawat:'–');
+  $('sPelS').innerHTML=adaH?(J.baca?J.baca+' pembaca artikel · ':'')+banding(J.pel,P.pel,T.lalu):(STM==='b'&&ST?ST.pembaca+' pembaca artikel':'data harian belum tersedia');
+  $('sLead').textContent=J.ll;$('sLeadS').textContent=J.klik?pct(J.ll,J.klik)+' daripada klik':(T.nama);
+  if(!okKlik)$('sKlik').textContent='–';
+  /* jualan & gaji */
+  $('sJualT').textContent=T.nama;
+  $('sUnit').textContent=S_OK?J.unit:'…';$('sUnitS').innerHTML=S_OK?banding(J.unit,P.unit,T.lalu):(S_ERR?esc(S_ERR):'memuatkan…');
+  $('sPv').textContent=S_OK?J.pv.toLocaleString('en-MY'):'…';$('sPvS').innerHTML=S_OK?banding(J.pv,P.pv,T.lalu):'&nbsp;';
+  const m=bulanKini(),G=kiraGaji(m);
+  if(STM==='b'){const Gp=kiraGaji(tambahBulan(m,-1));$('sGajiL').textContent='Anggaran gaji';$('sGaji').textContent=S_OK?RM(G.terima):'…';
+    $('sGajiS').innerHTML=S_OK?banding(G.terima,Gp.terima,T.lalu,RM):'&nbsp;';
+    $('sJualN').textContent='Gaji penuh: basic ikut unit + komisyen 70% + bonus PV + ansuran 30% jualan lepas (sama seperti tab Gaji).';}
+  else{$('sGajiL').textContent='Komisyen 70% (anggaran)';$('sGaji').textContent=S_OK?RM(J.pv*KOM*BAYAR1):'…';
+    $('sGajiS').textContent=S_OK?'gaji bulan ini '+RM(G.terima):'';
+    $('sJualN').textContent='Gaji (basic, bonus PV, ansuran) dikira ikut bulan. Untuk '+T.nama+' ditunjuk komisyen 70% dari PV dalam tempoh ini sahaja.';}
+  if(!TOP){$('sRank').textContent='–';$('sRankS').textContent=TOP_ERR?'tak dapat muat':'memuatkan…';}
+  else if(ROLE==='admin'){$('sRank').textContent='–';$('sRankS').textContent='admin tidak dikira';}
+  else if(!TOP.saya.rank){$('sRank').textContent='–';$('sRankS').textContent='simpan lead untuk masuk';}
+  else{$('sRank').textContent='#'+TOP.saya.rank;$('sRankS').textContent=TOP.saya.bil+' lead · '+(TOP.saya.rank<=10?'dalam Top 10 🎉':'daripada '+TOP.jumlah+' ejen');}
+  /* carta */
+  const MET={lead:['qualified lead','lead'],klik:['klik link','klik'],pel:['pelawat','pel'],pv:['PV jualan','pv']}[STK];
+  const vals=C.map(c=>jumlah(M,c.a,c.b)[MET[1]]),now=vals[vals.length-1],prev=vals[vals.length-2];
+  $('stCT').textContent=MET[0].charAt(0).toUpperCase()+MET[0].slice(1)+' '+T.tajuk;
+  const tiada=(STK==='klik'||STK==='pel')&&!adaH;
+  $('stNow').textContent=tiada&&STK==='pel'?'–':now.toLocaleString('en-MY');$('stLbl').textContent=MET[0]+' '+T.nama;
+  $('stCmp').innerHTML=tiada&&STK==='pel'?'Data pelawat harian belum tersedia.':banding(now,prev,T.lalu);
+  const mx=Math.max(1,...vals),kosong=!vals.some(v=>v>0);
+  $('stBars').innerHTML=kosong?`<div class="empty" style="margin-top:10px">Belum ada ${MET[0]} dalam tempoh ini.${ROLE==='ejen'&&STK!=='pv'?'<br>Kongsi link awak di tab Link &amp; Umpan.<br><button type="button" class="sm" style="margin-top:10px" data-go="link">Cipta link</button>':''}</div>`
+    :`<div class="bars">${C.map((c,i)=>`<div class="${i===C.length-1?'now':''}" title="${esc(c.l)}: ${vals[i]}"><em>${vals[i]?(STK==='pv'&&vals[i]>=1000?Math.round(vals[i]/100)/10+'k':vals[i]):''}</em><i style="height:${vals[i]/mx*85}%"></i></div>`).join('')}</div>
+      <div class="bl">${C.map((c,i)=>`<span>${STM==='h'&&i%2&&i!==C.length-1?'':esc(c.l)}</span>`).join('')}</div>`;
+  /* jadual link */
+  const Pl=(ST&&ST.perLink)||[];
+  const ldT={};DATA.forEach(x=>{if(!x.kod)return;const d=tglLead(x.tarikh);if(d>=cur.a&&d<=cur.b)ldT[x.kod]=(ldT[x.kod]||0)+1;});
+  $('stTable').innerHTML=Pl.length?`<thead><tr><th>Link</th><th>${esc(T.nama.replace(' ini',''))} ini</th><th>Semua</th><th>Lead</th></tr></thead><tbody>${Pl.map(x=>`<tr><td><b>${esc(x.kod)}</b><br><small>${esc(namaTuj(x.tujuan))}</small></td><td>${adaH?(J.link[x.kod]||0):(STM==='b'?x.klikBulan:'–')}</td><td>${x.klik}</td><td>${ldT[x.kod]||0}</td></tr>`).join('')}</tbody>`
+    :`<tbody><tr><td><div class="meta">${ST?'Belum ada link.':esc(ST_ERR||'Memuatkan…')}</div></td></tr></tbody>`;
+}
+document.querySelectorAll('#stSeg button').forEach(b=>b.onclick=()=>{STM=b.dataset.m;try{sessionStorage.setItem('ejStM',STM);}catch(e){}renderStat();});
+document.querySelectorAll('#stMet button').forEach(b=>b.onclick=()=>{STK=b.dataset.k;renderStat();});
+try{STM=sessionStorage.getItem('ejStM')||'b';}catch(e){}
+$('stRef').onclick=async()=>{const b=$('stRef');busy(b,true);await Promise.all([loadStat(),loadLink(),loadJualan(),loadTop()]);busy(b,false);renderStat();renderUtama();};
+
+/* ---------- Setup group WhatsApp ejen (egSaya, egSimpan; EjenGrup.gs) ----------
+   Prospek checklist (app Sweet & Sour) masuk group ejen sendiri. Langkah manual ditanda dalam telefon (localStorage),
+   link group disimpan dalam sistem. Siap = link disimpan + link diuji. */
+let EG=null,EG_ERR='',EG_LIHAT=false,EG_UBAH=false;
+const EG_NAMA='Sweet & Sour Rumah Tangga 🏡';
+const EG_DESC='🏡 Sweet & Sour Rumah Tangga\n\nGroup untuk pasangan yang baru berkahwin, bakal berkahwin dan yang baru pindah rumah. Di sini kami kongsi tips rumah tangga yang bermanfaat, setiap minggu.\n\nAntaranya:\n💳 Tips urus duit rumah tangga\n🧹 Tips rumah kemas & selesa\n🤍 Tips hubungan suami isteri\n📱 Panduan guna aplikasi Sweet & Sour\n\n📌 Hanya admin yang boleh hantar mesej dalam group ni, supaya tips tak tenggelam.\n💬 Ada soalan? WhatsApp admin terus secara peribadi.\n\nAplikasi percuma: lihat mesej yang di-pin.';
+function egPin(){const nm=String(NAMA||'').trim().split(/\s+/)[0]||'admin';
+  return 'Assalamualaikum & selamat datang ke Sweet & Sour Rumah Tangga 🏡\n\nTerima kasih sebab join! Saya '+nm+', admin group ni.\n\nSaya akan kongsi tips rumah tangga yang bermanfaat: urus duit, rumah kemas & selesa, hubungan suami isteri, dan banyak lagi. Insya-Allah setiap minggu 🤍\n\n📱 *Aplikasi Sweet & Sour Rumah Tangga (percuma)*\nhttps://langgancoway.store/checklist/app/\n\nCara mula:\n1️⃣ Buka link di atas, tekan *Tambah ke skrin utama*\n2️⃣ Tanda barang rumah yang dah ada, aplikasi kira bajet barang yang belum ada\n3️⃣ Isi bil bulanan & tarikh penting di *Komitmen*\n\n📌 Hanya admin hantar mesej dalam group. Ada soalan? WhatsApp saya terus secara peribadi.\nBoleh keluar group bila-bila masa, tiada paksaan.';}
+const egK=k=>'ejGrp:'+String((EG&&EG.id)||'').toLowerCase()+':'+k;
+const egLS={get:k=>{try{return localStorage.getItem(egK(k));}catch(e){return null;}},set:(k,v)=>{try{v==null?localStorage.removeItem(egK(k)):localStorage.setItem(egK(k),v);}catch(e){}}};
+const egUji=()=>!!(EG&&EG.grup&&egLS.get('uji')===EG.grup);
+async function egMuat(){
+  if(ROLE&&ROLE!=='ejen'){$('egBox').classList.add('hide');return;}
+  try{EG=await call('egSaya',[TOKEN]);EG_ERR='';}catch(e){EG=null;EG_ERR=e.message;if(/ejen/i.test(EG_ERR)&&/Log masuk sebagai/.test(EG_ERR)){$('egBox').classList.add('hide');return;}}
+  egRender();if(TAB==='link')renderLink();
+}
+function egLangkah(){const g=!!(EG&&EG.grup);
+  return [
+    {k:'cipta',t:'Cipta group WhatsApp baru',d:'WhatsApp → ⋮ → New group (Kumpulan baharu). Ahli boleh ditambah kemudian.',ok:g||!!egLS.get('cipta'),
+      bd:`<div class="meta">Nama group dicadangkan: <b>${esc(EG_NAMA)}</b></div><div class="act"><button type="button" class="ghost" data-egc="nama">Salin nama</button><a class="wab ghost" style="background:#fff;color:var(--navy);border:1px solid var(--line)" href="/affiliate/a/ikon-wa-group.png?2" download="gambar-group-sweet-sour.png">Muat turun gambar group</a></div>`},
+    {k:'desc',t:'Tampal description group',d:'Group info → Description (Penerangan) → tampal. Pilihan: hantar mesej alu-aluan dan pin (tekan lama → Pin).',ok:g||!!egLS.get('desc'),
+      bd:`<pre class="eg-pre">${esc(EG_DESC)}</pre><div class="act"><button type="button" class="ghost" data-egc="desc">Salin description</button><button type="button" class="ghost" data-egc="pin">Salin mesej alu-aluan</button></div>`},
+    {k:'admin',t:'Hanya admin boleh hantar mesej',pil:1,d:'Group info → Group settings (Tetapan kumpulan) → Send messages (Hantar mesej) → Only admins (Admin sahaja). Tips tak tenggelam, dan ahli tanya awak secara peribadi.',ok:!!egLS.get('admin'),
+      bd:''},
+    {k:'salin',t:'Salin link jemputan group',d:'Group info → Invite via link (Jemput melalui pautan) → Copy link (Salin pautan).',ok:g||!!egLS.get('salin'),bd:''},
+    {k:'simpan',t:'Tampal dan simpan link',d:'Link bermula dengan https://chat.whatsapp.com/',ok:g,auto:1,
+      bd:`<div class="eg-in"><input id="egIn" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://chat.whatsapp.com/..." value="${esc((EG&&EG.grup)||'')}"><button type="button" id="egSave">Simpan</button></div><div class="msg" id="egMsg"></div>`},
+    {k:'uji',t:'Uji link',d:'Tekan Uji link. Pastikan group awak yang terbuka, kemudian kembali ke sini.',ok:egUji(),auto:1,
+      bd:g?`<div class="act"><a class="wab" href="${esc(EG.grup)}" target="_blank" rel="noopener" data-eguji="1">Uji link</a></div>`:`<div class="meta">Simpan link dahulu.</div>`}
+  ];}
+function egRender(){
+  const box=$('egBox');
+  if(ROLE==='admin'||(ROLE!=='ejen'&&!EG)){box.classList.add('hide');return;}
+  box.classList.remove('hide');
+  if(!EG){box.innerHTML=`<h2>Setup group WhatsApp</h2><div class="meta${EG_ERR?' err':''}">${esc(EG_ERR||'Memuatkan…')}</div>`;return;}
+  const L=egLangkah(),n=L.filter(x=>x.ok).length,siap=!!EG.grup&&egUji();
+  if(siap&&!EG_LIHAT){
+    box.innerHTML=`<div class="eg-ok"><span class="ic">✅</span><div style="flex:1;min-width:0"><h2 style="margin:0">Group WhatsApp awak</h2><div class="meta">Prospek yang isi borang app Sweet &amp; Sour melalui link awak akan masuk group ini.</div><code>${esc(EG.grup)}</code>
+      ${EG_UBAH?`<div class="eg-in"><input id="egIn" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(EG.grup)}"><button type="button" id="egSave">Simpan</button></div><div class="msg" id="egMsg"></div>`:''}
+      <div class="act" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><a class="wab" style="padding:8px 12px;border-radius:10px;font-weight:700;text-decoration:none" href="${esc(EG.grup)}" target="_blank" rel="noopener" data-eguji="1">Uji link</a><button type="button" class="ghost sm" data-egx="ubah">${EG_UBAH?'Batal':'Tukar link'}</button><button type="button" class="ghost sm" data-egx="lihat">Lihat langkah setup</button></div></div></div>`;
+    return;}
+  const ini=L.findIndex(x=>!x.ok&&!x.pil);
+  box.innerHTML=`<h2>Setup group WhatsApp${siap?'':' <span class="eg-pill">Belum siap</span>'}</h2>
+    <p class="hint" style="margin:0">Buat sekali sahaja, lebih kurang 5 minit. Bila siap, prospek yang isi borang app Sweet &amp; Sour melalui link awak masuk <b>group awak sendiri</b>.${EG.grup?'':' Sebelum siap, mereka WhatsApp awak terus.'}</p>
+    <div class="kbar"><i style="width:${Math.round(n/L.length*100)}%"></i></div><div class="klbl"><span>${n} / ${L.length} langkah siap</span><span>${siap?'Siap 🎉':''}</span></div>
+    <ol class="eg-l">${L.map((x,i)=>`<li class="${x.ok?'ok':i===ini?'ini':''}"><span class="n">${x.ok?'✓':i+1}</span><div class="t"><b>${esc(x.t)}${x.pil?' <span class="meta">(pilihan)</span>':''}</b><small>${esc(x.d)}</small>
+      ${x.ok&&!x.auto&&x.k!=='simpan'?'':`<div class="bd">${x.bd}${x.auto?'':`<div class="act">${x.ok?`<button type="button" class="ghost sm" data-egt="${x.k}">Batal tanda</button>`:`<button type="button" class="${i===ini?'':'ghost '}sm" data-egt="${x.k}">Tanda siap</button>`}</div>`}</div>`}</div></li>`).join('')}</ol>
+    ${siap?`<button type="button" class="ghost" data-egx="lihat">Tutup langkah setup</button>`:''}`;
+}
+async function egSimpan(){
+  const b=$('egSave'),v=$('egIn').value.trim(),m=$('egMsg');m.textContent='';
+  if(v&&!/^(https?:\/\/)?chat\.whatsapp\.com\/(invite\/)?[A-Za-z0-9]{16,32}\/?([?#].*)?$/i.test(v)){m.textContent='Link tak sah. Salin dari Group info → Invite via link → Copy link. Ia bermula dengan https://chat.whatsapp.com/';m.className='msg err';return;}
+  busy(b,true,'Menyimpan…');
+  try{const lama=EG.grup;const r=await call('egSimpan',[TOKEN,v]);EG.grup=r.grup;EG.dikemaskini=r.dikemaskini;if(r.grup!==lama)egLS.set('uji',null);EG_UBAH=false;
+    toast(r.grup?'Link group disimpan. Tekan Uji link.':'Link group dibuang.');egRender();if(TAB==='link')renderLink();}
+  catch(e){busy(b,false);m.textContent=e.message;m.className='msg err';}
+}
+$('egBox').addEventListener('click',e=>{
+  const c=e.target.closest('[data-egc]'),t=e.target.closest('[data-egt]'),x=e.target.closest('[data-egx]'),u=e.target.closest('[data-eguji]');
+  if(c){const k=c.dataset.egc;salin(k==='nama'?EG_NAMA:k==='desc'?EG_DESC:egPin(),k==='nama'?'Nama group disalin.':k==='desc'?'Description disalin. Tampal di Group info → Description.':'Mesej alu-aluan disalin. Hantar dalam group, kemudian pin.');}
+  if(t){const k=t.dataset.egt;egLS.set(k,egLS.get(k)?null:'1');egRender();}
+  if(x){if(x.dataset.egx==='lihat')EG_LIHAT=!EG_LIHAT;else EG_UBAH=!EG_UBAH;egRender();}
+  if(u&&EG&&EG.grup){egLS.set('uji',EG.grup);setTimeout(egRender,300);}
+  if(e.target.id==='egSave')egSimpan();
+});
+$('egBox').addEventListener('keydown',e=>{if(e.target.id==='egIn'&&e.key==='Enter'){e.preventDefault();egSimpan();}});
+
+/* ---------- Link penuh (asal) ejen + QR (qrcode-generator, dalam /ejen/a/qrcode.min.js) ---------- */
+const IK_SALIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+const IK_QR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>';
+function ejenId(){return String((LK&&LK.idEjen)||(EG&&EG.id)||'').toLowerCase();}
+const EJ_SITE='https://langgancoway.store';
+function linkPenuh(path,id){return EJ_SITE+path+(path.indexOf('?')>=0?'&':'?')+'id='+encodeURIComponent(id);}
+function renderAsal(admin){
+  const id=ejenId();
+  if(admin||ROLE==='admin'){$('laInfo').textContent='Link penuh untuk ejen. Log masuk sebagai ejen untuk lihat link sendiri.';$('laList').innerHTML='';return;}
+  if(!id){$('laInfo').textContent=LK_ERR||'Memuatkan…';$('laList').innerHTML='';return;}
+  $('laInfo').innerHTML='Setiap link di bawah membawa ID awak (<b>?id='+esc(id)+'</b>), jadi pelanggan nampak nama dan WhatsApp awak. Boleh guna terus, tapi klik tidak dikira dalam statistik. Untuk kongsi dan cetak, lebih baik guna link cloaking di atas.';
+  const G=TUJ;
+  $('laList').innerHTML=G.map(([g,o],gi)=>`<details class="la-g"${gi===0?' open':''}><summary>${esc(g)} <span class="meta">(${o.length})</span></summary>${o.map(([v,t])=>{const u=linkPenuh(v,id);
+    return `<div class="la-r"><div class="t"><b>${esc(t)}</b><code>${esc(u)}</code></div><button type="button" class="ib" data-cp="${esc(u)}" aria-label="Salin link ${esc(t)}" title="Salin">${IK_SALIN}</button><button type="button" class="ib" data-qr="${esc(u)}" data-qrn="${esc(t)}" aria-label="QR ${esc(t)}" title="QR">${IK_QR}</button></div>`;}).join('')}</details>`).join('');
+}
+let QRV=null;
+function lukisQr(url,label){
+  const q=qrcode(0,'M');q.addData(url);q.make();
+  const n=q.getModuleCount(),sk=10,m=4,w=(n+m*2)*sk,teksH=64,c=$('qrC');
+  c.width=w;c.height=w+teksH;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*sk,(r+m)*sk,sk,sk);
+  x.fillStyle='#14212b';x.textAlign='center';
+  let t=url.replace(/^https?:\/\//,'');x.font='bold 20px system-ui,Arial,sans-serif';
+  while(x.measureText(t).width>w-24&&t.length>10)t=t.slice(0,-2);if(t!==url.replace(/^https?:\/\//,''))t=t.slice(0,-1)+'…';
+  x.fillText(t,w/2,w+14);x.font='16px system-ui,Arial,sans-serif';x.fillStyle='#55636e';
+  let l=String(label||'');while(x.measureText(l).width>w-24&&l.length>10)l=l.slice(0,-2);x.fillText(l,w/2,w+42);
+}
+function bukaQr(url,label,cloak){
+  if(typeof qrcode!=='function'){toast('QR tidak dapat dimuat. Muat semula halaman.');return;}
+  QRV={url,label};$('qrT').textContent=cloak?'QR link cloaking':'QR link penuh';$('qrS').textContent=label||'';$('qrU').textContent=url;
+  $('qrTip').innerHTML='QR ini boleh dicetak pada kad nama, poster, flyer, banner atau sticker. '+(cloak?'✓ Ini QR link cloaking, sesuai untuk cetakan: destinasinya boleh ditukar kemudian tanpa cetak semula.':'<b>Tip:</b> untuk cetakan, guna QR link cloaking (tab ini, bahagian atas). Destinasinya boleh ditukar kemudian tanpa cetak semula, dan klik dikira.');
+  try{lukisQr(url,label);}catch(e){toast('Link terlalu panjang untuk QR.');return;}
+  $('qrMdl').hidden=false;
+}
+$('qrX').onclick=()=>{$('qrMdl').hidden=true;QRV=null;};
+$('qrMdl').addEventListener('click',e=>{if(e.target===$('qrMdl')){$('qrMdl').hidden=true;QRV=null;}});
+$('qrDl').onclick=()=>{if(!QRV)return;const nm='qr-'+QRV.url.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,60)+'.png';
+  $('qrC').toBlob(b=>{if(!b){toast('Tak dapat simpan gambar.');return;}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('QR dimuat turun.');},'image/png');};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cp]'),q=e.target.closest('[data-qr]');
+  if(c)salin(c.dataset.cp,'Link disalin.');
+  if(q)bukaQr(q.dataset.qr,q.dataset.qrn,q.dataset.qrc==='1');});
 
 /* ---------- tutorial (dipandu Nasrol, enjin sama seperti Lead Qualified) ---------- */
 /* [tab, sasaran, teks, peranan (pilihan), nombor audio /ejen/a/tut/tN.mp3, teks sebutan (pilihan)] */
 const TUT=[
  ['utama','#tabsBar','Assalamualaikum! Saya Nasrol. Ini Dashboard Ejen awak: lead, link, gaji dan ranking dalam satu tempat. Jom saya tunjuk, sekejap je.','',1],
+ ['utama','#egBox','Langkah pertama yang paling penting: setup group WhatsApp awak. Ikut langkah satu demi satu. Bila siap, orang yang isi borang app Sweet and Sour melalui link awak akan masuk group awak sendiri.','ejen',21],
  ['utama','#uGajiBox','Ini anggaran gaji bulan ini. Bar hijau tunjuk berapa dekat awak dengan basic dan bonus seterusnya, dan tip di bawah bagitahu berapa unit atau PV lagi.','',2],
  ['utama','#uStats','Sini nampak qualified lead awak bulan ini, kedudukan Top 10, berapa kali link awak diklik, dan berapa lead datang dari link.','',3],
  ['lead:list','#list','Tab Qualified Lead. Semua lead awak ada di sini, yang terbaru di atas. Tekan nombor telefon untuk terus WhatsApp pelanggan. Lead yang ditanda Umpan diisi sendiri oleh pelanggan melalui link awak, jadi sahkan dulu.','',4],
  ['lead:add','#fAdd','Jumpa pelanggan yang berminat? Tekan + Simpan Lead. Nama penuh dan nombor telefon wajib. Tulis catatan supaya senang follow up.','',5,'Jumpa pelanggan yang berminat? Tekan butang Simpan Lead. Nama penuh dan nombor telefon wajib. Tulis catatan supaya senang follow up.'],
  ['lead:add','#btnSave','Tekan Simpan Qualified Lead dan tunggu tanda Tersimpan. Setiap lead dikira untuk Top 10.','',6],
- ['link','#lkBox','Tab Link dan Umpan. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak jadi langgancoway.store/kod tu.','ejen',7,'Ni tab Link dan Umpan. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak akan jadi langgan coway dot store, slash, kod tu.'],
+ ['link','#lkBox','Tab Link dan Umpan. Ini link cloaking. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak jadi langgancoway.store/kod tu.','ejen',7,'Ni tab Link dan Umpan. Ini link cloaking. Taip kod pendek, contohnya nama awak, pilih ke mana pelanggan dibawa, kemudian tekan Cipta link. Link awak akan jadi langgan coway dot store, slash, kod tu.'],
  ['link','#lkList','Semua link awak ada di sini dengan bilangan klik. Tekan Salin link, atau Kongsi di WhatsApp untuk hantar terus ke status atau group.','ejen',8],
+ ['link','#lkAsal','Ini pula link penuh awak untuk setiap halaman, artikel dan app. Tekan ikon salin atau QR. Untuk kongsi dan cetak, guna link cloaking: nampak kemas, klik dikira, dan destinasi boleh ditukar tanpa cetak semula.','ejen',22],
  ['link','#lkTip','Bila pelanggan buka link awak, gambar, nama dan WhatsApp awak yang keluar, bukan saya. Borang chatbot dan checklist terus masuk ke Qualified Lead awak.','ejen',9],
- ['stat','#stStats','Tab Statistik. Ini klik link, pelawat laman, pembaca artikel dan lead dari link untuk bulan ini.','',10],
- ['stat','#stChart','Carta ni tunjuk klik setiap hari. Hari yang tinggi tu, ingat apa yang awak kongsi, dan ulang lagi.','',11],
+ ['stat','#stStats','Tab Statistik. Ini qualified lead, klik link, pelawat laman dan lead dari link. Tekan Harian, Mingguan atau Bulanan di atas untuk tukar tempoh.','',10],
+ ['stat','#stJual','Sini nampak unit, PV dan anggaran gaji untuk tempoh yang sama, dan kedudukan Top 10 awak bulan ini.','',0],
+ ['stat','#stChart','Carta ni tunjuk lead, klik, pelawat atau PV setiap hari, minggu atau bulan. Hari yang tinggi tu, ingat apa yang awak kongsi, dan ulang lagi.','',11],
  ['stat','#stLinks','Sini nampak link mana paling banyak klik dan paling banyak bawa lead. Fokus pada link yang menjadi.','',12],
  ['gaji','#gAddBox','Dah closing? Masuk tab Gaji, pilih kategori, produk dan pakej, kemudian tekan Tambah jualan. PV diambil terus dari senarai PV.','',13],
  ['gaji','#gSumBox','Gaji dikira automatik: basic ikut unit, komisyen 70% bulan pertama, bonus ikut PV, dan ansuran 30% dari jualan lepas. Tekan ‹ › untuk tengok bulan lain.','',14,'Gaji dikira automatik: basic ikut unit, komisyen tujuh puluh peratus bulan pertama, bonus ikut PV, dan ansuran tiga puluh peratus dari jualan lepas. Tekan anak panah untuk tengok bulan lain.'],
@@ -800,7 +1145,7 @@ const TUT=[
  ['pv','#pvBox','Senarai PV untuk semak harga dan PV setiap pakej. Ingat, ini dalaman sahaja. Jangan screenshot atau kongsi di media sosial.','',16],
  ['top','#topBox','Top 10 ejen ikut bilangan qualified lead bulan ini. Kalau sama banyak, yang lebih banyak klik link di atas. Jom kejar tempat pertama!','',17],
  ['pin','#fPin','Untuk keselamatan, tukar PIN yang saya bagi kepada PIN awak sendiri di sini. Jangan kongsi PIN dengan sesiapa.','ejen',18],
- ['ejen','#ejen','Tab Ejen untuk admin. Tekan Jana PIN, kemudian Hantar WhatsApp. PIN setiap ejen sentiasa nampak di sini.','admin',19],
+ ['ejen','#ejen','Urusan ejen (PIN, WhatsApp PIN dan progress setiap ejen) kini di Dashboard Admin. Tekan Buka Dashboard Admin.','admin',0],
  ['utama','#tOut','Siap! Tekan Keluar bila guna telefon orang lain. Tekan ? Tutorial di atas kalau nak tengok semula. Selamat closing, semoga murah rezeki!','',20,'Siap! Tekan Keluar bila guna telefon orang lain. Tekan butang Tutorial di atas kalau nak tengok semula. Selamat closing, semoga murah rezeki!']
 ];
 let TS=[],tutI=0;
@@ -809,7 +1154,7 @@ function tutBox(sel){const el=document.querySelector(sel);if(!el||!el.getClientR
 const tutAu=new Audio();tutAu.preload='none';tutAu.onerror=()=>{};
 let tutBisu=false;try{tutBisu=localStorage.getItem('ejTutBisu')==='1';}catch(e){}
 function tutSndUI(){$('tutSnd').textContent=tutBisu?'🔇':'🔊';$('tutSnd').setAttribute('aria-label',tutBisu?'Hidupkan suara':'Bisukan suara');}
-function tutMain(n){try{tutAu.pause();}catch(e){}if(tutBisu||!n)return;try{tutAu.src='/ejen/a/tut/t'+n+'.mp3?1';const p=tutAu.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function tutMain(n){try{tutAu.pause();}catch(e){}if(tutBisu||!n)return;try{tutAu.src='/ejen/a/tut/t'+n+'.mp3?2';const p=tutAu.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 $('tutSnd').onclick=()=>{tutBisu=!tutBisu;try{localStorage.setItem('ejTutBisu',tutBisu?'1':'0');}catch(e){}tutSndUI();if(tutBisu){try{tutAu.pause();}catch(e){}}else if(!$('tut').hidden)tutMain(TS[tutI][4]);};
 tutSndUI();
 function tutTunjuk(){const [t,sel,txt,,n]=TS[tutI];tab(t);tutMain(n);const kad=document.querySelector('.tut-b'),sp=$('tutSpot');
@@ -832,7 +1177,57 @@ addEventListener('resize',()=>{if(!$('tut').hidden)tutTunjuk();});
 let tutAuto=false;
 function tutSedia(){$('tutBtn').classList.remove('hide');tutBan();if(!tutAuto&&!tutSiap()){tutAuto=true;setTimeout(tutMula,700);}}
 
+/* ---------- Game Tujuh Keris (sesi ejen dihantar ke /tujuhkeris, tanpa log masuk affiliate) ---------- */
+$('uGameGo').onclick=()=>{try{localStorage.setItem('tk_ej',TOKEN);localStorage.setItem('tk_mod','ejen');}catch(e){}location.href='/tujuhkeris/?ejen=1';};
+
 if(TOKEN)masuk();
+/* ---------- Media / Poster (psSenarai, psFail; admin: psUbah, psPadam) ---------- */
+let PS=null,PSK='Semua',PSV=null;
+async function loadPoster(paksa){
+  if(PS&&!paksa){renderPoster();return;}
+  if(!PS)$('psGrid').innerHTML='<div class="meta">Memuatkan…</div>';
+  try{PS=await call('psSenarai',[TOKEN]);renderPoster();}
+  catch(e){$('psGrid').innerHTML='<div class="meta err">'+esc(e.message)+'</div>';}
+}
+function renderPoster(){
+  const adm=PS.peranan==='admin';$('psAdm').classList.toggle('hide',!adm);
+  const ada=new Set(PS.poster.map(p=>p.kategori));
+  const kat=['Semua'].concat((PS.kategori||[]).filter(k=>ada.has(k)),[...ada].filter(k=>!(PS.kategori||[]).includes(k)));
+  if(!kat.includes(PSK))PSK='Semua';
+  $('psChips').innerHTML=kat.length>2||PSK!=='Semua'?kat.map(k=>`<button type="button" data-k="${esc(k)}" class="${k===PSK?'on':''}">${esc(k)}</button>`).join(''):'';
+  const a=PS.poster.filter(p=>PSK==='Semua'||p.kategori===PSK);
+  $('psGrid').innerHTML=a.length?a.map(p=>`<button type="button" class="pkad${p.aktif===false?' off':''}" data-ps="${esc(p.id)}"><img src="${esc(p.thumb)}" alt="${esc(p.tajuk)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(p.tajuk)}<small>${esc(p.kategori)}${p.produk?' · '+esc(p.produk):''}${p.aktif===false?' · tersembunyi':''}</small></span></button>`).join(''):'<div class="meta" style="grid-column:1/-1">Belum ada poster'+(PSK!=='Semua'?' dalam kategori ini':'')+'.</div>';
+}
+$('psChips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){PSK=b.dataset.k;renderPoster();}};
+$('psGrid').onclick=e=>{const b=e.target.closest('[data-ps]');if(!b)return;const p=PS.poster.find(x=>x.id===b.dataset.ps);if(p)bukaPoster(p);};
+function bukaPoster(p){
+  PSV=p;$('psvT').textContent=p.tajuk;$('psvS').textContent=p.kategori+(p.produk?' · '+p.produk:'')+' · '+p.tarikh;
+  $('psvImg').src=p.thumb;const big=new Image();big.referrerPolicy='no-referrer';big.onload=()=>{if(PSV===p)$('psvImg').src=p.besar;};big.src=p.besar;
+  const adm=PS.peranan==='admin';$('psvHide').classList.toggle('hide',!adm);$('psvDel').classList.toggle('hide',!adm);
+  $('psvHide').textContent=p.aktif===false?'Papar':'Sembunyi';$('psView').hidden=false;
+}
+$('psvX').onclick=()=>{$('psView').hidden=true;PSV=null;};
+async function failPoster(p){
+  if(p._f)return p._f;
+  const d=await call('psFail',[TOKEN,p.id]);const bin=atob(d.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const ext=(d.mime.split('/')[1]||'jpg').replace('jpeg','jpg');
+  const nm=(p.tajuk||'poster').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').slice(0,50)||'poster';
+  p._f=new File([u],nm+'.'+ext,{type:d.mime});return p._f;
+}
+function simpanFail(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+$('psvDl').onclick=async()=>{const p=PSV;if(!p)return;const b=$('psvDl');busy(b,true,'Memuat turun…');
+  try{simpanFail(await failPoster(p));toast('Poster dimuat turun.');}catch(e){toast(e.message||String(e),5000);}busy(b,false);};
+$('psvShare').onclick=async()=>{const p=PSV;if(!p)return;const b=$('psvShare');busy(b,true,'Menyediakan…');
+  try{const f=await failPoster(p);busy(b,false);
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:p.tajuk});}catch(e){if(e&&e.name!=='AbortError')toast('Tak dapat kongsi. Cuba Muat turun.');}}
+    else{simpanFail(f);toast('Peranti ini tak sokong kongsi gambar terus. Poster dimuat turun; kongsi dari galeri.',5000);}
+  }catch(e){busy(b,false);toast(e.message||String(e),5000);}};
+$('psvHide').onclick=async()=>{const p=PSV;if(!p)return;const b=$('psvHide');busy(b,true);
+  try{const n=await call('psUbah',[TOKEN,p.id,{aktif:p.aktif===false}]);Object.assign(p,n);$('psvHide').textContent=p.aktif===false?'Papar':'Sembunyi';renderPoster();toast(p.aktif===false?'Poster disembunyikan daripada ejen.':'Poster dipaparkan kepada ejen.');}
+  catch(e){toast(e.message,5000);}busy(b,false);$('psvHide').textContent=p.aktif===false?'Papar':'Sembunyi';};
+$('psvDel').onclick=async()=>{const p=PSV;if(!p||!confirm('Padam poster "'+p.tajuk+'"? Gambar dibuang dari Drive.'))return;const b=$('psvDel');busy(b,true);
+  try{await call('psPadam',[TOKEN,p.id]);PS.poster=PS.poster.filter(x=>x.id!==p.id);$('psView').hidden=true;PSV=null;renderPoster();toast('Poster dipadam.');}
+  catch(e){toast(e.message,5000);}busy(b,false);};
 </script>
 </body>
 </html>

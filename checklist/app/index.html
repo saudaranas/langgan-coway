@@ -18,7 +18,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A1D3B">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="a/apple-touch-icon.png">
+<link rel="icon" href="a/km-favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="a/km-favicon-32.png">
+<link rel="apple-touch-icon" href="a/km-apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sweet &amp; Sour">
 <meta name="mobile-web-app-capable" content="yes">
@@ -267,6 +269,21 @@
   .ki .kal1{border:0;background:none;color:var(--plum);font:inherit;font-size:12px;font-weight:700;padding:0 0 0 6px;cursor:pointer;text-decoration:underline}
   .tp .kal{flex:none;border:1.5px solid var(--plum2);background:#fff;color:var(--plum);border-radius:10px;font-weight:700;font-size:12.5px;padding:6px 8px;line-height:1.2}
   .lagi{font-weight:800;color:#9A4A12}
+  .pgPill{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pgPill.on{background:rgba(31,138,76,.35);border-color:rgba(255,255,255,.4)}.pgPill.err{background:rgba(200,50,60,.35)}
+  .pgC{display:flex;align-items:center;gap:12px;margin:0 16px 10px;padding:12px 14px;border-radius:14px;background:#F6EEF4;border:1px solid var(--line)}
+  .pgC .pgI{flex:none;width:40px;height:40px;border-radius:50%;background:var(--plum);display:grid;place-items:center;font-size:19px}.pgC .tgT b{display:block;font-size:14.5px}
+  #pgGo{flex:none;border:0;border-radius:10px;padding:9px 14px;background:var(--plum);color:#fff;font:inherit;font-weight:700;font-size:13.5px}.pgC.on #pgGo{background:#fff;color:var(--plum);border:1px solid var(--plum)}
+  .pgS .pgIc{width:56px;height:56px;border-radius:50%;background:#F6EEF4;display:grid;place-items:center;font-size:26px}
+  .pgS input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;margin:0 0 10px}
+  .pgS .pgB{display:block;width:100%;border:0;border-radius:12px;background:var(--plum);color:#fff;font:inherit;font-weight:800;padding:12px 18px;margin:0 0 8px;cursor:pointer}
+  .pgS .pgB.wa{background:#1F8A4C}.pgS .pgB.l2{background:#fff;color:var(--plum);border:1.5px solid var(--plum2)}.pgS .pgB:disabled{opacity:.6}
+  .pgS .pgJoin{display:flex;gap:8px}.pgS .pgJoin input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:3px;font-weight:800;text-align:center}.pgS .pgJoin .pgB{width:auto;margin:0 0 10px}
+  .pgS .pgKod{font:800 30px/1.2 var(--sans);letter-spacing:6px;text-align:center;color:var(--plum);background:#F6EEF4;border-radius:14px;padding:10px;margin:0 0 10px}
+  .pgS .pgAtau{text-align:center;color:var(--muted);font-size:13px;margin:6px 0}
+  .pgS .sm{font-size:13.5px;color:var(--muted);margin:0 0 10px}.pgS .err{color:#C8323C;font-size:13.5px;margin:0 0 8px;min-height:1em}
+  .pgS .pgPutus{border:0;background:none;color:#C8323C;text-decoration:underline;font:inherit;font-size:13.5px;padding:6px 2px;cursor:pointer}
+  .oleh{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -280,6 +297,7 @@
     <input id="n1" maxlength="14" placeholder="Nama anda" aria-label="Nama anda" autocomplete="off">
     <span aria-hidden="true">&amp;</span>
     <input id="n2" maxlength="14" placeholder="Pasangan" aria-label="Nama pasangan" autocomplete="off">
+    <button type="button" class="pgPill" id="pgPill">🔗 Sambung pasangan</button>
   </div>
   </div>
 </header>
@@ -320,6 +338,9 @@
     <p class="gres" id="gRes"></p>
   </div>
   <div class="km" id="kLebih" hidden><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub"><b class="who">Kak Manis</b>Komitmen korang dah lebih 60% daripada pendapatan. Ramai pasangan lalui ini pada tahun pertama. Jom bual sekejap, Kak nak faham situasi korang dulu.<div class="acts"><button type="button" data-tq="6">Bual dengan Kak Manis</button></div></div></div>
+  <div class="pgC" id="pgC"><span class="pgI" aria-hidden="true">🔗</span>
+    <span class="tgT"><b id="pgJ">Urus berdua dengan pasangan</b><small id="pgSm">Sambung telefon pasangan. Barang, bil dan rekod harian jadi sama pada dua-dua telefon.</small></span>
+    <button type="button" id="pgGo">Sambung</button></div>
   <div class="tgC" id="tgC"><span class="tgI" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.5 1 12c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg></span>
     <span class="tgT"><b id="tgJ">Peringatan Telegram</b><small id="tgS">Kak Manis ingatkan bil dan tarikh penting sehari sebelum, dan kongsi tips ringkas dua kali seminggu.</small></span>
     <button type="button" id="tgGo">Sambung</button></div>
@@ -327,7 +348,7 @@
   <ul class="kom" id="kList"></ul>
   <form class="add c" id="kAdd" style="padding:0 16px"><input id="kAddIn" maxlength="30" placeholder="Tambah bayaran lain…" aria-label="Tambah bayaran"><button>Tambah</button></form>
   <div class="km"><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub" id="kTip"></div></div>
-  <p class="note" style="margin:14px 18px">Tanda ✓ bila dah bayar. Tanda ini kosong semula setiap awal bulan. Semua disimpan dalam telefon anda sahaja.</p>
+  <p class="note" style="margin:14px 18px">Tanda ✓ bila dah bayar. Tanda ini kosong semula setiap awal bulan. <span class="pgNota">Semua disimpan dalam telefon anda sahaja.</span></p>
   </div>
   <div id="kBelanja" hidden>
     <div class="kmh"><h2>Rekod harian</h2><span id="bBulan"></span></div>
@@ -349,7 +370,7 @@
     <div class="card" id="bKatBox" hidden><h3 class="bh">Duit keluar ikut kategori</h3><ul class="bKL" id="bKatList"></ul></div>
     <ul class="kom" id="bList"></ul>
     <div class="km"><img src="a/kakmanis.jpg" alt="Kak Manis"><div class="bub" id="bTip"><b class="who">Kak Manis</b>Catat setiap kali duit keluar atau masuk, lima saat je. Merah untuk keluar, hijau untuk masuk dan simpan. Lepas seminggu, korang akan nampak dari mana duit bocor. <button type="button" class="dgr" id="bDgr" aria-label="Dengar Kak Manis">🔈 Dengar</button></div></div>
-    <p class="note" style="margin:14px 18px">Semua disimpan dalam telefon anda sahaja. Setiap bulan bermula dengan senarai baru.</p>
+    <p class="note" style="margin:14px 18px"><span class="pgNota">Semua disimpan dalam telefon anda sahaja.</span> Setiap bulan bermula dengan senarai baru.</p>
   </div>
   <div id="kTarikh" hidden>
     <div class="kmh"><h2>Tarikh penting</h2><span>Setiap tahun</span></div>
@@ -395,6 +416,7 @@
   <button type="button" data-n="tanya"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.3A8 8 0 1 1 21 12z"/></svg>Tanya</button>
 </nav>
 <div class="onb" id="onb" hidden><div class="onb-c" id="onbC"></div></div>
+<div class="onb pgS" id="pgS" hidden><div class="onb-c" id="pgBox"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -423,7 +445,7 @@
       const st = JSON.parse(localStorage.getItem("ckp_v1") || "{}"); if (!st.ref) { st.ref = REF; localStorage.setItem("ckp_v1", JSON.stringify(st)); }
       const u = new URL(location.href); if (u.searchParams.get("ref") !== REF) { u.searchParams.set("ref", REF); history.replaceState(null, "", u); }
       const o = location.origin, m = { name:"Sweet & Sour Rumah Tangga", short_name:"Sweet & Sour", start_url:o + "/checklist/app/?src=pwa&ref=" + encodeURIComponent(REF), scope:o + "/checklist/app/", display:"standalone", background_color:"#FFFBF8", theme_color:"#3A1D3B", lang:"ms",
-        icons:[["any",192],["any",512],["mask",192],["mask",512]].map(([p, n]) => ({ src:o + "/checklist/app/a/icon-" + p + "-" + n + ".png?2", sizes:n + "x" + n, type:"image/png", purpose:p === "any" ? "any" : "maskable" })) };
+        icons:[["any",192],["any",512],["mask",192],["mask",512]].map(([p, n]) => ({ src:o + "/checklist/app/a/km-icon-" + p + "-" + n + ".png?2", sizes:n + "x" + n, type:"image/png", purpose:p === "any" ? "any" : "maskable" })) };
       document.querySelector('link[rel="manifest"]').href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
     }
   } catch (e) {}
@@ -473,7 +495,7 @@
   const KEY = "ckp_v1";
   let S = { n1:"", n2:"", ada:{}, skip:{}, rm:{}, extra:{}, tab:"dapur" };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} try { if (S.tgKod && typeof tgAuto === "function") tgAuto(); } catch (e) {} };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} try { if (S.tgKod && typeof tgAuto === "function") tgAuto(); } catch (e) {} try { pgAuto(); } catch (e) {} };
   const key = (b, n) => b + ":" + n;
   if (S.ada && S.ada["dobi:Penapis air utama"]) { S.ada["luar:Penapis air utama"] = true; delete S.ada["dobi:Penapis air utama"]; save(); }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
@@ -505,7 +527,7 @@
         return `<li class="item${ada ? " ada" : ""}${sk ? " skipped" : ""}" data-k="${esc(k)}">
           <div class="row">
             <button type="button" class="tick" aria-pressed="${ada}" aria-label="${esc(r.n)}: tanda sudah ada">${TICK}</button>
-            <div class="name">${esc(r.n)}${r.opt ? '<span class="opt">pilihan</span>' : ""}</div>
+            <div class="name">${esc(r.n)}${r.opt ? '<span class="opt">pilihan</span>' : ""}${r.mine && pgOleh("x:" + k) ? `<small class="oleh">Ditambah oleh ${esc(pgOleh("x:" + k))}</small>` : ""}</div>
             <label class="price"><span>RM</span><input inputmode="numeric" pattern="[0-9]*" maxlength="6" value="${S.rm[k] || ""}" placeholder="0" aria-label="Anggaran harga ${esc(r.n)}"></label>
             ${r.tip ? `<button type="button" class="tipb" aria-label="Tip untuk ${esc(r.n)}">💡</button>` : ""}
             <button type="button" class="skip" aria-label="${sk ? "Kembalikan" : "Tak perlu"}: ${esc(r.n)}" title="${sk ? "Kembalikan" : "Tak perlu"}">${sk ? "↺" : "×"}</button>
@@ -514,7 +536,7 @@
         </li>`;
       }).join("")}</ul>
       <form class="add" id="add"><input id="addIn" maxlength="40" placeholder="Tambah barang sendiri…" aria-label="Tambah barang sendiri"><button>Tambah</button></form>
-      <p class="note">Tanda ✓ bila barang dah ada. Tulis anggaran harga untuk barang yang belum ada, bajet dikira automatik. Tekan × untuk barang yang tak perlu. Semua disimpan dalam telefon anda sahaja.</p>
+      <p class="note">Tanda ✓ bila barang dah ada. Tulis anggaran harga untuk barang yang belum ada, bajet dikira automatik. Tekan × untuk barang yang tak perlu. <span class="pgNota">${pgNotaTx()}</span></p>
       <button type="button" class="reset" id="reset">Mula semula senarai</button>`;
     $("list").querySelectorAll(".item").forEach(li => {
       const k = li.dataset.k;
@@ -526,7 +548,7 @@
     $("list").querySelectorAll(".tip a").forEach(a => a.addEventListener("click", () => tr("prod")));
     $("add").onsubmit = e => { e.preventDefault(); const v = $("addIn").value.trim().slice(0, 40); if (!v) return;
       S.extra[b.id] = S.extra[b.id] || []; if (!all(b).includes(v)) S.extra[b.id].push(v); save(); render(); };
-    $("reset").onclick = () => { if (!confirm("Padam semua tanda, harga dan barang tambahan?")) return; S = { n1:S.n1, n2:S.n2, ada:{}, skip:{}, rm:{}, extra:{}, tab:S.tab }; save(); render(); };
+    $("reset").onclick = () => { if (!confirm("Padam semua tanda, harga dan barang tambahan?" + (pgSambung() ? " Senarai pada telefon pasangan pun akan dipadam sama." : ""))) return; S = { n1:S.n1, n2:S.n2, ada:{}, skip:{}, rm:{}, extra:{}, tab:S.tab }; save(); render(); };
   }
   function judul(){
     const a = S.n1.trim(), b = S.n2.trim();
@@ -644,7 +666,7 @@
       const paid = !!P[x.id], dekat = !paid && x.hb && +x.hb >= hari && +x.hb - hari <= 3;
       return `<li class="ki${paid ? " paid" : ""}" data-id="${x.id}">
         <button type="button" class="tick" aria-pressed="${paid}" aria-label="${esc(x.n)}: tanda dah bayar">${TICK}</button>
-        <div class="nm"><input value="${esc(x.n)}" maxlength="30" aria-label="Nama bayaran"><small>Bayar <select aria-label="Tarikh bayar">${hbOpt(x.hb)}</select>${x.hb && !paid ? `<button type="button" class="kal1" aria-label="Ingatkan ${esc(x.n)} dalam kalendar">🔔</button>` : ""}${dekat ? `<span class="due">${+x.hb === hari ? "hari ini" : "lagi " + (+x.hb - hari) + " hari"}</span>` : ""}</small></div>
+        <div class="nm"><input value="${esc(x.n)}" maxlength="30" aria-label="Nama bayaran"><small>Bayar <select aria-label="Tarikh bayar">${hbOpt(x.hb)}</select>${x.hb && !paid ? `<button type="button" class="kal1" aria-label="Ingatkan ${esc(x.n)} dalam kalendar">🔔</button>` : ""}${dekat ? `<span class="due">${+x.hb === hari ? "hari ini" : "lagi " + (+x.hb - hari) + " hari"}</span>` : ""}${!/^k\d$/.test(x.id) && pgOleh("kom:" + x.id) ? `<span class="oleh">Ditambah oleh ${esc(pgOleh("kom:" + x.id))}</span>` : ""}</small></div>
         <label class="price"><span>RM</span><input inputmode="numeric" maxlength="6" value="${x.rm || ""}" placeholder="0" aria-label="Jumlah ${esc(x.n)}"></label>
         <button type="button" class="skip" aria-label="Buang ${esc(x.n)}">×</button></li>`;
     }).join("");
@@ -710,7 +732,7 @@
     $("bList").innerHTML = Object.values(hari).slice(0, 31).map(h => { const kk = sumJ(h.L, "k"), mm = sumJ(h.L, "m") + sumJ(h.L, "s");
       return `<li class="bday"><b>${HARI[h.d.getDay()]}, ${h.d.getDate()} ${BLS[h.d.getMonth()]}</b>${kk ? `<span class="neg">−${RM2(kk)}</span>` : ""}${mm ? `<span class="pos">+${RM2(mm)}</span>` : ""}</li>` +
         h.L.map(x => { const j = jen(x), k = BJ[j].find(y => y[0] === x.k) || BJ[j][BJ[j].length - 1];
-          return `<li class="be" data-id="${x.id}"><span class="ic" aria-hidden="true">${k[1]}</span><div class="nm"><b>${esc(x.n || k[2])}</b><small>${k[2]}</small></div><span class="rm ${j === "k" ? "neg" : "pos"}">${j === "k" ? "−" : "+"}${RM2(+x.rm)}</span><button type="button" class="skip" aria-label="Padam rekod">×</button></li>`; }).join(""); }).join("");
+          return `<li class="be" data-id="${x.id}"><span class="ic" aria-hidden="true">${k[1]}</span><div class="nm"><b>${esc(x.n || k[2])}</b><small>${k[2]}${pgOleh("b:" + x.id) ? " · oleh " + esc(pgOleh("b:" + x.id)) : ""}</small></div><span class="rm ${j === "k" ? "neg" : "pos"}">${j === "k" ? "−" : "+"}${RM2(+x.rm)}</span><button type="button" class="skip" aria-label="Padam rekod">×</button></li>`; }).join(""); }).join("");
     bGraf(); bCek();
   }
 
@@ -760,6 +782,201 @@
   let tgT = null;
   function tgAuto(){ if (!S.tgKod) return; if (JSON.stringify(tgData()) === S.tgSig) return; clearTimeout(tgT); tgT = setTimeout(tgSync, 2500); }
   tgUI(); if (S.tgKod && !S.tgOn) setTimeout(tgSync, 1500);
+
+  /* ---------- Sambung pasangan: urus rumah berdua, data sync antara 2 telefon ---------- */
+  var PG = null, pgT = null, pgJalan = null, pgLagi = 0, pgTunda = 0;
+  try { PG = JSON.parse(localStorage.getItem("ss_pg") || "null"); if (PG && !PG.kod) PG = null; } catch (e) { PG = null; }
+  const PG_Q = (() => { try { const u = new URL(location.href), q = (u.searchParams.get("sambung") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 6);
+    if (u.searchParams.has("sambung")) { u.searchParams.delete("sambung"); history.replaceState(null, "", u); } return q.length === 6 ? q : ""; } catch (e) { return ""; } })();
+  const pgDev = (() => { let d = ""; try { d = localStorage.getItem("ss_dev") || ""; if (!d) { const a = new Uint8Array(12); crypto.getRandomValues(a); d = Array.from(a, b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join(""); localStorage.setItem("ss_dev", d); } } catch (e) { d = "d" + Date.now(); } return d; })();
+  function pgSambung(){ return !!(PG && PG.kod); }
+  function pgOleh(k){ return PG && PG.M && PG.M[k] && PG.M[k].v != null ? (PG.M[k].c || "") : ""; }
+  function pgNotaTx(){ return pgSambung() ? "Disambung dengan pasangan: data rumah dikongsi antara telefon korang berdua sahaja." : "Semua disimpan dalam telefon anda sahaja (kecuali bila anda sambung pasangan)."; }
+  const pgNama = () => (S.n1 || "").trim() || "Saya";
+  const pgSimpan = () => { try { if (PG) localStorage.setItem("ss_pg", JSON.stringify(PG)); else localStorage.removeItem("ss_pg"); } catch (e) {} };
+  const sj = v => v === null || v === undefined ? "null" : typeof v !== "object" ? JSON.stringify(v) : "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + sj(v[k])).join(",") + "}";
+  /* data rumah -> rekod rata (setiap rekod ada id sendiri) */
+  function pgRata(){
+    const o = {}, M = (PG && PG.M) || {}, now = Date.now();
+    Object.keys(S.ada || {}).forEach(k => { if (S.ada[k]) o["a:" + k] = 1; });
+    Object.keys(S.skip || {}).forEach(k => { if (S.skip[k]) o["s:" + k] = 1; });
+    Object.keys(S.rm || {}).forEach(k => { if (S.rm[k]) o["r:" + k] = String(S.rm[k]); });
+    Object.keys(S.extra || {}).forEach(b => (S.extra[b] || []).forEach((n, i) => { const k = "x:" + b + ":" + n; o[k] = M[k] && M[k].v != null ? M[k].v : now + i; }));
+    (S.kom || []).forEach(x => o["kom:" + x.id] = { n:String(x.n || ""), rm:String(x.rm || ""), hb:String(x.hb || "") });
+    Object.keys(S.bayar || {}).forEach(m => Object.keys(S.bayar[m] || {}).forEach(id => { if (S.bayar[m][id]) o["p:" + m + ":" + id] = 1; }));
+    Object.keys(S.blj || {}).forEach(m => (S.blj[m] || []).forEach(x => o["b:" + x.id] = { m, j:x.j || "k", rm:+x.rm || 0, k:x.k || "lain", n:x.n || "", t:+x.t || 0 }));
+    (S.tp || []).forEach(x => o["tp:" + x.id] = { n:String(x.n || ""), d:String(x.d || "") });
+    if (S.gaji) o.g = String(S.gaji);
+    return o;
+  }
+  /* rekod rata -> data rumah (nama, menu dan tetapan lain kekal dalam telefon) */
+  function pgBina(){
+    const ada = {}, skip = {}, rm = {}, extra = {}, kom = [], bayar = {}, blj = {}, tp = [], ex = []; let gaji = "";
+    Object.keys(PG.M).forEach(k => { const v = PG.M[k].v; if (v === null || v === undefined) return;
+      const i = k.indexOf(":"), p = i < 0 ? k : k.slice(0, i), s = k.slice(i + 1);
+      if (p === "a") ada[s] = true; else if (p === "s") skip[s] = true; else if (p === "r") rm[s] = String(v);
+      else if (p === "x") { const j = s.indexOf(":"); ex.push([s.slice(0, j), s.slice(j + 1), +v || 0]); }
+      else if (p === "kom") kom.push({ id:s, n:v.n, rm:v.rm, hb:v.hb });
+      else if (p === "p") { const j = s.indexOf(":"), m = s.slice(0, j); (bayar[m] = bayar[m] || {})[s.slice(j + 1)] = true; }
+      else if (p === "b") (blj[v.m] = blj[v.m] || []).push({ id:s, j:v.j, rm:v.rm, k:v.k, n:v.n, t:v.t });
+      else if (p === "tp") tp.push({ id:s, n:v.n, d:v.d });
+      else if (p === "g") gaji = String(v);
+    });
+    ex.sort((a, b) => a[2] - b[2]).forEach(([b, n]) => (extra[b] = extra[b] || []).push(n));
+    const nid = x => +String(x.id).replace(/\D/g, "") || 0;
+    kom.sort((a, b) => nid(a) - nid(b)); tp.sort((a, b) => nid(a) - nid(b));
+    Object.values(blj).forEach(L => L.sort((a, b) => a.t - b.t));
+    Object.assign(S, { ada, skip, rm, extra, kom, bayar, blj, tp, gaji });
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  const pgMenaip = () => { const a = document.activeElement; return !!(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && !a.closest("#pgS")); };
+  function pgRender(){
+    if (pgMenaip()) { if (!pgTunda) { pgTunda = 1; const f = () => setTimeout(() => { if (pgMenaip()) return; document.removeEventListener("focusout", f); pgTunda = 0; pgRender(); }, 60); document.addEventListener("focusout", f); } return; }
+    try { render(); komitmen(); tarikh(); if (!$("kBelanja").hidden) belanja(); } catch (e) {}
+  }
+  /* dipanggil setiap kali save(): cari rekod yang berubah, hantar selepas 2 saat */
+  function pgAuto(){ if (!pgSambung()) return;
+    const o = pgRata(), M = PG.M, now = Date.now(), me = pgNama(); let n = 0;
+    Object.keys(o).forEach(k => { if (!M[k] || sj(M[k].v) !== sj(o[k])) { M[k] = { v:o[k], u:now, by:me, c:M[k] && M[k].v != null && M[k].c ? M[k].c : me }; PG.dirty[k] = 1; n++; } });
+    Object.keys(M).forEach(k => { if (M[k].v != null && !(k in o)) { M[k] = { v:null, u:now, by:me, c:M[k].c }; PG.dirty[k] = 1; n++; } });
+    if (n) { pgSimpan(); clearTimeout(pgT); pgT = setTimeout(pgSync, 2000); }
+  }
+  async function pgPanggil(action, args){
+    const r = await (await fetch(GAS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify({ action, args }) })).json();
+    if (!r || !r.ok) throw (r && r.error) || "Ralat pelayan. Cuba lagi.";
+    return r.data;
+  }
+  function pgTerima(d){
+    let ubah = 0;
+    Object.keys(d.rec || {}).forEach(k => { if (PG.dirty[k]) return; const r = d.rec[k], m = PG.M[k]; if (!m || sj(m.v) !== sj(r.v)) ubah = 1; PG.M[k] = r; });
+    if (d.rev >= (PG.rev || 0)) PG.rev = d.rev;
+    PG.ahli = d.ahli || PG.ahli || []; PG.at = Date.now(); PG.err = 0;
+    const p = pgPasangan(); if (p && !(S.n2 || "").trim()) { S.n2 = p; $("n2").value = p; judul(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+    if (ubah) { pgBina(); pgRender(); }
+    pgSimpan(); pgUI();
+  }
+  async function pgSync(){
+    if (!pgSambung()) return;
+    if (pgJalan) { pgLagi = 1; return; }
+    clearTimeout(pgT);
+    pgJalan = (async () => {
+      const ub = {}; Object.keys(PG.dirty || {}).forEach(k => { if (PG.M[k]) ub[k] = { v:PG.M[k].v, c:PG.M[k].c }; });
+      try {
+        const d = await pgPanggil("pgSync", [PG.kod, PG.tok, pgDev, pgNama(), PG.rev || 0, ub]);
+        if (!pgSambung()) return;
+        if (!d || !d.ok) { if (d && d.putus) pgTamat(d.error || "Sambungan dah diputuskan."); return; }
+        Object.keys(ub).forEach(k => { if (PG.M[k] && sj(PG.M[k].v) === sj(ub[k].v)) delete PG.dirty[k]; });
+        pgTerima(d);
+      } catch (e) { if (PG) { PG.err = 1; pgUI(); } }
+    })();
+    try { await pgJalan; } finally { pgJalan = null; if (pgLagi) { pgLagi = 0; setTimeout(pgSync, 300); } }
+  }
+  function pgTamat(msg){ PG = null; pgSimpan(); pgUI(); pgRender(); toast(msg); }
+  function pgPasangan(){ const L = ((PG && PG.ahli) || []).filter(a => a.d !== pgDev).map(a => a.n); return L.length ? L.join(" & ") : ""; }
+  function pgMasa(){ if (!PG || !PG.at) return "belum sync"; const m = Math.floor((Date.now() - PG.at) / 60000);
+    return m < 1 ? "sync baru tadi" : m < 60 ? "sync " + m + " minit lalu" : m < 1440 ? "sync " + Math.floor(m / 60) + " jam lalu" : "sync " + Math.floor(m / 1440) + " hari lalu"; }
+  function pgUI(){
+    const on = pgSambung(), p = on ? pgPasangan() : "", pill = $("pgPill");
+    pill.classList.toggle("on", on); pill.classList.toggle("err", !!(on && PG.err));
+    pill.textContent = !on ? "🔗 Sambung pasangan" : (p ? "🔗 Disambung dengan " + p : "🔗 Menunggu pasangan") + " · " + (PG.err ? "tiada sambungan" : pgMasa());
+    $("pgC").classList.toggle("on", on);
+    $("pgJ").textContent = !on ? "Urus berdua dengan pasangan" : p ? "Disambung dengan " + p + " ✓" : "Menunggu pasangan sertai";
+    $("pgSm").textContent = !on ? "Sambung telefon pasangan. Barang, bil dan rekod harian jadi sama pada dua-dua telefon." : (p ? "Barang, bil dan rekod harian dikongsi berdua. " : "Hantar kod " + PG.kod + " kepada pasangan. ") + (PG.err ? "Tiada sambungan, akan cuba lagi." : pgMasa() + ".");
+    $("pgGo").textContent = on ? "Urus" : "Sambung";
+    document.querySelectorAll(".pgNota").forEach(x => x.textContent = pgNotaTx());
+    if (!$("pgS").hidden && $("pgBox").dataset.v === "on") pgLukis();
+  }
+  const pgLink = () => location.origin + "/checklist/app/?sambung=" + PG.kod + (REF ? "&ref=" + encodeURIComponent(REF) : "");
+  function pgWa(){
+    const msg = "Jom urus rumah sama-sama 🏡\n\nSaya dah sambungkan app Sweet & Sour Rumah Tangga kita. Tekan link ni, senarai barang, bil dan rekod belanja kita akan sama dalam dua-dua telefon:\n" + pgLink() + "\n\nAtau buka app, tekan Sambung pasangan dan masukkan kod: " + PG.kod;
+    const w = window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank"); if (!w) location.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  }
+  /* skrin Sambung pasangan */
+  let pgJemput = null;
+  function pgBuka(){ bunyi("klik"); $("pgS").hidden = false; pgLukis(); if (pgSambung()) pgSync(); }
+  function pgTutup(){ $("pgS").hidden = true; pgJemput = null; if (!S.onb) setTimeout(onb, 300); }
+  function pgLukis(){
+    const B = $("pgBox"), on = pgSambung(), head = `<div class="onb-h"><span class="pgIc" aria-hidden="true">🔗</span><b>Sambung pasangan</b></div>`;
+    const namaIn = (S.n1 || "").trim() ? "" : `<input id="pgN1" maxlength="14" placeholder="Nama anda" autocomplete="off">`;
+    const tutup = `<div class="row2"><span></span><button type="button" class="lk" id="pgX">Tutup</button></div>`;
+    B.dataset.v = on ? "on" : "off";
+    if (on) {
+      const p = pgPasangan();
+      B.innerHTML = head + `<p>${p ? `Disambung dengan <b>${esc(p)}</b>. Barang, bil bulanan, rekod harian dan tarikh penting dikongsi berdua.` : `Rumah dah dicipta. Hantar kod ini kepada pasangan. Bila pasangan sertai, data korang akan sama.`}</p>
+        <div class="pgKod">${PG.kod}</div>
+        <p class="sm">${PG.err ? "Tiada sambungan internet. Akan cuba lagi." : pgMasa()} · Nama dan tetapan lain kekal dalam telefon masing-masing.</p>
+        <button type="button" class="pgB wa" id="pgWa">${p ? "Hantar kod ke WhatsApp (telefon lain)" : "Hantar ke pasangan di WhatsApp"}</button>
+        <button type="button" class="pgB l2" id="pgNow">↻ Sync sekarang</button>
+        <button type="button" class="pgPutus" id="pgPutus">Putuskan sambungan</button>` + tutup;
+      $("pgWa").onclick = () => { bunyi("pilih"); pgWa(); };
+      $("pgNow").onclick = async () => { $("pgNow").disabled = true; $("pgNow").textContent = "Menyemak…"; await pgSync(); pgLukis(); };
+      $("pgPutus").onclick = async () => {
+        if (!confirm("Putuskan sambungan dengan pasangan? Data yang ada sekarang kekal dalam telefon ini, tapi tak akan sync lagi.")) return;
+        const k = PG; PG = null; pgSimpan(); pgUI(); pgRender(); pgLukis(); toast("Sambungan diputuskan");
+        try { await pgPanggil("pgPutus", [k.kod, k.tok, pgDev]); } catch (e) {} };
+    } else if (pgJemput) {
+      B.innerHTML = head + `<p><b>${esc(pgJemput.nama || "Pasangan anda")}</b> jemput anda urus rumah bersama. Kod: <b>${pgJemput.kod}</b></p>${namaIn}
+        <p class="sm">Senarai rumah ${esc(pgJemput.nama || "pasangan")} akan diguna dalam telefon ini. Barang tambahan dan rekod yang anda dah catat akan ditambah, tak hilang.</p>
+        <button type="button" class="pgB" id="pgYa">Sertai rumah ${esc(pgJemput.nama || "pasangan")}</button><p class="err" id="pgErr"></p>` + tutup;
+      $("pgYa").onclick = () => pgMasuk(pgJemput.kod, $("pgYa"));
+    } else {
+      B.innerHTML = head + `<p>Urus rumah berdua dari dua telefon. Senarai barang, bil bulanan dan rekod harian akan sama pada telefon anda dan pasangan.</p>${namaIn}
+        <button type="button" class="pgB" id="pgBaru">Cipta kod rumah</button>
+        <div class="pgAtau">atau, pasangan dah hantar kod?</div>
+        <div class="pgJoin"><input id="pgKodIn" maxlength="6" placeholder="KOD" autocomplete="off" autocapitalize="characters" aria-label="Kod 6 huruf"><button type="button" class="pgB" id="pgSertai">Sertai</button></div>
+        <p class="err" id="pgErr"></p>` + tutup;
+      $("pgBaru").onclick = pgCipta;
+      $("pgSertai").onclick = () => { const k = $("pgKodIn").value.toUpperCase().replace(/[^A-Z]/g, ""); if (k.length !== 6) { $("pgErr").textContent = "Kod mesti 6 huruf."; return; } pgMasuk(k, $("pgSertai")); };
+    }
+    $("pgX").onclick = pgTutup;
+  }
+  function pgAmbilNama(){ const i = $("pgN1"); if (!i) return true; const v = i.value.trim().slice(0, 14);
+    if (!v) { if ($("pgErr")) $("pgErr").textContent = "Tulis nama anda dulu."; i.focus(); return false; }
+    S.n1 = v; $("n1").value = v; judul(); save(); return true; }
+  async function pgCipta(){
+    if (!pgAmbilNama()) return; const b = $("pgBaru"); b.disabled = true; b.textContent = "Mencipta…"; bunyi("klik");
+    try {
+      const me = pgNama(), o = pgRata(), ub = {}; Object.keys(o).forEach(k => ub[k] = { v:o[k], c:me });
+      const d = await pgPanggil("pgCipta", [pgDev, me, ub]); if (!d || !d.ok) throw (d && d.error) || "Tak berjaya.";
+      PG = { kod:d.kod, tok:d.tok, rev:0, M:{}, dirty:{}, ahli:d.ahli, at:0 }; pgTerima(d); pgRender(); bunyi("ganjaran"); pgLukis();
+    } catch (e) { $("pgErr").textContent = typeof e === "string" ? e : "Tiada sambungan internet. Cuba lagi."; b.disabled = false; b.textContent = "Cipta kod rumah"; }
+  }
+  async function pgMasuk(kod, b){
+    if (!pgAmbilNama()) return; b.disabled = true; const t0 = b.textContent; b.textContent = "Menyambung…"; bunyi("klik");
+    try {
+      const lama = pgRata(), me = pgNama();
+      const d = await pgPanggil("pgSertai", [kod, pgDev, me]); if (!d || !d.ok) throw (d && d.error) || "Tak berjaya.";
+      PG = { kod:d.kod, tok:d.tok, rev:0, M:{}, dirty:{}, ahli:d.ahli, at:0 };
+      Object.keys(d.rec || {}).forEach(k => PG.M[k] = d.rec[k]); PG.rev = d.rev;
+      /* data rumah pasangan menang; barang & rekod tambahan telefon ini ditambah */
+      const tambah = new Set(), now = Date.now();
+      Object.keys(lama).forEach(k => { if (PG.M[k]) return;
+        if (/^(x|b):/.test(k) || (/^kom:/.test(k) && !/^kom:k\d$/.test(k)) || (/^tp:/.test(k) && !/^tp:t\d$/.test(k))) tambah.add(k); });
+      Object.keys(lama).forEach(k => { if (PG.M[k]) return; const m = k.match(/^(a|s|r):(.+)$/), p = k.match(/^p:[^:]+:(.+)$/);
+        if ((m && tambah.has("x:" + m[2])) || (p && tambah.has("kom:" + p[1]))) tambah.add(k); });
+      tambah.forEach(k => { PG.M[k] = { v:lama[k], u:now, by:me, c:me }; PG.dirty[k] = 1; });
+      const p = pgPasangan(); if (p) { S.n2 = p; $("n2").value = p; judul(); }
+      pgBina(); PG.at = Date.now(); pgSimpan(); pgRender(); pgUI(); bunyi("ganjaran"); pgJemput = null; pgLukis();
+      toast(p ? "Dah disambung dengan " + p : "Dah disambung"); pgSync();
+    } catch (e) { $("pgErr").textContent = typeof e === "string" ? e : "Tiada sambungan internet. Cuba lagi."; b.disabled = false; b.textContent = t0; }
+  }
+  $("pgPill").onclick = pgBuka; $("pgGo").onclick = pgBuka;
+  $("pgS").addEventListener("click", e => { if (e.target === $("pgS")) pgTutup(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && pgSambung()) pgSync(); });
+  window.addEventListener("focus", () => { if (pgSambung()) pgSync(); });
+  setInterval(() => { if (pgSambung() && document.visibilityState === "visible") pgSync(); }, 60000);
+  setInterval(() => { if (pgSambung()) pgUI(); }, 30000);
+  setTimeout(async () => {
+    pgUI(); if (pgSambung()) { pgRender(); pgSync(); }
+    if (!PG_Q) return;
+    if (pgSambung() && PG.kod === PG_Q) return;
+    $("pgS").hidden = false;
+    if (pgSambung()) { pgLukis(); $("pgBox").insertAdjacentHTML("afterbegin", `<p class="err">Telefon ini dah disambung ke rumah lain (${PG.kod}). Putuskan dulu kalau nak sertai kod ${PG_Q}.</p>`); return; }
+    $("pgBox").innerHTML = `<p>Menyemak kod ${PG_Q}…</p>`;
+    try { const d = await pgPanggil("pgSemak", [PG_Q]); if (!d || !d.ok) throw (d && d.error) || "Kod tak dijumpai.";
+      pgJemput = { kod:d.kod, nama:d.nama }; pgLukis(); }
+    catch (e) { pgLukis(); const k = $("pgKodIn"); if (k) k.value = PG_Q; $("pgErr").textContent = typeof e === "string" ? e : "Tiada sambungan internet. Cuba lagi."; }
+  }, 0);
 
   /* ---------- peringatan bil ---------- */
   function billBelum(){ const P = (S.bayar || {})[blnKini()] || {}, h = new Date().getDate();
@@ -889,7 +1106,7 @@
     const sk = $("oSkip"); if (sk) sk.onclick = tamatOnb;
   }
   function tamatOnb(){ onbUlang = false; S.onb = 1; save(); $("onb").hidden = true; vo(null); document.querySelectorAll("#bnav button").forEach(b => b.classList.remove("sorot")); menu("rumah"); sambut(); pasangTunjuk(); }
-  if (!S.onb) setTimeout(onb, 400); else pasangTunjuk();
+  if (!S.onb && !PG_Q) setTimeout(onb, 400); else if (S.onb) pasangTunjuk();
   $("bantu").onclick = () => { bunyi("klik"); onbUlang = true; oi = 0; onb(); };
 
 
