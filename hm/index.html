@@ -87,6 +87,28 @@ button:disabled{opacity:.6;cursor:default}
 .seg button{margin:0;padding:9px 10px;background:transparent;color:var(--navy);font-weight:600;border-radius:8px}
 .seg button.on{background:#fff;box-shadow:0 1px 3px rgba(20,33,43,.15)}
 .okbox{background:#e3f6ea;color:#17703a;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.pd{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.pd summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.pd summary::-webkit-details-marker{display:none}
+.pd summary::after{content:"Buka";font-size:13px;font-weight:600;color:var(--blue)}
+.pd[open] summary::after{content:"Tutup"}
+.pd .in{padding:0 16px 12px;font-size:14.5px}
+.pd h4{margin:12px 0 4px;font-size:14.5px;color:var(--navy)}
+.pd p,.pd ul{margin:0 0 4px}
+.pd ul{padding-left:20px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.ej .lbtn{margin-top:10px;width:100%;background:var(--panel);color:var(--navy);border:1px solid var(--line);padding:8px 12px;font-size:14px;font-weight:600}
+.lsel{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:6px}
+.lsel select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink);min-height:46px}
+.ld{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.ld .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ld b{font-size:15px}
+.ld .tp{flex:none;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 9px;background:#e8f2fa;color:var(--navy);white-space:nowrap}
+.ld .tp.x{background:var(--panel);color:var(--muted)}
+.ld .m{font-size:13px;color:var(--muted)}
+.ld .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13.5px;margin-top:6px}
+.ld .kv span{color:var(--muted)}
+.ld .kv div{min-width:0;overflow-wrap:anywhere}
 .lnk{background:none;border:0;padding:0;margin:0;width:auto;color:var(--blue);font-weight:600;font-size:13.5px;text-decoration:underline;cursor:pointer}
 </style>
 </head>
@@ -95,7 +117,7 @@ button:disabled{opacity:.6;cursor:default}
 <div id="loginView" class="wrap login" style="padding:0 16px">
   <div class="card">
     <h1 style="font-size:20px;margin:0 0 4px">Paparan HM</h1>
-    <p class="hint" style="margin:0">Statistik qualified lead setiap ejen (bilangan sahaja). Log masuk dengan No WhatsApp dan PIN anda.</p>
+    <p class="hint" style="margin:0">Statistik dan senarai qualified lead setiap ejen. Log masuk dengan No WhatsApp dan PIN anda.</p>
     <div class="seg" id="seg"><button type="button" data-v="masuk" class="on">Log masuk</button><button type="button" data-v="daftar">Daftar</button></div>
     <div id="v_masuk">
       <label for="wa">No WhatsApp</label>
@@ -136,6 +158,31 @@ button:disabled{opacity:.6;cursor:default}
     <button id="logout">Keluar</button>
   </div></div>
   <main class="wrap">
+    <details class="pd" id="panduan">
+      <summary>Panduan ringkas HM</summary>
+      <div class="in">
+        <h4>Kotak nombor di atas</h4>
+        <ul>
+          <li><b>Hari ini</b>: lead yang ejen simpan hari ni.</li>
+          <li><b>Minggu ini</b>: Isnin sampai Ahad minggu ni.</li>
+          <li><b>Bulan ini</b>: dari 1 haribulan sampai hari ni.</li>
+          <li><b>Jumlah</b>: semua lead ejen tu sejak mula guna sistem.</li>
+        </ul>
+        <h4>Perlu follow-up</h4>
+        <p><span class="dot" style="background:#e2b34a"></span><b>Kuning</b> = belum ada lead hari ni. <span class="dot" style="background:var(--red)"></span><b>Merah</b> = 3 hari atau lebih tiada lead.</p>
+        <p>Tekan <b>Perlu follow-up</b> untuk tapis. Tegur dengan baik, tanya apa yang menghalang, dan bantu ejen (skrip call, senarai lead, cara follow-up).</p>
+        <h4>Tapis ikut tarikh</h4>
+        <p>Pilih <b>Dari</b> dan <b>Hingga</b>, tekan <b>Tapis</b>. Ejen disusun ikut lead dalam julat tu. Tekan <b>Set semula</b> untuk kembali biasa.</p>
+        <h4>Trend 14 hari</h4>
+        <p>Setiap batang = jumlah lead pasukan sehari. Batang kelabu = hari tiada lead langsung.</p>
+        <h4>Butiran lead dan tempoh call</h4>
+        <p>Tekan <b>Lihat lead</b> pada kad ejen, atau <b>Senarai lead</b> untuk semua ejen. Ikut julat tarikh yang ditapis (tanpa tapisan: bulan ini). <b>Tempoh call</b> ialah minit ejen bercakap dengan lead (ejen isi sendiri). Tanda "-" = lead lama sebelum ada ruangan ni.</p>
+        <h4>Data peribadi (PDPA)</h4>
+        <p>No IC tidak dipaparkan. No telefon cuma 4 digit akhir. Jangan screenshot atau kongsi data lead di luar.</p>
+        <h4>Sesi</h4>
+        <p>Sesi tamat selepas 6 jam. Log masuk semula dengan No WhatsApp dan PIN.</p>
+      </div>
+    </details>
     <div class="stats" id="stats"></div>
 
     <div class="card">
@@ -154,14 +201,24 @@ button:disabled{opacity:.6;cursor:default}
       <p class="hint" style="margin:8px 0 0" id="rangeInfo">Tanpa tapisan: trend 14 hari terakhir.</p>
     </div>
 
-    <div class="bar" style="margin:4px 2px 8px"><h2 style="font-size:17px">Setiap ejen</h2><span class="hint" id="cnt"></span></div>
+    <div class="card hide" id="lv">
+      <div class="bar"><h2 id="lvT">Senarai lead</h2><button class="ghost sm" id="lvTutup">Tutup</button></div>
+      <div class="lsel">
+        <div><label for="lvEj" style="margin-top:0">Ejen</label><select id="lvEj"></select></div>
+        <button class="ghost sm" id="lvMuat" style="min-height:46px">Muat semula</button>
+      </div>
+      <p class="hint" id="lvInfo" style="margin:8px 0"></p>
+      <div class="list" id="lvList"></div>
+    </div>
+
+    <div class="bar" style="margin:4px 2px 8px"><h2 style="font-size:17px">Setiap ejen</h2><span class="hint" id="cnt"></span><button class="ghost sm" id="semuaLead">Senarai lead</button></div>
     <div class="chips" id="chips" style="margin:0 0 10px">
       <button data-f="semua" class="on">Semua</button>
       <button data-f="fu">Perlu follow-up</button>
       <button data-f="ada">Ada lead hari ini</button>
     </div>
     <div class="list" id="list"></div>
-    <p class="hint" style="margin-top:14px">Hanya bilangan lead dipaparkan. Nama, nombor telefon dan No IC pelanggan tidak ditunjukkan (PDPA). Minggu dikira Isnin hingga Ahad, waktu Malaysia. <b>Perlu follow-up</b>: tiada lead hari ini (kuning) atau tiada lead 3 hari atau lebih (merah).</p>
+    <p class="hint" style="margin-top:14px">No IC pelanggan tidak ditunjukkan dan No telefon hanya 4 digit akhir (PDPA). Jangan kongsi data lead. Minggu dikira Isnin hingga Ahad, waktu Malaysia. <b>Perlu follow-up</b>: tiada lead hari ini (kuning) atau tiada lead 3 hari atau lebih (merah).</p>
   </main>
 </div>
 <div class="toast" id="toast"></div>
@@ -241,6 +298,7 @@ button:disabled{opacity:.6;cursor:default}
     try{
       D = await call("hmData", TOKEN, JULAT ? JULAT.dari : "", JULAT ? JULAT.hingga : "");
       render();
+      if(!$("lv").classList.contains("hide")) muatLead();
     }catch(e){
       if(/Sesi tamat/.test(String(e))) showLogin(String(e)); else toast(e, 5000);
     }
@@ -291,6 +349,7 @@ button:disabled{opacity:.6;cursor:default}
           ${j ? `<div class="jl"><b>${x.julat}</b><span>Julat</span></div>` : ""}
         </div>
         <div class="akhir">Lead terakhir: ${x.akhir ? tglY(x.akhir) + (x.hariSejak === 0 ? " (hari ini)" : x.hariSejak === 1 ? " (semalam)" : " (" + x.hariSejak + " hari lepas)") : "belum ada"}</div>
+        ${x.id ? `<button type="button" class="lbtn" data-ej="${esc(x.id)}">Lihat lead${j ? " (" + x.julat + ")" : " bulan ini (" + x.bulan + ")"}</button>` : ""}
       </div>`;
     }).join("");
   }
@@ -304,6 +363,49 @@ button:disabled{opacity:.6;cursor:default}
     JULAT = { dari: a || b, hingga: b || a }; load();
   };
   $("reset").onclick = () => { JULAT = null; $("dari").value = ""; $("hingga").value = ""; load(); };
+
+  let LVEJ = null;
+  function bukaLead(ej){
+    LVEJ = ej || "";
+    const o = ['<option value="">Semua ejen</option>'].concat((D ? D.ejen : []).filter(x => x.id).map(x => `<option value="${esc(String(x.id).toLowerCase())}">${esc(x.nama)}</option>`));
+    $("lvEj").innerHTML = o.join(""); $("lvEj").value = LVEJ.toLowerCase();
+    if($("lvEj").value !== LVEJ.toLowerCase()) $("lvEj").value = "";
+    $("lv").classList.remove("hide"); $("lv").scrollIntoView({ behavior: "smooth", block: "start" });
+    muatLead();
+  }
+  async function muatLead(){
+    if($("lv").classList.contains("hide")) return;
+    const ej = $("lvEj").value;
+    $("lvList").innerHTML = `<div class="empty">Memuatkan…</div>`; $("lvInfo").textContent = ""; $("lvMuat").disabled = true;
+    try{
+      const r = await call("hmLeads", TOKEN, JULAT ? JULAT.dari : "", JULAT ? JULAT.hingga : "", ej);
+      const nm = ej ? ($("lvEj").selectedOptions[0] || {}).textContent : "Semua ejen";
+      $("lvT").textContent = "Senarai lead · " + nm;
+      $("lvInfo").textContent = `${tglY(r.dari)} hingga ${tglY(r.hingga)}${JULAT ? "" : " (bulan ini)"} · ${r.jumlah} lead` +
+        (r.tempohPurata != null ? ` · purata call ${r.tempohPurata} min (${r.tempohAda} lead ada tempoh)` : " · belum ada tempoh call") +
+        (r.dipapar < r.jumlah ? ` · ${r.dipapar} terbaru dipaparkan` : "") + (r.dipotong ? " · julat dihadkan 92 hari" : "");
+      $("lvList").innerHTML = r.leads.length ? r.leads.map(x => `<div class="ld">
+        <div class="top"><div><b>${esc(x.panggilan || x.nama || "-")}</b>${x.panggilan && x.nama ? `<div class="m">${esc(x.nama)}</div>` : ""}</div>
+          <span class="tp${x.tempoh ? "" : " x"}">${x.tempoh ? "Call " + esc(x.tempoh) + " min" : "Call -"}</span></div>
+        <div class="kv">
+          <span>Tarikh</span><div>${esc(x.tarikh)}</div>
+          <span>Ejen</span><div>${esc(x.ejen)}</div>
+          <span>Produk</span><div>${esc(x.produk || "-")}</div>
+          <span>Sumber</span><div>${esc(x.sumber || "-")}</div>
+          <span>No telefon</span><div>${esc(x.telefon || "-")}</div>
+          <span>Tempoh call</span><div>${x.tempoh ? esc(x.tempoh) + " minit" : "-"}</div>
+          ${x.catatan ? `<span>Catatan</span><div>${esc(x.catatan)}</div>` : ""}
+        </div></div>`).join("") : `<div class="empty">Tiada lead untuk julat ini.</div>`;
+    }catch(e){
+      if(/Sesi tamat/.test(String(e))) showLogin(String(e)); else $("lvList").innerHTML = `<div class="empty">${esc(e)}</div>`;
+    }
+    $("lvMuat").disabled = false;
+  }
+  $("list").addEventListener("click", e => { const b = e.target.closest(".lbtn"); if(b) bukaLead(b.dataset.ej); });
+  $("semuaLead").onclick = () => bukaLead("");
+  $("lvEj").onchange = muatLead;
+  $("lvMuat").onclick = muatLead;
+  $("lvTutup").onclick = () => $("lv").classList.add("hide");
 
   (async () => {
     if(TOKEN){ showApp(); await load(); return; }
