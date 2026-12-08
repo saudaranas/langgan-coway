@@ -92,6 +92,12 @@
   .pill.Aktif{background:#e3f6ea;color:#17703a}
   .pill.Menunggu{background:#fff4dc;color:var(--amber)}
   .pill.Tidak{background:#fde8e6;color:var(--red)}
+  .pill.Lulus{background:#e3f6ea;color:#17703a}
+  .pill.Ditolak{background:#fde8e6;color:var(--red)}
+  .pill.Reset{background:#eef1f4;color:var(--muted)}
+  .akrow{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .akrow .who{flex:1;min-width:190px}
+  .akrow .acts{display:flex;gap:6px;flex-wrap:wrap}
   .link{font-size:13px;background:var(--panel);border-radius:6px;padding:4px 8px;display:inline-block;margin-top:6px;word-break:break-all}
   .lead{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px}
   .lead h3{font-size:15.5px}
@@ -383,7 +389,7 @@
       </div>
       <div class="setcard" id="hmCard" style="margin-top:16px">
         <h2>Akses HM (Paparan HM)</h2>
-        <p class="hint">HM log masuk di <b>langgancoway.store/hm</b> dengan PIN HM untuk lihat statistik qualified lead setiap ejen (bilangan sahaja, tanpa nama, telefon atau IC pelanggan). PIN admin juga boleh buka /hm.</p>
+        <p class="hint">HM log masuk di <b>langgancoway.store/hm</b> dengan PIN HM untuk lihat statistik qualified lead setiap ejen (bilangan sahaja, tanpa nama, telefon atau IC pelanggan). PIN admin juga boleh buka /hm. <b>Cara utama sekarang:</b> HM daftar sendiri di /hm dan anda luluskan di kad Pendaftaran HM &amp; Team Grafik di bawah. PIN HM tunggal di bawah ialah cara lama dan masih berfungsi (pilihan).</p>
         <p style="margin:12px 0 4px;font-weight:600" id="hmStatus">Status PIN HM: memuatkan…</p>
         <label for="hmPinBaru">PIN HM baru (4 hingga 8 digit)</label>
         <input id="hmPinBaru" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="Contoh: 6 digit">
@@ -394,11 +400,20 @@
           <a class="btn ghost" href="/hm/" target="_blank" rel="noopener">Buka /hm</a>
         </div>
       </div>
+      <div class="setcard" id="akCard" style="margin-top:16px">
+        <h2>Pendaftaran HM &amp; Team Grafik</h2>
+        <p class="hint">HM dan team grafik daftar sendiri di <b>langgancoway.store/hm</b> dan <b>langgancoway.store/grafik</b> (nama, No WhatsApp dan PIN sendiri). Anda dapat notifikasi Telegram setiap kali ada pendaftaran baru. Mereka hanya boleh log masuk (No WhatsApp + PIN) selepas anda tekan <b>Luluskan</b>. Tolak, Buang atau Reset PIN akan log keluar mereka serta-merta. Reset PIN bermaksud pengguna perlu daftar semula dengan No WhatsApp yang sama, kemudian anda luluskan semula. PIN mereka disimpan dalam bentuk hash dan tidak boleh dilihat.</p>
+        <div class="row2 wrapbtn" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost sm" type="button" id="akMuatBtn">Muat semula senarai</button></div>
+        <h3 style="margin:16px 0 2px;font-size:15.5px">HM (Paparan HM) <span class="hint" id="akCnt_hm"></span></h3>
+        <div id="akList_hm"><p class="hint">Memuatkan…</p></div>
+        <h3 style="margin:16px 0 2px;font-size:15.5px">Team Grafik <span class="hint" id="akCnt_grafik"></span></h3>
+        <div id="akList_grafik"><p class="hint">Memuatkan…</p></div>
+      </div>
       <div class="row2"><span class="hint" id="setMsg" style="margin-right:auto;align-self:center"></span><button class="btn" id="setSave">Simpan tetapan</button></div>
       <p class="hint">Perubahan muncul di website dalam masa beberapa saat hingga 10 minit.</p>
       <div class="setcard" id="grfCard" style="margin-top:16px">
         <h2>Team grafik &amp; Media / Poster</h2>
-        <p class="hint">Team grafik log masuk di <b>langgancoway.store/grafik</b> dengan PIN masing-masing untuk muat naik poster. Poster aktif keluar di Dashboard Ejen, menu Media / Poster. Admin boleh urus semua poster di /grafik (log masuk dengan PIN admin).</p>
+        <p class="hint">Team grafik log masuk di <b>langgancoway.store/grafik</b> dengan PIN masing-masing untuk muat naik poster. Poster aktif keluar di Dashboard Ejen, menu Media / Poster. Admin boleh urus semua poster di /grafik (log masuk dengan PIN admin). <b>Cara utama sekarang:</b> ahli daftar sendiri di /grafik dan anda luluskan di kad Pendaftaran HM &amp; Team Grafik. Tambah ahli dengan PIN di bawah ialah cara lama dan masih berfungsi.</p>
         <div id="grfList" style="margin:10px 0"><p class="hint">Memuatkan…</p></div>
         <div class="addgrid">
           <div><label for="grfNama">Nama ahli grafik</label><input id="grfNama" maxlength="60" placeholder="cth Aina"></div>
@@ -1400,6 +1415,53 @@ Selamat maju jaya! Ada apa-apa, terus WhatsApp saya 💪`;
       rows.map(([k, x]) => `<tr><td><a href="/artikel/${esc(k)}" target="_blank" rel="noopener">${esc(ART_TITLES[k] || k)}</a></td><td>${x.view}</td><td>${x.reader}</td><td>${x.done} <small>(${pct(x.done, x.reader)})</small></td><td>${x.prod}</td><td>${x.wa}</td></tr>`).join("") +
       `<tr><td><b>Jumlah</b></td><td><b>${tot.view}</b></td><td><b>${tot.reader}</b></td><td><b>${tot.done}</b></td><td><b>${tot.prod}</b></td><td><b>${tot.wa}</b></td></tr></tbody>`;
   }
+
+  /* daftar sendiri HM & team grafik: rekod di server (PIN hash sahaja); admin luluskan, tolak, buang atau reset PIN */
+  let AK = null;
+  const AK_LBL = { Menunggu: "Menunggu kelulusan", Lulus: "Lulus", Ditolak: "Ditolak", Reset: "PIN direset, perlu daftar semula" };
+  const AK_NAMA = { hm: "Paparan HM", grafik: "Team Grafik" };
+  function akRender(){
+    ["hm", "grafik"].forEach(p => {
+      const a = AK ? (AK[p] || []) : [];
+      const n = s => a.filter(x => x.status === s).length;
+      $("akCnt_" + p).textContent = a.length ? `· ${n("Menunggu")} menunggu · ${n("Lulus")} lulus` : "";
+      $("akList_" + p).innerHTML = !AK ? `<p class="hint">Tidak dapat dimuatkan.</p>` : !a.length ? `<p class="hint">Belum ada pendaftaran.</p>` : a.map(x => {
+        const d = `data-p="${p}" data-id="${esc(x.id)}" data-nama="${esc(x.nama)}"`;
+        const msg = `Assalamualaikum ${x.nama}, pendaftaran anda untuk ${AK_NAMA[p]} telah diluluskan. Log masuk di https://langgancoway.store/${p}/ dengan No WhatsApp dan PIN yang anda cipta semasa daftar.`;
+        return `<div class="akrow">
+          <span class="who"><b>${esc(x.nama)}</b> <span class="pill ${esc(x.status)}">${esc(AK_LBL[x.status] || x.status)}</span><br><small class="hint">+${esc(x.wa)} · daftar ${esc(x.tarikh)}${x.dikemaskini && x.dikemaskini !== x.tarikh ? " · dikemas kini " + esc(x.dikemaskini) : ""}</small></span>
+          <span class="acts">
+            ${x.status === "Menunggu" || x.status === "Ditolak" ? `<button class="btn sm" type="button" data-ak="akLulus" ${d}>Luluskan</button>` : ""}
+            ${x.status === "Menunggu" || x.status === "Lulus" ? `<button class="btn ghost sm" type="button" data-ak="akTolak" ${d}>Tolak</button>` : ""}
+            ${x.status === "Lulus" ? `<button class="btn ghost sm" type="button" data-ak="akResetPin" ${d}>Reset PIN</button>` : ""}
+            ${x.status === "Lulus" ? `<a class="btn wa sm" href="https://wa.me/${esc(x.wa)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+            <button class="btn del sm" type="button" data-ak="akBuang" ${d}>Buang</button>
+          </span>
+        </div>`;
+      }).join("");
+    });
+  }
+  async function akMuat(){
+    try{ AK = await call("akSenarai", PIN); }catch(e){ AK = null; }
+    akRender();
+  }
+  const AK_SAHKAN = {
+    akTolak: n => `Tolak ${n}? Jika sedang log masuk, beliau akan dilog keluar.`,
+    akResetPin: n => `Reset PIN ${n}? Beliau dilog keluar dan perlu daftar semula dengan No WhatsApp yang sama, kemudian anda luluskan semula.`,
+    akBuang: n => `Buang ${n} terus daripada senarai? Beliau dilog keluar dan boleh daftar semula sebagai pendaftaran baru.`
+  };
+  const AK_SIAP = { akLulus: "Diluluskan. Tekan WhatsApp untuk maklumkan beliau.", akTolak: "Pendaftaran ditolak.", akResetPin: "PIN direset.", akBuang: "Rekod dibuang." };
+  $("akCard").onclick = async e => {
+    const b = e.target.closest("[data-ak]"); if(!b) return;
+    const fn = b.dataset.ak, nama = b.dataset.nama;
+    if(AK_SAHKAN[fn] && !confirm(AK_SAHKAN[fn](nama))) return;
+    b.disabled = true;
+    try{ AK = await call(fn, PIN, b.dataset.p, b.dataset.id); akRender(); toast(AK_SIAP[fn]); }
+    catch(err){ toast(err, 5000); b.disabled = false; }
+  };
+  $("akMuatBtn").onclick = akMuat;
+  document.querySelector('[data-t="set"]').addEventListener("click", () => { if(PIN) akMuat(); });
+  (function akTunggu(){ const iv = setInterval(() => { if(PIN){ clearInterval(iv); if(!$("t-set").hidden) akMuat(); } }, 400); })();
 
   /* team grafik (PIN disimpan hash di server; PIN baru ditunjuk sekali sahaja) */
   let GRF = null;
