@@ -373,6 +373,7 @@ a.wab{background:var(--wa);color:#fff;display:inline-flex;align-items:center}
         <li><b>Chatbot:</b> pelanggan isi pakej, lokasi dan masa, kemudian hantar ringkasan ke WhatsApp awak. Lead terus masuk ke Qualified Lead awak.</li>
         <li><b>Checklist (app Sweet &amp; Sour):</b> borang masuk ke Qualified Lead awak, kemudian pelanggan masuk <b>group WhatsApp awak</b> untuk dapatkan link app (setup group di tab Utama). Kalau group belum disimpan, pelanggan WhatsApp awak terus. Link app: <b>langgancoway.store/checklist/app/</b></li>
         <li><b>Semakan Air Rumah 2 Minit:</b> kuiz 7 soalan, pelanggan isi nama &amp; WhatsApp untuk lihat skor air rumah. Lead masuk ke Qualified Lead awak (ditanda Umpan, catatan bermula "Semakan Air"), dan butang Claim voucher buka WhatsApp awak. Hantar link ini: <b id="lkSemak">langgancoway.store/semak-air/?id=ID-awak</b></li>
+        <li><b>Artikel kerjaya (rekrut ejen):</b> untuk kawan yang cari kerja. Gambar, nama dan butang WhatsApp tukar kepada awak, jadi calon ejen terus WhatsApp awak. Hantar link ini: <b>langgancoway.store/artikel/kerjaya-consultant-coway?id=ID-awak</b>, atau buat link cloaking di atas (pilih Rekrut ejen).</li>
         <li><b>Roda Impian:</b> roda hadiah untuk diraikan bersama. Tiada borang atau butang WhatsApp.</li>
       </ul>
       <p class="hint" style="margin:8px 0 0">Lead dari borang ditanda "Umpan" dan diisi sendiri oleh pelanggan, jadi sahkan dulu sebelum follow up. Pelawat yang datang semula dalam 30 hari tetap kekal dengan awak.</p>
@@ -924,10 +925,12 @@ const ART_TTL={"solusi-air-minum-rumah":"Air minum tanpa galon, tanpa jerang","s
 const CAT_N={air:'Penapis air',udara:'Penapis udara',tilam:'Tilam',urut:'Kerusi urut',bidet:'Bidet',outdoor:'Outdoor filter',aircond:'Aircond',basuh:'Mesin basuh',peti:'Peti ais'};
 const TUJ=[['Utama',[['/','Laman utama & pakej'],['/?mode=chat','Chatbot (pelanggan sedia ambil)'],['/checklist/','Checklist: app Sweet & Sour Rumah Tangga'],['/roda-impian/','Roda Impian'],['/artikel/','Senarai semua artikel']]],
   ['Produk',Object.keys(CAT_N).map(k=>['/?cat='+k,'Pakej '+CAT_N[k]])],
-  ['Artikel',Object.keys(ART_TTL).map(a=>['/artikel/'+a+'.html',ART_TTL[a]])]];
+  ['Artikel',Object.keys(ART_TTL).map(a=>['/artikel/'+a+'.html',ART_TTL[a]])],
+  ['Rekrut ejen',[['/artikel/kerjaya-consultant-coway.html','Artikel kerjaya consultant Coway (rekrut ejen)']]]];
 const RESV=['admin','affiliate','artikel','chat','checklist','daftar','ejen','img','l','nota-pd','qualified-lead','qulified-lead','roda-impian','semak-air','tools','tujuhkeris','index','404','robots','sitemap','cname','readme','utama','coway','api','www','go','link','links','e','a','assets','static','favicon','login','test'];
 function namaTuj(v){for(const [,o] of TUJ)for(const [k,t] of o)if(k===v)return t;return v;}
-function ayatTuj(v){if(v==='/?mode=chat')return 'Nak cari pakej Coway yang sesuai untuk rumah? Jawab beberapa soalan, siap dalam 2 minit 👇';
+function ayatTuj(v){if(v==='/artikel/kerjaya-consultant-coway.html')return 'Cari kerja yang pendapatan ikut usaha sendiri? Baca dulu apa sebenarnya kerja consultant Coway 👇';
+  if(v==='/?mode=chat')return 'Nak cari pakej Coway yang sesuai untuk rumah? Jawab beberapa soalan, siap dalam 2 minit 👇';
   if(v==='/checklist/')return 'Baru kahwin atau pindah rumah? Dapatkan app Sweet & Sour Rumah Tangga percuma 👇';
   if(v==='/roda-impian/')return 'Jom pusing Roda Impian 🎡';
   if(v.indexOf('/?cat=')===0)return 'Pakej '+(CAT_N[v.slice(6)]||'Coway')+' terkini, ada promo bulanan 👇';
