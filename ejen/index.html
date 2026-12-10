@@ -621,10 +621,10 @@ $('sList').onclick=()=>{tab('lead','list');load();};$('sAdd').onclick=()=>tab('l
 async function muatSemua(){
   renderUtama();
   let t0='utama';try{t0=sessionStorage.getItem('ejTab')||'utama';}catch(e){}
+  pvDariCache();loadPv();
   const pL=load(),pJ=loadJualan(),pT=loadTop(),pK=loadLink(),pS=loadStat();egMuat();
   await pL;tab(t0);tutSedia();
   await Promise.all([pJ,pT,pK,pS]);renderUtama();if(TAB==='stat')renderStat();
-  loadPv();
 }
 
 /* ---------- Qualified Lead (dipindah dari /qualified-lead) ---------- */
@@ -738,22 +738,36 @@ $('fPin').onsubmit=async e=>{e.preventDefault();const m=$('pinBaruMsg'),b=$('btn
 const KAT={"WP":"Penapis Air","AP":"Penapis Udara","DE":"Dehumidifier","BA":"Bidet","POE":"Outdoor Filter","LC":"Washer / Dryer","REF":"Peti Ais","MAT":"Tilam","MC":"Kerusi Urut","AC":"Aircond"};
 let PVD=[],PV_INFO={},PV_ERR='',PV_LOADING=false;
 const RM=n=>'RM'+(Math.round(n*100)/100).toLocaleString('en-MY',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const PV_KEY='ej_pv_v1';let PV_SIG='';
+function pvSusun(d){
+  PV_INFO=d.info||{};
+  PVD=(d.rows||[]).map((r,i)=>({i,kat:String(r[0]).trim(),prod:String(r[1]).trim(),model:String(r[2]||''),varian:String(r[3]||''),promo:String(r[4]||''),ob:String(r[5]||''),harga:Number(r[6])||0,pv:Number(String(r[7]).replace(/,/g,''))||0,reg:String(r[8]||'ALL').trim(),memo:String(r[9]||'')}))
+    .filter(r=>r.prod&&r.pv).map((r,i)=>(r.i=i,r));
+}
+/* papar senarai PV yang disimpan dari lawatan lepas serta-merta, sementara data baru dimuat */
+function pvDariCache(){
+  try{const c=JSON.parse(localStorage.getItem(PV_KEY)||'null');if(c&&c.rows&&c.rows.length){PV_SIG=JSON.stringify(c);pvSusun(c);}}catch(e){}
+}
 async function loadPv(){
+  if(PV_LOADING)return;
   PV_ERR='';PV_LOADING=true;
+  if(TAB==='gaji'&&!PVD.length)renderGaji();
   try{
     const d=await call('qlPv',[TOKEN]);
-    PV_INFO=d.info||{};
-    PVD=(d.rows||[]).map((r,i)=>({i,kat:String(r[0]).trim(),prod:String(r[1]).trim(),model:String(r[2]||''),varian:String(r[3]||''),promo:String(r[4]||''),ob:String(r[5]||''),harga:Number(r[6])||0,pv:Number(String(r[7]).replace(/,/g,''))||0,reg:String(r[8]||'ALL').trim(),memo:String(r[9]||'')}))
-      .filter(r=>r.prod&&r.pv);
+    const sig=JSON.stringify({info:d.info||{},rows:d.rows||[]});
+    if(sig!==PV_SIG){
+      PV_SIG=sig;pvSusun(d);
+      try{localStorage.setItem(PV_KEY,sig);}catch(e){}
+      $('pvKat').innerHTML='';$('aKat').innerHTML='';
+    }
     if(!PVD.length)PV_ERR='tiada data dalam tab PV';
-  }catch(e){PV_ERR=e.message;PVD=[];}
+  }catch(e){if(!PVD.length)PV_ERR=e.message;}
   PV_LOADING=false;
-  $('pvKat').innerHTML='';$('aKat').innerHTML='';
   if(TAB==='pv')renderPv();
   if(TAB==='gaji')renderGaji();
 }
 function pvOpts(sel,list,all){sel.innerHTML=(all?`<option value="">${all}</option>`:'')+list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');}
-function pvKosong(){return PV_ERR?'Senarai PV tidak dapat dimuat: '+esc(PV_ERR):'Memuatkan senarai PV…';}
+function pvKosong(){return PV_ERR?'Senarai PV tidak dapat dimuat: '+esc(PV_ERR)+' <button class="ghost sm" type="button" onclick="loadPv()">Cuba lagi</button>':'Memuatkan senarai produk… <span class="hint">(sekejap ya)</span>';}
 function renderPv(){
   if(!PVD.length){$('pvInfo').textContent='';$('pvTable').innerHTML=`<tbody><tr><td>${pvKosong()}</td></tr></tbody>`;if(PV_ERR&&!PV_LOADING)loadPv();return;}
   if(!$('pvKat').options.length){
@@ -806,7 +820,8 @@ function renderGaji(){
   if(!GMON)GMON=bulanKini();
   if(!$('aKat').options.length&&PVD.length)initTambah();
   $('aAdd').disabled=!PVD.length||!S_OK;
-  if(!PVD.length)$('aPrev').innerHTML=pvKosong();
+  if(!PVD.length){$('aPrev').innerHTML=pvKosong();if(PV_ERR&&!PV_LOADING&&!renderGaji._cuba){renderGaji._cuba=1;loadPv();}}
+  else if(!S_OK)$('aPrev').innerHTML=S_ERR?'Data jualan tidak dapat dimuat: '+esc(S_ERR)+' <button class="ghost sm" type="button" onclick="loadJualan()">Cuba lagi</button>':'Memuatkan data jualan…';
   const G=kiraGaji(GMON);
   $('gMonth').textContent=namaBulan(GMON);$('gMonth2').textContent=namaBulan(GMON);
   $('gTotal').textContent=RM(G.terima);
